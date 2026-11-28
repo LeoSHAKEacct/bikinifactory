@@ -3,6 +3,17 @@
   "subtitle": "Negocios creados por nuestros estudiantes",
   "sites": [
     {
+      "slug": "spa-secret-massage",
+      "name": "Spa Secret",
+      "category": "",
+      "description": "Relaxamento e prazer em uma massagem. Apartamento discreto com estacionamento.",
+      "photo": "/spa-secret-massage/foto-mx0jdgz7.jpg",
+      "phone": "351931067014",
+      "places": [],
+      "owner": "",
+      "updatedAt": "2026-11-28T15:11:47.139Z"
+    },
+    {
       "slug": "patricia-spa",
       "name": "Tantra essence ",
       "category": "",
