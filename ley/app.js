@@ -1,10 +1,21 @@
 (function () {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const PT = document.documentElement.lang === 'pt';
+  const T = PT ? {
+    play: '▶ Reproduzir demo', pause: '❚❚ Pausar', wantIt: 'Quer isto no seu escritório? Comece abaixo!',
+    name: 'Escreva o seu nome.', email: 'Verifique o seu email.', phone: 'Verifique o seu telefone (com indicativo, por exemplo +351 ou +55).',
+    consent: 'Precisamos da sua autorização para o contactar.', sending: 'A enviar…', fail: 'Não conseguimos enviar os seus dados. Tente novamente.',
+    welcome: 'Bem-vindo à HollyAI! 🎉', submit: 'Começar',
+  } : {
+    play: '▶ Reproducir demo', pause: '❚❚ Pausar', wantIt: '¿Lo quieres en tu despacho? ¡Empieza abajo!',
+    name: 'Escribe tu nombre.', email: 'Revisa tu email.', phone: 'Revisa tu teléfono (con indicativo, por ejemplo +57).',
+    consent: 'Necesitamos tu permiso para contactarte.', sending: 'Enviando…', fail: 'No pudimos enviar tus datos. Inténtalo de nuevo.',
+    welcome: '¡Bienvenido a HollyAI! 🎉', submit: 'Empezar',
+  };
 
   // ---------- Holly follows the sections ----------
-  const SECTION = {
+  const SECTION_ES = {
     top: ['wave', '¡Hola! Soy Holly, la asistente de tu despacho 🦉'],
     soluciones: ['idle', 'Pasa el ratón por cada tarjeta 👆'],
     demo: ['phone', 'Mira cómo atiendo un caso real ▶'],
@@ -12,6 +23,15 @@
     seguridad: ['think', 'El abogado siempre aprueba antes de enviar ⚖️'],
     empezar: ['wave', 'Solo tu nombre, email y teléfono 👇'],
   };
+  const SECTION_PT = {
+    top: ['wave', 'Olá! Sou a Holly, a assistente do seu escritório 🦉'],
+    soluciones: ['idle', 'Passe o rato por cada cartão 👆'],
+    demo: ['phone', 'Veja como atendo um caso real ▶'],
+    precios: ['point', 'Dois planos claros, sem surpresas'],
+    seguridad: ['think', 'O advogado aprova sempre antes de enviar ⚖️'],
+    empezar: ['wave', 'Só o seu nome, email e telefone 👇'],
+  };
+  const SECTION = PT ? SECTION_PT : SECTION_ES;
   let lastSec = '';
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
@@ -26,7 +46,7 @@
 
   // ---------- Demo: the 7-step flow ----------
   const screen = $('#screen'), steps = $$('#steps li');
-  const SCENES = [
+  const SCENES_ES = [
     { t: 'WhatsApp · Despacho', s: 'Nuevo mensaje', pose: 'phone', items: [
       ['in', 'Hola, buenas noches. Me despidieron de la empresa y no me han pagado la liquidación. ¿Ustedes llevan esos casos?'] ] },
     { t: 'WhatsApp · Despacho', s: 'Holly respondiendo · 23:14', pose: 'wave', items: [
@@ -58,6 +78,39 @@
         <p style="margin:0"><span class="pill ok">Preparada</span> <span class="pill warn">Plazo: revisar caducidad</span></p>`],
       ['out', 'De un mensaje a las 23:14 a una consulta preparada, sin que nadie del despacho moviera un dedo. 🦉'] ] },
   ];
+  const SCENES_PT = [
+    { t: 'WhatsApp · Escritório', s: 'Nova mensagem', pose: 'phone', items: [
+      ['in', 'Boa noite. Fui despedido da empresa e não me pagaram o que me devem. Vocês tratam destes casos?'] ] },
+    { t: 'WhatsApp · Escritório', s: 'Holly a responder · 23:14', pose: 'wave', items: [
+      ['in', 'Boa noite. Fui despedido da empresa e não me pagaram o que me devem. Vocês tratam destes casos?'],
+      ['out', 'Boa noite, sou a Holly, a assistente do escritório 🦉. Lamento o que aconteceu. Para o orientar: qual é o seu nome e em que data terminou o contrato?'],
+      ['in', 'Carlos Rocha. Terminou a 3 de novembro, trabalhei lá 4 anos.'] ] },
+    { t: 'Painel do escritório', s: 'Qualificação automática', pose: 'think', items: [
+      ['panel', `<h4>Nova consulta · <span class="pill">Laboral</span></h4><dl>
+        <dt>Cliente</dt><dd>Carlos Rocha</dd><dt>Assunto</dt><dd>Despedimento sem pagamento dos créditos</dd>
+        <dt>Antiguidade</dt><dd>4 anos</dd><dt>Atendemos?</dt><dd><span class="pill ok">Sim · área laboral</span></dd>
+        <dt>Urgência</dt><dd><span class="pill warn">Verificar prazo de reclamação</span></dd></dl>`] ] },
+    { t: 'WhatsApp · Escritório', s: 'Holly online', pose: 'point', items: [
+      ['out', 'É um caso que tratamos, Carlos. A advogada Laura Gomes pode recebê-lo:\n📅 Quinta 10:00\n📅 Sexta 16:00\nQual prefere?'],
+      ['in', 'Quinta às 10.'],
+      ['out', 'Feito! Reunião confirmada na quinta às 10:00. Envio-lhe um lembrete no dia anterior ✅'] ] },
+    { t: 'WhatsApp · Escritório', s: 'Holly online', pose: 'phone', items: [
+      ['out', 'Para a advogada chegar preparada, carregue aqui o contrato, a carta de despedimento e os últimos recibos de vencimento 🔒\nholly.link/doc/7Kx2'],
+      ['in', '📎 contrato.pdf  📎 carta_despedimento.jpg  📎 recibos.pdf'],
+      ['out', 'Recebido, obrigada. Até quinta.'] ] },
+    { t: 'Resumo para a advogada', s: 'Preparado pela Holly · rascunho', pose: 'think', items: [
+      ['panel', `<h4>Resumo preliminar · Carlos Rocha</h4><dl>
+        <dt>Contrato</dt><dd>Sem termo desde 01/10/2022</dd><dt>Função</dt><dd>Técnico comercial</dd>
+        <dt>Cessação</dt><dd>03/11 · sem justa causa invocada</dd><dt>Em dívida</dt><dd>Compensação, férias, subsídios</dd>
+        <dt>Docs</dt><dd>3 ficheiros · cláusula 7 (aviso prévio) assinalada</dd></dl>
+        <p class="muted small" style="margin:8px 0 0">Rascunho para revisão. Nada é enviado ao cliente sem aprovação.</p>`] ] },
+    { t: 'Aviso à advogada', s: 'Antes da reunião', pose: 'cheer', items: [
+      ['panel', `<h4>🔔 Quinta 10:00 · Carlos Rocha (laboral)</h4>
+        <p style="margin:0 0 6px">Consulta, 3 documentos e resumo prontos no processo.</p>
+        <p style="margin:0"><span class="pill ok">Preparada</span> <span class="pill warn">Prazo: verificar caducidade</span></p>`],
+      ['out', 'De uma mensagem às 23:14 a uma consulta preparada, sem ninguém do escritório mexer um dedo. 🦉'] ] },
+  ];
+  const SCENES = PT ? SCENES_PT : SCENES_ES;
   let playing = false, playTimer, typingTimer;
 
   function render(i, animate) {
@@ -83,18 +136,18 @@
       } else { add(it); typingTimer = setTimeout(next, 700); }
     })();
   }
-  function stop() { playing = false; clearTimeout(playTimer); $('#play').textContent = '▶ Reproducir demo'; }
+  function stop() { playing = false; clearTimeout(playTimer); $('#play').textContent = T.play; }
   steps.forEach((li, i) => li.addEventListener('click', () => { stop(); render(i, true); }));
   $('#play').addEventListener('click', () => {
     if (playing) return stop();
-    playing = true; $('#play').textContent = '❚❚ Pausar';
+    playing = true; $('#play').textContent = T.pause;
     let i = 0;
     (function go() {
       if (!playing) return;
       render(i, true);
       i++;
       if (i < SCENES.length) playTimer = setTimeout(go, 3800);
-      else playTimer = setTimeout(() => { stop(); window.Owl && Owl.celebrate('¿Lo quieres en tu despacho? ¡Empieza abajo!'); }, 3000);
+      else playTimer = setTimeout(() => { stop(); window.Owl && Owl.celebrate(T.wantIt); }, 3000);
     })();
   });
   render(0, false);
@@ -124,34 +177,34 @@
   function validate() {
     $$('#start-form [aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
     const n = $('#f-name'), e = $('#f-email'), p = $('#f-phone');
-    if (n.value.trim().length < 2) return bad(n, 'Escribe tu nombre.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())) return bad(e, 'Revisa tu email.');
+    if (n.value.trim().length < 2) return bad(n, T.name);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim())) return bad(e, T.email);
     const d = p.value.replace(/\D/g, '');
-    if (d.length < 7 || d.length > 15) return bad(p, 'Revisa tu teléfono (con indicativo, por ejemplo +57).');
-    if (!$('#f-ok').checked) return bad($('#f-ok'), 'Necesitamos tu permiso para contactarte.');
+    if (d.length < 7 || d.length > 15) return bad(p, T.phone);
+    if (!$('#f-ok').checked) return bad($('#f-ok'), T.consent);
     err.textContent = ''; return true;
   }
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     if (!validate()) return;
-    const btn = $('#submit'); btn.disabled = true; btn.textContent = 'Enviando…';
+    const btn = $('#submit'); btn.disabled = true; btn.textContent = T.sending;
     window.Owl && Owl.base('think');
     const data = {
       name: $('#f-name').value, email: $('#f-email').value, phone: $('#f-phone').value,
       firm: $('#f-firm').value, size: $('#f-size').value, plan, interests: [...interests],
-      msg: $('#f-msg').value, website: form.website.value, page: location.href,
+      msg: $('#f-msg').value, website: form.website.value, page: location.href, lang: PT ? 'pt' : 'es',
     };
     try {
       const r = await fetch('/api/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || 'No pudimos enviar tus datos. Inténtalo de nuevo.');
+      if (!r.ok || !j.ok) throw new Error(j.error || T.fail);
       $('#form-body').hidden = true; $('#form-done').hidden = false;
       $('#done-name').textContent = data.name.trim().split(/\s+/)[0];
-      window.Owl && (Owl.base('cheer'), Owl.celebrate('¡Bienvenido a HollyAI! 🎉'));
+      window.Owl && (Owl.base('cheer'), Owl.celebrate(T.welcome));
       try { localStorage.setItem('ley-started', '1'); } catch (_) {}
     } catch (e) {
       err.textContent = e.message; window.Owl && Owl.flash('shock', 'shake', 1000);
-      btn.disabled = false; btn.textContent = 'Empezar';
+      btn.disabled = false; btn.textContent = T.submit;
     }
   });
 })();

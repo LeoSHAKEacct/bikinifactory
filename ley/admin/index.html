@@ -51,6 +51,7 @@ async function load() {
         <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div class="small" style="margin-top:6px">
+        ${l.lang === 'pt' ? '<span class="pill">🇵🇹 PT</span>' : ''}
         ${l.plan ? `<span class="pill">${esc(PLAN[l.plan] || l.plan)}</span>` : ''}
         ${l.size ? `<span class="pill">${esc(l.size)} abogados</span>` : ''}
         ${(l.interests || []).map(i => `<span class="pill">${esc(i)}</span>`).join('')}
