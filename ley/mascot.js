@@ -2,15 +2,19 @@
 // she changes pose per section, reacts to the service cards, hops on clicks and celebrates a signup.
 // app.js calls Owl.base / Owl.flash / Owl.celebrate / Owl.say.
 (function () {
+  const PT = document.documentElement.lang === 'pt';
+  const T = PT
+    ? { redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' }
+    : { redes: 'Atención + redes: más clientes nuevos 📣', inicial: 'El mejor punto de partida 👍', only: '¡Solo nombre, email y teléfono! 👇', aria: 'Holly: empezar' };
   const POSES = ['idle', 'wave', 'think', 'point', 'cheer', 'fly', 'shock', 'phone'];
-  POSES.forEach(p => { const i = new Image(); i.src = 'img/owl-' + p + '.webp'; });
+  POSES.forEach(p => { const i = new Image(); i.src = '/img/owl-' + p + '.webp'; });
 
   const root = document.createElement('div');
   root.className = 'owl';
   root.innerHTML = `
     <div class="owl-bubble" role="status" aria-live="polite"></div>
-    <button class="owl-btn" type="button" aria-label="Holly: empezar">
-      <span class="owl-tilt"><img class="owl-img" src="img/owl-wave.webp" alt="" width="120" height="120"></span>
+    <button class="owl-btn" type="button" aria-label="${T.aria}">
+      <span class="owl-tilt"><img class="owl-img" src="/img/owl-wave.webp" alt="" width="120" height="120"></span>
     </button>`;
   document.body.appendChild(root);
   const img = root.querySelector('.owl-img'), bubble = root.querySelector('.owl-bubble'),
@@ -23,7 +27,7 @@
     if (pose !== current) {
       current = pose;
       img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
-      img.src = 'img/owl-' + pose + '.webp';
+      img.src = '/img/owl-' + pose + '.webp';
     }
     root.dataset.anim = anim || 'bob';
   }
@@ -71,8 +75,8 @@
     hoverEl = el; clearTimeout(leaveTimer);
     if (tempActive) return;
     if (el.dataset.pose) { show(el.dataset.pose, 'lean'); say(el.dataset.say, 2600); }
-    else if (el.dataset.plan === 'redes') { show('cheer', 'lean'); say('Atención + redes: más clientes nuevos 📣', 2400); }
-    else if (el.dataset.plan === 'inicial') { show('point', 'lean'); say('El mejor punto de partida 👍', 2400); }
+    else if (el.dataset.plan === 'redes') { show('cheer', 'lean'); say(T.redes, 2400); }
+    else if (el.dataset.plan === 'inicial') { show('point', 'lean'); say(T.inicial, 2400); }
     else show('think', 'lean');
   });
   document.addEventListener('mouseout', e => {
@@ -110,7 +114,7 @@
   btn.addEventListener('click', () => {
     const start = document.getElementById('empezar');
     const r = start.getBoundingClientRect();
-    if (r.top < innerHeight * 0.6 && r.bottom > 0) flash('wave', 'hop', 1200, '¡Solo nombre, email y teléfono! 👇');
+    if (r.top < innerHeight * 0.6 && r.bottom > 0) flash('wave', 'hop', 1200, T.only);
     else { start.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); flash('fly', 'fly', 1800); }
   });
 
