@@ -730,6 +730,8 @@ body.intro .lm-dock{z-index:56}
 .lst-edge{position:relative}
 #projects .sec-head{max-width:none;display:grid;grid-template-columns:minmax(0,720px) 300px;column-gap:40px;align-items:center}
 #projects .sec-head>:not(.sketch){grid-column:1}
+#projects .sec-head .eyebrow{white-space:nowrap}
+@media(max-width:700px){#projects .sec-head .eyebrow{grid-column:1/-1;grid-row:1}#projects .sec-head h2{grid-row:2}#projects .sec-head>p{grid-row:3}#projects .sketch{grid-column:2;grid-row:2/4;align-self:center}}
 #projects .sketch{grid-column:2;grid-row:1/span 3;position:relative;aspect-ratio:16/11;overflow:visible}
 #projects .sketch::before{content:"";position:absolute;inset:-14%;pointer-events:none;
   background:radial-gradient(ellipse at 50% 50%,rgba(239,233,220,.075),transparent 68%),
