@@ -148,6 +148,6 @@
       draw(); setTimeout(draw, 2500);   // again once the CRM listings have arrived
       dock.classList.add("ready"); place();
     };
-    if (document.readyState === "complete") setTimeout(start, 300); else addEventListener("load", () => setTimeout(start, 300));
+    start();   // right away: it does not wait for the page's photos and videos
   }
 })();
