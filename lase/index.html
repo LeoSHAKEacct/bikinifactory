@@ -860,6 +860,13 @@ body.intro .lm-dock{z-index:56}
   #track .pcard.feature .body{padding:18px 30px 6px 20px}
   #track .pcard.feature h3{font-size:34px}
 }
+
+/* the consultation price sits on the booking button; the description is plain text, no box */
+.ceo-consult{display:block!important;margin-top:18px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.ceo-consult p{font-size:15px!important;color:#b9c0cf!important}
+#bookBtn{gap:0;white-space:nowrap}
+#bookBtn .fee-p{font:800 1.15em "Space Grotesk",sans-serif;margin:0 4px}
+@media(max-width:700px){#bookBtn{font-size:12.5px;padding:12px 16px}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1073,11 +1080,10 @@ body.intro .lm-dock{z-index:56}
       <p>His strategic foresight and deep understanding of market dynamics set new benchmarks for the industry, and his passion for delivering real value to every client is the driving force behind LASE's rise.</p>
       <p>Most recently, Azeem assisted the joint-venture deal behind <b>Empire Lake View</b> by Empire Developments.</p>
       <div class="ceo-consult" id="consult">
-        <div class="fee"><b>$200</b><span>60-min private consultation</span></div>
         <p>One hour with Azeem on your goals in Dubai: market read and pricing, a shortlist that fits, payment plans and the DLD process, and next steps. Online or in Dubai.</p>
       </div>
       <div class="ctas" style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
-        <a id="bookBtn" class="btn btn-gilt" target="_blank" rel="noopener" href="#">Book a Consultation →</a>
+        <a id="bookBtn" class="btn btn-gilt" target="_blank" rel="noopener" href="#">Book a Consultation · <b class="fee-p">$200</b> / 60 min →</a>
         <a href="https://wa.me/971555902523" target="_blank" rel="noopener" class="btn btn-ghost">Talk to Azeem</a>
         <a href="https://www.instagram.com/azeemakhtardxb/" target="_blank" rel="noopener" class="btn btn-ghost">@azeemakhtardxb</a>
       </div>
