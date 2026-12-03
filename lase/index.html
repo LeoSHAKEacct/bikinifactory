@@ -278,6 +278,10 @@ body.intro #sky{opacity:.35}
 .brand-track{display:flex;gap:18px;width:max-content;animation:belt 55s linear infinite}
 .brand-track.rev{animation-direction:reverse;animation-duration:65s}
 @keyframes belt{to{transform:translateX(-50%)}}
+.brand-belt.js .brand-track{animation:none;will-change:transform}
+.brand-belt.js{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.brand-belt.js:active{cursor:grabbing}
+.brand-belt.js img{-webkit-user-drag:none;pointer-events:none}
 .brand{display:grid;place-items:center;min-width:220px;height:92px;padding:0 26px;border-radius:16px;border:1px solid var(--line);background:rgba(10,14,23,.7);text-align:center;transition:.3s}
 .brand:hover{border-color:rgba(212,175,106,.6);box-shadow:0 0 30px -12px rgba(212,175,106,.7)}
 .brand b{font:600 26px/1 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;color:#f1e6cc}
@@ -398,6 +402,11 @@ body.intro .hpager{opacity:0;pointer-events:none}
 /* Buying Land and Private Consultation sit on emerald / deep forest green */
 #land{background:radial-gradient(ellipse 80% 70% at 30% 50%,rgba(16,92,68,.55),transparent 70%),linear-gradient(180deg,var(--bg),var(--forest) 25%,var(--forest) 75%,var(--bg))}
 #land .eyebrow{color:var(--emerald)}#land .eyebrow::before{background:var(--emerald)}
+/* Brands shares the land page's forest green */
+#brands{background:radial-gradient(ellipse 75% 60% at 25% 35%,rgba(16,92,68,.5),transparent 70%),radial-gradient(ellipse 50% 45% at 85% 80%,rgba(43,179,138,.14),transparent 70%),linear-gradient(180deg,var(--bg),var(--forest) 22%,var(--forest) 78%,var(--bg))}
+#brands .eyebrow{color:var(--emerald)}#brands .eyebrow::before{background:var(--emerald)}
+#brands .brand-belt{border-color:rgba(43,179,138,.35);background:linear-gradient(90deg,rgba(43,179,138,.07),rgba(212,175,106,.05),rgba(43,179,138,.07))}
+#brands .brand{background:rgba(6,24,19,.72);border-color:rgba(43,179,138,.22)}
 /* Contact shares the land page's forest green */
 #contact{background:radial-gradient(ellipse 70% 65% at 72% 45%,rgba(16,92,68,.5),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 85%,rgba(43,179,138,.16),transparent 70%),linear-gradient(180deg,var(--bg),var(--forest) 22%,var(--forest) 78%,var(--bg))}
 #contact .bandimg{mix-blend-mode:luminosity}
@@ -1651,6 +1660,40 @@ const PROJECTS = [
   document.querySelector(".brand-belt").addEventListener("click", e => { const b = e.target.closest(".brand[data-brand]"); if (b) open(b.dataset.brand); });
   pop.addEventListener("click", e => { if (e.target === pop || e.target.closest(".bp-x")) close(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) close(); });
+})();
+/* the brand rows can be pushed: scrolling or dragging over them speeds them up that way; pushing the other way turns
+   them round. They ease back to their normal pace (in the last direction pushed); the two rows keep moving opposite ways. */
+(() => {
+  const belt = document.querySelector(".brand-belt"), rows = [document.getElementById("brandA"), document.getElementById("brandB")];
+  if (!belt || rows.some(r => !r)) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  belt.classList.add("js");
+  const BASE = [38, 32];            // px per second, the resting pace of each row
+  let dir = -1, boost = 0, last = 0, dragging = null, moved = 0;
+  const pos = [0, 0], half = () => rows.map(r => r.scrollWidth / 2 || 1);
+  const frame = t => {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    if (!dragging) { boost *= Math.exp(-dt * 2.2); if (Math.abs(boost) < .5) boost = 0; }
+    const h = half(), v = reduce ? 0 : 1;
+    rows.forEach((r, i) => { const sgn = i ? -1 : 1, speed = (BASE[i] * dir + boost) * sgn * v;
+      if (!dragging) pos[i] += speed * dt;
+      pos[i] = ((pos[i] % h[i]) - h[i]) % h[i];   // keep it looping within one copy
+      r.style.transform = `translate3d(${pos[i].toFixed(1)}px,0,0)`; });
+  };
+  requestAnimationFrame(frame);
+  const push = d => { if (!d) return; dir = d > 0 ? 1 : -1; boost = Math.max(-1400, Math.min(1400, boost + d * 9)); };
+  // wheel / trackpad over the logos (up/down or sideways) pushes them; the page stays put meanwhile
+  belt.addEventListener("wheel", e => { if (e.ctrlKey) return; e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; push(-d * (e.deltaMode === 1 ? 30 : 1) / 8); }, {passive: false});
+  // drag with a finger or the mouse: the rows follow, then fly on in that direction
+  let px = 0, pt = 0, vel = 0;
+  belt.addEventListener("pointerdown", e => { dragging = e.pointerId; px = e.clientX; pt = e.timeStamp; vel = 0; moved = 0; boost = 0; });
+  addEventListener("pointermove", e => { if (dragging !== e.pointerId) return; const dx = e.clientX - px, dtt = Math.max(1, e.timeStamp - pt);
+    pos[0] += dx; pos[1] -= dx; moved += Math.abs(dx); vel = vel * .6 + (dx / dtt * 1000) * .4; px = e.clientX; pt = e.timeStamp; });
+  const up = e => { if (dragging !== e.pointerId) return; dragging = null; if (moved > 6) { dir = vel > 0 ? 1 : -1; boost = Math.max(-1600, Math.min(1600, vel - BASE[0] * dir)); } };
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  // a drag is not a click on a brand
+  belt.addEventListener("click", e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
 })();
 /* back-to-top: appears once you're past the middle of the page */
 (() => {
