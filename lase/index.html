@@ -644,6 +644,31 @@ body.intro .lm-dock{z-index:56}
 .lm-act a.lm-enq{background:none;border:1px solid var(--line);color:#e8ecf3!important}
 .leaflet-container{font-family:Inter,sans-serif}.lmap .leaflet-control-attribution{background:rgba(5,7,12,.7);color:#8a93a6}.lmap .leaflet-control-attribution a{color:#c3c9d6}
 @media(max-width:700px){.lm-bar{padding:10px 14px;flex-wrap:wrap}.lm-bar>div:first-child{display:none}.lm-tabs button{padding:7px 13px}}
+
+/* ===== phones: menu row, pages end above the Chat Now bar, page 2 photos full screen ===== */
+.mnav{display:none}
+@media(max-width:700px){
+  .mnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 10px;-webkit-overflow-scrolling:touch;transition:opacity .5s;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 24px),transparent)}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(5,7,12,.55);color:#c3c9d6;font:600 12.5px "Space Grotesk",sans-serif;white-space:nowrap}
+  .mnav a.on{background:linear-gradient(140deg,#f3dca4,#d4af6a);color:#1a1205;border-color:transparent}
+  body.intro .mnav{opacity:0;pointer-events:none}
+  .pnl{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+  .pnl>section{padding-top:132px}
+  /* page 2: the strip of places under the intro text, then one photo per screen */
+  .pnl:has(>#dubai){scroll-snap-type:y mandatory}
+  #dubai{padding-bottom:0}
+  #dubai{scroll-snap-align:start}
+  #dubai .sec-head{margin-bottom:8px}
+  #dubai .marquee{margin:18px -20px 26px;padding:18px 0}
+  #dubai .gallery{display:block}
+  #dubai .tile{height:calc(100dvh - 36px - env(safe-area-inset-bottom));margin:0 -20px;border-radius:0;border:0;scroll-snap-align:start;scroll-snap-stop:always}
+  #dubai .tile .img{transform:none!important}
+  #dubai .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.55),transparent 28%,transparent 55%,rgba(5,7,12,.85));pointer-events:none}
+  #dubai .tile .lbl{left:24px;right:24px;bottom:34px}
+  #dubai .tile .lbl b{display:block;font-size:34px;line-height:1.1;margin-top:6px}
+  #dubai .tile .lbl p{font-size:15.5px;margin-top:10px}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -663,6 +688,7 @@ body.intro .lm-dock{z-index:56}
       <a href="#contact" class="btn btn-gilt nav-cta">Talk to Us</a>
     </div>
   </div>
+  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#dubai">Where we work</a><a href="#properties">Properties</a><a href="#projects">Projects</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
 </nav>
 
 <main class="hs" id="hs">
@@ -1706,6 +1732,17 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   });
   addEventListener("resize", () => { hs.scrollLeft = idx() * hs.clientWidth; });
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)), i = t ? pnls.findIndex(p => p.contains(t)) : -1; if (i > 0) requestAnimationFrame(() => { B.classList.remove("intro"); hs.scrollLeft = i * hs.clientWidth; mark(); }); }
+})();
+</script>
+<script>
+(() => {
+  if (matchMedia("(max-width:700px)").matches) { const mq = document.querySelector('.pnl .marquee'), head = document.querySelector('#dubai .sec-head'); if (mq && head) head.after(mq); }
+  const hs = document.getElementById("hs"), m = document.getElementById("mnav"); if (!hs || !m) return;
+  const links = [...m.querySelectorAll('a[href^="#"]')], pnls = [...hs.children];
+  const sync = () => { const p = pnls[Math.round(hs.scrollLeft / hs.clientWidth)]; let on = null;
+    links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); const hit = !on && t && p && p.contains(t); a.classList.toggle("on", hit); if (hit) on = a; });
+    if (on) m.scrollTo({left: on.offsetLeft - m.clientWidth / 2 + on.offsetWidth / 2, behavior: "smooth"}); };
+  let t; hs.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(sync, 120); }, {passive: true}); sync();
 })();
 </script>
 <script src="/map.js" defer></script>
