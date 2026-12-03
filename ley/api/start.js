@@ -4,8 +4,8 @@
 const crypto = require('crypto');
 const { ready, saveLead } = require('./_store');
 
-const PLANS = ['inicial', 'redes', 'nose'];
-const INTERESTS = ['recepcion', 'contratos', 'citas', 'resumenes', 'plazos', 'procesos', 'incorporacion', 'redes'];
+const PLANS = ['esencial', 'inicial', 'redes', 'nose'];
+const INTERESTS = ['recepcion', 'contratos', 'citas', 'resumenes', 'alertas', 'reparto', 'plazos', 'procesos', 'incorporacion', 'redes'];
 const LIMIT = 8, WINDOW_MS = 10 * 60 * 1000, hits = new Map();
 const tooMany = ip => { const now = Date.now(), l = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS); l.push(now); hits.set(ip, l); if (hits.size > 5000) hits.clear(); return l.length > LIMIT; };
 const MSG = {

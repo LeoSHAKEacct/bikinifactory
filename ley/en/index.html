@@ -93,20 +93,20 @@
           <h3>Appointments and calendars</h3>
           <p>Offers times from the firm's calendar, confirms bookings and sends reminders to cut no-shows.</p>
         </article>
-        <article class="card svc" data-pose="idle" data-say="You walk into the meeting with the case summarized 📝">
+        <article class="card svc" data-pose="phone" data-say="I'll ping your WhatsApp when something urgent comes in 🔥">
           <div class="ic">04</div>
-          <h3>Case and document summaries</h3>
-          <p>Condenses background and submitted documents so you find what matters in seconds and arrive prepared for every consultation.</p>
+          <h3>Hot cases on your WhatsApp</h3>
+          <p>When an urgent or high-value case comes in, Holly instantly sends a summary to your WhatsApp. Reply “I’ll take it” or pass it to a colleague, without opening any system.</p>
         </article>
         <article class="card svc" data-pose="shock" data-say="No deadline slips past us! ⏰">
           <div class="ic">05</div>
           <h3>Deadline tracking</h3>
           <p>Tracks court dates and filing deadlines for each matter, with timely alerts for the responsible lawyer.</p>
         </article>
-        <article class="card svc" data-pose="cheer" data-say="I take care of the repetitive stuff 💪">
+        <article class="card svc" data-pose="cheer" data-say="Every case reaches the right lawyer 🎯">
           <div class="ic">06</div>
-          <h3>Internal process automation</h3>
-          <p>Client onboarding, secure document requests, emails and repetitive tasks: less manual work, more productivity.</p>
+          <h3>Automatic routing and internal processes</h3>
+          <p>For larger teams, Holly sends each inquiry that lands in the general inbox to the right lawyer, by practice area and workload. It also automates emails, documents and repetitive tasks.</p>
         </article>
       </div>
     </div>
@@ -122,11 +122,11 @@
         <ol class="steps" id="steps">
           <li data-step="0"><b>Contact</b><span>The prospective client messages on WhatsApp about an employment dispute.</span></li>
           <li data-step="1"><b>AI intake</b><span>Replies instantly, collects basic details and identifies the service.</span></li>
-          <li data-step="2"><b>Qualification</b><span>Checks whether the firm handles the matter and flags anything urgent for human review.</span></li>
+          <li data-step="2"><b>Qualification and routing</b><span>Classifies the case, spots urgency and assigns it to the lawyer in the right practice area.</span></li>
           <li data-step="3"><b>Appointment</b><span>Offers available times from the firm's calendar.</span></li>
           <li data-step="4"><b>Documents</b><span>Sends a secure link to upload the contract and related documents.</span></li>
-          <li data-step="5"><b>Preparation</b><span>Extracts key facts and prepares a preliminary summary for the lawyer.</span></li>
-          <li data-step="6"><b>Alert</b><span>The lawyer receives the inquiry, documents and summary before the meeting.</span></li>
+          <li data-step="5"><b>Hot case</b><span>If it is urgent, the lawyer instantly gets a summary on their WhatsApp.</span></li>
+          <li data-step="6"><b>Take it or delegate</b><span>Reply “I’ll take it” or pass it to a colleague in one tap. Holly updates the client.</span></li>
         </ol>
         <button class="btn" id="play" type="button">▶ Play demo</button>
       </div>
@@ -143,15 +143,26 @@
       <p class="eyebrow">Monthly plans and pricing</p>
       <h2>Start small. Grow when you see results.</h2>
       <div class="plans">
+        <article class="card plan" data-plan="esencial">
+          <h3>Essential Plan</h3>
+          <p class="sub">For solo lawyers and small offices</p>
+          <p class="price">$50<small>/ month</small></p>
+          <ul class="ticks">
+            <li>WhatsApp client intake</li>
+            <li>Automatic case classification</li>
+            <li>Appointment booking and reminders</li>
+          </ul>
+          <a href="#empezar" class="btn ghost block" data-pick="esencial">Start with Essential</a>
+        </article>
         <article class="card plan" data-plan="inicial">
           <h3>Starter Plan</h3>
           <p class="sub">Office assistant</p>
           <p class="price">$75 – $125<small>/ month</small></p>
           <ul class="ticks">
-            <li>AI receptionist</li>
-            <li>Appointment booking and reminders</li>
+            <li>Everything in Essential</li>
+            <li>Hot-case summaries on your WhatsApp</li>
             <li>Email assistance</li>
-            <li>Basic client onboarding</li>
+            <li>Client and document onboarding</li>
           </ul>
           <a href="#empezar" class="btn ghost block" data-pick="inicial">Start with Starter</a>
         </article>
@@ -168,7 +179,7 @@
           <a href="#empezar" class="btn block" data-pick="redes">Start with Social Media</a>
         </article>
       </div>
-      <p class="note">Indicative monthly prices in US dollars. Initial setup is quoted separately. Entry plans may have limits on inquiries, documents or users. Contract review, case summaries and deadline tracking are added based on your firm's needs.</p>
+      <p class="note">Indicative monthly prices in US dollars. Initial setup is quoted separately. Plans may have limits on inquiries, documents or users. Contract review and deadline tracking are available as add-ons. <b>Firm with several lawyers?</b> Automatic routing of cases to the right lawyer is quoted based on team size.</p>
     </div>
   </section>
 
@@ -230,6 +241,7 @@
           <fieldset>
             <legend>Plan</legend>
             <div class="chips" id="plan-chips">
+              <button type="button" class="chip" data-plan="esencial" aria-pressed="false">Essential</button>
               <button type="button" class="chip" data-plan="inicial" aria-pressed="false">Starter</button>
               <button type="button" class="chip" data-plan="redes" aria-pressed="false">Social Media</button>
               <button type="button" class="chip" data-plan="nose" aria-pressed="false">Not sure yet</button>
@@ -241,9 +253,10 @@
               <button type="button" class="chip" data-int="recepcion" aria-pressed="false">AI intake</button>
               <button type="button" class="chip" data-int="contratos" aria-pressed="false">Contracts</button>
               <button type="button" class="chip" data-int="citas" aria-pressed="false">Appointments</button>
-              <button type="button" class="chip" data-int="resumenes" aria-pressed="false">Summaries</button>
+              <button type="button" class="chip" data-int="alertas" aria-pressed="false">Hot cases on WhatsApp</button>
               <button type="button" class="chip" data-int="plazos" aria-pressed="false">Deadlines</button>
               <button type="button" class="chip" data-int="procesos" aria-pressed="false">Internal processes</button>
+              <button type="button" class="chip" data-int="reparto" aria-pressed="false">Routing between lawyers</button>
               <button type="button" class="chip" data-int="redes" aria-pressed="false">Social media</button>
             </div>
           </fieldset>

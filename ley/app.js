@@ -90,7 +90,7 @@
       ['panel', `<h4>Consulta nueva · <span class="pill">Laboral</span></h4><dl>
         <dt>Cliente</dt><dd>Carlos Rojas</dd><dt>Asunto</dt><dd>Despido sin pago de liquidación</dd>
         <dt>Antigüedad</dt><dd>4 años</dd><dt>¿Lo atendemos?</dt><dd><span class="pill ok">Sí · área laboral</span></dd>
-        <dt>Urgencia</dt><dd><span class="pill warn">Revisar plazo de reclamación</span></dd></dl>`] ] },
+        <dt>Asignado a</dt><dd>Laura Gómez · área laboral</dd><dt>Urgencia</dt><dd><span class="pill warn">Revisar plazo de reclamación</span></dd></dl>`] ] },
     { t: 'WhatsApp · Despacho', s: 'Holly en línea', pose: 'point', items: [
       ['out', 'Es un caso que atendemos, Carlos. La abogada Laura Gómez puede verte:\n📅 Jueves 10:00\n📅 Viernes 16:00\n¿Cuál prefieres?'],
       ['in', 'El jueves a las 10.'],
@@ -99,17 +99,14 @@
       ['out', 'Para que la abogada llegue preparada, sube aquí tu contrato, la carta de despido y tus últimas nóminas 🔒\nholly.link/doc/7Kx2'],
       ['in', '📎 contrato.pdf  📎 carta_despido.jpg  📎 nominas.pdf'],
       ['out', 'Recibidos, gracias. Nos vemos el jueves.'] ] },
-    { t: 'Resumen para la abogada', s: 'Preparado por Holly · borrador', pose: 'think', items: [
-      ['panel', `<h4>Resumen preliminar · Carlos Rojas</h4><dl>
-        <dt>Contrato</dt><dd>Indefinido desde 01/10/2022</dd><dt>Salario</dt><dd>COP 2.600.000 / mes</dd>
-        <dt>Terminación</dt><dd>03/11 · sin justa causa alegada</dd><dt>Pendiente</dt><dd>Liquidación, vacaciones, prima</dd>
-        <dt>Docs</dt><dd>3 archivos · cláusula 7 (preaviso) marcada</dd></dl>
-        <p class="muted small" style="margin:8px 0 0">Borrador para revisión. No se envía al cliente sin aprobación.</p>`] ] },
-    { t: 'Aviso a la abogada', s: 'Antes de la reunión', pose: 'cheer', items: [
-      ['panel', `<h4>🔔 Jueves 10:00 · Carlos Rojas (laboral)</h4>
-        <p style="margin:0 0 6px">Consulta, 3 documentos y resumen listos en el expediente.</p>
-        <p style="margin:0"><span class="pill ok">Preparada</span> <span class="pill warn">Plazo: revisar caducidad</span></p>`],
-      ['out', 'De un mensaje a las 23:14 a una consulta preparada, sin que nadie del despacho moviera un dedo. 🦉'] ] },
+    { t: 'WhatsApp · Holly', s: 'Chat con la abogada Laura Gómez', pose: 'shock', items: [
+      ['in', '🔥 Caso prioritario · Laboral\nCarlos Rojas · despido sin pago de liquidación (4 años).\nPendiente: liquidación, vacaciones, prima.\n⚠️ Revisar plazo de reclamación.\n📅 Cita: jueves 10:00 · 📎 3 documentos'],
+      ['btns', ['✅ Lo tomo', '↪️ Pasar a un colega', '📄 Ver resumen']] ] },
+    { t: 'WhatsApp · Holly', s: 'Chat con la abogada Laura Gómez', pose: 'cheer', items: [
+      ['out', '↪️ Pasar a un colega'],
+      ['in', '¿A quién se lo paso?\n1. Andrés Ruiz (laboral) · 2 casos hoy\n2. Sofía Mejía (laboral) · 5 casos hoy'],
+      ['out', 'Andrés'],
+      ['in', 'Listo ✅ Asignado a Andrés Ruiz. Le envié el resumen y los documentos, y avisé a Carlos del cambio.'] ] }
   ];
   const SCENES_PT = [
     { t: 'WhatsApp · Escritório', s: 'Nova mensagem', pose: 'phone', items: [
@@ -122,7 +119,7 @@
       ['panel', `<h4>Nova consulta · <span class="pill">Laboral</span></h4><dl>
         <dt>Cliente</dt><dd>Carlos Rocha</dd><dt>Assunto</dt><dd>Despedimento sem pagamento dos créditos</dd>
         <dt>Antiguidade</dt><dd>4 anos</dd><dt>Atendemos?</dt><dd><span class="pill ok">Sim · área laboral</span></dd>
-        <dt>Urgência</dt><dd><span class="pill warn">Verificar prazo de reclamação</span></dd></dl>`] ] },
+        <dt>Atribuído a</dt><dd>Laura Gomes · área laboral</dd><dt>Urgência</dt><dd><span class="pill warn">Verificar prazo de reclamação</span></dd></dl>`] ] },
     { t: 'WhatsApp · Escritório', s: 'Holly online', pose: 'point', items: [
       ['out', 'É um caso que tratamos, Carlos. A advogada Laura Gomes pode recebê-lo:\n📅 Quinta 10:00\n📅 Sexta 16:00\nQual prefere?'],
       ['in', 'Quinta às 10.'],
@@ -131,17 +128,14 @@
       ['out', 'Para a advogada chegar preparada, carregue aqui o contrato, a carta de despedimento e os últimos recibos de vencimento 🔒\nholly.link/doc/7Kx2'],
       ['in', '📎 contrato.pdf  📎 carta_despedimento.jpg  📎 recibos.pdf'],
       ['out', 'Recebido, obrigada. Até quinta.'] ] },
-    { t: 'Resumo para a advogada', s: 'Preparado pela Holly · rascunho', pose: 'think', items: [
-      ['panel', `<h4>Resumo preliminar · Carlos Rocha</h4><dl>
-        <dt>Contrato</dt><dd>Sem termo desde 01/10/2022</dd><dt>Função</dt><dd>Técnico comercial</dd>
-        <dt>Cessação</dt><dd>03/11 · sem justa causa invocada</dd><dt>Em dívida</dt><dd>Compensação, férias, subsídios</dd>
-        <dt>Docs</dt><dd>3 ficheiros · cláusula 7 (aviso prévio) assinalada</dd></dl>
-        <p class="muted small" style="margin:8px 0 0">Rascunho para revisão. Nada é enviado ao cliente sem aprovação.</p>`] ] },
-    { t: 'Aviso à advogada', s: 'Antes da reunião', pose: 'cheer', items: [
-      ['panel', `<h4>🔔 Quinta 10:00 · Carlos Rocha (laboral)</h4>
-        <p style="margin:0 0 6px">Consulta, 3 documentos e resumo prontos no processo.</p>
-        <p style="margin:0"><span class="pill ok">Preparada</span> <span class="pill warn">Prazo: verificar caducidade</span></p>`],
-      ['out', 'De uma mensagem às 23:14 a uma consulta preparada, sem ninguém do escritório mexer um dedo. 🦉'] ] },
+    { t: 'WhatsApp · Holly', s: 'Conversa com a advogada Laura Gomes', pose: 'shock', items: [
+      ['in', '🔥 Caso prioritário · Laboral\nCarlos Rocha · despedimento sem pagamento dos créditos (4 anos).\nEm dívida: compensação, férias, subsídios.\n⚠️ Verificar prazo de reclamação.\n📅 Reunião: quinta 10:00 · 📎 3 documentos'],
+      ['btns', ['✅ Fico com ele', '↪️ Passar a um colega', '📄 Ver resumo']] ] },
+    { t: 'WhatsApp · Holly', s: 'Conversa com a advogada Laura Gomes', pose: 'cheer', items: [
+      ['out', '↪️ Passar a um colega'],
+      ['in', 'A quem o passo?\n1. André Ribeiro (laboral) · 2 casos hoje\n2. Sofia Martins (laboral) · 5 casos hoje'],
+      ['out', 'André'],
+      ['in', 'Feito ✅ Atribuído ao André Ribeiro. Enviei-lhe o resumo e os documentos e avisei o Carlos da mudança.'] ] }
   ];
   const SCENES_BR = [
     { t: 'WhatsApp · Escritório', s: 'Nova mensagem', pose: 'phone', items: [
@@ -154,7 +148,7 @@
       ['panel', `<h4>Nova consulta · <span class="pill">Trabalhista</span></h4><dl>
         <dt>Cliente</dt><dd>Carlos Rocha</dd><dt>Assunto</dt><dd>Demissão sem pagamento da rescisão</dd>
         <dt>Tempo de casa</dt><dd>4 anos</dd><dt>Atendemos?</dt><dd><span class="pill ok">Sim · área trabalhista</span></dd>
-        <dt>Urgência</dt><dd><span class="pill warn">Verificar prazo prescricional</span></dd></dl>`] ] },
+        <dt>Direcionado a</dt><dd>Dra. Laura Gomes · trabalhista</dd><dt>Urgência</dt><dd><span class="pill warn">Verificar prazo prescricional</span></dd></dl>`] ] },
     { t: 'WhatsApp · Escritório', s: 'Holly online', pose: 'point', items: [
       ['out', 'É um caso que atendemos, Carlos. A Dra. Laura Gomes pode te receber:\n📅 Quinta 10:00\n📅 Sexta 16:00\nQual você prefere?'],
       ['in', 'Quinta às 10.'],
@@ -163,17 +157,14 @@
       ['out', 'Para a advogada chegar preparada, envie aqui sua carteira de trabalho, a carta de demissão e os últimos holerites 🔒\nholly.link/doc/7Kx2'],
       ['in', '📎 ctps.pdf  📎 carta_demissao.jpg  📎 holerites.pdf'],
       ['out', 'Recebido, obrigada. Até quinta!'] ] },
-    { t: 'Resumo para a advogada', s: 'Preparado pela Holly · rascunho', pose: 'think', items: [
-      ['panel', `<h4>Resumo preliminar · Carlos Rocha</h4><dl>
-        <dt>Contrato</dt><dd>CLT desde 01/10/2022</dd><dt>Salário</dt><dd>R$ 3.200 / mês</dd>
-        <dt>Desligamento</dt><dd>03/11 · sem justa causa</dd><dt>Pendente</dt><dd>Verbas rescisórias, férias, 13º, FGTS + 40%</dd>
-        <dt>Docs</dt><dd>3 arquivos · cláusula 7 (aviso prévio) destacada</dd></dl>
-        <p class="muted small" style="margin:8px 0 0">Rascunho para revisão. Nada é enviado ao cliente sem aprovação.</p>`] ] },
-    { t: 'Aviso à advogada', s: 'Antes da reunião', pose: 'cheer', items: [
-      ['panel', `<h4>🔔 Quinta 10:00 · Carlos Rocha (trabalhista)</h4>
-        <p style="margin:0 0 6px">Consulta, 3 documentos e resumo prontos no processo.</p>
-        <p style="margin:0"><span class="pill ok">Preparada</span> <span class="pill warn">Prazo: verificar prescrição</span></p>`],
-      ['out', 'De uma mensagem às 23:14 a uma consulta preparada, sem ninguém do escritório mexer um dedo. 🦉'] ] },
+    { t: 'WhatsApp · Holly', s: 'Conversa com a Dra. Laura Gomes', pose: 'shock', items: [
+      ['in', '🔥 Caso prioritário · Trabalhista\nCarlos Rocha · demissão sem pagamento da rescisão (4 anos).\nPendente: verbas rescisórias, férias, 13º, FGTS + 40%.\n⚠️ Verificar prazo prescricional.\n📅 Reunião: quinta 10:00 · 📎 3 documentos'],
+      ['btns', ['✅ Fico com ele', '↪️ Passar para um colega', '📄 Ver resumo']] ] },
+    { t: 'WhatsApp · Holly', s: 'Conversa com a Dra. Laura Gomes', pose: 'cheer', items: [
+      ['out', '↪️ Passar para um colega'],
+      ['in', 'Para quem eu passo?\n1. Dr. André Ribeiro (trabalhista) · 2 casos hoje\n2. Dra. Sofia Martins (trabalhista) · 5 casos hoje'],
+      ['out', 'André'],
+      ['in', 'Pronto ✅ Direcionado ao Dr. André Ribeiro. Enviei o resumo e os documentos para ele e avisei o Carlos da mudança.'] ] }
   ];
   const SCENES_EN = [
     { t: 'WhatsApp · Law firm', s: 'New message', pose: 'phone', items: [
@@ -186,7 +177,7 @@
       ['panel', `<h4>New inquiry · <span class="pill">Employment</span></h4><dl>
         <dt>Client</dt><dd>Carlos Rivera</dd><dt>Matter</dt><dd>Termination, unpaid final wages</dd>
         <dt>Tenure</dt><dd>4 years</dd><dt>Do we take it?</dt><dd><span class="pill ok">Yes · employment law</span></dd>
-        <dt>Urgency</dt><dd><span class="pill warn">Check filing deadline</span></dd></dl>`] ] },
+        <dt>Assigned to</dt><dd>Laura Gomez · employment</dd><dt>Urgency</dt><dd><span class="pill warn">Check filing deadline</span></dd></dl>`] ] },
     { t: 'WhatsApp · Law firm', s: 'Holly online', pose: 'point', items: [
       ['out', "We handle this kind of case, Carlos. Attorney Laura Gomez can see you:\n📅 Thursday 10:00 am\n📅 Friday 4:00 pm\nWhich works best?"],
       ['in', 'Thursday at 10.'],
@@ -195,17 +186,14 @@
       ['out', 'So your attorney arrives prepared, please upload your employment contract, termination letter and latest pay stubs here 🔒\nholly.link/doc/7Kx2'],
       ['in', '📎 contract.pdf  📎 termination_letter.jpg  📎 paystubs.pdf'],
       ['out', 'Got them, thank you. See you Thursday!'] ] },
-    { t: 'Summary for the attorney', s: 'Prepared by Holly · draft', pose: 'think', items: [
-      ['panel', `<h4>Preliminary summary · Carlos Rivera</h4><dl>
-        <dt>Employment</dt><dd>Full-time since 10/01/2022</dd><dt>Pay</dt><dd>$4,200 / month</dd>
-        <dt>Termination</dt><dd>11/03 · no cause given</dd><dt>Owed</dt><dd>Final wages, accrued PTO, overtime</dd>
-        <dt>Docs</dt><dd>3 files · section 7 (notice) flagged</dd></dl>
-        <p class="muted small" style="margin:8px 0 0">Draft for review. Nothing goes to the client without approval.</p>`] ] },
-    { t: 'Attorney alert', s: 'Before the meeting', pose: 'cheer', items: [
-      ['panel', `<h4>🔔 Thursday 10:00 am · Carlos Rivera (employment)</h4>
-        <p style="margin:0 0 6px">Inquiry, 3 documents and summary ready in the matter file.</p>
-        <p style="margin:0"><span class="pill ok">Prepared</span> <span class="pill warn">Deadline: check limitations</span></p>`],
-      ['out', 'From a message at 11:14 pm to a prepared consultation, without anyone at the firm lifting a finger. 🦉'] ] },
+    { t: 'WhatsApp · Holly', s: 'Chat with attorney Laura Gomez', pose: 'shock', items: [
+      ['in', '🔥 Hot case · Employment\nCarlos Rivera · fired, final wages unpaid (4 years).\nOwed: final wages, accrued PTO, overtime.\n⚠️ Check filing deadline.\n📅 Meeting: Thursday 10:00 am · 📎 3 documents'],
+      ['btns', ["✅ I'll take it", '↪️ Pass to a colleague', '📄 View summary']] ] },
+    { t: 'WhatsApp · Holly', s: 'Chat with attorney Laura Gomez', pose: 'cheer', items: [
+      ['out', '↪️ Pass to a colleague'],
+      ['in', 'Who should I pass it to?\n1. Andrew Ross (employment) · 2 cases today\n2. Sofia Martin (employment) · 5 cases today'],
+      ['out', 'Andrew'],
+      ['in', "Done ✅ Assigned to Andrew Ross. I sent him the summary and documents, and let Carlos know about the change."] ] }
   ];
   const SCENES = pick({ es: SCENES_ES, pt: SCENES_PT, br: SCENES_BR, en: SCENES_EN });
   let playing = false, playTimer, typingTimer;
@@ -220,6 +208,11 @@
     screen.innerHTML = '';
     const items = sc.items.slice();
     const add = it => {
+      if (it[0] === 'btns') {
+        const q = document.createElement('div'); q.className = 'qr';
+        it[1].forEach(t => { const b = document.createElement('span'); b.textContent = t; q.appendChild(b); });
+        screen.appendChild(q); return;
+      }
       const el = document.createElement(it[0] === 'panel' ? 'div' : 'p');
       el.className = it[0] === 'panel' ? 'panel' : 'm ' + it[0];
       if (it[0] === 'panel') el.innerHTML = it[1];

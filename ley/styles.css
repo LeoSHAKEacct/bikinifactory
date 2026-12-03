@@ -281,3 +281,19 @@ fieldset{margin-top:22px} legend{padding:0;float:left;width:100%;margin:0 0 10px
 .langs a:hover{color:var(--on-dark)}
 .langs a[aria-current]{background:var(--on-dark);color:var(--dark)}
 @media (max-width:420px){.langs a{padding:4px 5px;font-size:11px}.topbar{gap:10px}.brand{font-size:18px}.topbar .btn.sm{padding:7px 11px}}
+
+/* WhatsApp quick-reply buttons (hot-case alert) */
+.wa .qr{display:flex;flex-direction:column;gap:4px;align-self:flex-start;width:min(82%,300px);margin-left:8px;animation:msg-in .3s ease-out}
+.wa .qr span{background:#fff;color:#027eb5;text-align:center;border-radius:7.5px;padding:8px 12px;font-size:14px;font-weight:500;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+@media (prefers-color-scheme: dark){.wa .qr span{background:#202c33;color:#53bdeb}}
+
+/* three plans */
+.plans{grid-template-columns:repeat(3,1fr);max-width:none}
+@media (max-width:980px){.plans{grid-template-columns:1fr}.plan + .plan{border-left:0;border-top:1px solid var(--line)}}
+.plan{padding:36px 30px}
+.plan .tag{position:static;display:block;margin:0 0 14px}
+.plan:not(.featured) h3{margin-top:30px}
+@media (max-width:980px){.plan:not(.featured) h3{margin-top:0}}
+.price{font-size:36px}
+.note{max-width:none}
+.note b{color:var(--ink);font-weight:600}

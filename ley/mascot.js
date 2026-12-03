@@ -4,10 +4,10 @@
 (function () {
   const LANG = (l => l === 'pt-br' ? 'br' : l.startsWith('pt') ? 'pt' : l.startsWith('en') ? 'en' : 'es')(document.documentElement.lang.toLowerCase());
   const T = {
-    es: { redes: 'Atención + redes: más clientes nuevos 📣', inicial: 'El mejor punto de partida 👍', only: '¡Solo nombre, email y teléfono! 👇', aria: 'Holly: empezar' },
-    pt: { redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' },
-    br: { redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' },
-    en: { redes: 'Intake + social: more new clients 📣', inicial: 'The best place to start 👍', only: 'Just name, email and phone! 👇', aria: 'Holly: get started' },
+    es: { esencial: 'Ideal si trabajas solo o con un equipo pequeño 👌', redes: 'Atención + redes: más clientes nuevos 📣', inicial: 'El mejor punto de partida 👍', only: '¡Solo nombre, email y teléfono! 👇', aria: 'Holly: empezar' },
+    pt: { esencial: 'Ideal para quem trabalha sozinho ou em equipa pequena 👌', redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' },
+    br: { esencial: 'Ideal pra quem trabalha sozinho ou com equipe pequena 👌', redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' },
+    en: { esencial: 'Perfect for solo lawyers and small teams 👌', redes: 'Intake + social: more new clients 📣', inicial: 'The best place to start 👍', only: 'Just name, email and phone! 👇', aria: 'Holly: get started' },
   }[LANG];
   const POSES = ['idle', 'wave', 'think', 'point', 'cheer', 'fly', 'shock', 'phone'];
   POSES.forEach(p => { const i = new Image(); i.src = '/img/owl-' + p + '.webp'; });
@@ -79,6 +79,7 @@
     if (tempActive) return;
     if (el.dataset.pose) { show(el.dataset.pose, 'lean'); say(el.dataset.say, 2600); }
     else if (el.dataset.plan === 'redes') { show('cheer', 'lean'); say(T.redes, 2400); }
+    else if (el.dataset.plan === 'esencial') { show('wave', 'lean'); say(T.esencial, 2400); }
     else if (el.dataset.plan === 'inicial') { show('point', 'lean'); say(T.inicial, 2400); }
     else show('think', 'lean');
   });

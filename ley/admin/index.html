@@ -33,7 +33,7 @@ a{color:#1d4ed8}
 </main>
 <script>
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PLAN = { inicial: 'Plan Inicial', redes: 'Plan con Redes', nose: 'No sabe aún' };
+const PLAN = { esencial: 'Plan Esencial', inicial: 'Plan Inicial', redes: 'Plan con Redes', nose: 'No sabe aún' };
 let pw = sessionStorage.getItem('ley-pw') || '';
 async function load() {
   document.getElementById('msg').textContent = 'Cargando…';

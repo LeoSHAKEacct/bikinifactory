@@ -93,20 +93,20 @@
           <h3>Gestão de marcações e agendas</h3>
           <p>Propõe horários de acordo com o calendário do escritório, confirma marcações e envia lembretes para reduzir faltas.</p>
         </article>
-        <article class="card svc" data-pose="idle" data-say="Chega à reunião com o caso resumido 📝">
+        <article class="card svc" data-pose="phone" data-say="Aviso-o no WhatsApp se chegar algo urgente 🔥">
           <div class="ic">04</div>
-          <h3>Resumo de casos e documentos</h3>
-          <p>Sintetiza antecedentes e documentos entregues para encontrar o essencial em segundos e chegar preparado a cada consulta.</p>
+          <h3>Casos prioritários no seu WhatsApp</h3>
+          <p>Quando entra um caso urgente ou de alto valor, a Holly envia de imediato um resumo para o seu WhatsApp. Responde “Fico com ele” ou passa-o a um colega, sem abrir nenhum sistema.</p>
         </article>
         <article class="card svc" data-pose="shock" data-say="Nenhum prazo nos escapa! ⏰">
           <div class="ic">05</div>
           <h3>Monitorização de prazos</h3>
           <p>Acompanhamento de prazos processuais e datas de vencimento do processo, com alertas atempados para o advogado responsável.</p>
         </article>
-        <article class="card svc" data-pose="cheer" data-say="O repetitivo faço eu 💪">
+        <article class="card svc" data-pose="cheer" data-say="Cada caso chega ao advogado certo 🎯">
           <div class="ic">06</div>
-          <h3>Automação de processos internos</h3>
-          <p>Entrada de novos clientes, pedido seguro de documentos, emails e tarefas repetitivas: menos trabalho manual, mais produtividade.</p>
+          <h3>Distribuição automática e processos internos</h3>
+          <p>Em equipas grandes, a Holly encaminha cada consulta que chega ao canal geral para o advogado da área certa, segundo a especialidade e a carga de trabalho. Também automatiza emails, documentos e tarefas repetitivas.</p>
         </article>
       </div>
     </div>
@@ -122,11 +122,11 @@
         <ol class="steps" id="steps">
           <li data-step="0"><b>Contacto</b><span>O potencial cliente escreve por WhatsApp sobre um conflito laboral.</span></li>
           <li data-step="1"><b>Receção IA</b><span>Responde de imediato, recolhe dados básicos e identifica o serviço.</span></li>
-          <li data-step="2"><b>Qualificação</b><span>Verifica se o escritório trata o assunto e assinala urgências para revisão humana.</span></li>
+          <li data-step="2"><b>Qualificação e distribuição</b><span>Classifica o caso, deteta urgências e atribui-o ao advogado da área certa.</span></li>
           <li data-step="3"><b>Marcação</b><span>Propõe horários disponíveis segundo o calendário do escritório.</span></li>
           <li data-step="4"><b>Documentos</b><span>Envia uma ligação segura para carregar o contrato e documentos relacionados.</span></li>
-          <li data-step="5"><b>Preparação</b><span>Extrai dados-chave e prepara um resumo preliminar para o advogado.</span></li>
-          <li data-step="6"><b>Aviso</b><span>O advogado recebe consulta, documentos e resumo antes da reunião.</span></li>
+          <li data-step="5"><b>Caso prioritário</b><span>Se for urgente, o advogado recebe de imediato um resumo no seu WhatsApp.</span></li>
+          <li data-step="6"><b>Decide ou delega</b><span>Responde “Fico com ele” ou passa-o a um colega com um toque. A Holly avisa o cliente.</span></li>
         </ol>
         <button class="btn" id="play" type="button">▶ Reproduzir demo</button>
       </div>
@@ -143,15 +143,26 @@
       <p class="eyebrow">Pacotes e preços mensais</p>
       <h2>Comece pequeno. Cresça quando vir resultados.</h2>
       <div class="plans">
+        <article class="card plan" data-plan="esencial">
+          <h3>Plano Essencial</h3>
+          <p class="sub">Para advogados em prática individual e pequenos escritórios</p>
+          <p class="price">45 €<small>/ mês</small></p>
+          <ul class="ticks">
+            <li>Receção de consultas por WhatsApp</li>
+            <li>Classificação automática de casos</li>
+            <li>Marcação de reuniões e lembretes</li>
+          </ul>
+          <a href="#empezar" class="btn ghost block" data-pick="esencial">Começar com o Essencial</a>
+        </article>
         <article class="card plan" data-plan="inicial">
           <h3>Plano Inicial</h3>
           <p class="sub">Assistente de escritório</p>
           <p class="price">65 – 110 €<small>/ mês</small></p>
           <ul class="ticks">
-            <li>Rececionista com IA</li>
-            <li>Marcação de reuniões e lembretes</li>
+            <li>Tudo do Plano Essencial</li>
+            <li>Casos prioritários resumidos no seu WhatsApp</li>
             <li>Assistência com emails</li>
-            <li>Entrada básica de clientes</li>
+            <li>Entrada de clientes e documentos</li>
           </ul>
           <a href="#empezar" class="btn ghost block" data-pick="inicial">Começar com o Inicial</a>
         </article>
@@ -168,7 +179,7 @@
           <a href="#empezar" class="btn block" data-pick="redes">Começar com Redes</a>
         </article>
       </div>
-      <p class="note">Preços indicativos por mês. A implementação inicial é orçamentada à parte. Os planos de entrada podem ter limites de consultas, documentos ou utilizadores. Análise de contratos, resumos de casos e controlo de prazos juntam-se conforme as necessidades do escritório.</p>
+      <p class="note">Preços indicativos por mês. A implementação inicial é orçamentada à parte. Os planos podem ter limites de consultas, documentos ou utilizadores. Análise de contratos e controlo de prazos estão disponíveis como complemento. <b>Escritório com vários advogados?</b> A distribuição automática de casos ao advogado certo é orçamentada conforme a dimensão da equipa.</p>
     </div>
   </section>
 
@@ -230,6 +241,7 @@
           <fieldset>
             <legend>Plano</legend>
             <div class="chips" id="plan-chips">
+              <button type="button" class="chip" data-plan="esencial" aria-pressed="false">Essencial</button>
               <button type="button" class="chip" data-plan="inicial" aria-pressed="false">Inicial</button>
               <button type="button" class="chip" data-plan="redes" aria-pressed="false">Com Redes Sociais</button>
               <button type="button" class="chip" data-plan="nose" aria-pressed="false">Ainda não sei</button>
@@ -241,9 +253,10 @@
               <button type="button" class="chip" data-int="recepcion" aria-pressed="false">Atendimento com IA</button>
               <button type="button" class="chip" data-int="contratos" aria-pressed="false">Contratos</button>
               <button type="button" class="chip" data-int="citas" aria-pressed="false">Marcações</button>
-              <button type="button" class="chip" data-int="resumenes" aria-pressed="false">Resumos</button>
+              <button type="button" class="chip" data-int="alertas" aria-pressed="false">Casos urgentes no WhatsApp</button>
               <button type="button" class="chip" data-int="plazos" aria-pressed="false">Prazos</button>
               <button type="button" class="chip" data-int="procesos" aria-pressed="false">Processos internos</button>
+              <button type="button" class="chip" data-int="reparto" aria-pressed="false">Distribuição entre advogados</button>
               <button type="button" class="chip" data-int="redes" aria-pressed="false">Redes sociais</button>
             </div>
           </fieldset>
