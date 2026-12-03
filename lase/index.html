@@ -814,6 +814,10 @@ body.intro .lm-dock{z-index:56}
   #dubai .tile .lbl b{text-shadow:0 2px 18px rgba(0,0,0,.7)}
   #dubai .tile .lbl p{text-shadow:0 1px 10px rgba(0,0,0,.8);color:#e3e7ee}
 }
+
+/* iPhone zooms the page into any text field under 16px (and leaves it zoomed, cutting the edges): keep them at 16px */
+@media(max-width:700px){input,select,textarea,#properties .lsearch input{font-size:16px!important}
+  .to-top{right:14px}}
 </style>
 </head>
 <body class="intro nophoto">
