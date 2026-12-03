@@ -809,7 +809,12 @@ body.intro .lm-dock{z-index:56}
 /* phones: page 2 keeps one photo behind the whole page; scrolling only changes the information over it */
 @media(max-width:700px){
   .pnl>section>.wrap{padding-right:30px}
-  .pnl:has(>#dubai){background:linear-gradient(180deg,rgba(5,7,12,.92) 0%,rgba(5,7,12,.55) 38%,rgba(5,7,12,.35) 60%,rgba(5,7,12,.9) 100%),var(--dbg,none) center 30%/cover no-repeat,#05070c}
+  .pnl:has(>#dubai){background:#05070c}
+  .dbg{position:sticky;top:0;height:100dvh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
+  .dbg i{position:absolute;inset:0;background:center 35%/cover no-repeat;opacity:0;transition:opacity .9s ease}
+  .dbg i.on{opacity:1}
+  .dbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.92) 0%,rgba(5,7,12,.55) 38%,rgba(5,7,12,.35) 60%,rgba(5,7,12,.9) 100%)}
+  .pnl:has(>#dubai)>#dubai{position:relative;z-index:1}
   #dubai{background:none!important}
   #dubai .tile{background:none;border:0}
   #dubai .tile .img,#dubai .tile::after{display:none}
@@ -2122,14 +2127,19 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
 })();
 </script>
 <script>
-/* phones: the first photo of page 2 (Burj Khalifa) becomes the background of the whole page */
+/* phones: page 2 keeps a fixed photo behind the text; it cross-fades to each place's own photo as its screen comes up */
 (() => {
   if (!matchMedia("(max-width:700px)").matches) return;
-  const first = document.querySelector("#dubai .tile .img"), pnl = document.getElementById("dubai") && document.getElementById("dubai").closest(".pnl");
-  if (!first || !pnl) return;
-  const t0 = Date.now(), copy = () => { const bg = first.style.backgroundImage || getComputedStyle(first).backgroundImage;
-    if (bg && bg !== "none") pnl.style.setProperty("--dbg", bg); else if (Date.now() - t0 < 20000) setTimeout(copy, 300); };
-  copy();
+  const sec = document.getElementById("dubai"), pnl = sec && sec.closest(".pnl"); if (!pnl) return;
+  const tiles = [...sec.querySelectorAll(".tile")], imgs = tiles.map(t => t.querySelector(".img"));
+  const layer = document.createElement("div"); layer.className = "dbg"; layer.innerHTML = tiles.map(() => "<i></i>").join(""); pnl.prepend(layer);
+  const slots = [...layer.children];
+  const fill = () => { let missing = 0; imgs.forEach((im, k) => { if (slots[k].style.backgroundImage) return; const bg = im && (im.style.backgroundImage || getComputedStyle(im).backgroundImage);
+    if (bg && bg !== "none") slots[k].style.backgroundImage = bg; else missing++; }); if (missing) setTimeout(fill, 400); };
+  fill();
+  // the intro screen and the Burj Khalifa screen share the first photo; each next screen brings its own
+  const pick = () => { const y = pnl.scrollTop + pnl.clientHeight * .5; let k = 0; tiles.forEach((t, i) => { if (t.offsetTop + sec.offsetTop <= y) k = i; }); slots.forEach((s, i) => s.classList.toggle("on", i === k)); };
+  pnl.addEventListener("scroll", pick, {passive: true}); pick();
 })();
 </script>
 <script>
