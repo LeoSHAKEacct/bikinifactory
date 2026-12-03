@@ -72,11 +72,37 @@
     active.prog = Math.min(active.total, active.prog + d * 2.2 + 6);
     if (active.prog >= active.total && !active.done) {
       active.done = true; score += active.points; floats.push({ x: active.bx + active.bw / 2, y: active.G - active.h - 20, t: 0, s: `+${active.points}` });
-      if (plots.every(pl => pl.done)) { score += 150; floats.push({ x: W / 2, y: H * .3, t: 0, s: "Full street! +150" }); setTimeout(() => { layout(); }, 900); }
+      if (plots.every(pl => pl.done)) { score += 150; celebrate(); }
       ov.querySelector("#gmS").textContent = score;
     }
   }
-  function reset(go) { score = 0; floats = []; active = null; timeLeft = 60; layout(); ov.querySelector("#gmS").textContent = 0; ov.querySelector("#gmT").textContent = 60;
+  // every plot built: a gold laurel wreath with the points collected, then a thumbs up; the clock waits meanwhile
+  const LAUREL = (() => {
+    // two curved branches of pointed leaves, each leaf following its branch and tilted outwards, tips meeting at the top
+    const leaf = (cx, cy, rot, d) => `<path d="M0 -15 C6 -7 6 7 0 15 C-6 7 -6 -7 0 -15Z" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot.toFixed(0)})" style="animation-delay:${d}ms"/>`;
+    let leaves = "";
+    for (const sd of [-1, 1]) for (let i = 0; i < 10; i++) {
+      const deg = 115 - i * 16, a = deg * Math.PI / 180, R = 74;
+      for (const off of [-9, 9]) {   // a leaf on each side of the branch
+        const r = R + off, cx = 100 + sd * Math.cos(a) * r, cy = 100 + Math.sin(a) * r;
+        const tangent = sd > 0 ? deg : 180 - deg, tilt = off * sd * 2.2;
+        leaves += leaf(cx, cy, tangent + tilt, i * 55);
+      }
+    }
+    return `<svg class="gm-laurel" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3b0"/><stop offset=".55" stop-color="#d4af6a"/><stop offset="1" stop-color="#9c7636"/></linearGradient>
+      <radialGradient id="ld"><stop offset=".55" stop-color="#05070c" stop-opacity=".92"/><stop offset="1" stop-color="#05070c" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="98" fill="url(#ld)"/>
+      <path d="M93 178 A74 74 0 0 1 30 76 M107 178 A74 74 0 0 0 170 76" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/>
+      <g fill="url(#lg)" stroke="#7a5a28" stroke-width=".5">${leaves}</g>
+      <path d="M84 184 L100 176 L116 184 L110 196 L100 189 L90 196Z" fill="url(#lg)"/></svg>`;
+  })();
+  function celebrate() {
+    state = "win"; const t = performance.now(), streets = (celebrate.n = (celebrate.n || 0) + 1);
+    msg(`<div class="gm-win">${LAUREL}<div class="gm-pts"><small>Full street${streets > 1 ? " ×" + streets : ""} · +150</small><b>${score}</b><span>points</span></div></div><div class="gm-thumb" aria-hidden="true">👍</div>`);
+    ov.querySelector("#gmMsg").classList.add("win");
+    setTimeout(() => { if (state !== "win") return; msg(""); ov.querySelector("#gmMsg").classList.remove("win"); layout(); t0 += performance.now() - t; state = "play"; }, 3200);
+  }
+  function reset(go) { celebrate.n = 0; score = 0; floats = []; active = null; timeLeft = 60; layout(); ov.querySelector("#gmS").textContent = 0; ov.querySelector("#gmT").textContent = 60;
     state = "ready"; msg(`<h3>Sketch the skyline</h3><p>Rub your pencil over an empty plot to draw its building. Finish as many as you can in 60 seconds: taller buildings score more, a full street scores a bonus.</p><button data-act="play" class="btn btn-gilt">Start drawing →</button>`);
     if (go) { msg(""); start(); } }
   function start() { state = "play"; t0 = performance.now(); msg(""); }
