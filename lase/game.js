@@ -27,7 +27,8 @@
     const up = () => { last = null; };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
     ov.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return;
-      if (b.dataset.act === "play") reset(true);
+      if (b.dataset.act === "play") { ov.querySelector("#gmMsg").classList.remove("win"); reset(true); }
+      if (b.dataset.act === "more" && state === "win") { msg(""); ov.querySelector("#gmMsg").classList.remove("win"); layout(); t0 += performance.now() - celebrate.t; state = "play"; }
       if (b.dataset.act === "real") { close(); const r = document.querySelector('#lead [name=goal][value="Off-plan investment"]'); if (r) r.checked = true;
         const m = document.querySelector("#lead [name=msg]"); if (m) m.value = `I just built a ${score}-point skyline in your game. Let's talk about building something real.`;
         const a = document.createElement("a"); a.href = "#contact"; document.body.appendChild(a); a.click(); a.remove(); } });
@@ -100,7 +101,11 @@
     state = "win"; const t = performance.now(), streets = (celebrate.n = (celebrate.n || 0) + 1);
     msg(`<div class="gm-win">${LAUREL}<div class="gm-pts"><small>Full street${streets > 1 ? " ×" + streets : ""} · +150</small><b>${score}</b><span>points</span></div></div><div class="gm-thumb" aria-hidden="true">👍</div>`);
     ov.querySelector("#gmMsg").classList.add("win");
-    setTimeout(() => { if (state !== "win") return; msg(""); ov.querySelector("#gmMsg").classList.remove("win"); layout(); t0 += performance.now() - t; state = "play"; }, 3200);
+    celebrate.t = t;
+    // then the words and the choice: keep building (clock resumes), play again, or build it for real
+    setTimeout(() => { if (state !== "win") return;
+      ov.querySelector("#gmMsg").insertAdjacentHTML("beforeend", `<div class="gm-after"><h3>A full street, built!</h3><p>Every plot is standing. Keep the city growing, start over, or let's build one for real.</p>
+        <div class="gm-btns"><button data-act="more" class="btn btn-gilt">Keep building →</button><button data-act="play" class="btn btn-ghost">Play again</button><button data-act="real" class="btn btn-ghost">Build it for real →</button></div></div>`); }, 1900);
   }
   function reset(go) { celebrate.n = 0; score = 0; floats = []; active = null; timeLeft = 60; layout(); ov.querySelector("#gmS").textContent = 0; ov.querySelector("#gmT").textContent = 60;
     state = "ready"; msg(`<h3>Sketch the skyline</h3><p>Rub your pencil over an empty plot to draw its building. Finish as many as you can in 60 seconds: taller buildings score more, a full street scores a bonus.</p><button data-act="play" class="btn btn-gilt">Start drawing →</button>`);
