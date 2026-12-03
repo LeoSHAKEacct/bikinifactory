@@ -484,14 +484,14 @@ const ESTADOS = { disponible: 'Disponible', reservado: 'Reservado', vendido: 'Ve
 /* ================= THE FILM ================= */
 // Each scene: a render with its own camera move. Add `video: 'video/x.mp4'` to play a clip on top of the still.
 const SCENES = [
-  { img: 'img/piscina-mar.jpg', move: 'push', label: 'Club de playa · Piscina' },
-  { img: 'img/aerea.jpg', move: 'descend', label: 'Vista aérea · Milla de Oro' },
-  { img: 'img/marina.jpg', move: 'panL', label: 'Marina privada' },
-  { img: 'img/club-playa.jpg', move: 'panR', label: 'Club de playa' },
-  { img: 'img/piscina.jpg', move: 'rise', label: 'Piscinas' },
-  { img: 'img/velero-restaurante.jpg', move: 'panL', label: 'Restaurantes junto al agua' },
+  { img: 'img/piscina-mar.jpg', video: 'video/hero.mp4', move: 'push', label: 'Club de playa · Piscina' },
+  { img: 'img/aerea.jpg', video: 'video/aerea.mp4', move: 'descend', label: 'Vista aérea · Milla de Oro' },
+  { img: 'img/marina.jpg', video: 'video/marina.mp4', move: 'panL', label: 'Marina privada' },
+  { img: 'img/club-playa.jpg', video: 'video/club-playa.mp4', move: 'panR', label: 'Club de playa' },
+  { img: 'img/piscina.jpg', video: 'video/piscina.mp4', move: 'rise', label: 'Piscinas' },
+  { img: 'img/velero-restaurante.jpg', video: 'video/velero.mp4', move: 'panL', label: 'Restaurantes junto al agua' },
   { img: 'img/terraza.jpg', move: 'push', label: 'Rooftop' },
-  { img: 'img/aerea.jpg', move: 'descend', label: 'Masterplan · 5 etapas' },
+  { img: 'img/aerea.jpg', video: 'video/aerea.mp4', move: 'descend', label: 'Masterplan · 5 etapas' },
 ];
 const stage = $('#stage');
 SCENES.forEach((s, i) => {
@@ -500,7 +500,9 @@ SCENES.forEach((s, i) => {
   d.innerHTML = `<div class="m" style="background-image:url(${i === 0 ? s.img : ''});--move:${s.move}" data-src="${s.img}"></div>`;
   if (s.video) {
     const v = document.createElement('video');
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: i === 0 ? 'auto' : 'none' });
+    Object.assign(v, { muted: true, defaultMuted: true, loop: true, playsInline: true, preload: i === 0 ? 'auto' : 'none' });
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    if (i === 0) v.poster = s.img;
     v.dataset.src = s.video;
     v.addEventListener('canplay', () => v.classList.add('ready'));
     d.appendChild(v);
