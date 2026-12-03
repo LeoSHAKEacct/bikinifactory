@@ -502,6 +502,35 @@ html{background:var(--bg)}
 .takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .tk{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}.tk small{color:var(--gold)}.tk h3{font-size:19px;margin:6px 0}.tk p{color:var(--muted);font-size:14px}.tk a{color:var(--gold2);font-size:14px;display:inline-block;margin-top:10px}
 @media(max-width:900px){.map-wrap,.tt-grid,.ln-card{grid-template-columns:1fr}.tt{padding:20px}}
+
+/* ===== areas map (areamap.js) ===== */
+.pm-dock{position:relative;flex:none;width:68px;height:40px;padding:0;border-radius:12px;overflow:hidden;border:1px solid rgba(216,180,106,.6);background:#1b2433;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.7);transition:border-color .3s,transform .3s}
+.pm-dock:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.pm-dmap{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}.pm-dock.ready .pm-dmap{opacity:1}
+.pm-dmap .leaflet-tile-pane,.pmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.45)}
+.pm-pin{background:none;border:0}
+.pm-pin.mini i{display:block;width:9px;height:9px;border-radius:50%;background:#d8b46a;box-shadow:0 0 0 3px rgba(216,180,106,.3)}
+.pm-pin span{display:inline-block;transform:translate(-50%,calc(-100% - 7px));padding:5px 11px;border-radius:999px;background:linear-gradient(140deg,#f3dca4,#d4af6a);color:#1a1205;font:700 12px "Space Grotesk",sans-serif;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;position:relative}
+.pm-pin span::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#d4af6a}
+.pmap{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#05070c;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.pmap.on{opacity:1;visibility:visible;transition:opacity .35s}.pmap:focus{outline:none}
+.pm-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.pm-bar b{display:block;font:600 20px "Space Grotesk",sans-serif;margin-top:4px}
+.pm-x{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.pm-map{flex:1;background:#0b1424}
+.pm-note{position:absolute;left:12px;bottom:12px;z-index:500;margin:0;padding:6px 10px;border-radius:10px;background:rgba(5,7,12,.75);color:var(--muted);font-size:11.5px;pointer-events:none}
+.pm-pop .leaflet-popup-content-wrapper{border-radius:16px;background:#0b1019;color:#e8ecf3;border:1px solid rgba(216,180,106,.45);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.pm-pop .leaflet-popup-content{margin:16px 18px}.pm-pop .leaflet-popup-tip{background:#0b1019}
+.pm-pop a.leaflet-popup-close-button{color:#fff}
+.pm-card small{color:var(--gold);font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase}
+.pm-card h4{font:600 19px "Space Grotesk",sans-serif;margin:4px 0 6px}.pm-card p{margin:0 0 10px;color:#c9d0dc;font-size:13px}
+.pm-card dl{display:grid;gap:6px;margin:0 0 12px}.pm-card dl div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.pm-card dt{color:var(--muted)}.pm-card dd{margin:0;text-align:right}
+.pm-tier{color:var(--gold);letter-spacing:2px}.pm-tier i{font-style:normal;color:rgba(255,255,255,.15)}
+.pm-ask{width:100%;padding:10px;border:0;border-radius:999px;background:linear-gradient(140deg,#f3dca4,#d4af6a);color:#1a1205;font:600 13px "Space Grotesk",sans-serif;cursor:pointer}
+.pmap .leaflet-control-attribution{background:rgba(5,7,12,.7);color:#8a93a6}.pmap .leaflet-control-attribution a{color:#c3c9d6}
+/* phones: the top bar is full, so the small map sits top left under the logo (the chat photo is top right) */
+@media(max-width:760px){.pm-dock{position:fixed;left:16px;top:80px;width:60px;height:38px;z-index:61}}
 </style>
 </head>
 <body>
@@ -876,6 +905,7 @@ html{background:var(--bg)}
 <script src="/track.js"></script>
 <script src="/content.js"></script>
 <script src="/extras.js"></script>
+<script src="/areamap.js" defer></script>
 <script type="module" src="/city3d.js"></script>
 <script>
 /* language picker: English is the original; other languages are machine-translated live by Google Translate */
