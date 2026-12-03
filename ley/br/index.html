@@ -36,6 +36,7 @@
     <a href="https://ley.hollyai.app/pt" hreflang="pt-PT" lang="pt-PT" title="Português (Portugal)">PT</a>
     <a href="https://ley.hollyai.app/br" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)" aria-current="page">BR</a>
   </nav>
+  <a href="/app?lang=br" class="login-link">Entrar</a>
   <a href="#empezar" class="btn sm">Começar</a>
 </header>
 
@@ -73,7 +74,28 @@
   </section>
 
   <!-- SOLUÇÕES -->
-  <section id="soluciones" class="band">
+    <!-- VIDEO -->
+  <section id="video" class="band film">
+    <div class="wrap">
+      <p class="eyebrow">A Holly em 37 segundos</p>
+      <h2>Veja como a Holly cuida <i>de um caso, do começo ao fim.</i></h2>
+      <p class="lead">Um cliente escreve às 23:14. A Holly responde, classifica o caso, encaminha para a advogada certa e deixa a reunião agendada.</p>
+      <div class="film-player">
+        <video id="film" controls playsinline preload="none" poster="/media/br/s1.webp" aria-label="Vídeo: como a HollyAI Lei cuida de um caso real" width="1280" height="720">
+          <source src="/media/br/holly.mp4" type="video/mp4">
+        </video>
+      </div>
+      <ol class="film-steps">
+        <li><button type="button" data-seek="4" aria-label="Assistir a partir desta etapa: Responde na hora"><img src="/media/br/s2.webp" alt="" width="1280" height="720" loading="lazy"><span><b>01</b>Responde na hora</span></button></li>
+        <li><button type="button" data-seek="11.2" aria-label="Assistir a partir desta etapa: Classifica o caso"><img src="/media/br/s3.webp" alt="" width="1280" height="720" loading="lazy"><span><b>02</b>Classifica o caso</span></button></li>
+        <li><button type="button" data-seek="16.4" aria-label="Assistir a partir desta etapa: Encaminha ao advogado certo"><img src="/media/br/s4.webp" alt="" width="1280" height="720" loading="lazy"><span><b>03</b>Encaminha ao advogado certo</span></button></li>
+        <li><button type="button" data-seek="22.2" aria-label="Assistir a partir desta etapa: O urgente, no seu WhatsApp"><img src="/media/br/s5.webp" alt="" width="1280" height="720" loading="lazy"><span><b>04</b>O urgente, no seu WhatsApp</span></button></li>
+        <li><button type="button" data-seek="28.6" aria-label="Assistir a partir desta etapa: Agenda e prazos"><img src="/media/br/s6.webp" alt="" width="1280" height="720" loading="lazy"><span><b>05</b>Agenda e prazos</span></button></li>
+      </ol>
+    </div>
+  </section>
+
+<section id="soluciones" class="band">
     <div class="wrap">
       <p class="eyebrow">O que a Holly faz pelo seu escritório</p>
       <h2>Menos tarefas repetitivas. Mais tempo para advogar.</h2>
@@ -134,6 +156,21 @@
         <div class="phone-top"><img src="/img/owl-head.webp" alt=""><div><b id="screen-title">WhatsApp · Escritório</b><small id="screen-sub">Holly online</small></div></div>
         <div id="screen" class="screen-body"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- PANEL / PRUEBA GRATIS -->
+  <section id="panel" class="band panel-band">
+    <div class="wrap panel-grid">
+      <div>
+        <p class="eyebrow">Seu painel · 15 dias grátis</p>
+        <h2>Configure você mesmo, <i>em minutos.</i></h2>
+        <p class="lead">Crie sua conta, adicione sua equipe e decida quais casos vão para quem. Teste 15 dias grátis no seu próprio WhatsApp; depois você escolhe o plano.</p>
+        <ul class="pticks"><li>Sua equipe com as áreas e a capacidade diária</li><li>Regras de distribuição por área: rodízio, menos casos ou pessoa fixa</li><li>O que é um caso prioritário para o seu escritório</li><li>Tarefas de rotina: agenda diária, lembretes, documentos, honorários</li></ul>
+        <a href="/app?lang=br" class="btn lg">Criar conta grátis</a>
+        <p class="small muted" style="margin-top:12px">Sem cartão. 15 dias grátis.</p>
+      </div>
+      <a class="panel-shot" href="/app?lang=br" tabindex="-1" aria-hidden="true"><img src="/media/br/panel.webp" alt="Painel HollyAI: regras de distribuição de casos por área" width="1280" height="790" loading="lazy"></a>
     </div>
   </section>
 

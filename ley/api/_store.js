@@ -35,6 +35,19 @@ async function allLeads() {
   return out;
 }
 
+// Small JSON documents for the self-serve platform (accounts and firm settings).
+// Reads bypass the CDN cache so a saved setting is visible on the next load.
+async function readJSON(pathname) {
+  const r = await get(pathname, { access: 'private', useCache: false });
+  if (!r || !r.stream) return null;
+  return JSON.parse(await readText(r.stream));
+}
+async function writeJSON(pathname, data, overwrite = true) {
+  await put(pathname, JSON.stringify(data), {
+    access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: overwrite,
+  });
+}
+
 function okPassword(given) {
   const expected = process.env.ADMIN_PASSWORD || '';
   if (!expected) return false;
@@ -43,4 +56,4 @@ function okPassword(given) {
   return crypto.timingSafeEqual(a, b);
 }
 
-module.exports = { ready, saveLead, allLeads, okPassword };
+module.exports = { ready, saveLead, allLeads, okPassword, readJSON, writeJSON };
