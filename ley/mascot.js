@@ -54,7 +54,7 @@
   }
   function confetti() {
     const box = document.createElement('div'); box.className = 'owl-confetti';
-    const colors = ['#b88a2e', '#0f2240', '#e2b85a', '#1d4ed8', '#2e7d32', '#c45000'];
+    const colors = ['#0e0e0c', '#8c7a5b', '#d9d3c7', '#4a4843', '#b9ad96', '#ffffff'];
     for (let i = 0; i < 26; i++) {
       const s = document.createElement('i');
       s.style.left = (Math.random() * 100) + '%';
