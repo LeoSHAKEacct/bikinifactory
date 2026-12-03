@@ -724,6 +724,28 @@ body.intro .lm-dock{z-index:56}
 #projects .sketch .pencil{position:absolute;left:0;top:0;width:42px;height:42px;transition:opacity .4s;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.25));pointer-events:none}
 #projects .sketch small{position:absolute;right:12px;bottom:8px;font:500 15px Caveat,cursive;color:#5b5346}
 @media(max-width:700px){#projects .sec-head{grid-template-columns:minmax(0,1fr) 130px;column-gap:14px}#projects .sec-head h2{font-size:30px}#projects .sketch small{display:none}#projects .sketch .pencil{width:28px;height:28px}}
+
+/* Leadership: Azeem's photo small, next to his name */
+.ceo{grid-template-columns:1fr!important;max-width:860px}
+.ceo-card{display:none}
+.ceo-head{display:flex;align-items:center;gap:20px;margin:16px 0 6px}
+.ceo-head .ceo-name{margin:0}
+.ceo-av{flex:none;width:clamp(72px,9vw,110px);aspect-ratio:1;border-radius:50%;background:center 20%/cover;border:2px solid rgba(212,175,106,.7);box-shadow:0 0 0 6px rgba(212,175,106,.12),0 14px 30px -10px rgba(0,0,0,.8)}
+/* From dream to keys: one step per screen, the title stays on top */
+.pnl:has(>#process){scroll-snap-type:y mandatory}
+#process{display:block;min-height:0;padding:0;overflow:clip}
+#process .sec-head{position:sticky;top:0;z-index:3;margin:0;max-width:none;padding:104px 0 18px}
+#process .timeline{display:block}
+#process .timeline::before,#process .timeline .bar{display:none}
+#process .step{height:var(--sh,60vh);display:flex;flex-direction:column;justify-content:center;padding:0;scroll-snap-align:end;scroll-snap-stop:always;opacity:.15;transform:translateY(24px);transition:opacity .6s,transform .6s}
+#process .step.on{opacity:1;transform:none}
+#process .step .node{width:auto;height:auto;border:0;background:none;font:700 clamp(70px,11vw,140px)/1 "Space Grotesk";color:transparent;-webkit-text-stroke:1px rgba(212,175,106,.6);box-shadow:none;margin-bottom:14px}
+#process .step h4{font-size:clamp(30px,4.4vw,54px);margin-bottom:12px}
+#process .step p{font-size:clamp(16px,1.6vw,20px);max-width:34ch;color:#c3c9d6}
+.pdots{display:flex;gap:8px;margin-top:18px}
+.pdots i{font:600 12px "Space Grotesk";font-style:normal;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.3s}
+.pdots i.on{background:linear-gradient(140deg,#f3dca4,#d4af6a);color:#1a1205;border-color:transparent}
+@media(max-width:700px){#process .sec-head{padding-top:128px}#process .sec-head h2{font-size:32px}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -930,7 +952,7 @@ body.intro .lm-dock{z-index:56}
   <div class="wrap ceo">
     <div class="reveal">
       <span class="eyebrow">Leadership</span>
-      <h2 class="ceo-name">Azeem Akhtar</h2>
+      <div class="ceo-head"><div class="ceo-av" style="background-image:url(ceo-azeem-akhtar.jpg)" role="img" aria-label="Azeem Akhtar"></div><h2 class="ceo-name">Azeem Akhtar</h2></div>
       <p class="ceo-role"><span class="gilt-text">Chief Executive Officer</span> · LASE Properties</p>
       <p>Azeem Akhtar is the visionary leader behind LASE Properties. With an unwavering commitment to excellence, he steers the company towards innovation and growth in Dubai's competitive real estate market.</p>
       <p>His strategic foresight and deep understanding of market dynamics set new benchmarks for the industry, and his passion for delivering real value to every client is the driving force behind LASE's rise.</p>
@@ -1019,6 +1041,7 @@ body.intro .lm-dock{z-index:56}
     <div class="sec-head reveal">
       <span class="eyebrow">How We Work</span>
       <h2>From dream to <span class="gold">keys.</span></h2>
+      <div class="pdots" id="pdots" aria-hidden="true"><i class="on">01</i><i>02</i><i>03</i><i>04</i><i>05</i></div>
     </div>
     <div class="timeline" id="timeline">
       <div class="bar"></div>
@@ -1809,7 +1832,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   prev.onclick = () => go(idx() - 1); nextB.onclick = () => go(idx() + 1);
   // wheel / trackpad: one flick = one page once the panel can't scroll further. Momentum after a move (or after the
   // flick that revealed the title) is absorbed, but a new flick is recognised straight away, so it never feels stuck.
-  let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1;
+  let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1, roomAt = -1e9;
   addEventListener("wheel", e => {
     const now = e.timeStamp || performance.now(), mag = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 30 : 1);
     const fresh = (now - lastT > 220 && mag > 12) || mag > lastMag * 1.4 + 4; lastMag = mag; lastT = now;
@@ -1819,7 +1842,8 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     const moving = now - lastMove < 650, cur = moving && target >= 0 ? target : idx(), p = pnls[cur], down = e.deltaY > 0;
     if (absorbing && fresh && now - lastMove >= 450) absorbing = false;
     const room = down ? p.scrollHeight - p.clientHeight - p.scrollTop > 2 : p.scrollTop > 2;
-    if (room && !absorbing) return;                                                          // let the panel scroll first
+    if (room && !absorbing) { roomAt = now; return; }                                       // let the panel scroll first
+    if (!fresh && now - roomAt < 400) { e.preventDefault(); return; }                        // the tail of a flick that reached the panel end
     if (!down && cur === 0) return;                                                          // top of the first panel: the title reveal handles it
     e.preventDefault();
     if (absorbing) return;
@@ -1928,6 +1952,30 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     else pencil.style.opacity = 0;
   };
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* From dream to keys: each step fills the space under the title; the dots show which one is on */
+(() => {
+  const sec = document.getElementById("process"); if (!sec) return;
+  const pnl = sec.closest(".pnl"), head = sec.querySelector(".sec-head"), steps = [...sec.querySelectorAll(".step")], dots = [...document.querySelectorAll("#pdots i")];
+  const size = () => { const pb = parseFloat(getComputedStyle(pnl).paddingBottom) || 0; sec.style.setProperty("--sh", Math.max(260, pnl.clientHeight - pb - head.offsetHeight) + "px"); mark(); };
+  const mark = () => { const H = steps[0].offsetHeight || 1, i = Math.max(0, Math.min(steps.length - 1, Math.round(pnl.scrollTop / H)));
+    steps.forEach((s, k) => s.classList.toggle("on", k === i)); dots.forEach((d, k) => d.classList.toggle("on", k === i)); };
+  pnl.addEventListener("scroll", mark, {passive: true}); addEventListener("resize", size);
+  dots.forEach((d, k) => { d.style.cursor = "pointer"; d.onclick = () => pnl.scrollTo({top: k * steps[0].offsetHeight, behavior: "smooth"}); });
+  size(); if (document.fonts) document.fonts.ready.then(size);
+  // wheel / trackpad: one flick = one step; after the last step (or before the first) the page moves on as usual
+  let lock = 0, held = false, lastT = 0, lastMag = 0;
+  pnl.addEventListener("wheel", e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const now = e.timeStamp, mag = Math.abs(e.deltaY), fresh = (now - lastT > 220 && mag > 12) || mag > lastMag * 1.4 + 4; lastT = now; lastMag = mag;
+    const H = steps[0].offsetHeight || 1, i = Math.round(pnl.scrollTop / H), d = e.deltaY > 0 ? 1 : -1, j = i + d;
+    if (j < 0 || j >= steps.length) { if (held && !fresh) { e.preventDefault(); e.stopPropagation(); return; } held = false; return; }
+    e.preventDefault(); e.stopPropagation(); held = true;
+    if (now < lock || (!fresh && now - lock < 400)) return;
+    lock = now + 650; pnl.scrollTo({top: j * H, behavior: "smooth"});
+  }, {passive: false});
 })();
 </script>
 <script src="/map.js" defer></script>
