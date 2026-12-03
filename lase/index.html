@@ -680,7 +680,8 @@ body.intro .lm-dock{z-index:56}
   .mnav::-webkit-scrollbar{display:none}
   .mnav a{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(5,7,12,.55);color:#c3c9d6;font:600 12.5px "Space Grotesk",sans-serif;white-space:nowrap}
   .mnav a.on{background:linear-gradient(140deg,#f3dca4,#d4af6a);color:#1a1205;border-color:transparent}
-  body.intro .mnav{opacity:0;pointer-events:none}
+  .mnav{transition:opacity .45s .75s,visibility 0s .75s}   /* appears once the map has shrunk into the top bar */
+  body.intro .mnav{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
   .pnl{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
   .pnl>section{padding-top:132px}
   /* page 2: the strip of places under the intro text, then one photo per screen */
