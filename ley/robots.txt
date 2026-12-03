@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /admin
 Disallow: /api/
+Disallow: /app
 Sitemap: https://ley.hollyai.app/sitemap.xml

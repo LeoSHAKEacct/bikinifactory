@@ -305,3 +305,15 @@
     }
   });
 })();
+
+// ---------- video: clicking a step still plays the film from that moment ----------
+(function () {
+  const film = document.getElementById('film');
+  if (!film) return;
+  document.querySelectorAll('.film-steps [data-seek]').forEach(b => b.addEventListener('click', () => {
+    const t = +b.dataset.seek;
+    const go = () => { film.currentTime = t; film.play().catch(() => {}); };
+    if (film.readyState >= 1) go(); else { film.preload = 'auto'; film.addEventListener('loadedmetadata', go, { once: true }); film.load(); }
+    film.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }));
+})();
