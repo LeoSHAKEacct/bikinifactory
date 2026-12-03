@@ -109,4 +109,37 @@
   document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTimeout(teaser, 0)));
   teaser();
   window.LASE_MAP = { open, close };
+
+  /* ---- the map in the top bar: on the opening screen it sits just under the bar; once the visitor scrolls on it
+     shrinks into the empty space between the logo and the language picker. A click on it opens the big map. ---- */
+  const right = document.querySelector("#nav .nav-right"), lang = document.getElementById("lang");
+  if (right && lang) {
+    const slot = document.createElement("span"); slot.className = "lm-slot"; slot.setAttribute("aria-hidden", "true"); right.insertBefore(slot, lang);
+    const dock = document.createElement("button"); dock.type = "button"; dock.className = "lm-dock big"; dock.setAttribute("aria-label", "Open the map of our properties");
+    dock.innerHTML = `<div class="lm-dmap"></div><span class="lm-dcap">Our properties <b>· tap to open</b></span>`;
+    document.body.appendChild(dock);
+    dock.onclick = () => open("all");
+    const BW = innerWidth < 700 ? 200 : 240, BH = innerWidth < 700 ? 128 : 150;
+    dock.style.width = BW + "px"; dock.style.height = BH + "px";
+    const place = () => {
+      const big = document.body.classList.contains("intro"), nav = document.getElementById("nav").getBoundingClientRect(), lr = lang.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+      let x, y, s;
+      if (big) { s = 1; x = Math.max(12, lr.right - BW); y = nav.bottom + 6; }
+      else { s = Math.min(sr.width / BW, sr.height / BH); x = sr.left + (sr.width - BW * s) / 2; y = sr.top + (sr.height - BH * s) / 2; }
+      dock.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; dock.classList.toggle("big", big);
+    };
+    place(); addEventListener("resize", place); addEventListener("load", place);
+    new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(place).observe(document.getElementById("nav"), { attributes: true, attributeFilter: ["class"] });
+    // the map itself loads once the page and its opening video are under way
+    const start = async () => {
+      const L = await leaflet();
+      const dm = L.map(dock.querySelector(".lm-dmap"), { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, boxZoom: false, keyboard: false, tap: false });
+      L.tileLayer(TILES, { maxZoom: 18 }).addTo(dm); const lay = L.layerGroup().addTo(dm);
+      const draw = () => { lay.clearLayers(); const pts = all().map(l => pin(L, l, true).addTo(lay).getLatLng()); dm.invalidateSize(); if (pts.length) dm.fitBounds(L.latLngBounds(pts).pad(.3), { maxZoom: 12 }); else dm.setView([25.15, 55.22], 10); };
+      draw(); setTimeout(draw, 2500);   // again once the CRM listings have arrived
+      dock.classList.add("ready"); place();
+    };
+    if (document.readyState === "complete") setTimeout(start, 300); else addEventListener("load", () => setTimeout(start, 300));
+  }
 })();

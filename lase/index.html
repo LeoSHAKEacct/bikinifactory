@@ -592,6 +592,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 @media(max-width:600px){.acro{grid-template-columns:repeat(2,1fr)}}
 
 /* ===== properties map (map.js) ===== */
+.lm-slot{display:block;flex:none;width:74px;height:40px}
+.lm-dock{position:fixed;left:0;top:0;z-index:56;padding:0;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,106,.6);background:#0b1424;cursor:pointer;transform-origin:0 0;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s,border-radius .75s}
+.lm-dock.ready{opacity:1}
+.lm-dock:not(.big){border-radius:40px;border-width:3px}
+.lm-dmap{position:absolute;inset:0;pointer-events:none}
+.lm-dmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.45)}
+.lm-dcap{position:absolute;left:0;right:0;bottom:0;z-index:500;padding:14px 10px 7px;background:linear-gradient(180deg,transparent,rgba(5,7,12,.9));color:#e8ecf3;font:600 11px "Space Grotesk",sans-serif;text-align:left;transition:opacity .4s}
+.lm-dcap b{color:#f3dca4;font-weight:600}
+.lm-dock:not(.big) .lm-dcap{opacity:0}
+.lm-dock:hover{border-color:#f3dca4}
+body.intro .lm-dock{z-index:56}
+@media(max-width:700px){.lm-slot{width:56px;height:34px}}
 .lm-teaser{display:flex;flex-direction:column;cursor:pointer;border-color:rgba(212,175,106,.45)}
 .lm-mini{position:relative;aspect-ratio:4/3;background:#0b1424;pointer-events:none}
 .lm-mini::after{content:"";position:absolute;inset:0;z-index:500;background:linear-gradient(180deg,transparent 55%,rgba(5,7,12,.75));pointer-events:none}
