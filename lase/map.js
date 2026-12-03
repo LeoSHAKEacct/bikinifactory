@@ -95,7 +95,7 @@
       const big = document.body.classList.contains("intro"), nav = document.getElementById("nav").getBoundingClientRect(), lr = lang.getBoundingClientRect(), sr = slot.getBoundingClientRect();
       let x, y, s;
       const lg = document.querySelector("#nav .logo");
-      if (big) { s = 1; if (innerWidth < 700) { x = nav.left + (lg ? lg.offsetLeft : 16); y = nav.top + 12; }   // phones: top left, where the logo normally sits
+      if (big) { s = 1; if (innerWidth < 700) { x = Math.max(0, nav.left) + (lg ? lg.offsetLeft : 16); y = Math.max(0, nav.top) + 12; }   // phones: top left, where the logo normally sits
         else { x = Math.max(12, lr.right - BW); y = nav.bottom + 6; } }
       else { s = Math.min(sr.width / BW, sr.height / BH); x = sr.left + (sr.width - BW * s) / 2; y = sr.top + (sr.height - BH * s) / 2; }
       dock.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; dock.classList.toggle("big", big);
@@ -107,6 +107,7 @@
       if (!document.documentElement.classList.contains("lg-anim")) requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("lg-anim")));
     };
     place(); addEventListener("resize", place); addEventListener("load", place);
+    if (window.visualViewport) { visualViewport.addEventListener("resize", place); visualViewport.addEventListener("scroll", place); }
     new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(place).observe(document.getElementById("nav"), { attributes: true, attributeFilter: ["class"] });
     // the map itself loads once the page and its opening video are under way

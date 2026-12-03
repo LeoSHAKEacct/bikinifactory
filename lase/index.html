@@ -1613,7 +1613,7 @@ const PROJECTS = [
   const atTop = () => { const h = document.getElementById("hs"), p = document.getElementById("p-top"); return !h || (h.scrollLeft < 5 && p.scrollTop < 5); };
   function intro(on) { B.classList.toggle("intro", on); t0 = performance.now(); lock = t0 + 450; lockEnd = t0 + 1000; lastAbs = 0; if (!on) setTimeout(() => document.querySelectorAll(".stats [data-count]").forEach(count), 450); }
   if (scrollY > 10 || location.hash) B.classList.remove("intro");
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = a.getAttribute("href").length > 1 && document.querySelector(a.getAttribute("href")); B.classList.remove("intro"); if (t) { e.preventDefault(); t.scrollIntoView({behavior: "smooth"}); } }));
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = a.getAttribute("href").length > 1 && document.querySelector(a.getAttribute("href")); B.classList.remove("intro"); if (t) { e.preventDefault(); t.scrollIntoView({behavior: "smooth", block: "nearest"}); } }));
   const skip = t => t.closest && t.closest("input,select,textarea,.calc,.form");
   addEventListener("wheel", e => {
     if (e.ctrlKey || skip(e.target)) return;
@@ -2066,6 +2066,16 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     if (now < lock || (!fresh && now - lock < 400)) return;
     lock = now + 650; pnl.scrollTo({top: j * H, behavior: "smooth"});
   }, {passive: false});
+})();
+</script>
+<script>
+/* the page itself never scrolls (each panel scrolls inside): if Safari shifts it anyway (a jump to a section,
+   the keyboard, a translation), put it straight back so the top bar and the map are never cut off */
+(() => {
+  const back = () => { if (window.scrollY || window.scrollX || document.documentElement.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); document.documentElement.scrollTop = document.body.scrollTop = 0; } };
+  document.addEventListener("scroll", e => { if (e.target === document || e.target === document.documentElement || e.target === document.body) back(); }, {passive: true, capture: true});
+  addEventListener("load", back); addEventListener("pageshow", back); addEventListener("orientationchange", () => setTimeout(back, 300));
+  setInterval(back, 1000);
 })();
 </script>
 <script src="/map.js" defer></script>
