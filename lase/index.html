@@ -877,6 +877,15 @@ body.intro .lm-dock{z-index:56}
   .pnl:has(>#dubai)>.marquee{flex:none;padding:clamp(10px,1.8vh,22px) 0}
   .pnl:has(>#dubai)>.marquee span{font-size:clamp(22px,3.4vh,40px)}
 }
+
+/* computers: Properties fits one screen, so after the last listing the next scroll moves the page */
+@media(min-width:701px){
+  .pnl>#properties{padding:clamp(84px,11vh,108px) 0 clamp(12px,2.5vh,28px)}
+  #properties .sec-head{margin-bottom:clamp(12px,2.4vh,30px)}#properties .sec-head h2{margin-top:10px}#properties .sec-head p{margin-top:8px}
+  #properties .lst-top{margin-bottom:clamp(12px,2vh,24px)}
+  #listings .lst .ph{aspect-ratio:auto;height:clamp(130px,calc(100dvh - 540px),280px)}
+  #listings{padding-bottom:6px}
+}
 </style>
 </head>
 <body class="intro nophoto">
