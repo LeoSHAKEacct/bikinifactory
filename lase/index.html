@@ -7,6 +7,8 @@
 <meta name="description" content="LASE Properties LLC: real estate brokerage and development in Dubai. Buy, sell, rent and invest in off-plan projects, serving clients locally and globally.">
 <meta name="theme-color" content="#05070c">
 <link rel="preload" as="image" href="hero/1.jpg" fetchpriority="high">
+<link rel="preload" as="script" href="/vendor/leaflet/leaflet.js">
+<link rel="preload" as="style" href="/vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://unsplash.com">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -593,8 +595,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 
 /* ===== properties map (map.js) ===== */
 .lm-slot{display:block;flex:none;width:74px;height:40px}
-.lm-dock{position:fixed;left:0;top:0;z-index:56;padding:0;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,106,.6);background:#0b1424;cursor:pointer;transform-origin:0 0;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s,border-radius .75s}
-.lm-dock.ready{opacity:1}
+.lm-dock{position:fixed;left:0;top:0;z-index:56;padding:0;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,106,.6);background:#1b2433;cursor:pointer;transform-origin:0 0;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .75s cubic-bezier(.2,.8,.2,1),border-radius .75s}
+.lm-dmap{opacity:0;transition:opacity .5s}.lm-dock.ready .lm-dmap{opacity:1}
 .lm-dock:not(.big){border-radius:40px;border-width:3px}
 .lm-dmap{position:absolute;inset:0;pointer-events:none}
 .lm-dmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.45)}
