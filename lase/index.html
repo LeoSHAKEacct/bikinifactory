@@ -886,6 +886,22 @@ body.intro .lm-dock{z-index:56}
   #listings .lst .ph{aspect-ratio:auto;height:clamp(130px,calc(100dvh - 540px),280px)}
   #listings{padding-bottom:6px}
 }
+
+/* ===== game: Sketch the skyline (game.js) ===== */
+#projects .sketch .g-hint{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;border-radius:999px;border:1px solid rgba(212,175,106,.5);background:rgba(5,7,12,.6);color:#f3dcb0;font:600 12px "Space Grotesk",sans-serif;animation:gpulse 2.4s ease-in-out infinite}
+@keyframes gpulse{50%{box-shadow:0 0 0 6px rgba(212,175,106,.12)}}
+#projects .sketch:hover .g-hint{border-color:#f3dcb0}
+.gm{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 60%,#101826,#05070c 70%);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.gm.on{opacity:1;visibility:visible;transition:opacity .35s}.gm:focus{outline:none}
+.gm-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.gm-bar b{display:block;font:600 20px "Space Grotesk",sans-serif;margin-top:4px}
+.gm-hud{display:flex;gap:18px;color:var(--muted);font:500 13px "Space Grotesk",sans-serif}.gm-hud b{display:inline;font-size:17px;color:#f3dcb0;margin-left:6px}
+.gm-x{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.gm-cv{flex:1;width:100%;min-height:0;touch-action:none;cursor:crosshair}
+.gm-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 40px));padding:28px;border-radius:22px;border:1px solid rgba(212,175,106,.45);background:rgba(8,11,18,.92);backdrop-filter:blur(8px);text-align:center;display:none}
+.gm-msg.on{display:block}.gm-msg h3{font-size:26px;margin-bottom:10px}.gm-msg p{color:#c3c9d6;font-size:15px;margin-bottom:20px}
+.gm-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:700px){.gm-bar>div:first-child{display:none}.gm-hud{gap:12px}#projects .sketch .g-hint{bottom:-26px;font-size:11px}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -2193,5 +2209,6 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
 })();
 </script>
 <script src="/map.js" defer></script>
+<script src="/game.js" defer></script>
 </body>
 </html>
