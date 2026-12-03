@@ -8,6 +8,7 @@ This repo holds several separate websites. Each folder is deployed by its own Ve
 | `lase/`    | `lase-properties` (was `bikinifactory-5h36`) | LASE Properties site         |
 | `sitios/`  | `sitios` (to be created)               | Admin, student feed and student sites (`/admin`, `/editor`, `/feed`, `/<slug>`) |
 | `hospital/` | `hospital` (to be created)            | Hospital patient app: booking, self-triage, AI assistant |
+| `coralbay/` | `coralbay` (to be created)            | Coral Bay Marina Club (Barú): scroll film of renders, interactive lot masterplan with live availability (`/api/lotes` reads coralbaybaru.com/es, falls back to `data/lotes.json`), payment plans, WhatsApp leads |
 | `ley/`     | `ley`                                  | https://ley.hollyai.app — HollyAI for law firms in ES (`/`, COP), EN (`/en`, USD), PT-PT (`/pt`, EUR), PT-BR (`/br`, BRL); "Empezar" signup, `/app` firm portal (team, routing, 15-day trial, Supabase), `/api/wa` WhatsApp webhook, `/admin` signups and accounts |
 
 - **Own domains for student sites** are managed by the teacher in the admin ("Dominio propio" box).
