@@ -847,6 +847,19 @@ body.intro .lm-dock{z-index:56}
 .end-logo{display:flex;justify-content:flex-end;margin-top:26px;mix-blend-mode:screen}
 .end-logo .portrait{width:min(240px,55vw)}
 @media(max-width:900px){.end-logo{justify-content:center;margin-top:30px}}
+
+/* phones: the latest launch (Empire Lake View) is shown whole, edge to edge: the building rises as you scroll, then its story;
+   the other launches stay as cards */
+@media(max-width:700px){
+  #track .past{display:block}
+  #track .pcard{margin-bottom:22px}
+  #track .pcard.feature{display:block;margin:0 -30px 34px -20px;border:0;border-radius:0;background:none;transform:none!important}
+  #track .pcard.feature::before{display:none}
+  #track .pcard.feature .fimg{max-height:none;overflow:visible;background:none;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+  #track .pcard.feature .fimg img{width:100%;height:auto;object-fit:contain;display:block}
+  #track .pcard.feature .body{padding:18px 30px 6px 20px}
+  #track .pcard.feature h3{font-size:34px}
+}
 </style>
 </head>
 <body class="intro nophoto">
