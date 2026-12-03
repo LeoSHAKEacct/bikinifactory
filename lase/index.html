@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05070c; --bg2:#0a0e17; --panel:rgba(255,255,255,.035); --line:rgba(255,255,255,.09);
@@ -398,6 +398,13 @@ body.intro .hpager{opacity:0;pointer-events:none}
 /* Buying Land and Private Consultation sit on emerald / deep forest green */
 #land{background:radial-gradient(ellipse 80% 70% at 30% 50%,rgba(16,92,68,.55),transparent 70%),linear-gradient(180deg,var(--bg),var(--forest) 25%,var(--forest) 75%,var(--bg))}
 #land .eyebrow{color:var(--emerald)}#land .eyebrow::before{background:var(--emerald)}
+/* Contact shares the land page's forest green */
+#contact{background:radial-gradient(ellipse 70% 65% at 72% 45%,rgba(16,92,68,.5),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 85%,rgba(43,179,138,.16),transparent 70%),linear-gradient(180deg,var(--bg),var(--forest) 22%,var(--forest) 78%,var(--bg))}
+#contact .bandimg{mix-blend-mode:luminosity}
+#contact .eyebrow{color:var(--emerald)}#contact .eyebrow::before{background:var(--emerald)}
+#contact .contact-info a.line .icon,#contact .contact-info a.line svg{stroke:var(--emerald);border-color:rgba(43,179,138,.4)}
+#contact .form{border-color:rgba(43,179,138,.35);box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 60px -30px rgba(43,179,138,.45)}
+#contact .progress i{background:linear-gradient(90deg,var(--emerald),var(--gold))}
 /* Why LASE: four numbered promises */
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .why{padding:28px 26px 30px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(212,175,106,.07),rgba(10,14,23,.6));transition:border-color .3s,transform .3s}
@@ -682,6 +689,32 @@ body.intro .lm-dock{z-index:56}
   #p-top .stat b{font-size:clamp(16px,2.8dvh,22px)!important;line-height:1.1}
   #p-top .stat>span{font-size:9px!important;line-height:1.25;display:block;letter-spacing:0;margin-top:3px}
 }
+
+/* ===== properties: search + listings carousel; projects: pencil sketch ===== */
+.lst-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:26px}
+.lst-top .tabs{margin-bottom:0}
+.lsearch{flex:1;min-width:220px;max-width:460px;display:flex;align-items:center;gap:10px;padding:0 16px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel);transition:border-color .3s}
+.lsearch:focus-within{border-color:rgba(212,175,106,.6)}
+.lsearch[hidden]{display:none}
+.lsearch svg{width:18px;height:18px;flex:none;fill:none;stroke:#d4af6a;stroke-width:2;stroke-linecap:round}
+.lsearch input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:500 15px Inter,sans-serif;outline:none}
+.lsearch input::placeholder{color:var(--muted)}
+.lsearch span{color:var(--muted);font-size:12px;white-space:nowrap}
+.listings{display:flex!important;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 2px 18px;scroll-behavior:smooth}
+.listings::-webkit-scrollbar{display:none}
+.listings .lst{flex:0 0 min(360px,80vw);scroll-snap-align:start}
+.listings>.note{flex:1 0 100%}
+.listings.drag{scroll-snap-type:none;scroll-behavior:auto}
+.lst-edge{position:relative}
+#projects .sec-head{max-width:none;display:grid;grid-template-columns:minmax(0,720px) 300px;column-gap:40px;align-items:center}
+#projects .sec-head>:not(.sketch){grid-column:1}
+#projects .sketch{grid-column:2;grid-row:1/span 3;position:relative;aspect-ratio:13/10;border-radius:14px;background:#efe9dc;box-shadow:0 18px 40px -18px rgba(0,0,0,.8),inset 0 0 40px rgba(120,100,70,.18);overflow:hidden;transform:rotate(-1.5deg)}
+#projects .sketch svg.draw{position:absolute;inset:0;width:100%;height:100%}
+#projects .sketch path{fill:none;stroke:#3a352d;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#projects .sketch .grid path{stroke:#9fb3c8;stroke-width:.5;opacity:.5}
+#projects .sketch .pencil{position:absolute;left:0;top:0;width:42px;height:42px;transition:opacity .4s;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.25));pointer-events:none}
+#projects .sketch small{position:absolute;right:12px;bottom:8px;font:500 15px Caveat,cursive;color:#5b5346}
+@media(max-width:700px){#projects .sec-head{grid-template-columns:minmax(0,1fr) 130px;column-gap:14px}#projects .sec-head h2{font-size:30px}#projects .sketch small{display:none}#projects .sketch .pencil{width:28px;height:28px}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -757,8 +790,12 @@ body.intro .lm-dock{z-index:56}
       <h2>Find your next <span class="gold">address.</span></h2>
       <p>A selection of homes we can help you buy or rent across Dubai. Ask us for the full list.</p>
     </div>
-    <div class="tabs reveal" id="tabs">
+    <div class="lst-top reveal">
+    <div class="tabs" id="tabs">
       <button data-tab="buy" class="on">Buy</button><button data-tab="rent">Rent</button><button data-tab="sell">Sell</button>
+    </div>
+    <label class="lsearch" id="lsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="lq" type="search" placeholder="Search: villa, Marina, 3 bed, 4M AED…" autocomplete="off" aria-label="Search listings"><span id="lcount"></span></label>
     </div>
     <div class="listings" id="listings"></div>
     <div class="sell-panel" id="sellPanel" hidden>
@@ -780,6 +817,7 @@ body.intro .lm-dock{z-index:56}
       <span class="eyebrow">Featured Projects</span>
       <h2>Projects we're <span class="gold">building.</span></h2>
       <p>Step inside each development, from the first sketch to the finished home.</p>
+      <div class="sketch" id="sketch" aria-hidden="true"><small>LASE · sheet 01</small></div>
     </div>
     <div class="projects" id="projectList"></div>
   </div>
@@ -1407,17 +1445,36 @@ const PROJECTS = [
     if (e.target.closest("a")) return;
     const c = e.target.closest(".lst[data-href]"); if (c) location.href = c.dataset.href;
   });
+  // search: words must all appear (title, area, description, specs); a price ("4000000", "4M", "750k AED") is a budget: up to that price;
+  // "3 bed" / "3br" = at least 3 bedrooms
+  const num = v => { const m = String(v).toLowerCase().replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(m|mn|million|k)?/); if (!m) return 0; return +m[1] * (m[2] && m[2][0] === "m" ? 1e6 : m[2] === "k" ? 1e3 : 1); };
+  function matchQ(l, q) {
+    q = String(q || "").toLowerCase().trim(); if (!q) return true;
+    const hay = [l.title, l.loc, l.desc, l.beds, l.baths, l.size, l.tab === "rent" ? "rent rental lease" : "buy sale"].join(" ").toLowerCase();
+    let fewBeds = false;
+    const rest = q.replace(/(\d+)\s*(bed(room)?s?|br|bhk)\b/g, (_, n) => { if ((parseInt(l.beds) || 0) < +n) fewBeds = true; return " "; });
+    if (fewBeds) return false;
+    const price = num(l.price), budget = (rest.match(/\d[\d,.]*\s*(m|mn|million|k)?\b/g) || []).map(num).filter(n => n >= 1000)[0];
+    if (budget && price && price > budget) return false;
+    const words = rest.replace(/\d[\d,.]*\s*(m|mn|million|k)?\b/g, " ").split(/\s+/).filter(w => w.length > 1 && !["aed","dhs","dubai","in","the","a","with","for","and","up","to","under","max"].includes(w));
+    return words.every(w => hay.includes(w.replace(/s$/, "")));
+  }
   let current = "buy";
   function show(tab) {
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
     sell.hidden = tab !== "sell"; box.hidden = tab === "sell"; note.hidden = tab === "sell";
     current = tab;
-    if (tab !== "sell") { const list = LISTINGS.filter(l => l.tab === tab); box.innerHTML = list.length ? list.map(card).join("") : `<p class="note">New ${tab === "rent" ? "rentals" : "listings"} coming soon. <a href="#contact">Tell us what you're looking for →</a></p>`; }
+    document.getElementById("lsearch").hidden = tab === "sell";
+    if (tab !== "sell") { const all = LISTINGS.filter(l => l.tab === tab), q = document.getElementById("lq").value, list = all.filter(l => matchQ(l, q));
+      document.getElementById("lcount").textContent = q.trim() ? `${list.length} of ${all.length}` : "";
+      box.scrollLeft = 0;
+      box.innerHTML = list.length ? list.map(card).join("") : q.trim() ? `<p class="note">Nothing matches “${esc(q)}” here yet. <a href="#contact" data-goal="Buy a property" data-msg="I'm looking for: ${esc(q)}">Tell us and we'll find it →</a></p>` : `<p class="note">New ${tab === "rent" ? "rentals" : "listings"} coming soon. <a href="#contact">Tell us what you're looking for →</a></p>`; }
     note.hidden = tab === "sell" || !LISTINGS.some(l => l.sample);
   }
   // listings managed in the CRM (/admin) are published to data/listings.json
   fetch("data/listings.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (Array.isArray(d)) { LISTINGS.length = 0; LISTINGS.push(...d.filter(l => !l.hidden)); show(current); } }).catch(() => {});
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => show(b.dataset.tab));
+  let qT; document.getElementById("lq").addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(() => show(current), 160); });
   show("buy");
   document.getElementById("projectList").innerHTML = PROJECTS.map(p => `<a class="proj reveal" href="${p.url}" target="_blank" rel="noopener"><div class="ph" style="background-image:url('${p.img}')"></div>
     <div class="info"><small>${p.area}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="row2"><b>${p.price}</b><span class="go">Explore project ↗</span></div></div></a>`).join("")
@@ -1731,7 +1788,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     hs.addEventListener("touchstart", e => { touching = true; tY = null; const i = idx();
       if (B.classList.contains("intro") || (e.target.closest && e.target.closest("input,textarea,select,.lmap,.brand-pop"))) return;
       tY = e.touches[0].clientY; tX = e.touches[0].clientX; tTop = pnls[i].scrollTop; }, {passive: true});
-    hs.addEventListener("touchend", e => { if (tY == null) return; const i = idx(), p = pnls[i], t = e.changedTouches[0], dy = t.clientY - tY, dx = t.clientX - tX; tY = null;
+    hs.addEventListener("touchend", e => { if (tY == null || window.__lstUsed) { tY = null; return; } const i = idx(), p = pnls[i], t = e.changedTouches[0], dy = t.clientY - tY, dx = t.clientX - tX; tY = null;
       if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
       const down = dy < 0, atEdge = down ? tTop >= p.scrollHeight - p.clientHeight - 48 : tTop <= 2;   // a sliver left below counts as the end
       if (atEdge && (down || i > 0)) go(i + (down ? 1 : -1), down); }, {passive: true});
@@ -1756,6 +1813,78 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); const hit = !on && t && p && p.contains(t); a.classList.toggle("on", hit); if (hit) on = a; });
     if (on) m.scrollTo({left: on.offsetLeft - m.clientWidth / 2 + on.offsetWidth / 2, behavior: "smooth"}); };
   let t; hs.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(sync, 120); }, {passive: true}); sync();
+})();
+</script>
+<script>
+/* listings carousel: scrolling up/down (wheel or swipe) moves it sideways; once it reaches the end, the next scroll moves the page */
+(() => {
+  const box = document.getElementById("listings"); if (!box) return;
+  const panel = box.closest(".pnl"), max = () => box.scrollWidth - box.clientWidth;
+  const canGo = d => d > 0 ? box.scrollLeft < max() - 2 : box.scrollLeft > 2;
+  let lastT = 0, lastMag = 0, held = false;
+  panel.addEventListener("wheel", e => {
+    if (e.ctrlKey || box.hidden || !box.children.length) return;
+    const r = box.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) return;
+    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1);
+    const now = e.timeStamp, mag = Math.abs(d), fresh = (now - lastT > 220 && mag > 12) || mag > lastMag * 1.4 + 4; lastT = now; lastMag = mag;
+    if (canGo(d)) { e.preventDefault(); box.classList.add("drag"); box.scrollLeft += d * .7; held = true; clearTimeout(box._t); box._t = setTimeout(() => box.classList.remove("drag"), 160); return; }
+    if (held && !fresh) { e.preventDefault(); return; }   // the rest of the flick that reached the end
+    held = false;
+  }, {passive: false});
+  // phones: an up/down swipe on the listings scrolls them sideways (a sideways swipe works as usual)
+  let sx = 0, sy = 0, sl = 0, axis = null;
+  box.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; sl = box.scrollLeft; axis = null; window.__lstUsed = false; }, {passive: true});
+  box.addEventListener("touchmove", e => {
+    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dy) > Math.abs(dx) ? "y" : "x";
+    if (axis === "y" && (dy < 0 ? sl < max() - 2 : sl > 2)) { e.preventDefault(); box.classList.add("drag"); box.scrollLeft = sl - dy * 1.5; window.__lstUsed = true; }
+  }, {passive: false});
+  box.addEventListener("touchend", () => { if (!box.classList.contains("drag")) return; box.classList.remove("drag");
+    const cards = [...box.children], x = box.scrollLeft, dir = Math.sign(box.scrollLeft - sl);
+    let best = cards[0]; for (const c of cards) { if (dir >= 0 ? c.offsetLeft >= x - 4 : c.offsetLeft <= x + 4) { best = c; if (dir >= 0) break; } }
+    box.scrollTo({left: Math.min(max(), best.offsetLeft - box.offsetLeft - 2), behavior: "smooth"}); }, {passive: true});
+})();
+
+/* Projects: a pencil sketches a building on a sheet of paper next to the title, then starts again */
+(() => {
+  const el = document.getElementById("sketch"); if (!el) return;
+  const NS = "http://www.w3.org/2000/svg", P = [];
+  const add = d => P.push(d);
+  add("M14 182 L248 182");                                                     // ground
+  add("M28 46 L28 182"); add("M23 46 L33 46"); add("M23 182 L33 182");         // dimension line
+  add("M112 182 L112 44 L168 44 L168 182"); add("M112 44 L140 22 L168 44"); add("M140 22 L140 6");   // tower and crown
+  for (let y = 58; y <= 170; y += 14) add(`M112 ${y} L168 ${y}`);
+  add("M140 44 L140 182");
+  add("M62 182 L62 104 L112 104"); add("M56 104 L112 98");                     // low block with roof
+  for (let y = 120; y <= 166; y += 16) add(`M70 ${y} L104 ${y}`);
+  add("M168 182 L168 122 L218 122 L218 182"); add("M174 116 L222 116 L218 122");
+  for (let y = 136; y <= 170; y += 14) add(`M178 ${y} L208 ${y}`);
+  add("M232 182 C226 166 236 150 232 140 C240 150 244 166 238 182");          // tree
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 260 200"); svg.setAttribute("class", "draw");
+  svg.innerHTML = `<defs><filter id="pc"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs>
+    <g class="grid">${Array.from({length: 13}, (_, i) => `<path d="M${i * 20} 0V200"/>`).join("")}${Array.from({length: 10}, (_, i) => `<path d="M0 ${i * 20}H260"/>`).join("")}</g><g filter="url(#pc)"></g>`;
+  const g = svg.querySelector("g[filter]"), paths = P.map(d => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); g.appendChild(p); return p; });
+  el.appendChild(svg);
+  el.insertAdjacentHTML("beforeend", `<svg class="pencil" viewBox="0 0 64 64"><g transform="rotate(45 32 32)"><rect x="26" y="4" width="12" height="40" rx="2" fill="#e8b64c"/><rect x="26" y="4" width="12" height="6" fill="#d98c8c"/><rect x="26" y="10" width="12" height="3" fill="#b9b9b9"/><path d="M26 44h12l-6 14z" fill="#f3dcb0"/><path d="M30 53h4l-2 5z" fill="#2b2b2b"/></g></svg>`);
+  const pencil = el.querySelector(".pencil"), L = paths.map(p => p.getTotalLength()), total = L.reduce((a, b) => a + b, 0);
+  paths.forEach((p, i) => { p.style.strokeDasharray = L[i]; p.style.strokeDashoffset = L[i]; });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { paths.forEach(p => p.style.strokeDashoffset = 0); pencil.style.opacity = 0; return; }
+  const DRAW = 7000, HOLD = 2600; let t0 = null, seen = false;
+  new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); }).observe(el);
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!seen) { t0 = null; return; }
+    if (t0 == null) t0 = now;
+    const t = (now - t0) % (DRAW + HOLD), done = Math.min(1, t / DRAW) * total;
+    let acc = 0, tip = null;
+    paths.forEach((p, i) => { const f = Math.max(0, Math.min(L[i], done - acc)); p.style.strokeDashoffset = L[i] - f; if (f > 0 && f < L[i]) tip = p.getPointAtLength(f); acc += L[i]; });
+    if (t < 60) paths.forEach((p, i) => p.style.strokeDashoffset = L[i]);
+    const w = el.clientWidth / 260, h = el.clientHeight / 200;
+    if (tip && t < DRAW) { pencil.style.opacity = 1; const s = pencil.clientWidth; pencil.style.transform = `translate(${(tip.x * w - s * .22).toFixed(1)}px,${(tip.y * h - s * .78).toFixed(1)}px)`; }
+    else pencil.style.opacity = 0;
+  };
+  requestAnimationFrame(frame);
 })();
 </script>
 <script src="/map.js" defer></script>

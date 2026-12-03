@@ -78,36 +78,6 @@
   // the Enquire link inside a pin closes the map and goes to the contact form (the page's own links handle the rest)
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".lm-enq")) close(); });
 
-  /* ---- mini-map card at the start of the listings ---- */
-  const box = document.getElementById("listings"); if (!box) return;
-  let mini = null, miniLayer = null;
-  async function teaser() {
-    if (box.hidden) return;
-    const tab = (document.querySelector("#tabs button.on") || {}).dataset?.tab || "buy";
-    let c = box.querySelector(".lm-teaser");
-    if (!c) {
-      c = document.createElement("article"); c.className = "lst lm-teaser"; c.tabIndex = 0; c.setAttribute("role", "button");
-      c.innerHTML = `<div class="lm-mini"></div><div class="lm-t"><span class="eyebrow">Interactive map</span><h3>See every property on the map</h3><p><b class="lm-n"></b> · tap to explore →</p></div>`;
-      c.onclick = () => open(tab === "rent" ? "rent" : tab === "buy" ? "buy" : "all");
-      c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.onclick(); } };
-      box.prepend(c);
-      const L = await leaflet();
-      if (mini) { mini.remove(); mini = null; }
-      mini = L.map(c.querySelector(".lm-mini"), { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, boxZoom: false, keyboard: false, tap: false })
-        .setView([25.15, 55.22], 10);
-      L.tileLayer(TILES, { maxZoom: 18 }).addTo(mini); miniLayer = L.layerGroup().addTo(mini);
-    }
-    if (!mini) return;
-    const L = window.L, list = all().filter(l => l.tab === tab);
-    c.querySelector(".lm-n").textContent = `${list.length} ${tab === "rent" ? "rentals" : "properties for sale"}`;
-    c.onclick = () => open(tab);
-    miniLayer.clearLayers(); const pts = list.map(l => pin(L, l, true).addTo(miniLayer).getLatLng());
-    mini.invalidateSize(); if (pts.length) mini.fitBounds(L.latLngBounds(pts).pad(.35), { maxZoom: 12 });
-  }
-  // the listings grid is re-rendered when tabs change or the CRM data arrives: put the card back each time
-  new MutationObserver(() => { if (!box.querySelector(".lm-teaser")) { mini = null; teaser(); } }).observe(box, { childList: true });
-  document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => setTimeout(teaser, 0)));
-  teaser();
   window.LASE_MAP = { open, close };
 
   /* ---- the map in the top bar: on the opening screen it sits just under the bar; once the visitor scrolls on it
