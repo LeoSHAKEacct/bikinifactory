@@ -1069,29 +1069,6 @@ body.intro .lm-dock{z-index:56}
 </section>
 </div>
 <div class="pnl">
-<section id="about">
-  <div class="wrap about">
-    <div class="portrait reveal" id="tilt">
-      <div class="photo logo-photo" style="background-image:url(lase-logo.jpg)"></div>
-      <canvas class="ecg" aria-hidden="true"></canvas>
-      <div class="photo-glow"></div><div class="photo-lines"></div>
-      <div class="scan"></div>
-      <div class="corner c1"></div><div class="corner c2"></div>
-      <div class="tag"><span><b>LASE Properties LLC</b><br><small style="color:var(--muted)">Real Estate · Dubai</small></span><span class="gold" style="font:600 13px 'Space Grotesk'">VERIFIED ✦</span></div>
-    </div>
-    <div class="reveal">
-      <span class="eyebrow">About LASE</span>
-      <blockquote>“An <span class="gold">unstoppable team</span> with a strategy of success.”</blockquote>
-      <p>For more than a decade, LASE Properties has set the standard for design-forward, carefully planned communities in Dubai: residential towers, mixed-use complexes and master-planned neighbourhoods.</p>
-      <p>Comfort and culture come first. We look past materials to the shared spaces that bring people together, and we keep growing with Dubai as its skyline reaches new heights.</p>
-      <div class="acro">
-        <div><b>L</b><span>Luck</span></div><div><b>A</b><span>Ability</span></div><div><b>S</b><span>Success</span></div><div><b>E</b><span>Energy</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-</div>
-<div class="pnl">
 <section id="markets">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1224,6 +1201,30 @@ body.intro .lm-dock{z-index:56}
   </div>
 </section>
 
+
+</div>
+<div class="pnl">
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait reveal" id="tilt">
+      <div class="photo logo-photo" style="background-image:url(lase-logo.jpg)"></div>
+      <canvas class="ecg" aria-hidden="true"></canvas>
+      <div class="photo-glow"></div><div class="photo-lines"></div>
+      <div class="scan"></div>
+      <div class="corner c1"></div><div class="corner c2"></div>
+      <div class="tag"><span><b>LASE Properties LLC</b><br><small style="color:var(--muted)">Real Estate · Dubai</small></span><span class="gold" style="font:600 13px 'Space Grotesk'">VERIFIED ✦</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About LASE</span>
+      <blockquote>“An <span class="gold">unstoppable team</span> with a strategy of success.”</blockquote>
+      <p>For more than a decade, LASE Properties has set the standard for design-forward, carefully planned communities in Dubai: residential towers, mixed-use complexes and master-planned neighbourhoods.</p>
+      <p>Comfort and culture come first. We look past materials to the shared spaces that bring people together, and we keep growing with Dubai as its skyline reaches new heights.</p>
+      <div class="acro">
+        <div><b>L</b><span>Luck</span></div><div><b>A</b><span>Ability</span></div><div><b>S</b><span>Success</span></div><div><b>E</b><span>Energy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> LASE Properties LLC · Dubai, UAE</span>
@@ -1848,14 +1849,16 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   // flick that revealed the title) is absorbed, but a new flick is recognised straight away, so it never feels stuck.
   let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1, roomAt = -1e9;
   addEventListener("wheel", e => {
-    const now = e.timeStamp || performance.now(), mag = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 30 : 1);
-    const fresh = (now - lastT > 220 && mag > 12) || mag > lastMag * 1.4 + 4; lastMag = mag; lastT = now;
+    const side = Math.abs(e.deltaX) > Math.abs(e.deltaY), dd = (side ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1), now = e.timeStamp || performance.now(), mag = Math.abs(dd);
+    // a new flick: after a pause, or a sharp rise in speed (momentum tails only fade, with small wobbles)
+    const fresh = (now - lastT > 240 && mag > 8) || (mag > 24 && mag > lastMag * 1.8 + 12); lastMag = mag; lastT = now;
     if (B.classList.contains("intro")) { absorbing = true; lastMove = now; return; }        // the title reveal handles this flick
-    if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (e.target.closest && e.target.closest("textarea,select,.brand-pop,.lmap")) return;
-    const moving = now - lastMove < 650, cur = moving && target >= 0 ? target : idx(), p = pnls[cur], down = e.deltaY > 0;
-    if (absorbing && fresh && now - lastMove >= 450) absorbing = false;
-    const room = down ? p.scrollHeight - p.clientHeight - p.scrollTop > 2 : p.scrollTop > 2;
+    if (e.defaultPrevented || e.ctrlKey) return;
+    if (e.target.closest && e.target.closest("textarea,select,.brand-pop,.lmap,.mnav")) return;
+    if (side) e.preventDefault();                                                            // sideways trackpad swipes page the same way (never native, which could skip)
+    const moving = now - lastMove < 750, cur = moving && target >= 0 ? target : idx(), p = pnls[cur], down = dd > 0;
+    if (absorbing && fresh && now - lastMove >= 600) absorbing = false;
+    const room = !side && (down ? p.scrollHeight - p.clientHeight - p.scrollTop > 2 : p.scrollTop > 2);
     if (room && !absorbing) { roomAt = now; return; }                                       // let the panel scroll first
     if (!fresh && now - roomAt < 400) { e.preventDefault(); return; }                        // the tail of a flick that reached the panel end
     if (!down && cur === 0) return;                                                          // top of the first panel: the title reveal handles it
