@@ -47,6 +47,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .nav-cta{padding:10px 18px}
 .nav-right{display:flex;align-items:center;gap:12px}
 .lang{position:relative}
+.gt-busy .lang>button{opacity:.6;cursor:progress}
+#nav:has(.lang.open){z-index:60}   /* the open language list sits above the map in the top bar */
 .lang>button{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 13px "Space Grotesk";letter-spacing:.06em;cursor:pointer}
 .lang>button:hover,.lang.open>button{border-color:var(--gold)}
 .lang>button svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}
@@ -1131,18 +1133,31 @@ body.intro .lm-dock{z-index:56}
   list.innerHTML = LANGS.map(([c, f, n]) => `<li><button type="button" data-l="${c}" class="${c === now[0] ? "on" : ""}"><span class="fl">${f}</span>${n}</button></li>`).join("");
   box.querySelector("button").onclick = e => { e.stopPropagation(); box.classList.toggle("open"); };
   document.addEventListener("click", () => box.classList.remove("open"));
-  list.onclick = e => {
-    const b = e.target.closest("button[data-l]"); if (!b) return;
-    const c = b.dataset.l, host = location.hostname, dom = host.split(".").slice(-2).join(".");
-    for (const d of ["", "; domain=" + host, "; domain=." + dom]) document.cookie = "googtrans=; path=/; max-age=0" + d;
-    if (c !== "en") document.cookie = `googtrans=/en/${c}; path=/`;
-    location.reload();
-  };
-  if (now[0] !== "en") {
-    window.googleTranslateInit = () => new google.translate.TranslateElement({pageLanguage: "en", autoDisplay: false}, "gtEl");
+  // Google's translator, loaded on demand (from its second address if the first is blocked)
+  let gtP = null;
+  const loadGT = () => gtP || (gtP = new Promise(ok => {
+    window.googleTranslateInit = () => { new google.translate.TranslateElement({pageLanguage: "en", autoDisplay: false}, "gtEl"); ok(); };
     const el = document.createElement("div"); el.id = "gtEl"; el.style.display = "none"; document.body.appendChild(el);
-    const sc = document.createElement("script"); sc.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateInit"; document.body.appendChild(sc);
-  }
+    const add = (u, fb) => { const sc = document.createElement("script"); sc.src = u; if (fb) sc.onerror = fb; document.body.appendChild(sc); };
+    add("https://translate.google.com/translate_a/element.js?cb=googleTranslateInit", () => add("https://translate.googleapis.com/translate_a/element.js?cb=googleTranslateInit"));
+  }));
+  const combo = () => new Promise(ok => { const t0 = Date.now(); const f = () => { const c = document.querySelector("#gtEl select.goog-te-combo"); if (c && c.options.length > 1) ok(c); else if (Date.now() - t0 < 15000) setTimeout(f, 150); else ok(null); }; f(); });
+  const setCookie = c => { const host = location.hostname, dom = host.split(".").slice(-2).join(".");
+    for (const d of ["", "; domain=" + host, "; domain=." + dom]) document.cookie = "googtrans=; path=/; max-age=0" + d;
+    if (c !== "en") document.cookie = `googtrans=/en/${c}; path=/; max-age=31536000`; };
+  const mark = c => { const l = LANGS.find(x => x[0] === c) || LANGS[0]; document.getElementById("langFl").textContent = l[1]; document.getElementById("langNm").textContent = l[0].slice(0, 2).toUpperCase();
+    list.querySelectorAll("button[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === c)); };
+  // choosing a language translates the page in place, straight away; the choice is remembered for the next pages
+  list.onclick = async e => {
+    const b = e.target.closest("button[data-l]"); if (!b) return;
+    const c = b.dataset.l; box.classList.remove("open"); setCookie(c); mark(c);
+    if (c === "en") { location.reload(); return; }   // back to the original English
+    document.documentElement.classList.add("gt-busy");
+    await loadGT(); const sel = await combo();
+    if (sel) { sel.value = c; sel.dispatchEvent(new Event("change")); } else location.reload();
+    setTimeout(() => document.documentElement.classList.remove("gt-busy"), 1200);
+  };
+  if (now[0] !== "en") loadGT();
 })();
 const WA = "971555902523", EMAIL = "gm@laseproperties.com", IG = "laseproperties"; /* add WhatsApp (digits only) / email to send there directly */
 if (WA) { const w = document.getElementById("waFloat"); w.href = `https://wa.me/${WA}`; w.target = "_blank"; w.rel = "noopener"; }
