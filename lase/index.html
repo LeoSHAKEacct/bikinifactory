@@ -413,9 +413,15 @@ body.intro .hpager{opacity:0;pointer-events:none}
 #brands .eyebrow{color:var(--emerald)}#brands .eyebrow::before{background:var(--emerald)}
 #brands .brand-belt{border-color:rgba(43,179,138,.35);background:linear-gradient(90deg,rgba(43,179,138,.07),rgba(212,175,106,.05),rgba(43,179,138,.07))}
 #brands .brand{background:rgba(6,24,19,.72);border-color:rgba(43,179,138,.22)}
+/* Run your numbers: the sliders and results in the land green */
+#invest{--gold:#2bb38a;--gold2:#8fe6c6;--cyan:#5fd3a8}
+#invest input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(43,179,138,.22)}
+#invest .result{background:linear-gradient(160deg,rgba(43,179,138,.14),rgba(11,61,46,.18));border-color:rgba(43,179,138,.4)!important}
+#invest .btn-gold,#invest .tabs button.on{box-shadow:0 10px 40px -10px rgba(43,179,138,.6)}
 /* Contact shares the land page's forest green */
-#contact{background:radial-gradient(ellipse 70% 65% at 72% 45%,rgba(16,92,68,.5),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 85%,rgba(43,179,138,.16),transparent 70%),linear-gradient(180deg,var(--bg),var(--forest) 22%,var(--forest) 78%,var(--bg))}
-#contact .bandimg{mix-blend-mode:luminosity}
+#contact,#about{background:radial-gradient(ellipse 70% 60% at 72% 45%,rgba(16,92,68,.26),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 85%,rgba(43,179,138,.08),transparent 70%),linear-gradient(180deg,var(--bg),rgba(11,61,46,.45) 30%,rgba(11,61,46,.45) 70%,var(--bg))}
+#about .eyebrow{color:var(--emerald)}#about .eyebrow::before{background:var(--emerald)}
+#contact .bandimg{mix-blend-mode:luminosity;opacity:.14}
 #contact .eyebrow{color:var(--emerald)}#contact .eyebrow::before{background:var(--emerald)}
 #contact .contact-info a.line .icon,#contact .contact-info a.line svg{stroke:var(--emerald);border-color:rgba(43,179,138,.4)}
 #contact .form{border-color:rgba(43,179,138,.35);box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 60px -30px rgba(43,179,138,.45)}
@@ -1121,6 +1127,30 @@ body.intro .lm-dock{z-index:56}
 </section>
 </div>
 <div class="pnl">
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait reveal" id="tilt">
+      <div class="photo logo-photo" style="background-image:url(lase-logo.jpg)"></div>
+      <canvas class="ecg" aria-hidden="true"></canvas>
+      <div class="photo-glow"></div><div class="photo-lines"></div>
+      <div class="scan"></div>
+      <div class="corner c1"></div><div class="corner c2"></div>
+      <div class="tag"><span><b>LASE Properties LLC</b><br><small style="color:var(--muted)">Real Estate · Dubai</small></span><span class="gold" style="font:600 13px 'Space Grotesk'">VERIFIED ✦</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About LASE</span>
+      <blockquote>“An <span class="gold">unstoppable team</span> with a strategy of success.”</blockquote>
+      <p>For more than a decade, LASE Properties has set the standard for design-forward, carefully planned communities in Dubai: residential towers, mixed-use complexes and master-planned neighbourhoods.</p>
+      <p>Comfort and culture come first. We look past materials to the shared spaces that bring people together, and we keep growing with Dubai as its skyline reaches new heights.</p>
+      <div class="acro">
+        <div><b>L</b><span>Luck</span></div><div><b>A</b><span>Ability</span></div><div><b>S</b><span>Success</span></div><div><b>E</b><span>Energy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="pnl">
 <section id="contact" class="bg-alt photo-band">
   <div class="bandimg" data-img="9n7rZJLWY7o"></div>
   <div class="wrap contact">
@@ -1202,29 +1232,6 @@ body.intro .lm-dock{z-index:56}
 </section>
 
 
-</div>
-<div class="pnl">
-<section id="about">
-  <div class="wrap about">
-    <div class="portrait reveal" id="tilt">
-      <div class="photo logo-photo" style="background-image:url(lase-logo.jpg)"></div>
-      <canvas class="ecg" aria-hidden="true"></canvas>
-      <div class="photo-glow"></div><div class="photo-lines"></div>
-      <div class="scan"></div>
-      <div class="corner c1"></div><div class="corner c2"></div>
-      <div class="tag"><span><b>LASE Properties LLC</b><br><small style="color:var(--muted)">Real Estate · Dubai</small></span><span class="gold" style="font:600 13px 'Space Grotesk'">VERIFIED ✦</span></div>
-    </div>
-    <div class="reveal">
-      <span class="eyebrow">About LASE</span>
-      <blockquote>“An <span class="gold">unstoppable team</span> with a strategy of success.”</blockquote>
-      <p>For more than a decade, LASE Properties has set the standard for design-forward, carefully planned communities in Dubai: residential towers, mixed-use complexes and master-planned neighbourhoods.</p>
-      <p>Comfort and culture come first. We look past materials to the shared spaces that bring people together, and we keep growing with Dubai as its skyline reaches new heights.</p>
-      <div class="acro">
-        <div><b>L</b><span>Luck</span></div><div><b>A</b><span>Ability</span></div><div><b>S</b><span>Success</span></div><div><b>E</b><span>Energy</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> LASE Properties LLC · Dubai, UAE</span>
@@ -1864,7 +1871,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     if (!down && cur === 0) return;                                                          // top of the first panel: the title reveal handles it
     e.preventDefault();
     if (absorbing) return;
-    const next = Math.max(0, Math.min(pnls.length - 1, cur + (down ? 1 : -1))); if (next === cur) return;
+    const next = down && cur === pnls.length - 1 ? 0 : Math.max(0, Math.min(pnls.length - 1, cur + (down ? 1 : -1))); if (next === cur) return;   // the last page loops to the first
     lastMove = now; target = next; absorbing = true; go(next, down);
   }, {passive: false});
   // phones: swiping up at the end of a page moves to the next page (down at its top: back); a slide stopped halfway settles
@@ -1875,7 +1882,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     hs.addEventListener("touchend", e => { if (tY == null || window.__lstUsed) { tY = null; return; } const i = idx(), p = pnls[i], t = e.changedTouches[0], dy = t.clientY - tY, dx = t.clientX - tX; tY = null;
       if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
       const down = dy < 0, atEdge = down ? tTop >= p.scrollHeight - p.clientHeight - 48 : tTop <= 2;   // a sliver left below counts as the end
-      if (atEdge && (down || i > 0)) go(i + (down ? 1 : -1), down); }, {passive: true});
+      if (atEdge && (down || i > 0)) go(down && i === pnls.length - 1 ? 0 : i + (down ? 1 : -1), down); }, {passive: true});
     const settle = () => { clearTimeout(st); st = setTimeout(() => { if (touching) return; const W = hs.clientWidth, x = hs.scrollLeft, n = Math.round(x / W); if (Math.abs(x - n * W) > 2) hs.scrollTo({left: n * W, behavior: reduce ? "auto" : "smooth"}); }, 240); };
     addEventListener("touchend", () => { touching = false; settle(); }, {passive: true}); addEventListener("touchcancel", () => { touching = false; settle(); }, {passive: true});
     hs.addEventListener("scroll", settle, {passive: true}); }
