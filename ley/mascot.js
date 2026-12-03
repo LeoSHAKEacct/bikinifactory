@@ -2,10 +2,13 @@
 // she changes pose per section, reacts to the service cards, hops on clicks and celebrates a signup.
 // app.js calls Owl.base / Owl.flash / Owl.celebrate / Owl.say.
 (function () {
-  const PT = document.documentElement.lang === 'pt';
-  const T = PT
-    ? { redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' }
-    : { redes: 'Atención + redes: más clientes nuevos 📣', inicial: 'El mejor punto de partida 👍', only: '¡Solo nombre, email y teléfono! 👇', aria: 'Holly: empezar' };
+  const LANG = (l => l === 'pt-br' ? 'br' : l.startsWith('pt') ? 'pt' : l.startsWith('en') ? 'en' : 'es')(document.documentElement.lang.toLowerCase());
+  const T = {
+    es: { redes: 'Atención + redes: más clientes nuevos 📣', inicial: 'El mejor punto de partida 👍', only: '¡Solo nombre, email y teléfono! 👇', aria: 'Holly: empezar' },
+    pt: { redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' },
+    br: { redes: 'Atendimento + redes: mais clientes novos 📣', inicial: 'O melhor ponto de partida 👍', only: 'Só nome, email e telefone! 👇', aria: 'Holly: começar' },
+    en: { redes: 'Intake + social: more new clients 📣', inicial: 'The best place to start 👍', only: 'Just name, email and phone! 👇', aria: 'Holly: get started' },
+  }[LANG];
   const POSES = ['idle', 'wave', 'think', 'point', 'cheer', 'fly', 'shock', 'phone'];
   POSES.forEach(p => { const i = new Image(); i.src = '/img/owl-' + p + '.webp'; });
 
