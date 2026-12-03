@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Registros · HollyAI Ley</title>
+<title>Admin · HollyAI Ley</title>
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <style>
 :root{--bg:#f6f3ec;--card:#fff;--ink:#14213a;--muted:#5d6678;--line:#e3ddd0;--gold:#b88a2e}
@@ -19,23 +19,64 @@ button{background:#0f2240;color:#fff;border:0;cursor:pointer;font-weight:600}
 .card h3{margin:0 0 4px;font-size:16px}.muted{color:var(--muted)}.small{font-size:13px}
 .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#f4ead3;color:#8a6417;margin-right:4px}
 a{color:#1d4ed8}
+.tabs{margin:14px 0 4px}.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}.tabs button[aria-pressed="true"]{background:#0f2240;color:#fff}
+.ok{background:#dcefdc;color:#25622b}.bad{background:#f6dcd6;color:#8f2a1b}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.act{margin-top:10px;gap:6px}.act button{padding:7px 12px;font-size:13px}.act .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
 <body>
 <main>
-  <h1><img src="/img/owl-head.webp" alt=""> Registros · HollyAI Ley</h1>
+  <h1><img src="/img/owl-head.webp" alt=""> Admin · HollyAI Ley</h1>
   <form id="login" class="row">
     <input type="password" id="pw" placeholder="Contraseña" autocomplete="current-password" required>
-    <button>Ver registros</button>
+    <button>Entrar</button>
     <span id="msg" class="muted"></span>
   </form>
+  <nav class="row tabs" id="tabs" hidden>
+    <button type="button" data-v="accounts" aria-pressed="true">Cuentas de la plataforma</button>
+    <button type="button" data-v="leads" aria-pressed="false">Registros «Empezar»</button>
+  </nav>
   <div id="out"></div>
 </main>
 <script>
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PLAN = { esencial: 'Plan Esencial', inicial: 'Plan Inicial', redes: 'Plan con Redes', nose: 'No sabe aún' };
-let pw = sessionStorage.getItem('ley-pw') || '';
+let pw = sessionStorage.getItem('ley-pw') || '', view = 'accounts';
+const day = t => new Date(t).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
+async function call(body) {
+  const r = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ password: pw }, body)) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { document.getElementById('msg').textContent = j.error || 'Error'; if (r.status === 401) sessionStorage.removeItem('ley-pw'); return null; }
+  sessionStorage.setItem('ley-pw', pw); document.getElementById('tabs').hidden = false; return j;
+}
+function accountsView(j) {
+  document.getElementById('msg').textContent = `${j.accounts.length} cuenta(s) · datos en ${j.store}` + (j.warning ? ' · ' + j.warning : '');
+  document.getElementById('out').innerHTML = j.accounts.map(a => {
+    const wa = String(a.phone || '').replace(/\D/g, ''), s = a.access;
+    const status = !s.active ? '<span class="pill bad">Vencida · debe pagar</span>'
+      : s.trial ? `<span class="pill">Prueba gratis · ${s.daysLeft} día(s)</span>` : `<span class="pill ok">Pagada hasta ${day(a.paidUntil)}</span>`;
+    return `<div class="card" data-email="${esc(a.email)}"><h3>${esc(a.name)} ${a.firm ? '· ' + esc(a.firm) : ''}</h3>
+      <div class="row small"><a href="mailto:${esc(a.email)}">${esc(a.email)}</a>${wa ? ` · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>
+      <div class="small" style="margin-top:6px">${status}${a.plan ? `<span class="pill">${esc(PLAN[a.plan] || a.plan)}</span>` : ''}
+        <span class="muted">Creada ${day(a.created)} · prueba hasta ${day(a.trialEnds)}</span></div>
+      <div class="row act"><select aria-label="Plan">${['esencial', 'inicial', 'redes'].map(p => `<option value="${p}"${a.plan === p ? ' selected' : ''}>${PLAN[p]}</option>`).join('')}</select>
+        <button data-days="30">Pagó 1 mes (+30 días)</button><button data-days="365">Pagó 1 año</button>${a.paidUntil ? '<button class="ghost" data-days="0">Quitar pago</button>' : ''}</div></div>`;
+  }).join('') || '<p class="muted">Aún no hay cuentas.</p>';
+}
+document.getElementById('out').addEventListener('click', async e => {
+  const b = e.target.closest('[data-days]'); if (!b) return;
+  const card = b.closest('[data-email]'), days = +b.dataset.days;
+  if (!confirm(days ? `¿Sumar ${days} días pagados a ${card.dataset.email}?` : `¿Quitar los días pagados de ${card.dataset.email}?`)) return;
+  const j = await call({ action: 'extend', email: card.dataset.email, days, plan: card.querySelector('select').value });
+  if (j) accountsView(j);
+});
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); load();
+});
 async function load() {
+  if (view === 'accounts') { document.getElementById('msg').textContent = 'Cargando…'; const j = await call({ action: 'accounts' }); if (j) accountsView(j); return; }
   document.getElementById('msg').textContent = 'Cargando…';
   const r = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }) });
   const j = await r.json().catch(() => ({}));

@@ -38,7 +38,13 @@ function clean(l) {
     title: str(l.title, 120), loc: str(l.loc, 120), price: str(l.price, 60), per: str(l.per, 30),
     beds: str(l.beds, 40), baths: str(l.baths, 40), size: str(l.size, 40),
     img: imgs[0] || '', imgs, desc: str(l.desc, 1200), hidden: !!l.hidden,
+    ...pos(l),   // optional exact map position; without it the site places the listing in its area
   };
+}
+
+function pos(l) {
+  const lat = parseFloat(l.lat), lng = parseFloat(l.lng);
+  return isFinite(lat) && isFinite(lng) && lat > 22 && lat < 27 && lng > 51 && lng < 57 ? { lat: +lat.toFixed(6), lng: +lng.toFixed(6) } : {};
 }
 
 module.exports = async (req, res) => {

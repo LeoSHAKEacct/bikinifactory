@@ -69,6 +69,7 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-s
           <div><label>Visible on site</label><select name="hidden"><option value="">Yes, show it</option><option value="1">No, hide it</option></select></div></div>
         <label>Title *</label><input name="title" required maxlength="120" placeholder="e.g. Sea-View 2BR Apartment">
         <label>Location *</label><input name="loc" required maxlength="120" placeholder="e.g. Dubai Marina">
+        <label>Map pin (optional)</label><input name="pin" maxlength="60" placeholder="25.0800, 55.1410  (in Google Maps: right-click the building, click the numbers)">
         <div class="row2"><div><label>Price *</label><input name="price" required maxlength="60" placeholder="AED 2,900,000"></div>
           <div><label>Price period (rent)</label><input name="per" maxlength="30" placeholder="/ year"></div></div>
         <div class="row"><div><label>Bedrooms</label><input name="beds" maxlength="40" placeholder="2 Beds"></div><div><label>Bathrooms</label><input name="baths" maxlength="40" placeholder="3 Baths"></div><div><label>Size</label><input name="size" maxlength="40" placeholder="1,350 sqft"></div></div>
@@ -126,7 +127,7 @@ function render() {
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function edit(i) {
   sel = i; const l = data[i], f = $("ef"); f.hidden = false; $("etitle").textContent = l.title ? "Edit listing" : "New listing"; say("");
-  ["tab","title","loc","price","per","beds","baths","size","desc"].forEach(k => f[k].value = l[k] || ""); f.hidden.value = l.hidden ? "1" : "";
+  ["tab","title","loc","price","per","beds","baths","size","desc"].forEach(k => f[k].value = l[k] || ""); f.hidden.value = l.hidden ? "1" : ""; f.pin.value = l.lat != null && l.lng != null ? `${l.lat}, ${l.lng}` : "";
   renderPhotos(); $("file").value = ""; render();
 }
 $("new").onclick = () => { data.unshift({ id: "", tab: "buy", title: "", loc: "", price: "", img: "", imgs: [] }); edit(0); };
@@ -134,6 +135,7 @@ $("del").onclick = () => { if (sel === null || !confirm("Delete this listing?"))
 $("ef").onsubmit = e => {
   e.preventDefault(); const f = $("ef"), l = data[sel];
   ["tab","title","loc","price","per","beds","baths","size","desc"].forEach(k => l[k] = f[k].value.trim()); l.hidden = f.hidden.value === "1";
+  { const m = f.pin.value.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/); if (m) { l.lat = +m[1]; l.lng = +m[2]; } else { delete l.lat; delete l.lng; } }
   if (!l.id) l.id = (l.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "listing") + "-" + Date.now().toString(36);
   setDirty(true); render(); say("Saved. Click “Publish to website” when you're done.", true);
 };

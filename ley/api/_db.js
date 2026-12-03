@@ -1,0 +1,157 @@
+// Data layer for the firm platform. Uses Supabase (Postgres) when SUPABASE_URL and
+// SUPABASE_SERVICE_ROLE_KEY are set (tables in ley/supabase/schema.sql), otherwise the private Blob store.
+//   accounts  one login per firm: email, password hash, 15-day trial, paid_until, plan
+//   firms     firm settings (routing, hot-case rules, routine tasks) as JSON
+//   members   the team list: one row per person, with WhatsApp, role, areas and capacity
+//   cases     cases Holly creates (for now, test cases sent over WhatsApp)
+const { readJSON, writeJSON } = require('./_store');
+const { list } = require('@vercel/blob');
+
+const TRIAL_DAYS = 15;
+const SB = () => process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY;
+const digits = p => String(p || '').replace(/\D/g, '');
+
+// ---------- Supabase REST (PostgREST) ----------
+async function sb(path, { method = 'GET', body, prefer } = {}) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const r = await fetch(`${process.env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${path}`, {
+    method,
+    headers: Object.assign({ apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, prefer ? { Prefer: prefer } : {}),
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!r.ok) { const t = await r.text().catch(() => ''); const e = new Error(`supabase ${r.status} ${t.slice(0, 200)}`); e.status = r.status; e.pg = t; throw e; }
+  return r.status === 204 ? null : r.json().catch(() => null);
+}
+const one = rows => (Array.isArray(rows) && rows[0]) || null;
+const enc = encodeURIComponent;
+
+const fromRow = a => a && ({ email: a.email, name: a.name, firmId: a.firm_id, salt: a.salt, hash: a.hash, created: Date.parse(a.created_at),
+  trialEnds: Date.parse(a.trial_ends_at), paidUntil: a.paid_until ? Date.parse(a.paid_until) : 0, plan: a.plan || '' });
+const memberRow = (firmId, m) => ({ firm_id: firmId, id: m.id, name: m.name, phone: m.phone, phone_digits: digits(m.phone), email: m.email || null,
+  role: m.role, areas: m.areas, max_per_day: m.max, active: m.active });
+const fromMember = r => ({ id: r.id, name: r.name, phone: r.phone, email: r.email || '', role: r.role, areas: r.areas || [], max: r.max_per_day, active: r.active });
+
+// ---------- accounts ----------
+const userPath = email => `users/${require('crypto').createHash('sha256').update(email).digest('hex')}.json`;
+
+async function getUser(email) {
+  if (SB()) return fromRow(one(await sb(`accounts?email=eq.${enc(email)}&select=*`)));
+  const u = await readJSON(userPath(email));
+  if (u && !u.trialEnds) u.trialEnds = u.created + TRIAL_DAYS * 864e5; // accounts made before the trial existed
+  return u;
+}
+// Returns false if the email is already taken.
+async function createUser(u) {
+  u.trialEnds = u.created + TRIAL_DAYS * 864e5; u.paidUntil = 0; u.plan = '';
+  if (SB()) {
+    try {
+      await sb('accounts', { method: 'POST', prefer: 'return=minimal', body: { email: u.email, name: u.name, firm_id: u.firmId, salt: u.salt, hash: u.hash,
+        created_at: new Date(u.created).toISOString(), trial_ends_at: new Date(u.trialEnds).toISOString() } });
+      return true;
+    } catch (e) { if (e.status === 409) return false; throw e; }
+  }
+  try { await writeJSON(userPath(u.email), u, false); return true; } catch (_) { return false; }
+}
+async function updateUser(email, patch) {
+  if (SB()) {
+    const body = {};
+    if ('paidUntil' in patch) body.paid_until = patch.paidUntil ? new Date(patch.paidUntil).toISOString() : null;
+    if ('plan' in patch) body.plan = patch.plan;
+    if ('trialEnds' in patch) body.trial_ends_at = new Date(patch.trialEnds).toISOString();
+    await sb(`accounts?email=eq.${enc(email)}`, { method: 'PATCH', body, prefer: 'return=minimal' });
+    return;
+  }
+  const u = await getUser(email); if (!u) return;
+  await writeJSON(userPath(email), Object.assign(u, patch));
+}
+async function allUsers() {
+  if (SB()) {
+    const rows = await sb('accounts?select=*,firms(name,whatsapp)&order=created_at.desc&limit=1000');
+    return rows.map(r => Object.assign(fromRow(r), { firm: r.firms && r.firms.name, phone: r.firms && r.firms.whatsapp }));
+  }
+  const out = []; let cursor;
+  do {
+    const r = await list({ prefix: 'users/', cursor, limit: 1000 });
+    for (const b of r.blobs) { const u = await readJSON(b.pathname); if (!u) continue;
+      if (!u.trialEnds) u.trialEnds = u.created + TRIAL_DAYS * 864e5;
+      const c = await readJSON(`firms/${u.firmId}/config.json`); out.push(Object.assign(u, { firm: c && c.firm.name, phone: c && c.firm.whatsapp })); }
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  return out.sort((a, b) => b.created - a.created);
+}
+// Trial or paid time left. active=false means the firm must pay to keep using Holly.
+function access(u) {
+  const now = Date.now(), until = Math.max(u.trialEnds || 0, u.paidUntil || 0);
+  return { active: now < until, trial: !(u.paidUntil > now), until, daysLeft: Math.max(0, Math.ceil((until - now) / 864e5)), plan: u.plan || '' };
+}
+
+// ---------- firm settings + team list ----------
+async function getConfig(firmId) {
+  if (SB()) {
+    const f = one(await sb(`firms?id=eq.${enc(firmId)}&select=config`));
+    if (!f) return null;
+    const members = await sb(`members?firm_id=eq.${enc(firmId)}&select=*&order=position.asc`);
+    return Object.assign({}, f.config, { members: members.map(fromMember) });
+  }
+  return readJSON(`firms/${firmId}/config.json`);
+}
+async function saveConfig(firmId, cfg) {
+  if (SB()) {
+    const { members, ...rest } = cfg;
+    await sb('firms?on_conflict=id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+      body: { id: firmId, name: cfg.firm.name, whatsapp: cfg.firm.whatsapp, lang: cfg.firm.lang, config: rest, updated_at: new Date().toISOString() } });
+    if (members.length) await sb('members?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+      body: members.map((m, i) => Object.assign(memberRow(firmId, m), { position: i })) });
+    const keep = members.map(m => `"${m.id}"`).join(',');
+    await sb(`members?firm_id=eq.${enc(firmId)}${keep ? `&id=not.in.(${enc(keep)})` : ''}`, { method: 'DELETE', prefer: 'return=minimal' });
+    return;
+  }
+  await writeJSON(`firms/${firmId}/config.json`, cfg);
+  for (const m of cfg.members) for (const v of phoneVariants(m.phone)) await writeJSON(`phones/${v}.json`, { firmId, memberId: m.id });
+}
+
+// The same mobile can reach the webhook in more than one shape (Brazil's extra 9, Mexico's 521 prefix).
+function phoneVariants(p) {
+  const d = digits(p), out = new Set([d]);
+  if (/^55\d{2}9\d{8}$/.test(d)) out.add(d.slice(0, 4) + d.slice(5));
+  if (/^55\d{10}$/.test(d)) out.add(d.slice(0, 4) + '9' + d.slice(4));
+  if (/^521\d{10}$/.test(d)) out.add('52' + d.slice(3));
+  if (/^52\d{10}$/.test(d)) out.add('521' + d.slice(2));
+  return [...out].filter(x => x.length >= 8);
+}
+// Who is writing to Holly? -> { firmId, cfg, member, account } or null
+async function findByPhone(waId) {
+  const vs = phoneVariants(waId);
+  let hit = null;
+  if (SB()) {
+    const r = one(await sb(`members?phone_digits=in.(${vs.map(enc).join(',')})&select=firm_id,id&limit=1`));
+    if (r) hit = { firmId: r.firm_id, memberId: r.id };
+  } else {
+    for (const v of vs) { const ix = await readJSON(`phones/${v}.json`); if (ix) { hit = ix; break; } }
+  }
+  if (!hit) return null;
+  const cfg = await getConfig(hit.firmId);
+  const member = cfg && cfg.members.find(m => m.id === hit.memberId && phoneVariants(m.phone).some(v => vs.includes(v)));
+  if (!member) return null;
+  const owner = SB() ? fromRow(one(await sb(`accounts?firm_id=eq.${enc(hit.firmId)}&select=*`))) : await ownerByFirm(hit.firmId, cfg);
+  return { firmId: hit.firmId, cfg, member, account: owner };
+}
+async function ownerByFirm(firmId, cfg) {
+  for (const m of cfg.members) if (m.email) { const u = await getUser(m.email); if (u && u.firmId === firmId) return u; }
+  const c = await readJSON(`firms/${firmId}/owner.json`);
+  return c ? getUser(c.email) : null;
+}
+async function rememberOwner(firmId, email) { if (!SB()) await writeJSON(`firms/${firmId}/owner.json`, { email }); }
+
+// ---------- cases ----------
+async function getCase(firmId, id) {
+  if (SB()) { const r = one(await sb(`cases?firm_id=eq.${enc(firmId)}&id=eq.${enc(id)}&select=*`)); return r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at) }; }
+  return readJSON(`firms/${firmId}/cases/${id}.json`);
+}
+async function saveCase(firmId, c) {
+  if (SB()) return sb('cases?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+    body: { firm_id: firmId, id: c.id, client: c.client, area: c.area, status: c.status, assigned_to: c.to, created_at: new Date(c.created).toISOString() } });
+  return writeJSON(`firms/${firmId}/cases/${c.id}.json`, c);
+}
+
+module.exports = { TRIAL_DAYS, usingSupabase: () => !!SB(), getUser, createUser, updateUser, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase };
