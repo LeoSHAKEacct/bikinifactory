@@ -902,6 +902,29 @@ body.intro .lm-dock{z-index:56}
 .gm-msg.on{display:block}.gm-msg h3{font-size:26px;margin-bottom:10px}.gm-msg p{color:#c3c9d6;font-size:15px;margin-bottom:20px}
 .gm-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @media(max-width:700px){.gm-bar>div:first-child{display:none}.gm-hud{gap:12px}#projects .sketch .g-hint{bottom:-26px;font-size:11px}}
+
+.gm-msg.win{background:none;border:0;backdrop-filter:none;width:auto;padding:0;pointer-events:none}
+.gm-win{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto;animation:gwin .6s cubic-bezier(.2,1.4,.4,1) both}
+.gm-laurel{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(212,175,106,.55))}
+.gm-laurel g path{animation:gleaf .5s ease both;transform-box:fill-box;transform-origin:center}
+.gm-pts{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gm-pts small{color:#f3dcb0;font:600 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.gm-pts b{font:700 clamp(46px,9vw,64px)/1.05 "Space Grotesk",sans-serif;background:linear-gradient(100deg,#f6e3b0,#d4af6a 55%,#b88c3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gm-pts span{color:#c3c9d6;font-size:14px}
+.gm-thumb{font-size:64px;line-height:1;margin-top:6px;animation:gthumb .7s 1.1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes gwin{from{opacity:0;transform:scale(.6)}}
+@keyframes gleaf{from{opacity:0;transform:scale(.3)}}
+@keyframes gthumb{from{opacity:0;transform:translateY(30px) scale(.4) rotate(-25deg)}}
+
+/* From dream to keys: black, gold and green (no blue) */
+#process{--gold:#d4af6a;--gold2:#f3dca4;--cyan:#2bb38a;background:radial-gradient(ellipse 60% 50% at 80% 70%,rgba(43,179,138,.10),transparent 70%),#05070c!important}
+#process .bandimg{opacity:.08!important;filter:grayscale(1)}
+#process .eyebrow{color:var(--emerald)}#process .eyebrow::before{background:var(--emerald)}
+#process .sec-head h2 .gold{background:linear-gradient(100deg,#f6e3b0,#d4af6a 55%,#b88c3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#process .step .node{-webkit-text-stroke-color:rgba(212,175,106,.65)}
+#process .step p{color:#c9d0c8}
+.pdots i.on{background:linear-gradient(140deg,#f3dca4,#d4af6a)!important;color:#1a1205}
+.pdots i{border-color:rgba(43,179,138,.35)}
 </style>
 </head>
 <body class="intro nophoto">
