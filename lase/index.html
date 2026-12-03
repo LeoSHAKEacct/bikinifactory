@@ -802,6 +802,18 @@ body.intro .lm-dock{z-index:56}
   #listings .lst .btn{display:none}
   #properties #lstNote{display:none}
 }
+
+/* phones: page 2 keeps one photo behind the whole page; scrolling only changes the information over it */
+@media(max-width:700px){
+  .pnl>section>.wrap{padding-right:30px}
+  .pnl:has(>#dubai){background:linear-gradient(180deg,rgba(5,7,12,.92) 0%,rgba(5,7,12,.55) 38%,rgba(5,7,12,.35) 60%,rgba(5,7,12,.9) 100%),var(--dbg,none) center 30%/cover no-repeat,#05070c}
+  #dubai{background:none!important}
+  #dubai .tile{background:none;border:0}
+  #dubai .tile .img,#dubai .tile::after{display:none}
+  #dubai .tile .lbl{bottom:44px}
+  #dubai .tile .lbl b{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+  #dubai .tile .lbl p{text-shadow:0 1px 10px rgba(0,0,0,.8);color:#e3e7ee}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -2076,6 +2088,17 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   document.addEventListener("scroll", e => { if (e.target === document || e.target === document.documentElement || e.target === document.body) back(); }, {passive: true, capture: true});
   addEventListener("load", back); addEventListener("pageshow", back); addEventListener("orientationchange", () => setTimeout(back, 300));
   setInterval(back, 1000);
+})();
+</script>
+<script>
+/* phones: the first photo of page 2 (Burj Khalifa) becomes the background of the whole page */
+(() => {
+  if (!matchMedia("(max-width:700px)").matches) return;
+  const first = document.querySelector("#dubai .tile .img"), pnl = document.getElementById("dubai") && document.getElementById("dubai").closest(".pnl");
+  if (!first || !pnl) return;
+  const t0 = Date.now(), copy = () => { const bg = first.style.backgroundImage || getComputedStyle(first).backgroundImage;
+    if (bg && bg !== "none") pnl.style.setProperty("--dbg", bg); else if (Date.now() - t0 < 20000) setTimeout(copy, 300); };
+  copy();
 })();
 </script>
 <script src="/map.js" defer></script>
