@@ -124,9 +124,13 @@
     const place = () => {
       const big = document.body.classList.contains("intro"), nav = document.getElementById("nav").getBoundingClientRect(), lr = lang.getBoundingClientRect(), sr = slot.getBoundingClientRect();
       let x, y, s;
-      if (big) { s = 1; x = Math.max(12, lr.right - BW); y = nav.bottom + 6; }
+      if (big) { s = 1; x = innerWidth < 700 ? (innerWidth - BW) / 2 : Math.max(12, lr.right - BW); y = nav.bottom + 6; }   // phones: centred at the top
       else { s = Math.min(sr.width / BW, sr.height / BH); x = sr.left + (sr.width - BW * s) / 2; y = sr.top + (sr.height - BH * s) / 2; }
       dock.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; dock.classList.toggle("big", big);
+      // phones: on the opening screen the logo sits large in the middle; the first scroll sends it to its place top left
+      const logo = document.querySelector("#nav .logo");
+      if (logo) { const nb = document.getElementById("nav").getBoundingClientRect(), cx = nb.left + logo.offsetLeft + logo.offsetWidth / 2, cy = nb.top + logo.offsetTop + logo.offsetHeight / 2;
+        logo.style.setProperty("--lx", (innerWidth / 2 - cx).toFixed(1) + "px"); logo.style.setProperty("--ly", (innerHeight * .5 - cy).toFixed(1) + "px"); }
     };
     place(); addEventListener("resize", place); addEventListener("load", place);
     new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
