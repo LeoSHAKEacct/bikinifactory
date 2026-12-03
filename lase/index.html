@@ -723,12 +723,20 @@ body.intro .lm-dock{z-index:56}
 .lst-edge{position:relative}
 #projects .sec-head{max-width:none;display:grid;grid-template-columns:minmax(0,720px) 300px;column-gap:40px;align-items:center}
 #projects .sec-head>:not(.sketch){grid-column:1}
-#projects .sketch{grid-column:2;grid-row:1/span 3;position:relative;aspect-ratio:13/10;border-radius:14px;background:#efe9dc;box-shadow:0 18px 40px -18px rgba(0,0,0,.8),inset 0 0 40px rgba(120,100,70,.18);overflow:hidden;transform:rotate(-1.5deg)}
-#projects .sketch svg.draw{position:absolute;inset:0;width:100%;height:100%}
-#projects .sketch path{fill:none;stroke:#3a352d;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-#projects .sketch .grid path{stroke:#9fb3c8;stroke-width:.5;opacity:.5}
-#projects .sketch .pencil{position:absolute;left:0;top:0;width:42px;height:42px;transition:opacity .4s;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.25));pointer-events:none}
-#projects .sketch small{position:absolute;right:12px;bottom:8px;font:500 15px Caveat,cursive;color:#5b5346}
+#projects .sketch{grid-column:2;grid-row:1/span 3;position:relative;aspect-ratio:16/11;overflow:visible}
+#projects .sketch::before{content:"";position:absolute;inset:-14%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(239,233,220,.075),transparent 68%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .84 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 70%)}
+#projects .sketch svg.draw{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#projects .sketch path{fill:none;stroke:#e9dfc8;stroke-linecap:round;stroke-linejoin:round}
+#projects .sketch path.c{stroke-width:.45;opacity:.32}
+#projects .sketch path.o{stroke-width:1.15;opacity:.95}
+#projects .sketch path.d{stroke-width:.55;opacity:.6}
+#projects .sketch .notes{opacity:0;transition:opacity .6s}
+#projects .sketch .notes text{font:500 12px Caveat,cursive;fill:#d4af6a}
+#projects .sketch .pencil{position:absolute;left:0;top:0;width:38px;height:38px;transition:opacity .4s;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.45));pointer-events:none}
+#projects .sketch small{position:absolute;right:0;bottom:-6px;font:500 14px Caveat,cursive;color:rgba(212,175,106,.75)}
 @media(max-width:700px){#projects .sec-head{grid-template-columns:minmax(0,1fr) 130px;column-gap:14px}#projects .sec-head h2{font-size:30px}#projects .sketch small{display:none}#projects .sketch .pencil{width:28px;height:28px}}
 
 /* Leadership: Azeem's photo small, next to his name */
@@ -854,7 +862,7 @@ body.intro .lm-dock{z-index:56}
       <span class="eyebrow">Featured Projects</span>
       <h2>Projects we're <span class="gold">building.</span></h2>
       <p>Step inside each development, from the first sketch to the finished home.</p>
-      <div class="sketch" id="sketch" aria-hidden="true"><small>LASE · sheet 01</small></div>
+      <div class="sketch" id="sketch" aria-hidden="true"><small>LASE · Tower A · perspective</small></div>
     </div>
     <div class="projects" id="projectList"></div>
   </div>
@@ -1918,43 +1926,56 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     box.scrollTo({left: Math.min(max(), best.offsetLeft - box.offsetLeft - 2), behavior: "smooth"}); }, {passive: true});
 })();
 
-/* Projects: a pencil sketches a building on a sheet of paper next to the title, then starts again */
+/* Projects: an architect's perspective sketch draws itself next to the title (construction lines, massing, floors,
+   mullions, dimensions), holds, then starts again. Pencil lines on a faint sheet that fades into the page. */
 (() => {
   const el = document.getElementById("sketch"); if (!el) return;
-  const NS = "http://www.w3.org/2000/svg", P = [];
-  const add = d => P.push(d);
-  add("M14 182 L248 182");                                                     // ground
-  add("M28 46 L28 182"); add("M23 46 L33 46"); add("M23 182 L33 182");         // dimension line
-  add("M112 182 L112 44 L168 44 L168 182"); add("M112 44 L140 22 L168 44"); add("M140 22 L140 6");   // tower and crown
-  for (let y = 58; y <= 170; y += 14) add(`M112 ${y} L168 ${y}`);
-  add("M140 44 L140 182");
-  add("M62 182 L62 104 L112 104"); add("M56 104 L112 98");                     // low block with roof
-  for (let y = 120; y <= 166; y += 16) add(`M70 ${y} L104 ${y}`);
-  add("M168 182 L168 122 L218 122 L218 182"); add("M174 116 L222 116 L218 122");
-  for (let y = 136; y <= 170; y += 14) add(`M178 ${y} L208 ${y}`);
-  add("M232 182 C226 166 236 150 232 140 C240 150 244 166 238 182");          // tree
-  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 260 200"); svg.setAttribute("class", "draw");
-  svg.innerHTML = `<defs><filter id="pc"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs>
-    <g class="grid">${Array.from({length: 13}, (_, i) => `<path d="M${i * 20} 0V200"/>`).join("")}${Array.from({length: 10}, (_, i) => `<path d="M0 ${i * 20}H260"/>`).join("")}</g><g filter="url(#pc)"></g>`;
-  const g = svg.querySelector("g[filter]"), paths = P.map(d => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); g.appendChild(p); return p; });
+  const NS = "http://www.w3.org/2000/svg", P = [];   // [d, kind]  kind: c = construction, o = outline, d = detail
+  const HZ = 150, VL = -420, VR = 760, FX = 152;       // horizon, left / right vanishing points, front corner x
+  const yAt = (y0, x, vp) => y0 + (HZ - y0) * (x - FX) / (vp - FX);   // a line from the front corner (FX, y0) towards a vanishing point
+  const L = (x1, y1, x2, y2, k) => P.push([`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`, k]);
+  const box = (lx, rx, top, bot, k, floors, mull) => {   // a block: front corner FX, left face to lx, right face to rx
+    L(FX, bot, FX, top, k);
+    L(FX, top, lx, yAt(top, lx, VL), k); L(lx, yAt(top, lx, VL), lx, yAt(bot, lx, VL), k); L(FX, bot, lx, yAt(bot, lx, VL), k);
+    L(FX, top, rx, yAt(top, rx, VR), k); L(rx, yAt(top, rx, VR), rx, yAt(bot, rx, VR), k); L(FX, bot, rx, yAt(bot, rx, VR), k);
+    for (let y = top + floors; floors && y < bot - 2; y += floors) { L(FX, y, lx, yAt(y, lx, VL), "d"); L(FX, y, rx, yAt(y, rx, VR), "d"); }
+    for (let i = 1; mull && i < mull; i++) { const x1 = FX + (lx - FX) * i / mull, x2 = FX + (rx - FX) * i / mull;
+      L(x1, yAt(top, x1, VL), x1, yAt(bot, x1, VL), "d"); L(x2, yAt(top, x2, VR), x2, yAt(bot, x2, VR), "d"); }
+  };
+  // 1. construction: horizon, ground and the lines to the vanishing points
+  L(6, HZ, 314, HZ, "c"); L(6, 204, 314, 204, "c");
+  for (const y of [22, 204]) { L(FX, y, 6, yAt(y, 6, VL), "c"); L(FX, y, 314, yAt(y, 314, VR), "c"); }
+  L(FX, 8, FX, 212, "c");
+  // 2. massing: podium, tower, set-back crown and spire
+  box(66, 262, 172, 204, "o", 0, 7);
+  box(108, 214, 52, 172, "o", 8, 5);
+  box(124, 194, 30, 52, "o", 0, 3);
+  L(FX, 30, FX, 8, "o");
+  // 3. entrance canopy and landscape line
+  L(FX - 22, 190, FX + 30, 191, "d"); L(FX - 22, 190, FX - 22, 196, "d"); L(FX + 30, 191, FX + 30, 197, "d");
+  // 4. dimensions
+  L(292, 30, 292, 204, "c"); L(287, 30, 297, 30, "d"); L(287, 204, 297, 204, "d"); L(287, 172, 297, 172, "d");
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 320 220"); svg.setAttribute("class", "draw");
+  svg.innerHTML = `<defs><filter id="pc"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1"/></filter></defs><g filter="url(#pc)"></g>
+    <g class="notes"><text x="298" y="118">184 m</text><text x="298" y="190">podium</text><text x="10" y="144">h.l.</text></g>`;
+  const g = svg.querySelector("g[filter]"), paths = P.map(([d, k]) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", k); g.appendChild(p); return p; });
   el.appendChild(svg);
   el.insertAdjacentHTML("beforeend", `<svg class="pencil" viewBox="0 0 64 64"><g transform="rotate(45 32 32)"><rect x="26" y="4" width="12" height="40" rx="2" fill="#e8b64c"/><rect x="26" y="4" width="12" height="6" fill="#d98c8c"/><rect x="26" y="10" width="12" height="3" fill="#b9b9b9"/><path d="M26 44h12l-6 14z" fill="#f3dcb0"/><path d="M30 53h4l-2 5z" fill="#2b2b2b"/></g></svg>`);
-  const pencil = el.querySelector(".pencil"), L = paths.map(p => p.getTotalLength()), total = L.reduce((a, b) => a + b, 0);
-  paths.forEach((p, i) => { p.style.strokeDasharray = L[i]; p.style.strokeDashoffset = L[i]; });
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { paths.forEach(p => p.style.strokeDashoffset = 0); pencil.style.opacity = 0; return; }
-  const DRAW = 7000, HOLD = 2600; let t0 = null, seen = false;
+  const pencil = el.querySelector(".pencil"), notes = svg.querySelector(".notes"), LEN = paths.map(p => p.getTotalLength()), total = LEN.reduce((a, b) => a + b, 0);
+  paths.forEach((p, i) => { p.style.strokeDasharray = LEN[i] + 1; p.style.strokeDashoffset = LEN[i] + 1; });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { paths.forEach(p => p.style.strokeDashoffset = 0); pencil.style.opacity = 0; notes.style.opacity = 1; return; }
+  const DRAW = 9000, HOLD = 3500; let t0 = null, seen = false;
   new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); }).observe(el);
   const frame = now => {
     requestAnimationFrame(frame);
     if (!seen) { t0 = null; return; }
     if (t0 == null) t0 = now;
-    const t = (now - t0) % (DRAW + HOLD), done = Math.min(1, t / DRAW) * total;
+    const t = (now - t0) % (DRAW + HOLD), k = Math.min(1, t / DRAW), done = (1 - Math.pow(1 - k, 1.6)) * total;
     let acc = 0, tip = null;
-    paths.forEach((p, i) => { const f = Math.max(0, Math.min(L[i], done - acc)); p.style.strokeDashoffset = L[i] - f; if (f > 0 && f < L[i]) tip = p.getPointAtLength(f); acc += L[i]; });
-    if (t < 60) paths.forEach((p, i) => p.style.strokeDashoffset = L[i]);
-    const w = el.clientWidth / 260, h = el.clientHeight / 200;
-    if (tip && t < DRAW) { pencil.style.opacity = 1; const s = pencil.clientWidth; pencil.style.transform = `translate(${(tip.x * w - s * .22).toFixed(1)}px,${(tip.y * h - s * .78).toFixed(1)}px)`; }
+    paths.forEach((p, i) => { const f = Math.max(0, Math.min(LEN[i], done - acc)); p.style.strokeDashoffset = LEN[i] + 1 - f; if (f > 0 && f < LEN[i]) tip = p.getPointAtLength(f); acc += LEN[i]; });
+    notes.style.opacity = k > .9 ? Math.min(1, (k - .9) * 10) : 0;
+    const r = el.getBoundingClientRect(), sc = Math.min(r.width / 320, r.height / 220), ox = (r.width - 320 * sc) / 2, oy = (r.height - 220 * sc) / 2;
+    if (tip && t < DRAW) { pencil.style.opacity = 1; const s = pencil.clientWidth; pencil.style.transform = `translate(${(ox + tip.x * sc - s * .22).toFixed(1)}px,${(oy + tip.y * sc - s * .78).toFixed(1)}px)`; }
     else pencil.style.opacity = 0;
   };
   requestAnimationFrame(frame);
