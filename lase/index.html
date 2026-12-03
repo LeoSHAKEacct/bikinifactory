@@ -780,6 +780,28 @@ body.intro .lm-dock{z-index:56}
 #properties.searching .lresults{display:block;animation:fin .35s}
 .lr-head{color:var(--muted);font-size:14px;margin:6px 0 18px}
 .lr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding-bottom:30px}
+
+/* phones: the Properties page fits one screen */
+@media(max-width:700px){
+  #properties{padding-top:124px!important;padding-bottom:8px!important;justify-content:flex-start}
+  #properties .sec-head{margin-bottom:12px}
+  #properties .sec-head h2{font-size:30px;margin-top:8px}
+  #properties .sec-head p{display:none}
+  #properties .lst-top{flex-wrap:nowrap;gap:8px;margin-bottom:12px}
+  #properties .tabs{padding:4px;flex:none}
+  #properties .tabs button{padding:8px 12px;font-size:13px}
+  #properties .lsearch{width:auto;flex:1 1 auto!important;height:40px!important;padding:0 12px}
+  #properties .lsearch input{font-size:14px}
+  #properties.searching .lst-top .tabs{display:none}
+  #listings{padding-bottom:6px}
+  #listings .lst{flex-basis:80vw}
+  #listings .lst .ph{aspect-ratio:auto;height:max(150px,calc(100dvh - 470px - env(safe-area-inset-bottom)))}
+  #listings .lst .body{padding:12px 16px 14px}
+  #listings .lst h3{font-size:17px}
+  #listings .lst .specs{margin:8px 0 0;gap:10px;font-size:12px}
+  #listings .lst .btn{display:none}
+  #properties #lstNote{display:none}
+}
 </style>
 </head>
 <body class="intro nophoto">
