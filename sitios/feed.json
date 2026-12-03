@@ -3,26 +3,37 @@
   "subtitle": "Negocios creados por nuestros estudiantes",
   "sites": [
     {
-      "slug": "luna",
-      "name": "Lunna Masoterapia",
+      "slug": "spa-secret-massage",
+      "name": "Spa Secret",
       "category": "",
-      "description": "Lunna Masoterapia — relajación y placer en un masaje. Apartamento discreto con parqueadero y servicio a domicilio en Medellín, Itagüí, La Estrella y Sabaneta.",
-      "photo": "/luna/foto-mwnr6fsk.jpg",
-      "phone": "573011968199",
+      "description": "Relaxamento e prazer em uma massagem. Apartamento discreto com estacionamento.",
+      "photo": "/spa-secret-massage/foto-mx0jdgz7.jpg",
+      "phone": "351931067014",
       "places": [],
       "owner": "",
-      "updatedAt": "2026-11-21T10:57:05.394Z"
+      "updatedAt": "2026-11-28T15:11:47.139Z"
     },
     {
       "slug": "patricia-spa",
-      "name": "Amanda Spa",
+      "name": "Tantra essence ",
       "category": "",
-      "description": "{nome} — relaxamento e prazer em uma massagem. Apartamento discreto com estacionamento e atendimento em domicílio em Lisboa.",
-      "photo": "/patricia-spa/foto-mwnqd78w.jpg",
-      "phone": "1234565678",
+      "description": "Relaxamento e prazer em uma massagem. Apartamento discreto com estacionamento.",
+      "photo": "/patricia-spa/foto-mwzmsrkz.jpg",
+      "phone": "351931067014",
       "places": [],
-      "owner": "",
-      "updatedAt": "2026-11-19T16:07:01.071Z"
+      "owner": "Sitio PATRICIA-SPA",
+      "updatedAt": "2026-11-28T10:46:45.345Z"
+    },
+    {
+      "slug": "luna",
+      "name": "Lunna Masoterapia",
+      "category": "",
+      "description": "Lunna Masoterapia — relajación y placer en un masaje. Apartamento discreto con parqueadero y servicio a domicilio en poblado y laureles ",
+      "photo": "/luna/foto-mwz74gzj.jpg",
+      "phone": "573011968199",
+      "places": [],
+      "owner": "Sitio LUNA",
+      "updatedAt": "2026-11-27T16:32:49.836Z"
     },
     {
       "slug": "dany",
