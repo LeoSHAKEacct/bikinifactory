@@ -819,6 +819,11 @@ body.intro .lm-dock{z-index:56}
 /* iPhone zooms the page into any text field under 16px (and leaves it zoomed, cutting the edges): keep them at 16px */
 @media(max-width:700px){input,select,textarea,#properties .lsearch input{font-size:16px!important}
   .to-top{right:14px}}
+
+/* while a finger is on the investor calculator, the pages don't slide: the sliders get the whole gesture */
+.hs.hold{overflow-x:hidden!important;scroll-snap-type:none}
+.calc{touch-action:pan-y}
+.calc input[type=range]{touch-action:none;height:28px;background-clip:content-box;padding:12px 0;box-sizing:border-box}
 </style>
 </head>
 <body class="intro nophoto">
@@ -2105,6 +2110,18 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const t0 = Date.now(), copy = () => { const bg = first.style.backgroundImage || getComputedStyle(first).backgroundImage;
     if (bg && bg !== "none") pnl.style.setProperty("--dbg", bg); else if (Date.now() - t0 < 20000) setTimeout(copy, 300); };
   copy();
+})();
+</script>
+<script>
+(() => {
+  const calc = document.querySelector(".calc"), hs = document.getElementById("hs"); if (!calc || !hs) return;
+  let x0 = 0;
+  const on = () => { x0 = hs.scrollLeft; hs.classList.add("hold"); window.__lstUsed = true; };
+  const off = () => { if (!hs.classList.contains("hold")) return; hs.scrollLeft = x0; setTimeout(() => { hs.classList.remove("hold"); window.__lstUsed = false; }, 60); };
+  calc.addEventListener("touchstart", on, {passive: true});
+  calc.addEventListener("pointerdown", e => { if (e.target.matches('input[type=range]')) on(); });
+  addEventListener("touchend", off, {passive: true}); addEventListener("touchcancel", off, {passive: true}); addEventListener("pointerup", off);
+  hs.addEventListener("scroll", () => { if (hs.classList.contains("hold") && hs.scrollLeft !== x0) hs.scrollLeft = x0; }, {passive: true});
 })();
 </script>
 <script src="/map.js" defer></script>
