@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>LASE Properties — Dubai Real Estate & Development</title>
 <meta name="description" content="LASE Properties LLC: real estate brokerage and development in Dubai. Buy, sell, rent and invest in off-plan projects, serving clients locally and globally.">
 <meta name="theme-color" content="#05070c">
@@ -2091,6 +2091,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
 (() => {
   const back = () => { if (window.scrollY || window.scrollX || document.documentElement.scrollTop || document.body.scrollTop) { window.scrollTo(0, 0); document.documentElement.scrollTop = document.body.scrollTop = 0; } };
   document.addEventListener("scroll", e => { if (e.target === document || e.target === document.documentElement || e.target === document.body) back(); }, {passive: true, capture: true});
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";   // a refresh starts clean, not where the tab was
   addEventListener("load", back); addEventListener("pageshow", back); addEventListener("orientationchange", () => setTimeout(back, 300));
   setInterval(back, 1000);
 })();
