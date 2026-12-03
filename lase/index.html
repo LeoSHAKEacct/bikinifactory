@@ -867,6 +867,16 @@ body.intro .lm-dock{z-index:56}
 #bookBtn{gap:0;white-space:nowrap}
 #bookBtn .fee-p{font:800 1.15em "Space Grotesk",sans-serif;margin:0 4px}
 @media(max-width:700px){#bookBtn{font-size:12.5px;padding:12px 16px}}
+
+/* computers: Where We Work fits one screen, the strip of places included */
+@media(min-width:701px){
+  .pnl:has(>#dubai){display:flex;flex-direction:column}
+  .pnl>#dubai{flex:1 1 auto;min-height:0;padding:clamp(84px,11vh,108px) 0 clamp(12px,2.5vh,28px)}
+  #dubai .sec-head{margin-bottom:clamp(14px,2.6vh,34px)}#dubai .sec-head h2{margin-top:10px}#dubai .sec-head p{margin-top:8px}
+  #dubai .gallery{grid-auto-rows:clamp(110px,calc((100dvh - 470px) / 2),260px)}
+  .pnl:has(>#dubai)>.marquee{flex:none;padding:clamp(10px,1.8vh,22px) 0}
+  .pnl:has(>#dubai)>.marquee span{font-size:clamp(22px,3.4vh,40px)}
+}
 </style>
 </head>
 <body class="intro nophoto">
