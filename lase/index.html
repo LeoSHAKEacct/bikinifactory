@@ -604,8 +604,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .lm-dock:hover{border-color:#f3dca4}
 body.intro .lm-dock{z-index:56}
 @media(max-width:700px){.lm-slot{width:56px;height:34px}
-  #nav .logo{display:inline-block;transform-origin:50% 50%;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
-  body.intro #nav .logo{transform:translate(var(--lx,0px),var(--ly,0px)) scale(1.55)}}
+  #nav .logo{display:inline-block;transform-origin:50% 50%}
+  .lg-anim #nav .logo{transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+  body.intro #nav .logo{transform:translate(var(--lx,calc(50vw - 20px - 50%)),var(--ly,calc(50vh - 36px))) scale(1.55)}}
 .lm-teaser{display:flex;flex-direction:column;cursor:pointer;border-color:rgba(212,175,106,.45)}
 .lm-mini{position:relative;aspect-ratio:4/3;background:#0b1424;pointer-events:none}
 .lm-mini::after{content:"";position:absolute;inset:0;z-index:500;background:linear-gradient(180deg,transparent 55%,rgba(5,7,12,.75));pointer-events:none}
