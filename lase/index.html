@@ -1043,6 +1043,40 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
 .gbg+#projects,.gbg+#why,.gbg+#markets{position:relative;z-index:1;background:none!important}
 .pnl:has(>.gbg){background:#05070c}
 #why .eyebrow{color:#d4af6a}#why .eyebrow::before{background:#d4af6a}
+
+/* ===== Properties: a big, photo-led strip of homes that moves sideways (wheel, drag, swipe, arrows) ===== */
+.lst .bprice{display:none}
+.lnav{display:flex;align-items:center;gap:14px;margin-top:14px}
+.lnav[hidden]{display:none}
+.lcnt{font:600 13px "Space Grotesk";letter-spacing:.14em;color:#7a5a22;min-width:64px}
+.lbar{flex:1;height:2px;border-radius:2px;background:rgba(12,16,26,.1);overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d4af6a,#a8823e);transition:width .25s}
+.lgo{width:42px;height:42px;border-radius:50%;border:1px solid rgba(12,16,26,.15);background:#fff;color:#11151d;font-size:22px;line-height:1;cursor:pointer;transition:.25s}
+.lgo:hover:not(:disabled){border-color:#a8823e;color:#7a5a22}
+.lgo:disabled{opacity:.3;cursor:default}
+#listings{cursor:grab}
+#listings.grab{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+#listings.grab .lst{pointer-events:none}
+@media(min-width:701px){
+  #properties .sec-head p{display:none}
+  #listings{gap:24px;padding:10px 2px 8px;margin-right:calc(50% - 50vw);padding-right:6vw;scroll-padding-left:2px}
+  #listings .lst{flex:0 0 clamp(300px,31vw,480px);border:0;border-radius:24px;transform:scale(.94);transform-origin:center bottom;opacity:.7;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,box-shadow .55s;box-shadow:0 20px 50px -30px rgba(12,16,26,.55)}
+  #listings .lst.on{transform:none;opacity:1;box-shadow:0 40px 80px -36px rgba(12,16,26,.7)}
+  #listings .lst:hover{opacity:1}
+  #listings .lst .ph{aspect-ratio:auto!important;height:clamp(280px,calc(100dvh - 410px),620px)!important;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  #listings .lst .ph::after{background:linear-gradient(180deg,rgba(5,7,12,.25),transparent 22%,transparent 45%,rgba(5,7,12,.88))}
+  #listings .lst .ph .price{display:none}
+  #listings .lst .body{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:24px 26px 24px;color:#fff;pointer-events:none}
+  #listings .lst .body a{pointer-events:auto}
+  #listings .lst .bprice{display:block;font:700 26px "Space Grotesk";color:#fff;margin-bottom:6px}
+  #listings .lst .bprice small{font-size:14px;color:#d8dde6;font-weight:500}
+  #listings .lst h3{font-size:24px;margin-bottom:2px}#listings .lst h3 a{color:#fff}
+  #listings .lst .loc{color:#d8dde6}
+  #listings .lst .specs{color:#e8ebf0;margin:10px 0 0}#listings .lst .specs span::before{color:#d4af6a}
+  #listings .lst .ldesc,#listings .lst .btn{display:none}
+  #listings .lst .ph .pa{top:42%}
+}
+@media(max-width:700px){.lnav{margin-top:8px;gap:10px}.lgo{display:none}.lcnt{font-size:12px}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1062,7 +1096,7 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
       <a href="#contact" class="btn btn-gilt nav-cta">Talk to Us</a>
     </div>
   </div>
-  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#dubai">Where we work</a><a href="#properties">Properties</a><a href="#projects">Projects</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
+  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#properties">Properties</a><a href="#dubai">Where we work</a><a href="#projects">Projects</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
 </nav>
 
 <main class="hs" id="hs">
@@ -1092,6 +1126,36 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
 </header>
 </div>
 <div class="pnl">
+<section id="properties" class="bg-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Properties</span>
+      <h2>Find your next <span class="gilt-text">address.</span></h2>
+      <p>A selection of homes we can help you buy or rent across Dubai. Ask us for the full list.</p>
+    </div>
+    <div class="lst-top reveal">
+    <div class="tabs" id="tabs">
+      <button data-tab="buy" class="on">Buy</button><button data-tab="rent">Rent</button><button data-tab="sell">Sell</button>
+    </div>
+    <label class="lsearch" id="lsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="lq" type="search" placeholder="Villa, 4M AED…" autocomplete="off" aria-label="Search listings"><span id="lcount"></span></label>
+    </div>
+    <div class="listings" id="listings"></div>
+    <div class="lnav" id="lnav" aria-hidden="true"><span class="lcnt" id="lcnt"></span><div class="lbar"><i id="lbarI"></i></div><button type="button" class="lgo" id="lPrev" aria-label="Previous homes">‹</button><button type="button" class="lgo" id="lNext" aria-label="More homes">›</button></div>
+    <div class="lresults" id="lresults" aria-live="polite"></div>
+    <div class="sell-panel" id="sellPanel" hidden>
+      <div>
+        <h3>Sell or lease with <span class="gold">LASE.</span></h3>
+        <p>Get a free valuation and reach buyers and tenants in Dubai, the GCC and China through our team and channel partners.</p>
+        <a href="#contact" class="btn btn-gilt" style="margin-top:22px" data-goal="Sell my property">Get a Free Valuation →</a>
+      </div>
+      <ul><li>Free market valuation</li><li>Professional photos &amp; video tours</li><li>Exposure to 62K+ followers and partner agencies</li><li>Viewings, negotiation and DLD transfer handled</li></ul>
+    </div>
+    <p class="note" id="lstNote">Sample listings for illustration. Contact us for current availability and prices.</p>
+  </div>
+</section>
+</div>
+<div class="pnl">
 <section id="dubai">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1109,35 +1173,6 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
 </section>
 
 <div class="marquee"><div class="track" id="mq"></div></div>
-</div>
-<div class="pnl">
-<section id="properties" class="bg-alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Properties</span>
-      <h2>Find your next <span class="gilt-text">address.</span></h2>
-      <p>A selection of homes we can help you buy or rent across Dubai. Ask us for the full list.</p>
-    </div>
-    <div class="lst-top reveal">
-    <div class="tabs" id="tabs">
-      <button data-tab="buy" class="on">Buy</button><button data-tab="rent">Rent</button><button data-tab="sell">Sell</button>
-    </div>
-    <label class="lsearch" id="lsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="lq" type="search" placeholder="Villa, 4M AED…" autocomplete="off" aria-label="Search listings"><span id="lcount"></span></label>
-    </div>
-    <div class="listings" id="listings"></div>
-    <div class="lresults" id="lresults" aria-live="polite"></div>
-    <div class="sell-panel" id="sellPanel" hidden>
-      <div>
-        <h3>Sell or lease with <span class="gold">LASE.</span></h3>
-        <p>Get a free valuation and reach buyers and tenants in Dubai, the GCC and China through our team and channel partners.</p>
-        <a href="#contact" class="btn btn-gilt" style="margin-top:22px" data-goal="Sell my property">Get a Free Valuation →</a>
-      </div>
-      <ul><li>Free market valuation</li><li>Professional photos &amp; video tours</li><li>Exposure to 62K+ followers and partner agencies</li><li>Viewings, negotiation and DLD transfer handled</li></ul>
-    </div>
-    <p class="note" id="lstNote">Sample listings for illustration. Contact us for current availability and prices.</p>
-  </div>
-</section>
 </div>
 <div class="pnl">
 <div class="gbg blue" aria-hidden="true"><i></i></div>
@@ -1759,7 +1794,7 @@ const PROJECTS = [
   const gallery = l => { const p = photosOf(l); return p.length < 2 ? "" : `<button type="button" class="pa pv" aria-label="Previous photo">‹</button><button type="button" class="pa nx" aria-label="Next photo">›</button><span class="cnt">1 / ${p.length}</span><span class="dots">${p.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span>`; };
   const page = l => "/property?id=" + encodeURIComponent(l.id || "");
   const card = l => `<article class="lst" data-href="${esc(page(l))}"><div class="ph" data-photos="${esc(JSON.stringify(photosOf(l)))}" style="background-image:url('${esc(photosOf(l)[0] || "")}')">${gallery(l)}${Array.isArray(l.videos) && l.videos.length ? `<span class="vbadge">▶ Video</span>` : ""}<span class="badge2 ${l.tab === "rent" ? "rent" : ""}">${l.tab === "rent" ? "For Rent" : "For Sale"}</span><span class="price">${esc(l.price)} <small>${esc(l.per)}</small></span></div>
-    <div class="body"><h3><a href="${esc(page(l))}">${esc(l.title)}</a></h3><div class="loc">${esc(l.loc)}</div><div class="specs">${specsOf(l).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    <div class="body"><b class="bprice">${esc(l.price)} <small>${esc(l.per)}</small></b><h3><a href="${esc(page(l))}">${esc(l.title)}</a></h3><div class="loc">${esc(l.loc)}</div><div class="specs">${specsOf(l).map(x => `<span>${esc(x)}</span>`).join("")}</div>
     ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}
     <a href="#contact" class="btn btn-ghost" data-goal="${l.tab === "rent" ? "Rent / Lease" : "Buy a property"}" data-msg="I'm interested in: ${esc(l.title)}, ${esc(l.loc)} (${esc(l.price)}${l.per ? " " + esc(l.per) : ""})">Enquire →</a></div></article>`;
   // a listing with several photos has arrows on its picture to flip through them (the count shows where you are)
@@ -2361,6 +2396,37 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     if (i > 0) { const t = i === 1 ? "Home" : name(pnls[i - 1]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); } };
   b.onclick = () => { const p = document.getElementById("hpPrev"); if (p) p.click(); else hs.scrollTo({left: (idx() - 1) * hs.clientWidth, behavior: "smooth"}); };
   hs.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true}); mark();
+})();
+</script>
+<script>
+/* Properties strip: the home in front is lit, the counter and line show where you are; arrows and mouse-drag move it */
+(() => {
+  const box = document.getElementById("listings"), nav = document.getElementById("lnav"); if (!box || !nav) return;
+  const cnt = document.getElementById("lcnt"), bar = document.getElementById("lbarI"), prev = document.getElementById("lPrev"), next = document.getElementById("lNext");
+  const cards = () => [...box.querySelectorAll(".lst")], max = () => box.scrollWidth - box.clientWidth;
+  const pad = n => String(n).padStart(2, "0");
+  const cur = () => { const c = cards(), x = box.scrollLeft; if (!c.length) return -1; if (x >= max() - 4) return c.length - 1 - Math.max(0, Math.round((max() - x) / 400));
+    let k = 0, best = 1e9; c.forEach((el, i) => { const d = Math.abs(el.offsetLeft - box.offsetLeft - x); if (d < best) { best = d; k = i; } }); return k; };
+  const mark = () => { const c = cards(); nav.hidden = c.length < 2 || box.hidden; if (nav.hidden) return;
+    let k = cur(); if (box.scrollLeft >= max() - 4) { const r = box.getBoundingClientRect(); k = c.findIndex(el => el.getBoundingClientRect().left >= r.left - 8); }
+    c.forEach((el, i) => el.classList.toggle("on", i === k));
+    cnt.textContent = `${pad(k + 1)} / ${pad(c.length)}`; bar.style.width = (max() > 0 ? 100 * (box.scrollLeft / max()) * (1 - 1 / c.length) + 100 / c.length : 100) + "%";
+    prev.disabled = box.scrollLeft <= 2; next.disabled = box.scrollLeft >= max() - 2; };
+  const step = d => { const c = cards(), k = Math.max(0, Math.min(c.length - 1, cur() + d)); box.scrollTo({left: Math.min(max(), c[k].offsetLeft - box.offsetLeft - 2), behavior: "smooth"}); };
+  prev.onclick = () => step(-1); next.onclick = () => step(1);
+  box.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true});
+  new MutationObserver(() => { box.scrollLeft = 0; requestAnimationFrame(mark); }).observe(box, {childList: true});
+  new MutationObserver(mark).observe(box, {attributes: true, attributeFilter: ["hidden"]});
+  addEventListener("resize", mark); mark();
+  // mouse: drag the strip sideways (a click without dragging still opens the home)
+  let down = null, moved = false;
+  box.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("a,button")) return; down = {x: e.clientX, l: box.scrollLeft}; moved = false; });
+  addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - down.x; if (!moved && Math.abs(dx) > 6) { moved = true; box.classList.add("grab"); } if (moved) box.scrollLeft = down.l - dx; });
+  addEventListener("pointerup", () => { if (!down) return; const was = moved; down = null; if (!was) return; box.classList.remove("grab");
+    const c = cards(), x = box.scrollLeft; let k = 0, best = 1e9; c.forEach((el, i) => { const d = Math.abs(el.offsetLeft - box.offsetLeft - x); if (d < best) { best = d; k = i; } });
+    box.scrollTo({left: Math.min(max(), c[k].offsetLeft - box.offsetLeft - 2), behavior: "smooth"});
+    const eat = ev => { ev.stopPropagation(); ev.preventDefault(); }; box.addEventListener("click", eat, {capture: true, once: true}); setTimeout(() => box.removeEventListener("click", eat, {capture: true}), 80); });
+  box.addEventListener("dragstart", e => e.preventDefault());
 })();
 </script>
 <script src="/map.js" defer></script>

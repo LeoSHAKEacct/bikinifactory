@@ -1,8 +1,10 @@
--- HollyAI Ley · firm platform tables. Run once in Supabase → SQL Editor.
+-- HollyAI Ley · firm platform tables, in the "HollyAI CO" Supabase project (shared with the hospital app,
+-- hence the ley_ prefix). Run once in Supabase → SQL Editor.
+-- Applied to the HollyAI CO project on 2026-12-04.
 -- The site's API uses the service_role key (server only), so RLS is on with no public policies:
 -- nobody can read these tables with the anon key.
 
-create table if not exists firms (
+create table if not exists ley_firms (
   id          text primary key,
   name        text not null default '',
   whatsapp    text not null default '',
@@ -13,10 +15,10 @@ create table if not exists firms (
 );
 
 -- One login per firm. 15-day free trial, then paid_until decides access.
-create table if not exists accounts (
+create table if not exists ley_accounts (
   email          text primary key,
   name           text not null,
-  firm_id        text not null references firms(id) on delete cascade,
+  firm_id        text not null references ley_firms(id) on delete cascade,
   salt           text not null,
   hash           text not null,                     -- scrypt
   plan           text not null default '',          -- esencial | inicial | redes
@@ -24,11 +26,11 @@ create table if not exists accounts (
   trial_ends_at  timestamptz not null default now() + interval '15 days',
   paid_until     timestamptz
 );
-create index if not exists accounts_firm on accounts(firm_id);
+create index if not exists accounts_firm on ley_accounts(firm_id);
 
--- The team list: who receives cases on WhatsApp.
-create table if not exists members (
-  firm_id       text not null references firms(id) on delete cascade,
+-- The team list: who receives ley_cases on WhatsApp.
+create table if not exists ley_members (
+  firm_id       text not null references ley_firms(id) on delete cascade,
   id            text not null,
   position      int  not null default 0,
   name          text not null,
@@ -41,10 +43,10 @@ create table if not exists members (
   active        boolean not null default true,
   primary key (firm_id, id)
 );
-create index if not exists members_phone on members(phone_digits);
+create index if not exists members_phone on ley_members(phone_digits);
 
-create table if not exists cases (
-  firm_id      text not null references firms(id) on delete cascade,
+create table if not exists ley_cases (
+  firm_id      text not null references ley_firms(id) on delete cascade,
   id           text not null,
   client       text not null default '',
   area         text not null default '',
@@ -54,7 +56,7 @@ create table if not exists cases (
   primary key (firm_id, id)
 );
 
-alter table firms    enable row level security;
-alter table accounts enable row level security;
-alter table members  enable row level security;
-alter table cases    enable row level security;
+alter table ley_firms    enable row level security;
+alter table ley_accounts enable row level security;
+alter table ley_members  enable row level security;
+alter table ley_cases    enable row level security;
