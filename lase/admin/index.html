@@ -52,6 +52,15 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-s
 .pic .mv{top:auto;bottom:6px;width:24px;height:24px;line-height:24px;font-size:15px}
 .pic .ml{right:34px}.pic .mr{right:6px}
 .vh{position:absolute!important;width:1px!important;height:1px!important;opacity:0;overflow:hidden;pointer-events:none}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:10px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1a2233;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .vl{position:relative;font:600 12px "Space Grotesk";color:#f3dca4;word-break:break-all}
+.vid .vl b{display:block;font-size:22px;color:#fff;margin-bottom:2px}
+.vid .rm{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(5,7,12,.75);color:#fff;cursor:pointer;padding:0;z-index:2}
+.vadd{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vadd input{flex:1;min-width:200px}
+.vbar{height:6px;border-radius:6px;background:#1a2233;overflow:hidden;margin-top:10px}.vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6e3b0,#d4af6a);transition:width .2s}
 </style>
 </head>
 <body>
@@ -84,6 +93,12 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-s
         <label>Photos <span id="pcount" style="color:var(--muted);font-weight:400"></span></label>
         <div class="photos" id="photos"></div>
         <input type="file" id="file" class="vh" accept="image/*" multiple><small style="color:var(--muted);display:block;margin-top:6px">Click “＋ Add photos” (or drop photos onto this box) as often as you like: new photos are added after the ones already there, up to 30 per listing, and they all show in the listing's gallery. The first photo is the cover; ★ makes a photo the cover, ‹ › move it, × removes it. Resized automatically.</small>
+        <label style="margin-top:18px">Videos <span id="vcount" style="color:var(--muted);font-weight:400"></span></label>
+        <div class="vids" id="vids"></div>
+        <div class="vadd"><label for="vfile" class="btn">＋ Upload video</label><input type="file" id="vfile" class="vh" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v">
+          <input id="vlink" type="url" placeholder="…or paste a YouTube / Vimeo link"><button type="button" class="btn" id="vlinkAdd">Add link</button></div>
+        <div class="vbar" id="vbar" hidden><i></i></div>
+        <small style="color:var(--muted);display:block;margin-top:6px">Upload MP4, MOV or WEBM (up to 500 MB), or paste a YouTube or Vimeo link. Videos show on the listing's page as a video tour, and the card on the website gets a ▶ Video badge.</small>
         <div class="bar"><button class="btn gold" type="submit">Save listing</button><button class="btn danger" type="button" id="del">Delete</button></div>
       </form>
       <div id="status"></div>
@@ -138,7 +153,7 @@ const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp
 function edit(i) {
   sel = i; const l = data[i], f = $("ef"); f.hidden = false; $("etitle").textContent = l.title ? "Edit listing" : "New listing"; say("");
   ["tab","title","loc","price","per","beds","baths","size","desc"].forEach(k => f[k].value = l[k] || ""); f.hidden.value = l.hidden ? "1" : ""; f.pin.value = l.lat != null && l.lng != null ? `${l.lat}, ${l.lng}` : "";
-  renderPhotos(); $("file").value = ""; render();
+  renderPhotos(); renderVideos(); $("file").value = ""; render();
 }
 $("new").onclick = () => { data.unshift({ id: "", tab: "buy", title: "", loc: "", price: "", img: "", imgs: [] }); edit(0); };
 $("del").onclick = () => { if (sel === null || !confirm("Delete this listing?")) return; data.splice(sel, 1); sel = null; $("ef").hidden = true; $("etitle").textContent = "Select or create a listing"; setDirty(true); render(); };
@@ -173,6 +188,40 @@ async function addFiles(files) {
   } catch (err) { say((done ? `${done} added, then: ` : "") + err.message); }
   $("file").value = "";
 }
+
+/* ---- videos: uploaded straight to Vercel Blob from the browser (too big for the photo route), or a YouTube / Vimeo link ---- */
+const isFile = u => /\.(mp4|mov|webm|m4v)(\?|$)/i.test(u) || /blob\.vercel-storage\.com/.test(u);
+const vName = u => /youtu\.?be/.test(u) ? "YouTube" : /vimeo\.com/.test(u) ? "Vimeo" : (() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_) { return "Link"; } })();
+function renderVideos() {
+  const l = data[sel], v = Array.isArray(l.videos) ? l.videos : [];
+  $("vids").innerHTML = v.map((u, i) => `<div class="vid">${isFile(u) ? `<video src="${esc(u)}#t=0.5" muted playsinline preload="metadata"></video>` : `<span class="vl"><b>▶</b>${esc(vName(u))}</span>`}<button type="button" class="rm" data-i="${i}" title="Remove">×</button></div>`).join("");
+  $("vcount").textContent = v.length ? `(${v.length})` : "";
+  $("vids").querySelectorAll(".rm").forEach(b => b.onclick = () => { const a = v.slice(); a.splice(+b.dataset.i, 1); l.videos = a; setDirty(true); renderVideos(); });
+}
+function addVideo(u) { const l = data[sel]; if ((l.videos || []).length >= 10) { say("10 videos per listing at most."); return false; } l.videos = [...(l.videos || []), u]; setDirty(true); renderVideos(); return true; }
+$("vlinkAdd").onclick = () => {
+  if (sel === null) return; const u = $("vlink").value.trim();
+  if (!/^https:\/\/\S+$/.test(u)) { say("Paste the full link, starting with https://"); return; }
+  if (addVideo(u)) { $("vlink").value = ""; say("Video link added. Save the listing, then publish.", true); }
+};
+$("vfile").onchange = async () => {
+  const f = $("vfile").files[0]; $("vfile").value = ""; if (!f || sel === null) return;
+  if (f.size > 500 * 1024 * 1024) { say("That video is over 500 MB. Export a smaller version (1080p is plenty) or use a YouTube link."); return; }
+  const ext = (f.name.match(/\.(mp4|mov|webm|m4v)$/i) || [, "mp4"])[1].toLowerCase();
+  const name = (f.name.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "video") + "." + ext;
+  const bar = $("vbar"), fill = bar.firstElementChild; bar.hidden = false; fill.style.width = "0";
+  try {
+    const st = await fetch("/api/video", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"action":"status"}' }).then(r => r.json()).catch(() => ({}));
+    if (!st.ready) throw new Error("video uploads aren't switched on yet. In Vercel, open the lase-properties project → Storage → create a Blob store and connect it, then redeploy. Meanwhile, paste a YouTube or Vimeo link.");
+    const { upload } = await import("/vendor/blob-upload.js");
+    say(`Uploading ${f.name}…`, true);
+    const r = await upload("lase-videos/" + name, f, { access: "public", handleUploadUrl: "/api/video", clientPayload: PW, multipart: f.size > 30 * 1024 * 1024,
+      contentType: f.type || (ext === "mov" ? "video/quicktime" : "video/" + ext),
+      onUploadProgress: p => { fill.style.width = p.percentage + "%"; say(`Uploading ${f.name}… ${Math.round(p.percentage)}%`, true); } });
+    addVideo(r.url); say("Video uploaded. Save the listing, then publish.", true);
+  } catch (err) { say("Video upload failed: " + (err.message || err)); }
+  setTimeout(() => { bar.hidden = true; }, 800);
+};
 $("publish").onclick = async () => {
   const b = $("publish"); b.disabled = true; say("Publishing…", true);
   try { const r = await call({ action: "save", listings: data, images: pending }); pending = []; setDirty(false); say(`Published ${r.count} listings. The website updates in about a minute.`, true); }
