@@ -45,6 +45,13 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-s
 .pub{position:sticky;bottom:16px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;border:1px solid rgba(212,175,106,.5);background:#10141d}
 .pub span{color:var(--muted);font-size:14px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}}
+.pic.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border:1.5px dashed rgba(212,175,106,.6);background:rgba(212,175,106,.06);color:#f3dca4;font:600 13px "Space Grotesk";text-align:center;transition:.2s}
+.pic.add b{font-size:30px;line-height:1;font-weight:400}
+.pic.add:hover,.photos.drop .pic.add{background:rgba(212,175,106,.16);border-color:var(--gold)}
+.photos.drop{outline:2px dashed var(--gold);outline-offset:6px;border-radius:12px}
+.pic .mv{top:auto;bottom:6px;width:24px;height:24px;line-height:24px;font-size:15px}
+.pic .ml{right:34px}.pic .mr{right:6px}
+.vh{position:absolute!important;width:1px!important;height:1px!important;opacity:0;overflow:hidden;pointer-events:none}
 </style>
 </head>
 <body>
@@ -74,9 +81,9 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-s
           <div><label>Price period (rent)</label><input name="per" maxlength="30" placeholder="/ year"></div></div>
         <div class="row"><div><label>Bedrooms</label><input name="beds" maxlength="40" placeholder="2 Beds"></div><div><label>Bathrooms</label><input name="baths" maxlength="40" placeholder="3 Baths"></div><div><label>Size</label><input name="size" maxlength="40" placeholder="1,350 sqft"></div></div>
         <label>Description</label><textarea name="desc" rows="4" maxlength="1200" placeholder="Short description shown on the card"></textarea>
-        <label>Photos</label>
+        <label>Photos <span id="pcount" style="color:var(--muted);font-weight:400"></span></label>
         <div class="photos" id="photos"></div>
-        <input type="file" id="file" accept="image/*" multiple><small style="color:var(--muted);display:block;margin-top:6px">Pick one or several photos at once. The first one is the cover; ★ makes a photo the cover, × removes it. Resized automatically. Landscape works best.</small>
+        <input type="file" id="file" class="vh" accept="image/*" multiple><small style="color:var(--muted);display:block;margin-top:6px">Click “＋ Add photos” (or drop photos onto this box) as often as you like: new photos are added after the ones already there, up to 30 per listing, and they all show in the listing's gallery. The first photo is the cover; ★ makes a photo the cover, ‹ › move it, × removes it. Resized automatically.</small>
         <div class="bar"><button class="btn gold" type="submit">Save listing</button><button class="btn danger" type="button" id="del">Delete</button></div>
       </form>
       <div id="status"></div>
@@ -114,7 +121,10 @@ const photosOf = l => Array.isArray(l.imgs) && l.imgs.length ? l.imgs : l.img ? 
 function setPhotos(l, list) { l.imgs = list; l.img = list[0] || ""; }
 function renderPhotos() {
   const l = data[sel], list = photosOf(l);
-  $("photos").innerHTML = list.map((p, i) => `<div class="pic ${i ? "" : "cover"}"><img src="${esc(srcOf(p))}"${fb(p)} alt="">${i ? `<button type="button" class="mk" data-i="${i}" title="Make cover">★</button>` : `<span class="cv">COVER</span>`}<button type="button" class="rm" data-i="${i}" title="Remove">×</button></div>`).join("");
+  $("photos").innerHTML = list.map((p, i) => `<div class="pic ${i ? "" : "cover"}"><img src="${esc(srcOf(p))}"${fb(p)} alt="">${i ? `<button type="button" class="mk" data-i="${i}" title="Make cover">★</button>` : `<span class="cv">COVER</span>`}<button type="button" class="rm" data-i="${i}" title="Remove">×</button>${list.length > 1 ? `<button type="button" class="mv ml" data-i="${i}" data-d="-1" title="Move left">‹</button><button type="button" class="mv mr" data-i="${i}" data-d="1" title="Move right">›</button>` : ""}</div>`).join("")
+    + (list.length < 30 ? `<label for="file" class="pic add"><b>＋</b><span>${list.length ? "Add more photos" : "Add photos"}</span></label>` : "");
+  $("pcount").textContent = list.length ? `(${list.length})` : "";
+  $("photos").querySelectorAll(".mv").forEach(b => b.onclick = () => { const a = photosOf(l).slice(), k = +b.dataset.i, j = (k + +b.dataset.d + a.length) % a.length; [a[k], a[j]] = [a[j], a[k]]; setPhotos(l, a); setDirty(true); renderPhotos(); render(); });
   $("photos").querySelectorAll(".rm").forEach(b => b.onclick = () => { const a = photosOf(l).slice(); a.splice(+b.dataset.i, 1); setPhotos(l, a); setDirty(true); renderPhotos(); render(); });
   $("photos").querySelectorAll(".mk").forEach(b => b.onclick = () => { const a = photosOf(l).slice(); a.unshift(a.splice(+b.dataset.i, 1)[0]); setPhotos(l, a); setDirty(true); renderPhotos(); render(); });
 }
@@ -142,8 +152,14 @@ $("ef").onsubmit = e => {
 function shrink(file) {
   return new Promise((ok, bad) => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / im.width); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", .82)); }; im.onerror = () => bad(new Error("Can't read that image.")); im.src = URL.createObjectURL(file); });
 }
-$("file").onchange = async () => {
-  const files = [...$("file").files]; if (!files.length || sel === null) return;
+$("file").onchange = () => addFiles([...$("file").files]);
+// photos can also be dropped onto the photo box
+$("photos").addEventListener("dragover", e => { e.preventDefault(); $("photos").classList.add("drop"); });
+$("photos").addEventListener("dragleave", e => { if (!$("photos").contains(e.relatedTarget)) $("photos").classList.remove("drop"); });
+$("photos").addEventListener("drop", e => { e.preventDefault(); $("photos").classList.remove("drop"); addFiles([...e.dataTransfer.files].filter(f => f.type.startsWith("image/"))); });
+async function addFiles(files) {
+  if (!files.length || sel === null) return;
+  { const room = 30 - photosOf(data[sel]).length; if (room <= 0) { say("This listing already has 30 photos. Remove one to add another."); return; } if (files.length > room) { say(`Only ${room} more fit (30 per listing): adding the first ${room}.`, true); files = files.slice(0, room); } }
   const l = data[sel]; let done = 0;
   try {
     for (const file of files) {
@@ -156,7 +172,7 @@ $("file").onchange = async () => {
     say(`${done} photo${done > 1 ? "s" : ""} added. Save the listing, then publish.`, true);
   } catch (err) { say((done ? `${done} added, then: ` : "") + err.message); }
   $("file").value = "";
-};
+}
 $("publish").onclick = async () => {
   const b = $("publish"); b.disabled = true; say("Publishing…", true);
   try { const r = await call({ action: "save", listings: data, images: pending }); pending = []; setDirty(false); say(`Published ${r.count} listings. The website updates in about a minute.`, true); }

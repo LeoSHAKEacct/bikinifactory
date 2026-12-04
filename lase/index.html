@@ -931,6 +931,72 @@ body.intro .lm-dock{z-index:56}
 .gm-after h3{font-size:22px;margin-bottom:6px}.gm-after p{color:#c3c9d6;font-size:14px;margin-bottom:14px}
 .gm-after .btn{padding:11px 18px;font-size:13px}
 @media(max-width:700px){.gm-msg.win{top:64px;transform:translateX(-50%)}.gm-msg.win .gm-win{width:min(200px,54vw)}.gm-thumb{font-size:42px;margin-top:-4px}.gm-after{padding:14px 16px}.gm-after h3{font-size:19px}}
+
+/* ===== Where We Work and Properties are light pages (white); Projects onwards stays dark ===== */
+.pnl:has(>#dubai),.pnl:has(>#properties){--bg:#ffffff;--bg2:#f6f4ef;--panel:#ffffff;--line:rgba(12,16,26,.12);--text:#11151d;--muted:#5d6472;background:#fff!important;color:var(--text)}
+.pnl>#dubai,.pnl>#properties{background:#fff!important}
+.pnl:has(>#dubai) .gilt-text,.pnl:has(>#properties) .gilt-text{background-image:linear-gradient(100deg,#c79d4f,#a8823e 50%,#7a5a22)}
+#dubai .eyebrow,#properties .eyebrow{color:#a8823e}#dubai .eyebrow::before,#properties .eyebrow::before{background:#a8823e}
+.pnl:has(>#dubai) .marquee{border-color:rgba(168,130,62,.3)}
+.pnl:has(>#dubai) .marquee span{-webkit-text-stroke:1px rgba(17,21,29,.35)}
+.pnl:has(>#dubai) .marquee span:hover{color:#a8823e;-webkit-text-stroke-color:#a8823e}
+.pnl:has(>#dubai) .marquee em{color:#a8823e}
+#dubai .tile{border-color:transparent;box-shadow:0 18px 40px -22px rgba(12,16,26,.45)}
+#dubai .tile .lbl{color:#fff}
+#properties .tabs{background:#f3f1ec;border-color:rgba(12,16,26,.08)}
+#properties .tabs button{color:#5d6472}
+#properties .tabs button.on{background:linear-gradient(100deg,#f3dca4,#d4af6a 55%,#b88c3e);color:#1a1205;box-shadow:0 8px 24px -12px rgba(168,130,62,.8)}
+#properties .lsearch{background:#f6f4ef;border-color:rgba(12,16,26,.1)}
+#properties .lsearch svg{stroke:#a8823e}
+#properties .lst{background:#fff;border-color:rgba(12,16,26,.08);box-shadow:0 18px 40px -26px rgba(12,16,26,.5)}
+#properties .lst:hover{border-color:rgba(168,130,62,.5)}
+#properties .lst .price,#properties .lst .cnt{color:#fff}
+#properties .lst .specs{color:#3d4350}
+#properties .lst .specs span::before{color:#a8823e}
+#properties .lst h3 a:hover{color:#a8823e}
+#properties .btn-ghost{background:#fff;border-color:rgba(12,16,26,.14);color:#11151d}
+#properties .btn-ghost:hover{border-color:#a8823e;color:#7a5a22}
+#properties .sell-panel{background:linear-gradient(160deg,#fbf7ee,#fff)!important;border-color:rgba(168,130,62,.4)!important;box-shadow:0 18px 40px -26px rgba(12,16,26,.4)!important}
+#properties .sell-panel li::before{color:#a8823e}
+#properties .note a{color:#7a5a22}
+@media(max-width:700px){
+  /* the opening screen is white; a place's photo comes up behind the page once its screen arrives */
+  .dbg i{transition:opacity .6s ease}
+  .dbg::after{opacity:0;transition:opacity .6s ease}
+  .dbg.live::after{opacity:1}
+  .pnl>#dubai{background:transparent!important}
+  #dubai .tile{box-shadow:none}
+}
+
+/* ===== Track Record: every launch shown whole and tall, the picture in its own shape (never cropped) ===== */
+#track .pcard>img,#track .pcard .fimg img{width:100%;height:auto;object-fit:contain;display:block}
+@media(min-width:701px){
+  #track .past{display:flex;flex-direction:column;align-items:stretch;gap:clamp(48px,8vh,90px)}
+  #track .pcard,#track .pcard.feature{display:grid;grid-template-columns:minmax(300px,400px) 1fr;align-items:start;gap:clamp(30px,5vw,80px);border:0;border-radius:0;background:none;overflow:visible;transform:none!important}
+  #track .pcard::before{display:none}
+  #track .pcard:nth-child(even){grid-template-columns:1fr minmax(300px,400px)}
+  #track .pcard:nth-child(even)>img,#track .pcard:nth-child(even)>.fimg{order:2}
+  #track .pcard>img,#track .pcard .fimg{border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,106,.28);box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 6px rgba(212,175,106,.05)}
+  #track .pcard .fimg{max-height:none;background:none}
+  #track .pcard .body{padding:0;display:flex;flex-direction:column;justify-content:center;position:sticky;top:110px;min-height:min(100%,calc(100vh - 160px))}
+  /* the story stays beside the tall Empire tower while it scrolls past */
+  #track .pcard h3,#track .pcard.feature h3{font-size:clamp(32px,3.6vw,52px);margin:10px 0 12px}
+  #track .pcard p{font-size:15.5px;max-width:560px}
+  #track .pcard .btn{width:auto;align-self:flex-start;padding:14px 26px;margin-top:18px}
+}
+@media(max-width:700px){
+  #track .pcard{display:block;margin:0 -30px 40px -20px;border:0;border-radius:0;background:none;transform:none!important}
+  #track .pcard::before{display:none}
+  #track .pcard>img{-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+  #track .pcard .body{padding:18px 30px 6px 20px}
+  #track .pcard h3{font-size:30px}
+}
+
+/* listing photos: arrows to flip through a listing's gallery */
+.lst .ph .pa{position:absolute;top:50%;z-index:3;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,7,12,.55);backdrop-filter:blur(6px);color:#fff;font:400 22px/1 sans-serif;cursor:pointer;opacity:0;transition:opacity .25s,border-color .25s}
+.lst .ph .pv{left:12px}.lst .ph .nx{right:12px}
+.lst:hover .ph .pa{opacity:1}.lst .ph .pa:hover{border-color:#d4af6a}
+@media(hover:none){.lst .ph .pa{opacity:1;width:32px;height:32px;margin-top:-16px;font-size:20px}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1641,28 +1707,25 @@ const PROJECTS = [
   const specsOf = l => l.specs || [l.beds, l.baths, l.size].filter(Boolean);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const photosOf = l => (Array.isArray(l.imgs) && l.imgs.length ? l.imgs : [l.img]).filter(Boolean);
-  const gallery = l => { const p = photosOf(l); return p.length < 2 ? "" : `<span class="cnt">1 / ${p.length}</span><span class="dots">${p.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span>`; };
+  const gallery = l => { const p = photosOf(l); return p.length < 2 ? "" : `<button type="button" class="pa pv" aria-label="Previous photo">‹</button><button type="button" class="pa nx" aria-label="Next photo">›</button><span class="cnt">1 / ${p.length}</span><span class="dots">${p.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span>`; };
   const page = l => "/property?id=" + encodeURIComponent(l.id || "");
   const card = l => `<article class="lst" data-href="${esc(page(l))}"><div class="ph" data-photos="${esc(JSON.stringify(photosOf(l)))}" style="background-image:url('${esc(photosOf(l)[0] || "")}')">${gallery(l)}<span class="badge2 ${l.tab === "rent" ? "rent" : ""}">${l.tab === "rent" ? "For Rent" : "For Sale"}</span><span class="price">${esc(l.price)} <small>${esc(l.per)}</small></span></div>
     <div class="body"><h3><a href="${esc(page(l))}">${esc(l.title)}</a></h3><div class="loc">${esc(l.loc)}</div><div class="specs">${specsOf(l).map(x => `<span>${esc(x)}</span>`).join("")}</div>
     ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}
     <a href="#contact" class="btn btn-ghost" data-goal="${l.tab === "rent" ? "Rent / Lease" : "Buy a property"}" data-msg="I'm interested in: ${esc(l.title)}, ${esc(l.loc)} (${esc(l.price)}${l.per ? " " + esc(l.per) : ""})">Enquire →</a></div></article>`;
-  // hovering a photo flips through that listing's photos (left to right across the image); leaving shows the cover again
+  // a listing with several photos has arrows on its picture to flip through them (the count shows where you are)
   const showPhoto = (ph, i) => {
     const p = JSON.parse(ph.dataset.photos); if (p.length < 2 || +ph.dataset.i === i) return;
     ph.dataset.i = i; ph.style.backgroundImage = `url('${p[i].replace(/'/g, "%27")}')`;
     ph.querySelector(".cnt").textContent = `${i + 1} / ${p.length}`;
     ph.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === i));
   };
+  const flip = e => { const arr = e.target.closest(".pa"); if (!arr) return false; e.preventDefault(); e.stopPropagation();
+    const ph = arr.closest(".ph"), n = JSON.parse(ph.dataset.photos).length; showPhoto(ph, ((+ph.dataset.i || 0) + (arr.classList.contains("nx") ? 1 : -1) + n) % n); return true; };
   box.addEventListener("mouseover", e => { const ph = e.target.closest(".ph"); if (ph && !ph.dataset.pre) { ph.dataset.pre = 1; JSON.parse(ph.dataset.photos).slice(1).forEach(u => new Image().src = u); } });
-  box.addEventListener("mousemove", e => {
-    const ph = e.target.closest(".ph"); if (!ph) return;
-    const n = JSON.parse(ph.dataset.photos).length, r = ph.getBoundingClientRect();
-    showPhoto(ph, Math.min(n - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * n))));
-  });
-  box.addEventListener("mouseout", e => { const ph = e.target.closest(".ph"); if (ph && !ph.contains(e.relatedTarget)) showPhoto(ph, 0); });
   // clicking a listing opens its own page; the Enquire button still goes to the contact form
   box.addEventListener("click", e => {
+    if (flip(e)) return;
     if (e.target.closest("a")) return;
     const c = e.target.closest(".lst[data-href]"); if (c) location.href = c.dataset.href;
   });
@@ -1710,7 +1773,7 @@ const PROJECTS = [
   let qT; qIn.addEventListener("input", () => { enter(); clearTimeout(qT); qT = setTimeout(results, 120); });
   qIn.addEventListener("keydown", e => { if (e.key === "Escape") leave(); });
   document.addEventListener("pointerdown", e => { if (sec.classList.contains("searching") && !pill.contains(e.target) && !res.contains(e.target)) leave(); });
-  res.addEventListener("click", e => { const a = e.target.closest("a"); if (a) { if (a.getAttribute("href") === "#contact") setTimeout(leave, 0); return; }
+  res.addEventListener("click", e => { if (flip(e)) return; const a = e.target.closest("a"); if (a) { if (a.getAttribute("href") === "#contact") setTimeout(leave, 0); return; }
     const c = e.target.closest(".lst[data-href]"); if (c) location.href = c.dataset.href; });
   show("buy");
   document.getElementById("projectList").innerHTML = PROJECTS.map(p => `<a class="proj reveal" href="${p.url}" target="_blank" rel="noopener"><div class="ph" style="background-image:url('${p.img}')"></div>
@@ -2220,8 +2283,8 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const fill = () => { let missing = 0; imgs.forEach((im, k) => { if (slots[k].style.backgroundImage) return; const bg = im && (im.style.backgroundImage || getComputedStyle(im).backgroundImage);
     if (bg && bg !== "none") slots[k].style.backgroundImage = bg; else missing++; }); if (missing) setTimeout(fill, 400); };
   fill();
-  // the intro screen and the Burj Khalifa screen share the first photo; each next screen brings its own
-  const pick = () => { const y = pnl.scrollTop + pnl.clientHeight * .5; let k = 0; tiles.forEach((t, i) => { if (t.offsetTop + sec.offsetTop <= y) k = i; }); slots.forEach((s, i) => s.classList.toggle("on", i === k)); };
+  // the opening screen stays white; each place's screen brings its own photo
+  const pick = () => { const y = pnl.scrollTop + pnl.clientHeight * .5; let k = -1; tiles.forEach((t, i) => { if (t.offsetTop + sec.offsetTop <= y) k = i; }); slots.forEach((s, i) => s.classList.toggle("on", i === k)); layer.classList.toggle("live", k >= 0); };
   pnl.addEventListener("scroll", pick, {passive: true}); pick();
 })();
 </script>
