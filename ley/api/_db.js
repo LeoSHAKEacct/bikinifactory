@@ -35,7 +35,7 @@ const fromMember = r => ({ id: r.id, name: r.name, phone: r.phone, email: r.emai
 const userPath = email => `users/${require('crypto').createHash('sha256').update(email).digest('hex')}.json`;
 
 async function getUser(email) {
-  if (SB()) return fromRow(one(await sb(`accounts?email=eq.${enc(email)}&select=*`)));
+  if (SB()) return fromRow(one(await sb(`ley_accounts?email=eq.${enc(email)}&select=*`)));
   const u = await readJSON(userPath(email));
   if (u && !u.trialEnds) u.trialEnds = u.created + TRIAL_DAYS * 864e5; // accounts made before the trial existed
   return u;
@@ -45,7 +45,7 @@ async function createUser(u) {
   u.trialEnds = u.created + TRIAL_DAYS * 864e5; u.paidUntil = 0; u.plan = '';
   if (SB()) {
     try {
-      await sb('accounts', { method: 'POST', prefer: 'return=minimal', body: { email: u.email, name: u.name, firm_id: u.firmId, salt: u.salt, hash: u.hash,
+      await sb('ley_accounts', { method: 'POST', prefer: 'return=minimal', body: { email: u.email, name: u.name, firm_id: u.firmId, salt: u.salt, hash: u.hash,
         created_at: new Date(u.created).toISOString(), trial_ends_at: new Date(u.trialEnds).toISOString() } });
       return true;
     } catch (e) { if (e.status === 409) return false; throw e; }
@@ -58,7 +58,7 @@ async function updateUser(email, patch) {
     if ('paidUntil' in patch) body.paid_until = patch.paidUntil ? new Date(patch.paidUntil).toISOString() : null;
     if ('plan' in patch) body.plan = patch.plan;
     if ('trialEnds' in patch) body.trial_ends_at = new Date(patch.trialEnds).toISOString();
-    await sb(`accounts?email=eq.${enc(email)}`, { method: 'PATCH', body, prefer: 'return=minimal' });
+    await sb(`ley_accounts?email=eq.${enc(email)}`, { method: 'PATCH', body, prefer: 'return=minimal' });
     return;
   }
   const u = await getUser(email); if (!u) return;
@@ -66,8 +66,8 @@ async function updateUser(email, patch) {
 }
 async function allUsers() {
   if (SB()) {
-    const rows = await sb('accounts?select=*,firms(name,whatsapp)&order=created_at.desc&limit=1000');
-    return rows.map(r => Object.assign(fromRow(r), { firm: r.firms && r.firms.name, phone: r.firms && r.firms.whatsapp }));
+    const rows = await sb('ley_accounts?select=*,ley_firms(name,whatsapp)&order=created_at.desc&limit=1000');
+    return rows.map(r => Object.assign(fromRow(r), { firm: r.ley_firms && r.ley_firms.name, phone: r.ley_firms && r.ley_firms.whatsapp }));
   }
   const out = []; let cursor;
   do {
@@ -88,9 +88,9 @@ function access(u) {
 // ---------- firm settings + team list ----------
 async function getConfig(firmId) {
   if (SB()) {
-    const f = one(await sb(`firms?id=eq.${enc(firmId)}&select=config`));
+    const f = one(await sb(`ley_firms?id=eq.${enc(firmId)}&select=config`));
     if (!f) return null;
-    const members = await sb(`members?firm_id=eq.${enc(firmId)}&select=*&order=position.asc`);
+    const members = await sb(`ley_members?firm_id=eq.${enc(firmId)}&select=*&order=position.asc`);
     return Object.assign({}, f.config, { members: members.map(fromMember) });
   }
   return readJSON(`firms/${firmId}/config.json`);
@@ -98,12 +98,12 @@ async function getConfig(firmId) {
 async function saveConfig(firmId, cfg) {
   if (SB()) {
     const { members, ...rest } = cfg;
-    await sb('firms?on_conflict=id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+    await sb('ley_firms?on_conflict=id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
       body: { id: firmId, name: cfg.firm.name, whatsapp: cfg.firm.whatsapp, lang: cfg.firm.lang, config: rest, updated_at: new Date().toISOString() } });
-    if (members.length) await sb('members?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+    if (members.length) await sb('ley_members?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
       body: members.map((m, i) => Object.assign(memberRow(firmId, m), { position: i })) });
     const keep = members.map(m => `"${m.id}"`).join(',');
-    await sb(`members?firm_id=eq.${enc(firmId)}${keep ? `&id=not.in.(${enc(keep)})` : ''}`, { method: 'DELETE', prefer: 'return=minimal' });
+    await sb(`ley_members?firm_id=eq.${enc(firmId)}${keep ? `&id=not.in.(${enc(keep)})` : ''}`, { method: 'DELETE', prefer: 'return=minimal' });
     return;
   }
   await writeJSON(`firms/${firmId}/config.json`, cfg);
@@ -124,7 +124,7 @@ async function findByPhone(waId) {
   const vs = phoneVariants(waId);
   let hit = null;
   if (SB()) {
-    const r = one(await sb(`members?phone_digits=in.(${vs.map(enc).join(',')})&select=firm_id,id&limit=1`));
+    const r = one(await sb(`ley_members?phone_digits=in.(${vs.map(enc).join(',')})&select=firm_id,id&limit=1`));
     if (r) hit = { firmId: r.firm_id, memberId: r.id };
   } else {
     for (const v of vs) { const ix = await readJSON(`phones/${v}.json`); if (ix) { hit = ix; break; } }
@@ -133,7 +133,7 @@ async function findByPhone(waId) {
   const cfg = await getConfig(hit.firmId);
   const member = cfg && cfg.members.find(m => m.id === hit.memberId && phoneVariants(m.phone).some(v => vs.includes(v)));
   if (!member) return null;
-  const owner = SB() ? fromRow(one(await sb(`accounts?firm_id=eq.${enc(hit.firmId)}&select=*`))) : await ownerByFirm(hit.firmId, cfg);
+  const owner = SB() ? fromRow(one(await sb(`ley_accounts?firm_id=eq.${enc(hit.firmId)}&select=*`))) : await ownerByFirm(hit.firmId, cfg);
   return { firmId: hit.firmId, cfg, member, account: owner };
 }
 async function ownerByFirm(firmId, cfg) {
@@ -145,11 +145,11 @@ async function rememberOwner(firmId, email) { if (!SB()) await writeJSON(`firms/
 
 // ---------- cases ----------
 async function getCase(firmId, id) {
-  if (SB()) { const r = one(await sb(`cases?firm_id=eq.${enc(firmId)}&id=eq.${enc(id)}&select=*`)); return r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at) }; }
+  if (SB()) { const r = one(await sb(`ley_cases?firm_id=eq.${enc(firmId)}&id=eq.${enc(id)}&select=*`)); return r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at) }; }
   return readJSON(`firms/${firmId}/cases/${id}.json`);
 }
 async function saveCase(firmId, c) {
-  if (SB()) return sb('cases?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+  if (SB()) return sb('ley_cases?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
     body: { firm_id: firmId, id: c.id, client: c.client, area: c.area, status: c.status, assigned_to: c.to, created_at: new Date(c.created).toISOString() } });
   return writeJSON(`firms/${firmId}/cases/${c.id}.json`, c);
 }
