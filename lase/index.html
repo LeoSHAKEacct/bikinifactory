@@ -999,6 +999,36 @@ body.intro .lm-dock{z-index:56}
 @media(hover:none){.lst .ph .pa{opacity:1;width:32px;height:32px;margin-top:-16px;font-size:20px}}
 
 .lst .ph .vbadge{position:absolute;left:14px;top:52px;z-index:2;padding:5px 11px;border-radius:999px;font:700 11px "Space Grotesk";letter-spacing:.06em;background:linear-gradient(100deg,#f6e3b0,#d4af6a 55%,#b88c3e);color:#1a1205}
+
+/* ===== Projects we're building: each project shown whole, like the Track Record (photo uncropped, its story beside it) ===== */
+.projects:has(.pfull){display:flex!important;flex-direction:column;gap:clamp(44px,7vh,80px)}
+.pfull{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;color:inherit}
+.pfull:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.pfull:nth-of-type(even) .pimg{order:2}
+.pfull .pimg{border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,106,.28);box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 6px rgba(212,175,106,.05)}
+.pfull .pimg img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pfull:hover .pimg img{transform:scale(1.03)}
+.pfull .info small{font:500 11px "Space Grotesk";letter-spacing:.24em;text-transform:uppercase;color:var(--gilt)}
+.pfull .info h3{font-size:clamp(32px,3.6vw,52px);margin:10px 0 12px}
+.pfull .info p{color:var(--muted);font-size:15.5px;max-width:520px}
+.pfull .row2{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px}
+.pfull .row2 b{font:700 24px "Space Grotesk"}
+.pfull .go{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:600 14px "Space Grotesk";background:linear-gradient(100deg,#f6e3b0,#d4af6a 55%,#b88c3e);color:#1a1205;box-shadow:0 10px 36px -10px rgba(212,175,106,.7);transition:.3s}
+.pfull:hover .go{transform:translateY(-2px);box-shadow:0 16px 46px -10px rgba(212,175,106,.95)}
+.projects:has(.pfull) .proj.soon{min-height:0;padding:34px 24px}
+@media(max-width:700px){
+  .pfull{display:block;margin:0 -30px 0 -20px}
+  .pfull .pimg{border:0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+  .pfull .info{padding:18px 30px 0 20px}
+  .pfull .info h3{font-size:30px}
+}
+
+/* computers: a back arrow at the top left of every page after the first (phones swipe instead) */
+.pgback{position:fixed;left:24px;top:92px;z-index:56;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(212,175,106,.55);background:rgba(5,7,12,.7);backdrop-filter:blur(10px);color:#f3dca4;font:600 13px "Space Grotesk",sans-serif;letter-spacing:.04em;cursor:pointer;opacity:0;pointer-events:none;transform:translateX(-8px);transition:opacity .35s,transform .35s,border-color .25s,background .25s}
+.pgback svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pgback.on{opacity:1;pointer-events:auto;transform:none}
+.pgback:hover{border-color:#f3dca4;background:rgba(5,7,12,.88)}
+body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!important;pointer-events:none!important}
+@media(max-width:700px),(hover:none){.pgback{display:none!important}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1778,7 +1808,7 @@ const PROJECTS = [
   res.addEventListener("click", e => { if (flip(e)) return; const a = e.target.closest("a"); if (a) { if (a.getAttribute("href") === "#contact") setTimeout(leave, 0); return; }
     const c = e.target.closest(".lst[data-href]"); if (c) location.href = c.dataset.href; });
   show("buy");
-  document.getElementById("projectList").innerHTML = PROJECTS.map(p => `<a class="proj reveal" href="${p.url}" target="_blank" rel="noopener"><div class="ph" style="background-image:url('${p.img}')"></div>
+  document.getElementById("projectList").innerHTML = PROJECTS.map(p => `<a class="pfull reveal" href="${p.url}" target="_blank" rel="noopener"><div class="pimg"><img src="${p.img}" alt="${p.name}, ${p.area}" loading="lazy"></div>
     <div class="info"><small>${p.area}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="row2"><b>${p.price}</b><span class="go">Explore project ↗</span></div></div></a>`).join("")
     + `<div class="proj soon reveal"><div><span class="eyebrow">Coming soon</span><h3>More projects launching</h3><p>New developments across Dubai are on the way. Register your interest to hear first.</p><a href="#contact" class="btn btn-gold" data-goal="Off-plan investment">Register Interest →</a></div></div>`;
   /* any button with data-goal pre-fills the lead form */
@@ -2300,6 +2330,20 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   calc.addEventListener("pointerdown", e => { if (e.target.matches('input[type=range]')) on(); });
   addEventListener("touchend", off, {passive: true}); addEventListener("touchcancel", off, {passive: true}); addEventListener("pointerup", off);
   hs.addEventListener("scroll", () => { if (hs.classList.contains("hold") && hs.scrollLeft !== x0) hs.scrollLeft = x0; }, {passive: true});
+})();
+</script>
+<script>
+/* computers: back arrow, top left: goes to the previous page; shows the name of that page */
+(() => {
+  if (matchMedia("(max-width:700px),(hover:none)").matches) return;
+  const hs = document.getElementById("hs"); if (!hs) return; const pnls = [...hs.querySelectorAll(":scope > .pnl")];
+  const b = document.createElement("button"); b.type = "button"; b.className = "pgback"; document.body.appendChild(b);
+  const name = p => { const e = p && p.querySelector(".eyebrow"); return e ? e.textContent.trim().replace(/\s+/g, " ") : "Home"; };
+  const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
+  const mark = () => { const i = idx(); b.classList.toggle("on", i > 0);
+    if (i > 0) { const t = i === 1 ? "Home" : name(pnls[i - 1]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); } };
+  b.onclick = () => { const p = document.getElementById("hpPrev"); if (p) p.click(); else hs.scrollTo({left: (idx() - 1) * hs.clientWidth, behavior: "smooth"}); };
+  hs.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true}); mark();
 })();
 </script>
 <script src="/map.js" defer></script>
