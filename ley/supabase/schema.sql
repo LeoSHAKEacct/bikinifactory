@@ -1,5 +1,6 @@
 -- HollyAI Ley · firm platform tables, in the "HollyAI CO" Supabase project (shared with the hospital app,
 -- hence the ley_ prefix). Run once in Supabase → SQL Editor.
+-- Applied to the HollyAI CO project on 2026-12-04.
 -- The site's API uses the service_role key (server only), so RLS is on with no public policies:
 -- nobody can read these tables with the anon key.
 
