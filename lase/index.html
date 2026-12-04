@@ -997,6 +997,8 @@ body.intro .lm-dock{z-index:56}
 .lst .ph .pv{left:12px}.lst .ph .nx{right:12px}
 .lst:hover .ph .pa{opacity:1}.lst .ph .pa:hover{border-color:#d4af6a}
 @media(hover:none){.lst .ph .pa{opacity:1;width:32px;height:32px;margin-top:-16px;font-size:20px}}
+
+.lst .ph .vbadge{position:absolute;left:14px;top:52px;z-index:2;padding:5px 11px;border-radius:999px;font:700 11px "Space Grotesk";letter-spacing:.06em;background:linear-gradient(100deg,#f6e3b0,#d4af6a 55%,#b88c3e);color:#1a1205}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1709,7 +1711,7 @@ const PROJECTS = [
   const photosOf = l => (Array.isArray(l.imgs) && l.imgs.length ? l.imgs : [l.img]).filter(Boolean);
   const gallery = l => { const p = photosOf(l); return p.length < 2 ? "" : `<button type="button" class="pa pv" aria-label="Previous photo">‹</button><button type="button" class="pa nx" aria-label="Next photo">›</button><span class="cnt">1 / ${p.length}</span><span class="dots">${p.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span>`; };
   const page = l => "/property?id=" + encodeURIComponent(l.id || "");
-  const card = l => `<article class="lst" data-href="${esc(page(l))}"><div class="ph" data-photos="${esc(JSON.stringify(photosOf(l)))}" style="background-image:url('${esc(photosOf(l)[0] || "")}')">${gallery(l)}<span class="badge2 ${l.tab === "rent" ? "rent" : ""}">${l.tab === "rent" ? "For Rent" : "For Sale"}</span><span class="price">${esc(l.price)} <small>${esc(l.per)}</small></span></div>
+  const card = l => `<article class="lst" data-href="${esc(page(l))}"><div class="ph" data-photos="${esc(JSON.stringify(photosOf(l)))}" style="background-image:url('${esc(photosOf(l)[0] || "")}')">${gallery(l)}${Array.isArray(l.videos) && l.videos.length ? `<span class="vbadge">▶ Video</span>` : ""}<span class="badge2 ${l.tab === "rent" ? "rent" : ""}">${l.tab === "rent" ? "For Rent" : "For Sale"}</span><span class="price">${esc(l.price)} <small>${esc(l.per)}</small></span></div>
     <div class="body"><h3><a href="${esc(page(l))}">${esc(l.title)}</a></h3><div class="loc">${esc(l.loc)}</div><div class="specs">${specsOf(l).map(x => `<span>${esc(x)}</span>`).join("")}</div>
     ${l.desc ? `<p class="ldesc">${esc(l.desc)}</p>` : ""}
     <a href="#contact" class="btn btn-ghost" data-goal="${l.tab === "rent" ? "Rent / Lease" : "Buy a property"}" data-msg="I'm interested in: ${esc(l.title)}, ${esc(l.loc)} (${esc(l.price)}${l.per ? " " + esc(l.per) : ""})">Enquire →</a></div></article>`;
