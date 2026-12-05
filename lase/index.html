@@ -1080,10 +1080,10 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
 
 /* ===== The Dubai life: full-page banner, photo on the right with a blue fade carrying the words (photo: /banner/life.jpg) ===== */
 .pnl:has(>#life){background:#0b3a8a}
-.life{position:relative;min-height:100%;height:100%;display:flex;align-items:center;overflow:hidden;padding:0!important;background:#0b3a8a}
-.life-bg{position:absolute;inset:0;background:url(/banner/life.jpg) right center/cover no-repeat;animation:lifezoom 30s ease-in-out infinite alternate}
-.life-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b3f9c 0%,rgba(11,63,156,.93) 28%,rgba(18,84,180,.6) 50%,rgba(18,84,180,.12) 70%,transparent 85%)}
-@keyframes lifezoom{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-1.5%)}}
+.life{position:relative;min-height:100%;height:100%;display:flex;align-items:center;overflow:hidden;padding:0!important;background:linear-gradient(90deg,#0a3a92,#0b3f9c 40%,#1556b8)}
+.life-bg{position:absolute;top:0;bottom:0;right:0;left:41%;background:url(/banner/life.jpg?v=2) 60% center/cover no-repeat;animation:lifezoom 30s ease-in-out infinite alternate;transform-origin:70% 50%}
+.life-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b3f9c 0%,rgba(11,63,156,.75) 12%,rgba(18,84,180,.25) 26%,transparent 40%)}
+@keyframes lifezoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.life-bg{animation:none}}
 .life-in{position:relative;z-index:2;width:100%;color:#fff}
 .life .eyebrow{color:#cfe6ff}.life .eyebrow::before{background:#cfe6ff}
@@ -1095,8 +1095,9 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
 .life-btn:hover{background:#fff;color:#0b3f9c}
 @media(max-width:700px){
   .life{align-items:flex-start}
-  .life-bg{top:42%;background-position:62% center}
-  .life-bg::after{background:linear-gradient(180deg,#0b3f9c 0%,rgba(11,63,156,.88) 38%,rgba(11,63,156,.35) 62%,transparent 80%)}
+  .life-bg{top:54%;left:0;background-position:50% 15%}
+  .life-bg::after{background:linear-gradient(180deg,#0b3f9c 0%,rgba(11,63,156,.5) 16%,transparent 34%)}
+  .life-line{display:none}.life-btn{margin-top:20px;padding:13px 24px;background:#fff;color:#0b3f9c;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
   .life-in{padding-top:30px}
   .life-sub{font-size:15.5px}.life-line{font-size:11px;letter-spacing:.16em}
   .life h2{font-size:38px;margin:12px 0 14px}

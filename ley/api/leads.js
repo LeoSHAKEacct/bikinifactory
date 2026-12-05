@@ -2,8 +2,10 @@
 //   POST { password }                                  -> { leads: [...] }   "Empezar" signups
 //   POST { password, action: 'accounts' }              -> { accounts: [...] } platform accounts with trial/paid status
 //   POST { password, action: 'extend', email, days, plan } adds paid days after a payment (days < 0 removes them)
+//   POST { password, action: 'resetlink', email, lang }    -> { link } a 2-hour link to set a new password, to send by hand
 const { ready, allLeads, okPassword } = require('./_store');
 const db = require('./_db');
+const { resetUrl } = require('./_auth');
 const fails = new Map();
 
 module.exports = async (req, res) => {
@@ -16,6 +18,13 @@ module.exports = async (req, res) => {
   try { if (typeof b === 'string') b = JSON.parse(b || '{}'); } catch (_) { b = {}; }
   if (!okPassword((b || {}).password)) { fails.set(ip, { n: f.n + 1, t: Date.now() }); return res.status(401).json({ error: 'Contraseña incorrecta' }); }
   fails.delete(ip);
+  if (b.action === 'resetlink') {
+    try {
+      const u = await db.getUser(String(b.email || '').toLowerCase());
+      if (!u) return res.status(404).json({ error: 'Cuenta no encontrada' });
+      return res.json({ link: resetUrl(req, u, ['es', 'en', 'pt', 'br'].includes(b.lang) ? b.lang : 'es') });
+    } catch (e) { return res.status(500).json({ error: 'No se pudo crear el enlace' }); }
+  }
   if (b.action === 'accounts' || b.action === 'extend') {
     if (!ready() && !db.usingSupabase()) return res.json({ accounts: [], warning: 'Almacenamiento no conectado' });
     try {
