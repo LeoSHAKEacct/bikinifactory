@@ -12,7 +12,7 @@ const fails = new Map();
 // server to find the WhatsApp Business account and its phone numbers, and (subscribe: true) points that
 // account's webhook at /api/wa. Returns no secrets.
 async function waSetup(b, req) {
-  const G = 'https://graph.facebook.com/v21.0', T = process.env.WA_TOKEN;
+  const G = 'https://graph.facebook.com/v21.0', T = (process.env.WA_TOKEN || '').trim();
   const g = async (path, opt = {}) => {
     const r = await fetch(G + path, Object.assign({ headers: { Authorization: `Bearer ${T}`, 'Content-Type': 'application/json' } }, opt));
     return r.json().catch(() => ({}));
@@ -30,7 +30,8 @@ async function waSetup(b, req) {
   if (b.appWebhook && d.app_id && process.env.META_APP_SECRET) {
     // App-level webhook (same as Meta → WhatsApp → Configuration): needs an app token = app_id|app_secret.
     const host = `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
-    const appToken = `${d.app_id}|${process.env.META_APP_SECRET}`;
+    const appToken = `${d.app_id}|${process.env.META_APP_SECRET.trim()}`;
+    out.secretLen = process.env.META_APP_SECRET.trim().length; out.secretHex = /^[0-9a-f]+$/.test(process.env.META_APP_SECRET.trim());
     const form = new URLSearchParams({ object: 'whatsapp_business_account', callback_url: `${host}/api/wa`, verify_token: process.env.WA_VERIFY_TOKEN || '', fields: 'messages', access_token: appToken });
     const r = await fetch(`${G}/${d.app_id}/subscriptions`, { method: 'POST', body: form });
     out.appWebhook = await r.json().catch(() => ({}));

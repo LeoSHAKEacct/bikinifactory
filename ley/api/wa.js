@@ -93,7 +93,7 @@ async function rawBody(req) {
   return Buffer.concat(chunks).toString('utf8');
 }
 function signed(req, raw) {
-  const secret = process.env.META_APP_SECRET;
+  const secret = (process.env.META_APP_SECRET || "").trim();
   if (!secret) return true;
   const got = String(req.headers['x-hub-signature-256'] || '');
   const want = 'sha256=' + crypto.createHmac('sha256', secret).update(raw, 'utf8').digest('hex');

@@ -12,7 +12,7 @@ const digits = p => String(p || '').replace(/\D/g, '');
 async function send(to, payload) {
   const r = await fetch(`${GRAPH}/${process.env.WA_PHONE_ID}/messages`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${(process.env.WA_TOKEN || '').trim()}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(Object.assign({ messaging_product: 'whatsapp', recipient_type: 'individual', to: digits(to) }, payload)),
   });
   const j = await r.json().catch(() => ({}));
