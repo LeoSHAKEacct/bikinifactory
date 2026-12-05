@@ -89,7 +89,7 @@
     dock.innerHTML = `<div class="lm-dmap"></div><span class="lm-dcap">Our properties <b>· tap to open</b></span>`;
     document.body.appendChild(dock);
     dock.onclick = () => open("all");
-    const BW = innerWidth < 700 ? 200 : 240, BH = innerWidth < 700 ? 128 : 150;
+    const BW = innerWidth < 700 ? 136 : 168, BH = innerWidth < 700 ? 88 : 104;
     dock.style.width = BW + "px"; dock.style.height = BH + "px";
     const place = () => {
       const big = document.body.classList.contains("intro"), nav = document.getElementById("nav").getBoundingClientRect(), lr = lang.getBoundingClientRect(), sr = slot.getBoundingClientRect();
