@@ -442,7 +442,7 @@
   function linkBox() {
     if (!clientLink) return '';
     return `<div class="linkbox"><h3>${esc(T.linkH)}</h3><p class="fine">${esc(T.linkP)}</p>
-      <div class="linkrow"><input id="cLink" readonly value="${esc(clientLink)}" aria-label="${esc(T.linkH)}"><button type="button" class="btn sm" id="cCopy">${esc(T.copy)}</button><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(clientLink)}">${esc(T.open)}</a></div>
+      <div class="linkrow"><input id="cLink" readonly value="${esc(decodeURIComponent(clientLink))}" aria-label="${esc(T.linkH)}"><button type="button" class="btn sm" id="cCopy">${esc(T.copy)}</button><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(clientLink)}">${esc(T.open)}</a></div>
       <p class="fine">${esc(T.tryClient)}</p></div>`;
   }
   function casesBox() {
@@ -454,7 +454,7 @@
   }
   function wireLink(p) {
     const b = p.querySelector('#cCopy'); if (!b) return;
-    b.onclick = async () => { try { await navigator.clipboard.writeText(clientLink); } catch (_) { const i = p.querySelector('#cLink'); i.select(); document.execCommand('copy'); } b.textContent = T.copied; setTimeout(() => { b.textContent = T.copy; }, 1800); };
+    b.onclick = async () => { try { await navigator.clipboard.writeText(clientLink); } catch (_) { const i = p.querySelector('#cLink'); i.value = clientLink; i.select(); document.execCommand('copy'); } b.textContent = T.copied; setTimeout(() => { b.textContent = T.copy; }, 1800); };
   }
   function renderMemberHome(p) {
     const m = myMember() || { areas: [], max: 0, phone: '' };
