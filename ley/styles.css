@@ -324,3 +324,12 @@ fieldset{margin-top:22px} legend{padding:0;float:left;width:100%;margin:0 0 10px
 .login-link{color:var(--on-dark-muted);text-decoration:none;font-size:14px;white-space:nowrap}
 .login-link:hover{color:var(--on-dark)}
 @media (max-width:520px){.login-link{display:none}}
+/* legal pages (privacy) */
+.legal{max-width:760px;padding-top:56px;padding-bottom:80px}
+.legal h1{font:300 clamp(38px,6vw,60px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.legal h1 i{font-style:italic}
+.legal .upd{color:var(--muted);font-size:14px;margin:0 0 28px}
+.legal h2{font:400 24px/1.25 var(--serif);margin:40px 0 10px}
+.legal p{line-height:1.65;color:var(--ink-2)}
+.legal a{color:inherit;text-underline-offset:3px}
+.foot .legal-link{color:var(--on-dark-muted);font-size:14px}

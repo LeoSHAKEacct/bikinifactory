@@ -63,6 +63,20 @@
         }
       ],
       "destination": "/en"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "law.hollyai.app"
+        }
+      ],
+      "destination": "/en/privacy"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/en/privacy"
     }
   ]
 }
