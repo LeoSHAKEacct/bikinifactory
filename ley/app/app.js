@@ -516,6 +516,7 @@
       ${isOwner() ? `<div class="firmbox">
           <div><label for="fName">${esc(T.firmName)}</label><input id="fName" data-bind="firm.name" value="${esc(cfg.firm.name)}"></div>
           <div><label for="fWa">${esc(T.firmWa)}</label><input id="fWa" type="tel" data-bind="firm.whatsapp" value="${esc(cfg.firm.whatsapp)}"></div>
+          <div class="formfoot"><span class="msg" role="status" id="firmMsg"></span><button class="btn sm" type="button" id="firmSave">${esc(T.save)}</button></div>
         </div>`
         : `<div class="firmbox"><div><label>${esc(T.firmName)}</label><p class="ro">${esc(cfg.firm.name)}</p></div><div><label>${esc(T.ownerL)}</label><p class="ro">${esc(me.owner || '')}</p></div></div>`}
       ${isOwner() ? `<h3>${esc(T.loginsH)}</h3><p class="note" style="margin-top:0">${esc(T.loginsP)}</p>
@@ -541,7 +542,16 @@
     wire('#meForm', 'profile', j => {
       me = j.me; const keep = dirty ? cfg : null; cfg = j.config;
       if (keep) { cfg.firm = keep.firm; } logins = j.logins || logins; renderWho(); renderProfile(p);
+      if (keep) $('#saveBtn').click(); // also save the firm name/WhatsApp if they were edited
     });
+    const fs = p.querySelector('#firmSave');
+    if (fs) fs.onclick = async () => {
+      $('#saveBtn').click();
+      const m = p.querySelector('#firmMsg');
+      for (let i = 0; i < 40 && $('#saveMsg').textContent === T.saving; i++) await new Promise(r => setTimeout(r, 150));
+      await new Promise(r => setTimeout(r, 300));
+      if (m) { m.className = 'msg' + (dirty ? ' bad' : ' ok'); m.textContent = $('#saveMsg').textContent; }
+    };
     wire('#pwForm', 'password', (j, f) => f.reset());
   }
   // Team members (not the owner) see the setup but can't change it.
