@@ -22,6 +22,11 @@ async function waSetup(b, req) {
   const dbg = await g(`/debug_token?input_token=${encodeURIComponent(T)}`);
   const d = dbg.data || {};
   out.token = dbg.error ? { error: dbg.error.message } : { valid: d.is_valid, type: d.type, app: d.application, appId: d.app_id, expires: d.expires_at, scopes: d.scopes };
+  if (Array.isArray(b.get)) { // read-only lookups during setup
+    out.get = {};
+    for (const path of b.get.slice(0, 8)) if (/^\/[\w./?=,&{}-]+$/.test(path)) out.get[path] = await g(path);
+  }
+  out.granular = d.granular_scopes;
   const wabas = new Set(b.waba ? [String(b.waba)] : []);
   for (const gs of d.granular_scopes || []) if (/whatsapp/.test(gs.scope)) (gs.target_ids || []).forEach(id => wabas.add(id));
   out.wabas = [];
