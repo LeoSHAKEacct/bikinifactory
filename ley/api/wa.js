@@ -1,9 +1,9 @@
 // WhatsApp webhook for Holly's number (Meta Cloud API).
 // Clients: a person opens the firm's link (wa.me/<Holly>?text=… (ref ABC123)). Holly (Claude, see _intake.js)
 //   interviews them, writes the summary, routes the case with the firm's rules and alerts the lawyer.
-//   A lawyer can play the client by writing "cliente" (and "salir" to stop).
+//   A lawyer plays the client by writing anything except "prueba" (and "salir" to stop).
 // Lawyers (phones on a firm's team): get case alerts with buttons: take it, pass it to a colleague, see the summary.
-//   Any other text from a lawyer ("prueba") sends a sample case to try the buttons.
+//   "prueba" from a lawyer sends a sample case to try the buttons.
 // GET answers Meta's webhook verification; POST receives messages (X-Hub-Signature-256 checked with META_APP_SECRET, the 32-char App secret).
 const crypto = require('crypto');
 const { ready } = require('./_store');
@@ -312,6 +312,7 @@ async function startChat(from, firmId, profileName, prior) {
 }
 
 const CLIENT_WORD = /^\s*(cliente|client|soy cliente|sou cliente)\s*[.!]?\s*$/i;
+const DEMO_WORD = /^\s*(prueba|test|teste|demo)\s*[.!]?\s*$/i;
 const EXIT_WORD = /^\s*(salir|exit|sair|stop)\s*[.!]?\s*$/i;
 const DAY = 864e5;
 
@@ -329,7 +330,10 @@ async function handle(msg, profileName) {
       const same = chat && chat.firmId === refFirm && chat.status === 'open' && Date.now() - chat.updated < DAY;
       return clientTurn(from, same ? chat : await startChat(from, refFirm, profileName, chat && chat.firmId === refFirm ? chat.caseId : ''), msg, profileName);
     }
-    if (who && CLIENT_WORD.test(body)) return clientTurn(from, await startChat(from, who.firmId, profileName), msg, profileName);
+    // A lawyer writing anything but "prueba" plays the client (to try the intake from their own phone).
+    const openChat = chat && chat.status === 'open' && Date.now() - chat.updated < 7 * DAY;
+    if (who && !openChat && !DEMO_WORD.test(body) && !EXIT_WORD.test(body) && (CLIENT_WORD.test(body) || body.trim() || msg.type !== 'text'))
+      return clientTurn(from, await startChat(from, who.firmId, profileName), msg, profileName);
     if (chat && chat.status === 'open' && Date.now() - chat.updated < 7 * DAY) {
       if (who && EXIT_WORD.test(body)) { await db.saveChat(Object.assign({}, chat, { status: 'done' })); return text(from, R[langOfCfg(who.cfg)].exit); }
       await db.saveChat(chat); // keeps the chat fresh
@@ -347,7 +351,7 @@ async function handle(msg, profileName) {
 
   const id = msg.type === 'interactive' ? (msg.interactive.button_reply || msg.interactive.list_reply || {}).id
     : msg.type === 'button' ? msg.button.payload : '';
-  if (!id) return newAlert(me, firmId, lang); // any text starts a test case
+  if (!id) return newAlert(me, firmId, lang); // "prueba" starts a test case
 
   const [kind, caseId, mateId] = String(id).split(':');
   if (!/^[a-f0-9]{10}$/.test(caseId || '')) return newAlert(me, firmId, lang);
