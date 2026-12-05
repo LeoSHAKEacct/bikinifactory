@@ -1077,6 +1077,30 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
   #listings .lst .ph .pa{top:42%}
 }
 @media(max-width:700px){.lnav{margin-top:8px;gap:10px}.lgo{display:none}.lcnt{font-size:12px}}
+
+/* ===== The Dubai life: full-page banner, photo on the right with a blue fade carrying the words (photo: /banner/life.jpg) ===== */
+.pnl:has(>#life){background:#0b3a8a}
+.life{position:relative;min-height:100%;height:100%;display:flex;align-items:center;overflow:hidden;padding:0!important;background:#0b3a8a}
+.life-bg{position:absolute;inset:0;background:url(/banner/life.jpg) right center/cover no-repeat;animation:lifezoom 30s ease-in-out infinite alternate}
+.life-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b3f9c 0%,rgba(11,63,156,.93) 28%,rgba(18,84,180,.6) 50%,rgba(18,84,180,.12) 70%,transparent 85%)}
+@keyframes lifezoom{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-1.5%)}}
+@media(prefers-reduced-motion:reduce){.life-bg{animation:none}}
+.life-in{position:relative;z-index:2;width:100%;color:#fff}
+.life .eyebrow{color:#cfe6ff}.life .eyebrow::before{background:#cfe6ff}
+.life h2{font:400 clamp(38px,5vw,72px)/1.05 "Space Grotesk",sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 22px}
+.life h2 b{font-weight:700}
+.life-sub{font-size:clamp(16px,1.5vw,20px);max-width:520px;color:#e6f0ff}
+.life-line{margin-top:16px;font:500 13px "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:#cfe6ff}
+.life-btn{margin-top:30px;background:transparent;border:1.5px solid #fff;color:#fff;padding:16px 30px;text-transform:uppercase;letter-spacing:.08em}
+.life-btn:hover{background:#fff;color:#0b3f9c}
+@media(max-width:700px){
+  .life{align-items:flex-start}
+  .life-bg{top:42%;background-position:62% center}
+  .life-bg::after{background:linear-gradient(180deg,#0b3f9c 0%,rgba(11,63,156,.88) 38%,rgba(11,63,156,.35) 62%,transparent 80%)}
+  .life-in{padding-top:30px}
+  .life-sub{font-size:15.5px}.life-line{font-size:11px;letter-spacing:.16em}
+  .life h2{font-size:38px;margin:12px 0 14px}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1096,7 +1120,7 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
       <a href="#contact" class="btn btn-gilt nav-cta">Talk to Us</a>
     </div>
   </div>
-  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#properties">Properties</a><a href="#dubai">Where we work</a><a href="#projects">Projects</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
+  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#properties">Properties</a><a href="#life">The Dubai life</a><a href="#dubai">Where we work</a><a href="#projects">Projects</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
 </nav>
 
 <main class="hs" id="hs">
@@ -1152,6 +1176,18 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
       <ul><li>Free market valuation</li><li>Professional photos &amp; video tours</li><li>Exposure to 62K+ followers and partner agencies</li><li>Viewings, negotiation and DLD transfer handled</li></ul>
     </div>
     <p class="note" id="lstNote">Sample listings for illustration. Contact us for current availability and prices.</p>
+  </div>
+</section>
+</div>
+<div class="pnl">
+<section id="life" class="life">
+  <div class="life-bg" aria-hidden="true"></div>
+  <div class="wrap life-in">
+    <span class="eyebrow">The Dubai life</span>
+    <h2>Find the home.<br><b>Live the life.</b></h2>
+    <p class="life-sub">Villas, townhouses and apartments across Dubai, chosen with you and handed over with the keys.</p>
+    <p class="life-line">Buy · Rent · Invest · Golden Visa guidance</p>
+    <a href="#contact" class="btn life-btn" data-goal="Buy a property" data-msg="Please call me back about finding a home in Dubai.">Get a call back →</a>
   </div>
 </section>
 </div>
