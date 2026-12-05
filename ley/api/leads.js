@@ -27,6 +27,16 @@ async function waSetup(b, req) {
     for (const path of b.get.slice(0, 8)) if (/^\/[\w./?=,&{}-]+$/.test(path)) out.get[path] = await g(path);
   }
   out.granular = d.granular_scopes;
+  if (b.appWebhook && d.app_id && process.env.META_APP_SECRET) {
+    // App-level webhook (same as Meta → WhatsApp → Configuration): needs an app token = app_id|app_secret.
+    const host = `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
+    const appToken = `${d.app_id}|${process.env.META_APP_SECRET}`;
+    const form = new URLSearchParams({ object: 'whatsapp_business_account', callback_url: `${host}/api/wa`, verify_token: process.env.WA_VERIFY_TOKEN || '', fields: 'messages', access_token: appToken });
+    const r = await fetch(`${G}/${d.app_id}/subscriptions`, { method: 'POST', body: form });
+    out.appWebhook = await r.json().catch(() => ({}));
+    const l = await fetch(`${G}/${d.app_id}/subscriptions?access_token=${encodeURIComponent(appToken)}`);
+    out.appSubscriptions = ((await l.json().catch(() => ({}))).data || []).map(x => ({ object: x.object, callback_url: x.callback_url, active: x.active, fields: (x.fields || []).map(f => f.name) }));
+  }
   const wabas = new Set(b.waba ? [String(b.waba)] : []);
   for (const gs of d.granular_scopes || []) if (/whatsapp/.test(gs.scope)) (gs.target_ids || []).forEach(id => wabas.add(id));
   out.wabas = [];
