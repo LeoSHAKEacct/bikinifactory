@@ -3,7 +3,7 @@
 //   2. They write anything (e.g. "prueba") to Holly's number.
 //   3. Holly answers with a 🔥 hot-case alert and buttons: take it, pass it to a colleague, see the summary.
 //   4. "Pass it on" lists the colleagues from their team; the chosen one gets the alert on their WhatsApp.
-// GET answers Meta's webhook verification; POST receives messages (signature checked with META_APP_SECRET).
+// GET answers Meta's webhook verification; POST receives messages (X-Hub-Signature-256 checked with META_APP_SECRET, the 32-char App secret).
 const crypto = require('crypto');
 const { ready } = require('./_store');
 const db = require('./_db');
