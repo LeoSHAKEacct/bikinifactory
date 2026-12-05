@@ -228,3 +228,11 @@
 .sums b.sm{font:400 18px/1.35 var(--sans)}
 .gorow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media (max-width:640px){.who-txt{display:none}.who-btn{padding:3px}}
+/* rounded panels throughout the dashboard */
+body.app{--r:10px}
+.app .box,.app .status,.app .firmbox,.app .member,.app .fallback,.app .result,.app .watry,.app .paycards,.app .sums,.app .note.readonly,.app .note.warnbox,.app .who-menu,.app .box .ok,.app .add{border-radius:14px}
+.app .paycards,.app .sums,.app .result{overflow:hidden}
+.app .tabs2{border-radius:10px;overflow:hidden}
+.app .btn,.app .chip,.app select,.app .pill{border-radius:8px}
+.app .who-menu button{border-radius:8px}
+.app .paycard,.app .opt{border-radius:0}
