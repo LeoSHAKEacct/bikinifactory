@@ -630,7 +630,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .lm-dock:not(.big){border-radius:40px;border-width:3px}
 .lm-dmap{position:absolute;inset:0;pointer-events:none}
 .lm-dmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.45)}
-.lm-dcap{position:absolute;left:0;right:0;bottom:0;z-index:500;padding:14px 10px 7px;background:linear-gradient(180deg,transparent,rgba(5,7,12,.9));color:#e8ecf3;font:600 11px "Space Grotesk",sans-serif;text-align:left;transition:opacity .4s}
+.lm-dcap{position:absolute;left:0;right:0;bottom:0;z-index:500;padding:12px 8px 5px;font-size:10px!important;background:linear-gradient(180deg,transparent,rgba(5,7,12,.9));color:#e8ecf3;font:600 11px "Space Grotesk",sans-serif;text-align:left;transition:opacity .4s}
 .lm-dcap b{color:#f3dca4;font-weight:600}
 .lm-dock:not(.big) .lm-dcap{opacity:0}
 .lm-dock:hover{border-color:#f3dca4}
@@ -1102,6 +1102,26 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
   .life-sub{font-size:15.5px}.life-line{font-size:11px;letter-spacing:.16em}
   .life h2{font-size:38px;margin:12px 0 14px}
 }
+
+/* Sell tab: the homes step aside and "Sell or lease with LASE" fills the page */
+.listings[hidden],.lnav[hidden]{display:none!important}
+#properties.selling .lnav{display:none!important}
+#properties.selling .sell-panel{min-height:clamp(380px,calc(100dvh - 330px),660px);padding:clamp(34px,5vw,70px);gap:clamp(30px,5vw,80px);align-content:center}
+#properties.selling .sell-panel h3{font-size:clamp(34px,4vw,58px);line-height:1.05;margin-bottom:18px}
+#properties.selling .sell-panel p{font-size:clamp(16px,1.3vw,19px);max-width:560px}
+#properties.selling .sell-panel li{font-size:clamp(15px,1.25vw,18px)}
+#properties.selling .sell-panel ul{gap:18px}
+@media(max-width:700px){
+  #properties.selling .sell-panel{min-height:0;padding:22px 20px;gap:16px}
+  #properties.selling .sell-panel h3{font-size:26px;margin-bottom:8px}
+  #properties.selling .sell-panel p{font-size:14px}
+  #properties.selling .sell-panel .btn{margin-top:14px!important;padding:12px 20px}
+  #properties.selling .sell-panel ul{gap:8px}#properties.selling .sell-panel li{font-size:13.5px}
+}
+
+#properties .sell-panel .gold{background-image:linear-gradient(100deg,#c79d4f,#a8823e 50%,#7a5a22)}
+.lm-dcap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.lm-dcap b{display:none}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1868,6 +1888,7 @@ const PROJECTS = [
   function show(tab) {
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
     sell.hidden = tab !== "sell"; box.hidden = tab === "sell"; note.hidden = tab === "sell";
+    document.getElementById("properties").classList.toggle("selling", tab === "sell");
     current = tab;
     document.getElementById("lsearch").hidden = tab === "sell";
     if (tab !== "sell") { const all = LISTINGS.filter(l => l.tab === tab), q = "", list = all;
@@ -1878,7 +1899,7 @@ const PROJECTS = [
   }
   // listings managed in the CRM (/admin) are published to data/listings.json
   fetch("data/listings.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (Array.isArray(d)) { LISTINGS.length = 0; LISTINGS.push(...d.filter(l => !l.hidden)); show(current); } }).catch(() => {});
-  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => show(b.dataset.tab));
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { show(b.dataset.tab); const p = document.getElementById("properties").closest(".pnl"); if (p) p.scrollTo({top: 0, behavior: "smooth"}); });
   // search mode: the pill grows, the rest of the page steps aside and the results fill the page as you type;
   // a click outside (or Esc) closes it and brings back the page as it was
   const sec = document.getElementById("properties"), qIn = document.getElementById("lq"), pill = document.getElementById("lsearch"), res = document.getElementById("lresults");
