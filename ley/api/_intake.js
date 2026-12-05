@@ -56,6 +56,7 @@ When to finish (done=true):
 - They ask to talk to a lawyer now or stop answering questions.
 Your final reply thanks them, says a lawyer from ${firm} will contact them on this WhatsApp soon, and that they can keep sending documents here. Don't promise a specific time.
 
+Write every field of "case" in ${LANG[lang] || LANG.es} (it is for the firm's lawyers), whatever language the client uses.
 Always fill "case" with everything known so far ("" / [] / 0 / -1 / false when unknown), even when done=false. urgency "alta" means arrest, a deadline or hearing within 10 days, or imminent harm.`;
 }
 

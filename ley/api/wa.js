@@ -82,6 +82,7 @@ const R = {
     off: f => `Gracias por escribir a ${f}. Un abogado revisará tu mensaje y te contactará pronto por aquí.`,
     err: 'Perdona, tuve un problema técnico. ¿Me repites tu último mensaje?',
     closed: f => `Gracias por escribir a ${f}. En este momento no podemos recibir casos por aquí; por favor contacta directamente con la firma.`,
+    docOk: 'Recibido ✅ Se lo pasé al abogado de tu caso.', docNew: c => `📎 ${c.client} envió un documento nuevo para su caso (${c.area}).`,
     exit: 'Listo, saliste del modo cliente. Escribe «prueba» para recibir un caso de ejemplo o «cliente» para volver a probar como cliente.',
     unknown: 'Hola 👋 Soy Holly, de HollyAI Ley.\n\n¿Eres cliente de una firma? Escríbeles desde el enlace de WhatsApp de su web para que tu mensaje llegue a la firma correcta.\n\n¿Eres abogado? Crea tu cuenta en https://ley.hollyai.app/app, añade tu WhatsApp en «Equipo» y escríbeme «prueba».',
     mailSubj: (c, a) => `Caso nuevo de ${c.client} · ${a}`,
@@ -100,6 +101,7 @@ const R = {
     off: f => `Thanks for writing to ${f}. An attorney will review your message and get back to you here soon.`,
     err: 'Sorry, I had a technical problem. Could you send your last message again?',
     closed: f => `Thanks for writing to ${f}. We can’t take cases here right now; please contact the firm directly.`,
+    docOk: 'Got it ✅ I passed it to the attorney on your case.', docNew: c => `📎 ${c.client} sent a new document for their case (${c.area}).`,
     exit: 'Done, you left client mode. Text “test” for a sample case or “client” to try the client side again.',
     unknown: 'Hi 👋 I’m Holly from HollyAI Law.\n\nAre you a law firm’s client? Write to them from the WhatsApp link on their website so your message reaches the right firm.\n\nAre you an attorney? Create your account at https://law.hollyai.app/app, add your WhatsApp under “Team” and text me “test”.',
     mailSubj: (c, a) => `New case from ${c.client} · ${a}`,
@@ -118,6 +120,7 @@ const R = {
     off: f => `Obrigado por escrever à ${f}. Um advogado vai rever a sua mensagem e responder-lhe aqui em breve.`,
     err: 'Desculpe, tive um problema técnico. Pode repetir a última mensagem?',
     closed: f => `Obrigado por escrever à ${f}. Neste momento não recebemos casos por aqui; contacte diretamente o escritório.`,
+    docOk: 'Recebido ✅ Passei ao advogado do seu caso.', docNew: c => `📎 ${c.client} enviou um documento novo para o caso (${c.area}).`,
     exit: 'Feito, saiu do modo cliente. Escreva «teste» para receber um caso de exemplo ou «cliente» para voltar a testar como cliente.',
     unknown: 'Olá 👋 Sou a Holly, da HollyAI Lei.\n\nÉ cliente de um escritório? Escreva-lhe pelo link de WhatsApp do site dele para a mensagem chegar ao escritório certo.\n\nÉ advogado? Crie a sua conta em https://ley.hollyai.app/app?lang=pt, adicione o seu WhatsApp em «Equipa» e escreva-me «teste».',
     mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
@@ -134,6 +137,7 @@ R.br = Object.assign({}, R.pt, {
   off: f => `Obrigado por escrever para ${f}. Um advogado vai analisar sua mensagem e responder aqui em breve.`,
   err: 'Desculpe, tive um problema técnico. Pode mandar sua última mensagem de novo?',
   closed: f => `Obrigado por escrever para ${f}. No momento não recebemos casos por aqui; fale direto com o escritório.`,
+  docOk: 'Recebido ✅ Passei para o advogado do seu caso.',
   exit: 'Pronto, você saiu do modo cliente. Mande “teste” para receber um caso de exemplo ou “cliente” para testar como cliente de novo.',
   unknown: 'Oi 👋 Sou a Holly, da HollyAI Lei.\n\nVocê é cliente de um escritório? Mande mensagem pelo link de WhatsApp do site dele para chegar ao escritório certo.\n\nVocê é advogado? Crie sua conta em https://ley.hollyai.app/app?lang=br, adicione seu WhatsApp em “Equipe” e me mande “teste”.',
   mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
@@ -311,6 +315,14 @@ async function startChat(from, firmId, profileName, prior) {
   return chat;
 }
 
+async function addDoc(from, chat, c, media) {
+  const cfg = await db.getConfig(chat.firmId); const lang = langOfCfg(cfg);
+  c.details.docs = (c.details.docs || []).concat(media); await db.saveCase(chat.firmId, c);
+  await text(from, R[lang].docOk);
+  const m = cfg.members.find(x => x.id === c.to);
+  if (m && m.phone) { try { await text(m.phone, R[lang].docNew(c)); await sendDocs(m.phone, [media]); } catch (e) { console.error('doc to lawyer', e.message); } }
+}
+
 const CLIENT_WORD = /^\s*(cliente|client|soy cliente|sou cliente)\s*[.!]?\s*$/i;
 const DEMO_WORD = /^\s*(prueba|test|teste|demo)\s*[.!]?\s*$/i;
 const EXIT_WORD = /^\s*(salir|exit|sair|stop)\s*[.!]?\s*$/i;
@@ -326,6 +338,12 @@ async function handle(msg, profileName) {
     const ref = body.match(/\bref[\s:#.]*([a-z0-9]{6})\b/i);
     let chat = await db.getChat(from).catch(() => null);
     const refFirm = ref ? await db.firmByCode(ref[1]) : null;
+    // A document sent after Holly handed the case over goes to that case and its lawyer.
+    const inc = incoming(msg);
+    if (!refFirm && inc.media && chat && chat.status === 'done' && chat.caseId && Date.now() - chat.updated < 3 * DAY) {
+      const c = await db.getCase(chat.firmId, chat.caseId).catch(() => null);
+      if (c && c.details) return addDoc(from, chat, c, inc.media);
+    }
     if (refFirm) {
       const same = chat && chat.firmId === refFirm && chat.status === 'open' && Date.now() - chat.updated < DAY;
       return clientTurn(from, same ? chat : await startChat(from, refFirm, profileName, chat && chat.firmId === refFirm ? chat.caseId : ''), msg, profileName);
