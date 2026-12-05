@@ -8,7 +8,7 @@ const db = require('./_db');
 const { resetUrl } = require('./_auth');
 const fails = new Map();
 
-// One-off WhatsApp setup, run with WA_SETUP_KEY (set in Vercel only while setting up): uses WA_TOKEN on the
+// One-off WhatsApp setup (redeploy after changing WA_TOKEN), run with WA_SETUP_KEY (set in Vercel only while setting up): uses WA_TOKEN on the
 // server to find the WhatsApp Business account and its phone numbers, and (subscribe: true) points that
 // account's webhook at /api/wa. Returns no secrets.
 async function waSetup(b, req) {
