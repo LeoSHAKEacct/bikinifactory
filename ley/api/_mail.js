@@ -1,6 +1,7 @@
 // Transactional email (password-reset links). Set in Vercel → ley → Environment Variables:
 //   POSTMARK_TOKEN   Postmark → Servers → your server → API Tokens → "Server API token"
 //   MAIL_FROM        a sender verified in Postmark (Sender Signatures), e.g. "HollyAI <hola@hollyai.app>"
+// hollyai.app is verified in Postmark (DKIM + Return-Path records live in Vercel DNS).
 // RESEND_API_KEY also works instead of Postmark. Without either, mailReady() is false and nothing is sent.
 const mailReady = () => !!(process.env.POSTMARK_TOKEN || process.env.RESEND_API_KEY);
 const FROM = () => process.env.MAIL_FROM || 'HollyAI Ley <onboarding@resend.dev>';
