@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Property — LASE Properties</title>
 <meta name="theme-color" content="#05070c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,10 +49,38 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:14px 0 6px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.info{position:static}.stage{border-radius:16px}}
 @media(max-width:560px){.back span{display:none}}
+.stage{cursor:zoom-in}
+.stage .all{position:absolute;left:14px;bottom:14px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(5,7,12,.7);backdrop-filter:blur(6px);color:#fff;font:600 12px "Space Grotesk";letter-spacing:.04em;cursor:pointer}
+.stage .all:hover{border-color:var(--gold)}
+.gal{margin-top:56px}
+.gal h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}.gal h2 span{color:var(--gold)}
+.gal p{color:var(--muted);margin-bottom:20px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal-grid button{aspect-ratio:4/3;border:0;border-radius:16px;background:#0d1220 center/cover;cursor:zoom-in;transition:transform .3s,filter .3s}
+.gal-grid button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal-grid button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+@media(max-width:700px){.gal-grid{grid-template-columns:1fr 1fr;gap:8px}.gal-grid button{border-radius:12px}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,4,8,.96);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.on{display:flex}
+.lb img{max-width:calc(100vw - 140px);max-height:calc(100dvh - 120px);object-fit:contain;border-radius:10px;user-select:none}
+.lb button{position:absolute;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:50%;width:50px;height:50px;font-size:26px;cursor:pointer}
+.lb button:hover{border-color:var(--gold)}
+.lb .lp{left:24px;top:50%;margin-top:-25px}.lb .ln{right:24px;top:50%;margin-top:-25px}.lb .lx{right:20px;top:18px;width:44px;height:44px;font-size:24px}
+.lb .lc{position:absolute;top:28px;left:50%;transform:translateX(-50%);font:600 13px "Space Grotesk";color:#c9d0dc;letter-spacing:.08em}
+@media(max-width:700px){.lb img{max-width:100vw;max-height:calc(100dvh - 140px);border-radius:0}.lb .lp,.lb .ln{top:auto;bottom:24px;margin:0}.lb .lp{left:calc(50% - 64px)}.lb .ln{right:calc(50% - 64px)}}
+.vt{margin-top:56px;scroll-margin-top:90px}
+.vt h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:18px}.vt h2 span{color:var(--gold)}
+.vt-list{display:grid;gap:18px}
+.vt-item{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.vt-item iframe,.vt-item video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vt-item.link{aspect-ratio:auto;padding:26px;background:var(--panel)}
+.vt-list.two{grid-template-columns:1fr 1fr}
+@media(max-width:700px){.vt-list.two{grid-template-columns:1fr}.vt-item{border-radius:12px}}
+.stage .vbtn{position:absolute;left:14px;top:14px;padding:8px 14px;border-radius:999px;border:0;background:linear-gradient(100deg,#f6e3b0,#d4af6a 55%,#b88c3e);color:#1a1205;font:700 12px "Space Grotesk";letter-spacing:.04em;cursor:pointer;z-index:2}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="/" class="logo">LASE<span>.</span>PROPERTIES</a><a href="/#properties" class="back" id="back">← <span>Back to listings</span></a></div></nav>
+<nav><div class="wrap"><a href="/#properties" class="back" id="back">← <span>Back to listings</span></a><a href="/" class="logo">LASE<span>.</span>PROPERTIES</a></div></nav>
 <main><div class="wrap" id="app"><p style="color:var(--muted)">Loading…</p></div></main>
 <footer><div class="wrap">© LASE Properties LLC · Dubai, UAE · <a href="mailto:gm@laseproperties.com">gm@laseproperties.com</a> · <a href="tel:+971555902523">+971 55 590 2523</a></div></footer>
 <script>
@@ -81,12 +109,19 @@ load().then(l => {
   document.title = `${l.title} — LASE Properties`;
   const photos = (Array.isArray(l.imgs) && l.imgs.length ? l.imgs : [l.img]).filter(Boolean);
   const specs = [l.beds, l.baths, l.size].filter(Boolean);
+  const videos = (Array.isArray(l.videos) ? l.videos : []).filter(u => /^https:\/\//.test(u));
+  // a video: YouTube / Vimeo play in their own player; uploaded files play here; any other link opens in a new tab
+  const embed = u => { let m;
+    if ((m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/))) return `<div class="vt-item"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1" title="Video tour" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+    if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return `<div class="vt-item"><iframe src="https://player.vimeo.com/video/${m[1]}" title="Video tour" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+    if (/\.(mp4|mov|webm|m4v)(\?|$)/i.test(u) || /blob\.vercel-storage\.com/.test(u)) return `<div class="vt-item"><video src="${esc(u)}#t=0.1" controls playsinline preload="metadata"></video></div>`;
+    return `<div class="vt-item link"><a class="btn btn-ghost" href="${esc(u)}" target="_blank" rel="noopener">▶ Watch the video ↗</a></div>`; };
   const line = `${l.title}, ${l.loc} (${l.price}${l.per ? " " + l.per : ""})`;
   const msg = `Hello LASE Properties, I'm interested in: ${line}\n${location.href}`;
   const waIcon = `<svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.7a10.7 10.7 0 01-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1116 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 01-4.4-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 000-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.3 14.3 0 005.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 002.2-1.5 2.7 2.7 0 00.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>`;
   app.innerHTML = `<div class="grid">
     <div>
-      <div class="stage" id="stage">${photos.length > 1 ? `<button class="arrow prev" aria-label="Previous photo">‹</button><button class="arrow next" aria-label="Next photo">›</button><span class="cnt" id="cnt"></span>` : ""}</div>
+      <div class="stage" id="stage">${videos.length ? `<button class="vbtn" id="vbtn" type="button">▶ ${videos.length > 1 ? videos.length + " videos" : "Video tour"}</button>` : ""}${photos.length > 1 ? `<button class="arrow prev" aria-label="Previous photo">‹</button><button class="arrow next" aria-label="Next photo">›</button><span class="cnt" id="cnt"></span><button class="all" id="all" type="button">▦ All ${photos.length} photos</button>` : ""}</div>
       ${photos.length > 1 ? `<div class="thumbs" id="thumbs">${photos.map((p, i) => `<button aria-label="Photo ${i + 1}" style="background-image:${esc(css(src(p)))}"></button>`).join("")}</div>` : ""}
     </div>
     <aside class="info">
@@ -98,7 +133,11 @@ load().then(l => {
       ${l.desc ? `<p class="desc">${esc(l.desc)}</p>` : ""}
       <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${waIcon} Enquire on WhatsApp</a>
       <a class="btn btn-gilt" href="mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: " + l.title)}&body=${encodeURIComponent(msg)}">Email us about this property</a>
-    </aside></div>`;
+    </aside></div>
+    ${videos.length ? `<section class="vt" id="vt"><h2>Video tour${videos.length > 1 ? ` <span>· ${videos.length} videos</span>` : ""}</h2><div class="vt-list ${videos.length > 1 ? "two" : ""}">${videos.map(embed).join("")}</div></section>` : ""}
+    ${photos.length > 1 ? `<section class="gal"><h2>Gallery <span>· ${photos.length} photos</span></h2><p>Tap any photo to see it full screen.</p>
+      <div class="gal-grid" id="galGrid">${photos.map((p, i) => `<button aria-label="Open photo ${i + 1}" data-i="${i}" style="background-image:${esc(css(src(p)))}"></button>`).join("")}</div></section>` : ""}
+    <div class="lb" id="lb" role="dialog" aria-label="Photos"><span class="lc" id="lbc"></span><img id="lbi" alt="">${photos.length > 1 ? `<button class="lp" aria-label="Previous photo">‹</button><button class="ln" aria-label="Next photo">›</button>` : ""}<button class="lx" aria-label="Close">×</button></div>`;
   const stage = document.getElementById("stage"), thumbs = document.querySelectorAll("#thumbs button");
   let i = 0;
   const show = k => {
@@ -109,11 +148,26 @@ load().then(l => {
     if (photos.length > 1) new Image().src = src(photos[(i + 1) % photos.length]);
   };
   show(0);
+  // full-screen viewer: click the big photo or any gallery photo; arrows, swipe, Esc to close
+  const lb = document.getElementById("lb"), lbi = document.getElementById("lbi"), lbc = document.getElementById("lbc");
+  let open = false;
+  const view = k => { i = (k + photos.length) % photos.length; lbi.src = src(photos[i]); lbc.textContent = photos.length > 1 ? `${i + 1} / ${photos.length}` : ""; show(i); };
+  const openLb = k => { view(k); lb.classList.add("on"); open = true; document.body.style.overflow = "hidden"; };
+  const closeLb = () => { lb.classList.remove("on"); open = false; document.body.style.overflow = ""; };
+  lbi.onerror = () => { if (!lbi.dataset.fb && !/^(https?:|data:)/.test(photos[i])) { lbi.dataset.fb = 1; lbi.src = RAW + photos[i]; } };
+  lbi.onload = () => { delete lbi.dataset.fb; };
+  stage.addEventListener("click", e => { if (e.target.closest(".vbtn")) { document.getElementById("vt").scrollIntoView({behavior: "smooth", block: "start"}); return; } if (e.target.closest(".arrow")) return; openLb(i); });
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.closest(".lx")) closeLb(); else if (e.target.closest(".lp")) view(i - 1); else if (e.target.closest(".ln")) view(i + 1); });
+  document.querySelectorAll("#galGrid button").forEach(b => b.onclick = () => openLb(+b.dataset.i));
+  addEventListener("keydown", e => { if (open && e.key === "Escape") closeLb(); });
+  let lx0 = null;
+  lb.addEventListener("touchstart", e => lx0 = e.touches[0].clientX, {passive: true});
+  lb.addEventListener("touchend", e => { if (lx0 === null) return; const d = e.changedTouches[0].clientX - lx0; lx0 = null; if (Math.abs(d) > 40 && photos.length > 1) view(i + (d < 0 ? 1 : -1)); });
   if (photos.length < 2) return;
   stage.querySelector(".prev").onclick = () => show(i - 1);
   stage.querySelector(".next").onclick = () => show(i + 1);
   thumbs.forEach((t, n) => t.onclick = () => show(n));
-  addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
+  addEventListener("keydown", e => { const go = open ? view : show; if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
   let x0 = null;
   stage.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive: true});
   stage.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); });
