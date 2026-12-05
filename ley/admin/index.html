@@ -61,10 +61,18 @@ function accountsView(j) {
       <div class="small" style="margin-top:6px">${status}${a.plan ? `<span class="pill">${esc(PLAN[a.plan] || a.plan)}</span>` : ''}
         <span class="muted">Creada ${day(a.created)} · prueba hasta ${day(a.trialEnds)}</span></div>
       <div class="row act"><select aria-label="Plan">${['esencial', 'inicial', 'redes'].map(p => `<option value="${p}"${a.plan === p ? ' selected' : ''}>${PLAN[p]}</option>`).join('')}</select>
-        <button data-days="30">Pagó 1 mes (+30 días)</button><button data-days="365">Pagó 1 año</button>${a.paidUntil ? '<button class="ghost" data-days="0">Quitar pago</button>' : ''}</div></div>`;
+        <button data-days="30">Pagó 1 mes (+30 días)</button><button data-days="365">Pagó 1 año</button>${a.paidUntil ? '<button class="ghost" data-days="0">Quitar pago</button>' : ''}<button class="ghost" data-reset>Enlace nueva contraseña</button></div></div>`;
   }).join('') || '<p class="muted">Aún no hay cuentas.</p>';
 }
 document.getElementById('out').addEventListener('click', async e => {
+  const r = e.target.closest('[data-reset]');
+  if (r) {
+    const j = await call({ action: 'resetlink', email: r.closest('[data-email]').dataset.email });
+    if (!j) return;
+    try { await navigator.clipboard.writeText(j.link); } catch (_) {}
+    prompt('Enlace copiado. Envíalo a la persona (vale 2 horas y sirve una sola vez):', j.link);
+    return;
+  }
   const b = e.target.closest('[data-days]'); if (!b) return;
   const card = b.closest('[data-email]'), days = +b.dataset.days;
   if (!confirm(days ? `¿Sumar ${days} días pagados a ${card.dataset.email}?` : `¿Quitar los días pagados de ${card.dataset.email}?`)) return;

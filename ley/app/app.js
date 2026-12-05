@@ -24,7 +24,7 @@
     authP: 'Crea tu cuenta y decide, sin llamar a nadie, qué casos llegan a quién y qué hace Holly por tu equipo.',
     authSteps: ['Añade a tu equipo y sus áreas', 'Define quién recibe cada tipo de caso', 'Elige qué es un caso prioritario', 'Activa las tareas rutinarias que quieras delegar'],
     tabReg: 'Crear cuenta', tabLogin: 'Entrar', name: 'Tu nombre', firm: 'Despacho', email: 'Email', phone: 'WhatsApp', pass: 'Contraseña',
-    passHint: 'mínimo 8 caracteres', reg: 'Crear cuenta', login: 'Entrar', forgot: '¿Olvidaste tu contraseña? Escríbenos desde el email de tu cuenta y te ayudamos.',
+    passHint: 'mínimo 8 caracteres', reg: 'Crear cuenta', login: 'Entrar', forgot: '¿Olvidaste tu contraseña?', forgotH: 'Crea una contraseña nueva', forgotP: 'Escribe el email de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.', forgotBtn: 'Enviar enlace', forgotWa: 'Escribir por WhatsApp', forgotWaMsg: 'Hola, olvidé la contraseña de mi cuenta HollyAI ({e}).', back: 'Volver a entrar', resetH: 'Elige tu contraseña nueva', resetBtn: 'Guardar y entrar', newPass: 'Contraseña nueva',
     terms: 'Al crear la cuenta aceptas que tratemos estos datos para darte el servicio.',
     logout: 'Salir', save: 'Guardar cambios', saved: 'Todo guardado', saving: 'Guardando…', dirty: 'Tienes cambios sin guardar', leave: 'Tienes cambios sin guardar.',
     tabs: { team: 'Equipo', routing: 'Reparto de casos', hot: 'Casos prioritarios', autos: 'Tareas automáticas', test: 'Probar reglas', plan: 'Plan y pago' },
@@ -83,7 +83,7 @@
     authP: 'Create your account and decide, without calling anyone, which cases go to whom and what Holly does for your team.',
     authSteps: ['Add your team and their practice areas', 'Choose who receives each type of case', 'Define what a hot case is', 'Turn on the routine tasks you want to hand off'],
     tabReg: 'Create account', tabLogin: 'Log in', name: 'Your name', firm: 'Firm', email: 'Email', phone: 'WhatsApp', pass: 'Password',
-    passHint: 'at least 8 characters', reg: 'Create account', login: 'Log in', forgot: 'Forgot your password? Email us from your account address and we will help.',
+    passHint: 'at least 8 characters', reg: 'Create account', login: 'Log in', forgot: 'Forgot your password?', forgotH: 'Set a new password', forgotP: 'Enter your account email and we will send you a link to set a new password.', forgotBtn: 'Send link', forgotWa: 'Message us on WhatsApp', forgotWaMsg: 'Hi, I forgot the password for my HollyAI account ({e}).', back: 'Back to log in', resetH: 'Choose your new password', resetBtn: 'Save and log in', newPass: 'New password',
     terms: 'By creating an account you agree that we process this data to provide the service.',
     logout: 'Log out', save: 'Save changes', saved: 'All saved', saving: 'Saving…', dirty: 'You have unsaved changes', leave: 'You have unsaved changes.',
     tabs: { team: 'Team', routing: 'Case routing', hot: 'Hot cases', autos: 'Routine tasks', test: 'Test rules', plan: 'Plan & billing' },
@@ -142,7 +142,7 @@
     authP: 'Crie a sua conta e decida, sem ligar a ninguém, que casos chegam a quem e o que a Holly faz pela sua equipa.',
     authSteps: ['Adicione a equipa e as suas áreas', 'Defina quem recebe cada tipo de caso', 'Escolha o que é um caso prioritário', 'Ative as tarefas de rotina que quer delegar'],
     tabReg: 'Criar conta', tabLogin: 'Entrar', name: 'O seu nome', firm: 'Escritório', email: 'Email', phone: 'WhatsApp', pass: 'Palavra-passe',
-    passHint: 'mínimo 8 caracteres', reg: 'Criar conta', login: 'Entrar', forgot: 'Esqueceu a palavra-passe? Escreva-nos a partir do email da conta e ajudamos.',
+    passHint: 'mínimo 8 caracteres', reg: 'Criar conta', login: 'Entrar', forgot: 'Esqueceu a palavra-passe?', forgotH: 'Crie uma nova palavra-passe', forgotP: 'Escreva o email da sua conta e enviamos um link para criar uma nova palavra-passe.', forgotBtn: 'Enviar link', forgotWa: 'Escrever por WhatsApp', forgotWaMsg: 'Olá, esqueci a palavra-passe da minha conta HollyAI ({e}).', back: 'Voltar a entrar', resetH: 'Escolha a nova palavra-passe', resetBtn: 'Guardar e entrar', newPass: 'Nova palavra-passe',
     terms: 'Ao criar a conta aceita que tratemos estes dados para lhe prestar o serviço.',
     logout: 'Sair', save: 'Guardar alterações', saved: 'Tudo guardado', saving: 'A guardar…', dirty: 'Tem alterações por guardar', leave: 'Tem alterações por guardar.',
     tabs: { team: 'Equipa', routing: 'Distribuição de casos', hot: 'Casos prioritários', autos: 'Tarefas automáticas', test: 'Testar regras', plan: 'Plano e pagamento' },
@@ -199,7 +199,7 @@
     htmlLang: 'pt-BR', site: '/br', title: 'HollyAI · Painel do escritório',
     authP: 'Crie sua conta e decida, sem ligar para ninguém, quais casos chegam para quem e o que a Holly faz pela sua equipe.',
     authSteps: ['Adicione sua equipe e as áreas de cada um', 'Defina quem recebe cada tipo de caso', 'Escolha o que é um caso prioritário', 'Ative as tarefas de rotina que quer delegar'],
-    authH: 'Configure a Holly <i>para o seu escritório.</i>', name: 'Seu nome', pass: 'Senha', forgot: 'Esqueceu a senha? Escreva pra gente a partir do email da conta que ajudamos.',
+    authH: 'Configure a Holly <i>para o seu escritório.</i>', name: 'Seu nome', pass: 'Senha', forgot: 'Esqueceu a senha?', forgotH: 'Crie uma senha nova', forgotP: 'Digite o email da sua conta e enviamos um link para criar uma senha nova.', forgotBtn: 'Enviar link', forgotWa: 'Falar no WhatsApp', forgotWaMsg: 'Oi, esqueci a senha da minha conta HollyAI ({e}).', back: 'Voltar para entrar', resetH: 'Escolha sua senha nova', resetBtn: 'Salvar e entrar', newPass: 'Senha nova',
     terms: 'Ao criar a conta você concorda que tratemos esses dados para prestar o serviço.',
     save: 'Salvar alterações', saved: 'Tudo salvo', saving: 'Salvando…', dirty: 'Você tem alterações não salvas', leave: 'Você tem alterações não salvas.',
     tabs: { team: 'Equipe', routing: 'Distribuição de casos', hot: 'Casos prioritários', autos: 'Tarefas automáticas', test: 'Testar regras', plan: 'Plano e pagamento' },
@@ -273,7 +273,8 @@
   // ---------- auth ----------
   function renderAuth(mode = 'reg', err = '') {
     $('#logout').hidden = true; $('#savebar').hidden = true; $('#firmName').textContent = '';
-    const reg = mode === 'reg';
+    const reg = mode === 'reg', login = mode === 'login', forgot = mode === 'forgot', reset = mode === 'reset';
+    const passLabel = reset ? T.newPass : T.pass;
     $('#view').innerHTML = `
       <section class="auth">
         <div>
@@ -284,33 +285,54 @@
           <img class="auth-owl" src="/img/owl-wave.webp" alt="" width="120" height="120">
         </div>
         <form class="box" id="authForm" novalidate>
-          <div class="tabs2" role="tablist">
+          ${reg || login ? `<div class="tabs2" role="tablist">
             <button type="button" role="tab" data-mode="reg" aria-selected="${reg}">${esc(T.tabReg)}</button>
-            <button type="button" role="tab" data-mode="login" aria-selected="${!reg}">${esc(T.tabLogin)}</button>
-          </div>
+            <button type="button" role="tab" data-mode="login" aria-selected="${login}">${esc(T.tabLogin)}</button>
+          </div>` : `<h2 class="auth-h">${esc(forgot ? T.forgotH : T.resetH)}</h2>${forgot ? `<p class="fine">${esc(T.forgotP)}</p>` : ''}`}
           ${reg ? `
             <label for="aName">${esc(T.name)}</label><input id="aName" name="name" autocomplete="name" required>
             <label for="aFirm">${esc(T.firm)}</label><input id="aFirm" name="firm" autocomplete="organization" required>
             <label for="aPhone">${esc(T.phone)}</label><input id="aPhone" name="phone" type="tel" autocomplete="tel" required>` : ''}
-          <label for="aEmail">${esc(T.email)}</label><input id="aEmail" name="email" type="email" autocomplete="email" required>
-          <label for="aPass">${esc(T.pass)} ${reg ? `<span class="muted">· ${esc(T.passHint)}</span>` : ''}</label>
-          <input id="aPass" name="password" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" minlength="${reg ? 8 : 1}" required>
+          ${reset ? '' : `<label for="aEmail">${esc(T.email)}</label><input id="aEmail" name="email" type="email" autocomplete="email" required>`}
+          ${forgot ? '' : `<label for="aPass">${esc(passLabel)} ${reg || reset ? `<span class="muted">· ${esc(T.passHint)}</span>` : ''}</label>
+          <input id="aPass" name="password" type="password" autocomplete="${login ? 'current-password' : 'new-password'}" minlength="${login ? 1 : 8}" required>`}
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="err" role="alert">${esc(err)}</p>
-          <button class="btn" type="submit">${esc(reg ? T.reg : T.login)}</button>
-          <p class="fine">${esc(reg ? T.terms : T.forgot)}</p>
+          <p class="ok" role="status" hidden></p>
+          <button class="btn" type="submit">${esc(reg ? T.reg : login ? T.login : forgot ? T.forgotBtn : T.resetBtn)}</button>
+          ${reg ? `<p class="fine">${esc(T.terms)}</p>` : login ? `<p class="fine"><button type="button" class="linkbtn" data-mode="forgot">${esc(T.forgot)}</button></p>`
+            : `<p class="fine"><button type="button" class="linkbtn" data-mode="login">${esc(T.back)}</button></p>`}
         </form>
       </section>`;
-    $('#authForm').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) renderAuth(b.dataset.mode); });
+    $('#authForm').addEventListener('click', e => {
+      const b = e.target.closest('[data-mode]'); if (!b) return;
+      if (reset) history.replaceState(null, '', location.pathname + location.search);
+      renderAuth(b.dataset.mode);
+    });
     $('#authForm').addEventListener('submit', async e => {
       e.preventDefault();
       const f = e.target, data = Object.fromEntries(new FormData(f)), btn = f.querySelector('.btn[type=submit]');
-      btn.disabled = true;
-      try { const j = await api(reg ? 'register' : 'login', data); start(j); }
-      catch (x) { f.querySelector('.err').textContent = x.message; btn.disabled = false; }
+      const err = f.querySelector('.err'), ok = f.querySelector('.ok');
+      btn.disabled = true; err.textContent = '';
+      try {
+        if (forgot) {
+          const j = await api('forgot', { email: data.email });
+          ok.hidden = false; ok.textContent = j.msg;
+          const sales = j.pay && j.pay.sales;
+          if (!j.sent && sales) ok.insertAdjacentHTML('beforeend', ` <a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(sales)}?text=${encodeURIComponent(fmt(T.forgotWaMsg, { e: data.email }))}">${esc(T.forgotWa)}</a>`);
+          return;
+        }
+        if (reset) {
+          const j = await api('reset', { token: resetToken(), password: data.password });
+          history.replaceState(null, '', location.pathname + location.search);
+          return start(j);
+        }
+        start(await api(reg ? 'register' : 'login', data));
+      } catch (x) { err.textContent = x.message; btn.disabled = false; }
     });
-    (reg ? $('#aName') : $('#aEmail')).focus();
+    const first = reg ? $('#aName') : reset ? $('#aPass') : $('#aEmail'); if (first) first.focus();
   }
+  const resetToken = () => (location.hash.match(/^#reset=([\w.-]+)$/) || [])[1] || '';
 
   // ---------- dashboard ----------
   function start(j) {
@@ -610,5 +632,6 @@
 
   // ---------- boot ----------
   // First visit opens "Create account"; anyone who has logged in on this browser before gets "Log in".
-  api('me').then(start).catch(x => renderAuth(store.get('hl_had') ? 'login' : 'reg', x.status === 401 ? '' : x.message));
+  if (resetToken()) renderAuth('reset');
+  else api('me').then(start).catch(x => renderAuth(store.get('hl_had') ? 'login' : 'reg', x.status === 401 ? '' : x.message));
 })();
