@@ -27,6 +27,13 @@
     passHint: 'mínimo 8 caracteres', reg: 'Crear cuenta', login: 'Entrar', forgot: '¿Olvidaste tu contraseña?', forgotH: 'Crea una contraseña nueva', forgotP: 'Escribe el email de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.', forgotBtn: 'Enviar enlace', forgotWa: 'Escribir por WhatsApp', forgotWaMsg: 'Hola, olvidé la contraseña de mi cuenta HollyAI ({e}).', back: 'Volver a entrar', resetH: 'Elige tu contraseña nueva', resetBtn: 'Guardar y entrar', newPass: 'Contraseña nueva',
     terms: 'Al crear la cuenta aceptas que tratemos estos datos para darte el servicio.',
     logout: 'Salir', save: 'Guardar cambios', saved: 'Todo guardado', saving: 'Guardando…', dirty: 'Tienes cambios sin guardar', leave: 'Tienes cambios sin guardar.',
+    profile: 'Mi perfil', profileH: 'Mi <i>perfil</i>', meH: 'Tus datos', firmH: 'Tu firma', passH: 'Cambiar contraseña', curPass: 'Contraseña actual', saveProfile: 'Guardar', profileOk: 'Guardado', passOk: 'Contraseña cambiada',
+    roleOwner: 'Titular de la cuenta', roleMember: 'Miembro del equipo', ownerL: 'Titular', loginsH: 'Personas con acceso al panel', loginsP: 'Invita a tu equipo desde «Equipo»: cada persona necesita su email en su ficha. No ven pagos ni pueden cambiar la configuración.',
+    accessL: 'Acceso al panel', invite: 'Invitar al panel', invited: 'Invitación enviada', resend: 'Reenviar', revoke: 'Quitar acceso', hasAccess: 'Puede entrar al panel', needEmail: 'Añade su email para invitarle al panel.', saveFirst: 'Guarda los cambios antes de invitar.',
+    inviteSent: 'Le enviamos la invitación a {e}.', inviteLink: 'No pudimos enviar el email. Copia este enlace y envíaselo:', confirmRevoke: '¿Quitar el acceso de {e} al panel?',
+    readOnly: 'Solo {o}, titular de la cuenta, puede cambiar esta configuración.', memberExpired: 'La prueba gratuita de tu firma terminó. Pide a {o} que active un plan.',
+    inviteH: 'Crea tu contraseña', inviteBtn: 'Crear contraseña y entrar',
+    mHomeP: 'Formas parte del equipo de {f}. Holly te envía a tu WhatsApp los casos nuevos de tus áreas.', myAreas: 'Tus áreas', myMax: 'Casos nuevos al día', myWa: 'Tu WhatsApp', noAreas: 'Aún sin áreas', mGo: { routing: 'Ver reparto de casos', test: 'Probar reglas', profile: 'Completar mi perfil' },
     homeH: 'Hola, {n}. <i>Te damos la bienvenida.</i>', homeP: 'Holly atiende el WhatsApp de tu firma, entiende cada caso y se lo pasa al abogado indicado. Déjala lista en unos minutos:',
     steps: { team: ['Añade a tu equipo', 'Quién trabaja contigo, su WhatsApp y qué áreas atiende cada persona.', 'Ir a Equipo'], routing: ['Decide quién recibe cada caso', 'Por área: en rotación, a quien tenga menos carga o siempre a la misma persona.', 'Configurar reparto'], hot: ['Define tus casos prioritarios', 'Plazos que vencen, personas detenidas, cuantías altas… Holly te avisa al momento.', 'Revisar'], test: ['Pruébalo', 'Escribe un caso de ejemplo y mira a quién se lo enviaría Holly.', 'Probar ahora'], plan: ['Activa tu plan', 'Tienes {n} días gratis. Actívalo cuando quieras seguir con Holly.', 'Ver planes'] },
     stepDone: 'Listo', progress: '{d} de {t} pasos', allDone: 'Todo listo. Holly ya sabe cómo trabaja tu firma.', sumTeam: 'Personas en el equipo', sumAreas: 'Áreas con abogado', sumTrial: 'Días de prueba', sumPlan: 'Plan',
@@ -89,6 +96,13 @@
     passHint: 'at least 8 characters', reg: 'Create account', login: 'Log in', forgot: 'Forgot your password?', forgotH: 'Set a new password', forgotP: 'Enter your account email and we will send you a link to set a new password.', forgotBtn: 'Send link', forgotWa: 'Message us on WhatsApp', forgotWaMsg: 'Hi, I forgot the password for my HollyAI account ({e}).', back: 'Back to log in', resetH: 'Choose your new password', resetBtn: 'Save and log in', newPass: 'New password',
     terms: 'By creating an account you agree that we process this data to provide the service.',
     logout: 'Log out', save: 'Save changes', saved: 'All saved', saving: 'Saving…', dirty: 'You have unsaved changes', leave: 'You have unsaved changes.',
+    profile: 'My profile', profileH: 'My <i>profile</i>', meH: 'Your details', firmH: 'Your firm', passH: 'Change password', curPass: 'Current password', saveProfile: 'Save', profileOk: 'Saved', passOk: 'Password changed',
+    roleOwner: 'Account owner', roleMember: 'Team member', ownerL: 'Owner', loginsH: 'People with dashboard access', loginsP: 'Invite your team from “Team”: each person needs their email on their card. They don’t see billing and can’t change the settings.',
+    accessL: 'Dashboard access', invite: 'Invite to dashboard', invited: 'Invitation sent', resend: 'Resend', revoke: 'Remove access', hasAccess: 'Can log in', needEmail: 'Add their email to invite them.', saveFirst: 'Save your changes before inviting.',
+    inviteSent: 'We sent the invitation to {e}.', inviteLink: 'We couldn’t send the email. Copy this link and send it to them:', confirmRevoke: 'Remove {e}’s access to the dashboard?',
+    readOnly: 'Only {o}, the account owner, can change these settings.', memberExpired: 'Your firm’s free trial has ended. Ask {o} to activate a plan.',
+    inviteH: 'Create your password', inviteBtn: 'Create password and log in',
+    mHomeP: 'You’re on the {f} team. Holly sends new cases in your practice areas to your WhatsApp.', myAreas: 'Your areas', myMax: 'New cases per day', myWa: 'Your WhatsApp', noAreas: 'No areas yet', mGo: { routing: 'See case routing', test: 'Test rules', profile: 'Complete my profile' },
     homeH: 'Hi, {n}. <i>Welcome to Holly.</i>', homeP: 'Holly answers your firm’s WhatsApp, understands each case and passes it to the right lawyer. Get her ready in a few minutes:',
     steps: { team: ['Add your team', 'Who works with you, their WhatsApp and the practice areas each person handles.', 'Go to Team'], routing: ['Decide who gets each case', 'By practice area: in rotation, to whoever has the lightest load, or always to the same person.', 'Set up routing'], hot: ['Define your hot cases', 'Deadlines, detained clients, high-value matters… Holly alerts you right away.', 'Review'], test: ['Try it', 'Type a sample case and see who Holly would send it to.', 'Try now'], plan: ['Activate your plan', 'You have {n} free days left. Activate whenever you want to keep Holly.', 'See plans'] },
     stepDone: 'Done', progress: '{d} of {t} steps', allDone: 'All set. Holly knows how your firm works.', sumTeam: 'People on the team', sumAreas: 'Areas with a lawyer', sumTrial: 'Trial days left', sumPlan: 'Plan',
@@ -151,6 +165,13 @@
     passHint: 'mínimo 8 caracteres', reg: 'Criar conta', login: 'Entrar', forgot: 'Esqueceu a palavra-passe?', forgotH: 'Crie uma nova palavra-passe', forgotP: 'Escreva o email da sua conta e enviamos um link para criar uma nova palavra-passe.', forgotBtn: 'Enviar link', forgotWa: 'Escrever por WhatsApp', forgotWaMsg: 'Olá, esqueci a palavra-passe da minha conta HollyAI ({e}).', back: 'Voltar a entrar', resetH: 'Escolha a nova palavra-passe', resetBtn: 'Guardar e entrar', newPass: 'Nova palavra-passe',
     terms: 'Ao criar a conta aceita que tratemos estes dados para lhe prestar o serviço.',
     logout: 'Sair', save: 'Guardar alterações', saved: 'Tudo guardado', saving: 'A guardar…', dirty: 'Tem alterações por guardar', leave: 'Tem alterações por guardar.',
+    profile: 'O meu perfil', profileH: 'O meu <i>perfil</i>', meH: 'Os seus dados', firmH: 'O seu escritório', passH: 'Mudar palavra-passe', curPass: 'Palavra-passe atual', saveProfile: 'Guardar', profileOk: 'Guardado', passOk: 'Palavra-passe alterada',
+    roleOwner: 'Titular da conta', roleMember: 'Membro da equipa', ownerL: 'Titular', loginsH: 'Pessoas com acesso ao painel', loginsP: 'Convide a equipa em «Equipa»: cada pessoa precisa do email na sua ficha. Não veem pagamentos nem podem alterar a configuração.',
+    accessL: 'Acesso ao painel', invite: 'Convidar para o painel', invited: 'Convite enviado', resend: 'Reenviar', revoke: 'Retirar acesso', hasAccess: 'Pode entrar no painel', needEmail: 'Adicione o email para a convidar.', saveFirst: 'Guarde as alterações antes de convidar.',
+    inviteSent: 'Enviámos o convite para {e}.', inviteLink: 'Não conseguimos enviar o email. Copie este link e envie-o:', confirmRevoke: 'Retirar o acesso de {e} ao painel?',
+    readOnly: 'Só {o}, titular da conta, pode alterar esta configuração.', memberExpired: 'O teste grátis do seu escritório terminou. Peça a {o} que ative um plano.',
+    inviteH: 'Crie a sua palavra-passe', inviteBtn: 'Criar e entrar',
+    mHomeP: 'Faz parte da equipa de {f}. A Holly envia para o seu WhatsApp os casos novos das suas áreas.', myAreas: 'As suas áreas', myMax: 'Casos novos por dia', myWa: 'O seu WhatsApp', noAreas: 'Ainda sem áreas', mGo: { routing: 'Ver distribuição', test: 'Testar regras', profile: 'Completar o meu perfil' },
     homeH: 'Olá, {n}. <i>Bem-vindo à Holly.</i>', homeP: 'A Holly atende o WhatsApp do seu escritório, percebe cada caso e passa-o ao advogado certo. Deixe-a pronta em poucos minutos:',
     steps: { team: ['Adicione a sua equipa', 'Quem trabalha consigo, o WhatsApp e as áreas de cada pessoa.', 'Ir para Equipa'], routing: ['Decida quem recebe cada caso', 'Por área: em rotação, a quem tiver menos carga ou sempre à mesma pessoa.', 'Configurar distribuição'], hot: ['Defina os casos prioritários', 'Prazos a vencer, pessoas detidas, valores altos… A Holly avisa de imediato.', 'Rever'], test: ['Experimente', 'Escreva um caso de exemplo e veja a quem a Holly o enviaria.', 'Experimentar'], plan: ['Ative o seu plano', 'Tem {n} dias grátis. Ative quando quiser continuar com a Holly.', 'Ver planos'] },
     stepDone: 'Feito', progress: '{d} de {t} passos', allDone: 'Tudo pronto. A Holly já sabe como trabalha o seu escritório.', sumTeam: 'Pessoas na equipa', sumAreas: 'Áreas com advogado', sumTrial: 'Dias de teste', sumPlan: 'Plano',
@@ -211,6 +232,13 @@
     authH: 'Configure a Holly <i>para o seu escritório.</i>', name: 'Seu nome', pass: 'Senha', forgot: 'Esqueceu a senha?', forgotH: 'Crie uma senha nova', forgotP: 'Digite o email da sua conta e enviamos um link para criar uma senha nova.', forgotBtn: 'Enviar link', forgotWa: 'Falar no WhatsApp', forgotWaMsg: 'Oi, esqueci a senha da minha conta HollyAI ({e}).', back: 'Voltar para entrar', resetH: 'Escolha sua senha nova', resetBtn: 'Salvar e entrar', newPass: 'Senha nova',
     terms: 'Ao criar a conta você concorda que tratemos esses dados para prestar o serviço.',
     save: 'Salvar alterações', saved: 'Tudo salvo', saving: 'Salvando…', dirty: 'Você tem alterações não salvas', leave: 'Você tem alterações não salvas.',
+    profile: 'Meu perfil', profileH: 'Meu <i>perfil</i>', meH: 'Seus dados', firmH: 'Seu escritório', passH: 'Trocar senha', curPass: 'Senha atual', saveProfile: 'Salvar', profileOk: 'Salvo', passOk: 'Senha alterada',
+    roleOwner: 'Titular da conta', roleMember: 'Membro da equipe', ownerL: 'Titular', loginsH: 'Pessoas com acesso ao painel', loginsP: 'Convide sua equipe em “Equipe”: cada pessoa precisa do email na ficha. Elas não veem pagamentos nem podem mudar a configuração.',
+    accessL: 'Acesso ao painel', invite: 'Convidar para o painel', invited: 'Convite enviado', resend: 'Reenviar', revoke: 'Tirar acesso', hasAccess: 'Pode entrar no painel', needEmail: 'Adicione o email para convidar.', saveFirst: 'Salve as alterações antes de convidar.',
+    inviteSent: 'Enviamos o convite para {e}.', inviteLink: 'Não conseguimos enviar o email. Copie este link e envie para a pessoa:', confirmRevoke: 'Tirar o acesso de {e} ao painel?',
+    readOnly: 'Só {o}, titular da conta, pode mudar esta configuração.', memberExpired: 'O teste grátis do seu escritório terminou. Peça para {o} ativar um plano.',
+    inviteH: 'Crie sua senha', inviteBtn: 'Criar senha e entrar',
+    mHomeP: 'Você faz parte da equipe de {f}. A Holly manda para o seu WhatsApp os casos novos das suas áreas.', myAreas: 'Suas áreas', myMax: 'Casos novos por dia', myWa: 'Seu WhatsApp', noAreas: 'Ainda sem áreas', mGo: { routing: 'Ver distribuição', test: 'Testar regras', profile: 'Completar meu perfil' },
     homeH: 'Oi, {n}. <i>Boas-vindas à Holly.</i>', homeP: 'A Holly atende o WhatsApp do seu escritório, entende cada caso e passa para o advogado certo. Deixe tudo pronto em poucos minutos:',
     steps: { team: ['Adicione sua equipe', 'Quem trabalha com você, o WhatsApp e as áreas de cada pessoa.', 'Ir para Equipe'], routing: ['Decida quem recebe cada caso', 'Por área: em rodízio, para quem tiver menos carga ou sempre para a mesma pessoa.', 'Configurar distribuição'], hot: ['Defina os casos prioritários', 'Prazos vencendo, pessoas presas, valores altos… A Holly avisa na hora.', 'Revisar'], test: ['Teste', 'Escreva um caso de exemplo e veja para quem a Holly mandaria.', 'Testar agora'], plan: ['Ative seu plano', 'Você tem {n} dias grátis. Ative quando quiser continuar com a Holly.', 'Ver planos'] },
     stepDone: 'Pronto', progress: '{d} de {t} passos', allDone: 'Tudo pronto. A Holly já sabe como seu escritório trabalha.', sumTeam: 'Pessoas na equipe', sumAreas: 'Áreas com advogado', sumTrial: 'Dias de teste', sumPlan: 'Plano',
@@ -279,14 +307,18 @@
     else dirty = false;
   });
 
-  let me = null, wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
-  if (!T.tabs[tab]) tab = 'home';
+  let me = null, wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, logins = [], cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
+  if (!T.tabs[tab] && tab !== 'profile') tab = 'home';
+  const isOwner = () => !me || me.role !== 'member';
+  const navTabs = () => Object.keys(T.tabs).filter(k => isOwner() || k !== 'plan');
+  const myMember = () => cfg.members.find(m => m.email && m.email === me.email) || (isOwner() ? cfg.members[0] : null);
+  const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
   // ---------- auth ----------
   function renderAuth(mode = 'reg', err = '') {
-    $('#logout').hidden = true; $('#savebar').hidden = true; $('#firmName').textContent = '';
+    $('#who').hidden = true; $('#savebar').hidden = true; me = null; $('#brand').href = T.site;
     const reg = mode === 'reg', login = mode === 'login', forgot = mode === 'forgot', reset = mode === 'reset';
-    const passLabel = reset ? T.newPass : T.pass;
+    const passLabel = reset ? T.newPass : T.pass, invite = reset && /[?&]invite=1/.test(location.search);
     $('#view').innerHTML = `
       <section class="auth">
         <div>
@@ -300,7 +332,7 @@
           ${reg || login ? `<div class="tabs2" role="tablist">
             <button type="button" role="tab" data-mode="reg" aria-selected="${reg}">${esc(T.tabReg)}</button>
             <button type="button" role="tab" data-mode="login" aria-selected="${login}">${esc(T.tabLogin)}</button>
-          </div>` : `<h2 class="auth-h">${esc(forgot ? T.forgotH : T.resetH)}</h2>${forgot ? `<p class="fine">${esc(T.forgotP)}</p>` : ''}`}
+          </div>` : `<h2 class="auth-h">${esc(forgot ? T.forgotH : invite ? T.inviteH : T.resetH)}</h2>${forgot ? `<p class="fine">${esc(T.forgotP)}</p>` : ''}`}
           ${reg ? `
             <label for="aName">${esc(T.name)}</label><input id="aName" name="name" autocomplete="name" required>
             <label for="aFirm">${esc(T.firm)}</label><input id="aFirm" name="firm" autocomplete="organization" required>
@@ -311,7 +343,7 @@
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="err" role="alert">${esc(err)}</p>
           <p class="ok" role="status" hidden></p>
-          <button class="btn" type="submit">${esc(reg ? T.reg : login ? T.login : forgot ? T.forgotBtn : T.resetBtn)}</button>
+          <button class="btn" type="submit">${esc(reg ? T.reg : login ? T.login : forgot ? T.forgotBtn : invite ? T.inviteBtn : T.resetBtn)}</button>
           ${reg ? `<p class="fine">${esc(T.terms)}</p>` : login ? `<p class="fine"><button type="button" class="linkbtn" data-mode="forgot">${esc(T.forgot)}</button></p>`
             : `<p class="fine"><button type="button" class="linkbtn" data-mode="login">${esc(T.back)}</button></p>`}
         </form>
@@ -348,12 +380,18 @@
 
   // ---------- dashboard ----------
   function start(j) {
-    me = j.me; cfg = j.config; if (j.wa) wa = j.wa; if (j.access) acc = j.access; if (j.pay) pay = j.pay;
-    if (!acc.active) tab = 'plan'; dirty = false; store.set('hl_had', '1');
-    $('#logout').hidden = false; $('#logout').textContent = T.logout;
-    $('#firmName').textContent = cfg.firm.name || '';
+    me = j.me; cfg = j.config; if (j.wa) wa = j.wa; if (j.access) acc = j.access; pay = j.pay || {}; logins = j.logins || [];
+    if (!navTabs().includes(tab) && tab !== 'profile') tab = 'home';
+    if (!acc.active) tab = isOwner() ? 'plan' : 'home';
+    dirty = false; store.set('hl_had', '1');
+    $('#who').hidden = false; $('#logout').textContent = T.logout; $('#whoProfile').textContent = T.profile;
+    renderWho();
     $('#savebar').hidden = false; $('#saveBtn').textContent = T.save;
     renderDash();
+  }
+  function renderWho() {
+    $('#whoInit').textContent = initials(me.name); $('#whoName').textContent = me.name || me.email;
+    $('#firmName').textContent = cfg.firm.name || '';
   }
   function setDirty(v) {
     dirty = v;
@@ -364,15 +402,16 @@
     $('#view').innerHTML = `
       <div class="dash${acc.active ? '' : ' locked'}">
         <aside class="side">
-          <nav aria-label="Panel">${Object.keys(T.tabs).map((k, i) => `<button type="button" data-tab="${k}" aria-current="${k === tab}"><span>${i ? '0' + i : ''}</span>${esc(T.tabs[k])}</button>`).join('')}</nav>
-          <div class="status plan-status"><b>${esc(badge())}</b><button type="button" class="linkbtn" data-tab="plan">${esc(T.tabs.plan)}</button></div>
+          <nav aria-label="Panel">${navTabs().map((k, i) => `<button type="button" data-tab="${k}" aria-current="${k === tab}"><span>${i ? '0' + i : ''}</span>${esc(T.tabs[k])}</button>`).join('')}</nav>
+          ${isOwner() ? `<div class="status plan-status"><b>${esc(badge())}</b><button type="button" class="linkbtn" data-tab="plan">${esc(T.tabs.plan)}</button></div>`
+            : `<div class="status plan-status"><b>${esc(cfg.firm.name)}</b>${esc(T.roleMember)}</div>`}
           ${wa.live && wa.number ? `<div class="status"><b><span class="dot on"></span>${esc(T.statusOn)}</b>+${esc(wa.number)}</div>` : `<div class="status"><b><span class="dot"></span>${esc(T.statusH)}</b>${esc(T.statusP)}</div>`}
         </aside>
         <section class="panel" id="panel"></section>
       </div>`;
     $('.side').addEventListener('click', e => {
       const b = e.target.closest('[data-tab]'); if (!b) return;
-      if (!acc.active && b.dataset.tab !== 'plan') return;
+      if (!acc.active && isOwner() && b.dataset.tab !== 'plan') return;
       go(b.dataset.tab);
     });
     renderPanel(); setDirty(dirty);
@@ -393,7 +432,21 @@
       ['plan', !acc.trial],
     ];
   }
+  function renderMemberHome(p) {
+    const m = myMember() || { areas: [], max: 0, phone: '' };
+    p.innerHTML = `
+      <h2>${fmt(T.homeH, { n: esc((me.name || '').split(' ')[0]) })}</h2><p class="lead">${esc(fmt(T.mHomeP, { f: cfg.firm.name }))}</p>
+      ${acc.active ? '' : `<p class="note warnbox">${esc(fmt(T.memberExpired, { o: me.owner }))}</p>`}
+      <div class="sums">
+        <div><b class="sm">${esc(m.areas.map(a => T.areas[a]).join(', ') || T.noAreas)}</b><span>${esc(T.myAreas)}</span></div>
+        <div><b>${m.max || '—'}</b><span>${esc(T.myMax)}</span></div>
+        <div><b class="sm">${esc(m.phone || '—')}</b><span>${esc(T.myWa)}</span></div>
+      </div>
+      <div class="gorow">${Object.keys(T.mGo).map((k, i) => `<button type="button" class="btn sm${i ? ' ghost' : ''}" data-go="${k}">${esc(T.mGo[k])}</button>`).join('')}</div>`;
+    p.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  }
   function renderHome(p) {
+    if (!isOwner()) return renderMemberHome(p);
     const st = steps(), done = st.filter(x => x[1]).length, first = (me.name || '').split(' ')[0];
     const covered = AREAS.filter(a => cfg.members.some(m => m.active && m.areas.includes(a))).length;
     const next = (st.find(x => !x[1]) || [])[0];
@@ -415,21 +468,71 @@
   }
   function go(k) {
     tab = k; store.set('hl_tab', tab);
+    $('#whoMenu').hidden = true; $('#whoBtn').setAttribute('aria-expanded', 'false');
+    if (!$('.side')) renderDash();
     document.querySelectorAll('.side nav button').forEach(x => x.setAttribute('aria-current', x.dataset.tab === tab));
     renderPanel(); window.scrollTo({ top: 0 });
   }
 
+  function renderProfile(p) {
+    const m = myMember() || {};
+    p.innerHTML = `
+      <h2>${T.profileH}</h2>
+      <div class="prof-head"><span class="avatar lg">${esc(initials(me.name))}</span><div><b>${esc(me.name)}</b><small>${esc(me.email)} · ${esc(isOwner() ? T.roleOwner : T.roleMember)}</small></div></div>
+      <h3>${esc(T.meH)}</h3>
+      <form class="firmbox" id="meForm">
+        <div><label for="pName">${esc(T.mName)}</label><input id="pName" name="name" value="${esc(me.name)}" autocomplete="name" required></div>
+        <div><label for="pPhone">${esc(T.mPhone)} <span class="muted">· ${esc(T.phoneHint)}</span></label><input id="pPhone" name="phone" type="tel" value="${esc(m.phone || '')}" autocomplete="tel"></div>
+        <div><label>${esc(T.mEmail)}</label><p class="ro">${esc(me.email)}</p></div>
+        <div class="formfoot"><span class="msg" role="status"></span><button class="btn sm" type="submit">${esc(T.saveProfile)}</button></div>
+      </form>
+      <h3>${esc(T.firmH)}</h3>
+      ${isOwner() ? `<div class="firmbox">
+          <div><label for="fName">${esc(T.firmName)}</label><input id="fName" data-bind="firm.name" value="${esc(cfg.firm.name)}"></div>
+          <div><label for="fWa">${esc(T.firmWa)}</label><input id="fWa" type="tel" data-bind="firm.whatsapp" value="${esc(cfg.firm.whatsapp)}"></div>
+        </div>`
+        : `<div class="firmbox"><div><label>${esc(T.firmName)}</label><p class="ro">${esc(cfg.firm.name)}</p></div><div><label>${esc(T.ownerL)}</label><p class="ro">${esc(me.owner || '')}</p></div></div>`}
+      ${isOwner() ? `<h3>${esc(T.loginsH)}</h3><p class="note" style="margin-top:0">${esc(T.loginsP)}</p>
+        <ul class="logins">${logins.map(l => `<li><span class="avatar">${esc(initials(l.name))}</span><div><b>${esc(l.name)}</b><small>${esc(l.email)}</small></div>
+          <span class="pill${l.role === 'owner' || !l.pending ? ' ok' : ''}">${esc(l.role === 'owner' ? T.ownerL : l.pending ? T.invited : T.hasAccess)}</span></li>`).join('')}</ul>` : ''}
+      <h3>${esc(T.passH)}</h3>
+      <form class="firmbox" id="pwForm">
+        <div><label for="pCur">${esc(T.curPass)}</label><input id="pCur" name="current" type="password" autocomplete="current-password" required></div>
+        <div><label for="pNew">${esc(T.newPass)} <span class="muted">· ${esc(T.passHint)}</span></label><input id="pNew" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="formfoot"><span class="msg" role="status"></span><button class="btn sm ghost" type="submit">${esc(T.passH)}</button></div>
+      </form>`;
+    const wire = (id, action, after) => $(id).addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target, msg = f.querySelector('.msg'), btn = f.querySelector('button');
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = T.saving;
+      try {
+        const j = await api(action, Object.fromEntries(new FormData(f))); after(j, f);
+        const m2 = $(id + ' .msg'); m2.className = 'msg'; m2.textContent = action === 'password' ? T.passOk : T.profileOk; return;
+      }
+      catch (x) { if (x.status === 401) return renderAuth('login', x.message); msg.className = 'msg bad'; msg.textContent = x.message; }
+      btn.disabled = false;
+    });
+    wire('#meForm', 'profile', j => {
+      me = j.me; const keep = dirty ? cfg : null; cfg = j.config;
+      if (keep) { cfg.firm = keep.firm; } logins = j.logins || logins; renderWho(); renderProfile(p);
+    });
+    wire('#pwForm', 'password', (j, f) => f.reset());
+  }
+  // Team members (not the owner) see the setup but can't change it.
+  function lockPanel(p) {
+    p.querySelectorAll('input, select, textarea, button').forEach(el => { if (!el.closest('#simForm') && !el.dataset.go) el.disabled = true; });
+    p.querySelectorAll('#addMember, [data-remove], .access').forEach(el => el.remove());
+    p.querySelector('h2').insertAdjacentHTML('afterend', `<p class="note readonly">${esc(fmt(T.readOnly, { o: me.owner || '' }))}</p>`);
+  }
+
   function renderPanel() {
     const p = $('#panel');
+    if (tab === 'profile') renderProfile(p);
     if (['routing', 'hot', 'test'].includes(tab)) store.set('hl_seen_' + tab, '1');
     if (tab === 'home') renderHome(p);
     if (tab === 'team') {
       p.innerHTML = `
         <h2>${T.teamH}</h2><p class="lead">${esc(T.teamP)}</p>
-        <div class="firmbox">
-          <div><label for="fName">${esc(T.firmName)}</label><input id="fName" data-bind="firm.name" value="${esc(cfg.firm.name)}"></div>
-          <div><label for="fWa">${esc(T.firmWa)}</label><input id="fWa" type="tel" data-bind="firm.whatsapp" value="${esc(cfg.firm.whatsapp)}"></div>
-        </div>
         <h3>${esc(T.tabs.team)} · ${cfg.members.length}</h3>
         <div id="members">${cfg.members.map(memberCard).join('')}</div>
         <button type="button" class="btn ghost add" id="addMember">${esc(T.add)}</button>`;
@@ -488,7 +591,8 @@
         </div>`).join('')}</div>
         ${!acc.active ? `<p class="note">${esc(T.planKeep)}</p>` : ''}`;
     }
-    $('#savebar').hidden = !acc.active || ((tab === 'home' || tab === 'plan') && !dirty);
+    if (!isOwner() && ['team', 'routing', 'hot', 'autos'].includes(tab)) lockPanel(p);
+    $('#savebar').hidden = !isOwner() || !acc.active || (['home', 'plan', 'profile'].includes(tab) && !dirty);
   }
 
   function memberCard(m, i) {
@@ -505,11 +609,34 @@
       </div>
       <label>${esc(T.mAreas)}</label>
       <div class="chips">${AREAS.map(a => `<button type="button" class="chip" data-area="${a}" aria-pressed="${m.areas.includes(a)}">${esc(T.areas[a])}</button>`).join('')}</div>
+      ${accessRow(m)}
       <div class="member-foot">
         <label class="check"><input type="checkbox" data-m="active" ${m.active ? 'checked' : ''}> ${esc(T.mActive)}</label>
         ${cfg.members.length > 1 ? `<button type="button" class="linkbtn" data-remove>${esc(T.remove)}</button>` : ''}
       </div>
     </article>`;
+  }
+
+  function accessRow(m) {
+    if (!isOwner()) return '';
+    const email = (m.email || '').trim().toLowerCase();
+    if (email && email === me.email) return `<div class="access"><span class="pill ok">${esc(T.ownerL)}</span><small>${esc(T.roleOwner)}</small></div>`;
+    if (!email) return `<div class="access"><small>${esc(T.needEmail)}</small></div>`;
+    const l = logins.find(x => x.email === email);
+    const saved = (cfg.members.find(x => x.id === m.id) && !dirty);
+    if (!l) return `<div class="access"><small>${esc(T.accessL)}</small>${saved ? `<button type="button" class="btn sm ghost" data-invite="${esc(email)}">${esc(T.invite)}</button>` : `<small class="muted">${esc(T.saveFirst)}</small>`}</div>`;
+    return `<div class="access"><span class="pill${l.pending ? '' : ' ok'}">${esc(l.pending ? T.invited : T.hasAccess)}</span>
+      ${l.pending ? `<button type="button" class="linkbtn" data-invite="${esc(email)}">${esc(T.resend)}</button>` : ''}
+      <button type="button" class="linkbtn" data-revoke="${esc(email)}">${esc(T.revoke)}</button></div>`;
+  }
+  async function accessAction(kind, email, btn) {
+    if (kind === 'revoke' && !confirm(fmt(T.confirmRevoke, { e: email }))) return;
+    btn.disabled = true;
+    try {
+      const j = await api(kind, { email });
+      logins = j.logins || logins; renderPanel();
+      if (j.invited) { if (j.invited.sent) alert(fmt(T.inviteSent, { e: email })); else prompt(T.inviteLink, j.invited.link); }
+    } catch (x) { btn.disabled = false; if (x.status === 401) return renderAuth('login', x.message); alert(x.message); }
   }
 
   function routeRow(a) {
@@ -664,7 +791,7 @@
     btn.disabled = true; msg.className = ''; msg.textContent = T.saving;
     try {
       const j = await api('save', { config: cfg });
-      cfg = j.config; if (j.wa) wa = j.wa; if (j.access) acc = j.access; setDirty(false);
+      cfg = j.config; if (j.wa) wa = j.wa; if (j.access) acc = j.access; if (j.logins) logins = j.logins; setDirty(false); renderWho();
       if (tab !== 'test') renderPanel();
     } catch (x) {
       if (x.status === 401) { dirty = false; return renderAuth('login', x.message); }
@@ -676,6 +803,18 @@
     if (dirty && !confirm(T.leave)) return;
     try { await api('logout'); } catch (_) {}
     me = cfg = null; dirty = false; renderAuth('login');
+  });
+  // Header: the logo goes to Home while logged in (the public site only when logged out); profile menu.
+  $('#brand').addEventListener('click', e => { if (me) { e.preventDefault(); go('home'); } });
+  $('#whoBtn').addEventListener('click', e => {
+    e.stopPropagation(); const m = $('#whoMenu'); m.hidden = !m.hidden; $('#whoBtn').setAttribute('aria-expanded', String(!m.hidden));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#who')) { $('#whoMenu').hidden = true; $('#whoBtn').setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#whoMenu').hidden = true; });
+  $('#whoProfile').addEventListener('click', () => go('profile'));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-invite], [data-revoke]'); if (!b || !b.closest('#panel')) return;
+    accessAction(b.dataset.invite ? 'invite' : 'revoke', b.dataset.invite || b.dataset.revoke, b);
   });
   addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 

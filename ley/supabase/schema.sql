@@ -14,7 +14,9 @@ create table if not exists ley_firms (
   updated_at  timestamptz not null default now()
 );
 
--- One login per firm. 15-day free trial, then paid_until decides access.
+-- Logins. The owner (role 'owner') created the firm and holds the trial/plan; people the owner invites
+-- get role 'member' (no billing, can't change firm settings). Members start with an empty hash until
+-- they set a password from the invite link.
 create table if not exists ley_accounts (
   email          text primary key,
   name           text not null,
@@ -24,8 +26,11 @@ create table if not exists ley_accounts (
   plan           text not null default '',          -- esencial | inicial | redes
   created_at     timestamptz not null default now(),
   trial_ends_at  timestamptz not null default now() + interval '15 days',
-  paid_until     timestamptz
+  paid_until     timestamptz,
+  role           text not null default 'owner'      -- owner | member
 );
+-- Added 2026-12-05 to an existing table:
+alter table ley_accounts add column if not exists role text not null default 'owner';
 create index if not exists accounts_firm on ley_accounts(firm_id);
 
 -- The team list: who receives ley_cases on WhatsApp.

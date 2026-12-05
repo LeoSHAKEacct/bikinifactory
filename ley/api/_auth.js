@@ -15,9 +15,10 @@ function check(data, sig) {
 }
 
 // Password-reset link: valid for 2 hours and only until the password changes (it carries part of the current hash).
-const RESET_MS = 2 * 60 * 60 * 1000;
-function makeReset(user) {
-  const data = b64(JSON.stringify({ e: user.email, h: user.hash.slice(0, 16), x: Date.now() + RESET_MS }));
+// Invite links (a member with no password yet) are valid for 7 days.
+const RESET_MS = 2 * 60 * 60 * 1000, INVITE_MS = 7 * 864e5;
+function makeReset(user, ms = RESET_MS) {
+  const data = b64(JSON.stringify({ e: user.email, h: (user.hash || '').slice(0, 16), x: Date.now() + ms }));
   return data + '.' + sign('reset|' + data);
 }
 function readReset(token) {
@@ -26,6 +27,7 @@ function readReset(token) {
   try { const t = JSON.parse(Buffer.from(data, 'base64url').toString()); return t.x > Date.now() ? t : null; } catch (_) { return null; }
 }
 const siteUrl = req => (process.env.SITE_URL || `https://${req.headers['x-forwarded-host'] || req.headers.host}`).replace(/\/$/, '');
-const resetUrl = (req, user, lang) => `${siteUrl(req)}/app?lang=${lang || 'es'}#reset=${makeReset(user)}`;
+const resetUrl = (req, user, lang, o = {}) =>
+  `${siteUrl(req)}/app?lang=${lang || 'es'}${o.invite ? '&invite=1' : ''}#reset=${makeReset(user, o.invite ? INVITE_MS : RESET_MS)}`;
 
 module.exports = { secret, b64, sign, check, makeReset, readReset, resetUrl, RESET_MS };

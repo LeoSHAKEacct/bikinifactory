@@ -15,9 +15,17 @@
 <body class="app">
 <header class="topbar">
   <a href="/" class="brand" id="brand"><img class="logo-owl" src="/img/owl-head.webp" alt="" width="34" height="34"> HollyAI <span id="brandWord">Ley</span></a>
-  <span class="firmname" id="firmName"></span>
   <nav class="langs" id="langs" aria-label="Idioma"></nav>
-  <button class="btn sm ghost-dark" id="logout" hidden></button>
+  <div class="who" id="who" hidden>
+    <button type="button" class="who-btn" id="whoBtn" aria-haspopup="menu" aria-expanded="false">
+      <span class="avatar" id="whoInit"></span>
+      <span class="who-txt"><b id="whoName"></b><small id="firmName"></small></span>
+    </button>
+    <div class="who-menu" id="whoMenu" role="menu" hidden>
+      <button type="button" role="menuitem" id="whoProfile"></button>
+      <button type="button" role="menuitem" id="logout"></button>
+    </div>
+  </div>
 </header>
 
 <main id="view" aria-live="polite"><p class="loading">…</p></main>
