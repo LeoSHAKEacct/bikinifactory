@@ -132,8 +132,17 @@ async function payload(user, config) {
   const out = { ok: true, me: { email: user.email, name: user.name, role: user.role || 'owner', firm: config && config.firm.name, owner: owner.name },
     config, wa: waInfo(), access: db.access(owner) };
   if (out.me.role === 'owner') { out.pay = payLinks(); out.logins = await db.firmLogins(user.firmId); }
+  // The link the firm puts on its website: opens Holly's WhatsApp with the firm's code, so the chat reaches this firm.
+  const n = waInfo().number, fl = (config && config.firm.lang) || 'es';
+  if (n && db.usingSupabase()) out.clientLink = `https://wa.me/${n}?text=${encodeURIComponent(`${HELLO[fl] || HELLO.es} ${config.firm.name} (ref ${db.firmCode(user.firmId)})`)}`;
+  if (db.usingSupabase()) {
+    const names = {}; ((config && config.members) || []).forEach(m => { names[m.id] = m.name; });
+    out.cases = (await db.listCases(user.firmId, 30).catch(() => [])).map(c => ({ id: c.id, client: c.client, area: c.area, status: c.status, hot: c.hot,
+      created: c.created, toName: names[c.to] || '', title: (c.details && c.details.title) || '', phone: c.phone, urgency: c.details && c.details.urgency }));
+  }
   return out;
 }
+const HELLO = { es: 'Hola, quiero hacer una consulta con', en: 'Hi, I’d like to consult with', pt: 'Olá, gostaria de fazer uma consulta com', br: 'Oi, quero fazer uma consulta com' };
 const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] != null ? o[k] : '');
 
 module.exports = async (req, res) => {

@@ -3,7 +3,8 @@
 //   accounts  one login per firm: email, password hash, 15-day trial, paid_until, plan
 //   firms     firm settings (routing, hot-case rules, routine tasks) as JSON
 //   members   the team list: one row per person, with WhatsApp, role, areas and capacity
-//   cases     cases Holly creates (for now, test cases sent over WhatsApp)
+//   cases     cases Holly creates: test cases ("prueba") and real ones from client chats
+//   chats     client conversations on WhatsApp (ley_chats + ley_chat_msgs)
 const { readJSON, writeJSON } = require('./_store');
 const { list } = require('@vercel/blob');
 
@@ -188,14 +189,57 @@ async function ownerByFirm(firmId, cfg) {
 async function rememberOwner(firmId, email) { if (!SB()) await writeJSON(`firms/${firmId}/owner.json`, { email }); }
 
 // ---------- cases ----------
+// A case from a real client carries details (Holly's summary), the client's WhatsApp and any documents sent.
+const fromCase = r => r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at),
+  phone: r.phone || '', hot: !!r.hot, details: r.details || null };
 async function getCase(firmId, id) {
-  if (SB()) { const r = one(await sb(`ley_cases?firm_id=eq.${enc(firmId)}&id=eq.${enc(id)}&select=*`)); return r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at) }; }
+  if (SB()) return fromCase(one(await sb(`ley_cases?firm_id=eq.${enc(firmId)}&id=eq.${enc(id)}&select=*`)));
   return readJSON(`firms/${firmId}/cases/${id}.json`);
 }
 async function saveCase(firmId, c) {
   if (SB()) return sb('ley_cases?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
-    body: { firm_id: firmId, id: c.id, client: c.client, area: c.area, status: c.status, assigned_to: c.to, created_at: new Date(c.created).toISOString() } });
+    body: { firm_id: firmId, id: c.id, client: c.client, area: c.area, status: c.status, assigned_to: c.to, created_at: new Date(c.created).toISOString(),
+      phone: c.phone || '', hot: !!c.hot, details: c.details || null } });
   return writeJSON(`firms/${firmId}/cases/${c.id}.json`, c);
 }
+// Real cases from the last 24 h (for load-based routing and daily limits).
+async function recentCases(firmId) {
+  if (!SB()) return [];
+  const since = new Date(Date.now() - 864e5).toISOString();
+  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&created_at=gte.${enc(since)}&phone=neq.&select=*`)).map(fromCase);
+}
+async function listCases(firmId, limit = 50) {
+  if (!SB()) return [];
+  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&phone=neq.&select=*&order=created_at.desc&limit=${limit}`)).map(fromCase);
+}
 
-module.exports = { TRIAL_DAYS, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase };
+// ---------- client chats (Supabase only) ----------
+// One chat per client WhatsApp number; messages are insert-only rows so quick bursts never overwrite each other.
+const firmCode = firmId => String(firmId || '').slice(0, 6).toUpperCase();
+async function firmByCode(code) {
+  if (!SB() || !/^[A-Z0-9]{6}$/i.test(code)) return null;
+  const f = one(await sb(`ley_firms?id=like.${enc(code.toLowerCase())}*&select=id&limit=1`));
+  return f ? f.id : null;
+}
+async function getChat(phone) {
+  if (!SB()) return null;
+  const r = one(await sb(`ley_chats?phone=eq.${enc(digits(phone))}&select=*`));
+  return r && { phone: r.phone, firmId: r.firm_id, status: r.status, caseId: r.case_id || '', started: Date.parse(r.started_at), updated: Date.parse(r.updated_at), name: r.name || '' };
+}
+async function saveChat(c) {
+  const now = new Date().toISOString();
+  await sb('ley_chats?on_conflict=phone', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+    body: { phone: digits(c.phone), firm_id: c.firmId, status: c.status, case_id: c.caseId || null, name: c.name || '',
+      started_at: new Date(c.started || Date.now()).toISOString(), updated_at: now } });
+}
+async function addChatMsg(phone, role, text, media) {
+  const r = await sb('ley_chat_msgs', { method: 'POST', prefer: 'return=representation',
+    body: { phone: digits(phone), role, text: String(text || '').slice(0, 4000), media: media || null } });
+  return one(r);
+}
+async function chatMsgs(phone, since) {
+  return sb(`ley_chat_msgs?phone=eq.${enc(digits(phone))}&created_at=gte.${enc(new Date(since).toISOString())}&select=id,role,text,media,created_at&order=id.asc&limit=80`);
+}
+
+module.exports = { TRIAL_DAYS, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
+  firmCode, firmByCode, getChat, saveChat, addChatMsg, chatMsgs };

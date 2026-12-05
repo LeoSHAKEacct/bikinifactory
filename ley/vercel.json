@@ -1,6 +1,11 @@
 {
   "ignoreCommand": "[ -f ../scripts/vercel-ignore.sh ] && sh ../scripts/vercel-ignore.sh || exit 1",
   "cleanUrls": true,
+  "functions": {
+    "api/wa.js": {
+      "maxDuration": 60
+    }
+  },
   "trailingSlash": false,
   "headers": [
     {

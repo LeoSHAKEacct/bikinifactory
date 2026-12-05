@@ -276,6 +276,13 @@
     errNet: 'Sem conexão. Tente de novo.', errName: 'Falta o nome de alguém da equipe.',
   });
   const T = { es: ES, en: EN, pt: PT, br: BR }[LANG];
+  // Client link + real cases (Holly's client chats).
+  Object.assign(T, {
+    es: { linkH: 'Tu enlace de WhatsApp para clientes', linkP: 'Ponlo en tu web, Instagram y perfil de Google. Quien lo abra habla con Holly: le hace unas preguntas, recoge sus documentos y te pasa el caso con el resumen al WhatsApp de la persona que corresponda.', copy: 'Copiar enlace', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Pruébalo tú como cliente: escribe «cliente» a Holly desde tu WhatsApp (y «salir» para terminar).', casesH: 'Últimos casos', casesEmpty: 'Aún no hay casos de clientes. Comparte tu enlace o pruébalo como cliente.', cst: { nuevo: 'Nuevo', asignado: 'Asignado', reasignado: 'Reasignado', declinado: 'Área no atendida' }, unassigned: 'Sin asignar' },
+    en: { linkH: 'Your WhatsApp link for clients', linkP: 'Put it on your website, Instagram and Google profile. Whoever opens it talks to Holly: she asks a few questions, collects their documents and sends the case with a summary to the right person’s WhatsApp.', copy: 'Copy link', copied: 'Copied ✓', open: 'Open', tryClient: 'Try it yourself as a client: text “client” to Holly from your WhatsApp (and “exit” to finish).', casesH: 'Latest cases', casesEmpty: 'No client cases yet. Share your link or try it as a client.', cst: { nuevo: 'New', asignado: 'Assigned', reasignado: 'Reassigned', declinado: 'Area not handled' }, unassigned: 'Unassigned' },
+    pt: { linkH: 'O seu link de WhatsApp para clientes', linkP: 'Coloque-o no site, no Instagram e no perfil do Google. Quem o abrir fala com a Holly: ela faz algumas perguntas, recolhe os documentos e envia o caso com o resumo para o WhatsApp da pessoa certa.', copy: 'Copiar link', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Teste como cliente: escreva «cliente» à Holly pelo seu WhatsApp (e «sair» para terminar).', casesH: 'Últimos casos', casesEmpty: 'Ainda não há casos de clientes. Partilhe o link ou teste como cliente.', cst: { nuevo: 'Novo', asignado: 'Atribuído', reasignado: 'Reatribuído', declinado: 'Área não atendida' }, unassigned: 'Por atribuir' },
+    br: { linkH: 'Seu link de WhatsApp para clientes', linkP: 'Coloque no site, no Instagram e no perfil do Google. Quem abrir conversa com a Holly: ela faz algumas perguntas, recebe os documentos e manda o caso com o resumo para o WhatsApp da pessoa certa.', copy: 'Copiar link', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Teste como cliente: mande “cliente” para a Holly pelo seu WhatsApp (e “sair” para terminar).', casesH: 'Últimos casos', casesEmpty: 'Ainda não há casos de clientes. Compartilhe seu link ou teste como cliente.', cst: { nuevo: 'Novo', asignado: 'Atribuído', reasignado: 'Reatribuído', declinado: 'Área não atendida' }, unassigned: 'Sem responsável' },
+  }[LANG]);
   const AREAS = Object.keys(ES.areas);
   const HOT = ['plazo', 'detencion', 'medidas', 'monto', 'cliente', 'palabras'];
   const AUTOS = Object.keys(ES.autos);
@@ -307,7 +314,7 @@
     else dirty = false;
   });
 
-  let me = null, wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, logins = [], cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
+  let me = null, clientLink = '', cases = [], wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, logins = [], cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
   if (!T.tabs[tab] && tab !== 'profile') tab = 'home';
   const isOwner = () => !me || me.role !== 'member';
   const navTabs = () => Object.keys(T.tabs).filter(k => isOwner() || k !== 'plan');
@@ -380,7 +387,7 @@
 
   // ---------- dashboard ----------
   function start(j) {
-    me = j.me; cfg = j.config; if (j.wa) wa = j.wa; if (j.access) acc = j.access; pay = j.pay || {}; logins = j.logins || [];
+    me = j.me; cfg = j.config; clientLink = j.clientLink || ''; cases = j.cases || []; if (j.wa) wa = j.wa; if (j.access) acc = j.access; pay = j.pay || {}; logins = j.logins || [];
     if (!navTabs().includes(tab) && tab !== 'profile') tab = 'home';
     if (!acc.active) tab = isOwner() ? 'plan' : 'home';
     dirty = false; store.set('hl_had', '1');
@@ -432,6 +439,23 @@
       ['plan', !acc.trial],
     ];
   }
+  function linkBox() {
+    if (!clientLink) return '';
+    return `<div class="linkbox"><h3>${esc(T.linkH)}</h3><p class="fine">${esc(T.linkP)}</p>
+      <div class="linkrow"><input id="cLink" readonly value="${esc(clientLink)}" aria-label="${esc(T.linkH)}"><button type="button" class="btn sm" id="cCopy">${esc(T.copy)}</button><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(clientLink)}">${esc(T.open)}</a></div>
+      <p class="fine">${esc(T.tryClient)}</p></div>`;
+  }
+  function casesBox() {
+    const when = t => new Date(t).toLocaleString(T.htmlLang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    return `<h3>${esc(T.casesH)}</h3>${cases.length ? `<ul class="caselist">${cases.map(c => `<li>
+      <div><b>${c.hot ? '🔥 ' : ''}${esc(c.client)}</b> <span class="muted">· ${esc(c.area)}</span><small>${esc(c.title || '')}</small></div>
+      <div class="cmeta"><span class="pill${c.status === 'declinado' ? ' off' : ''}">${esc(T.cst[c.status] || c.status)}</span><small>${esc(c.toName || T.unassigned)} · ${esc(when(c.created))}</small>${c.phone ? `<a class="linkbtn" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}">+${esc(c.phone)}</a>` : ''}</div>
+    </li>`).join('')}</ul>` : `<p class="empty">${esc(T.casesEmpty)}</p>`}`;
+  }
+  function wireLink(p) {
+    const b = p.querySelector('#cCopy'); if (!b) return;
+    b.onclick = async () => { try { await navigator.clipboard.writeText(clientLink); } catch (_) { const i = p.querySelector('#cLink'); i.select(); document.execCommand('copy'); } b.textContent = T.copied; setTimeout(() => { b.textContent = T.copy; }, 1800); };
+  }
   function renderMemberHome(p) {
     const m = myMember() || { areas: [], max: 0, phone: '' };
     p.innerHTML = `
@@ -442,8 +466,9 @@
         <div><b>${m.max || '—'}</b><span>${esc(T.myMax)}</span></div>
         <div><b class="sm">${esc(m.phone || '—')}</b><span>${esc(T.myWa)}</span></div>
       </div>
-      <div class="gorow">${Object.keys(T.mGo).map((k, i) => `<button type="button" class="btn sm${i ? ' ghost' : ''}" data-go="${k}">${esc(T.mGo[k])}</button>`).join('')}</div>`;
-    p.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+      <div class="gorow">${Object.keys(T.mGo).map((k, i) => `<button type="button" class="btn sm${i ? ' ghost' : ''}" data-go="${k}">${esc(T.mGo[k])}</button>`).join('')}</div>
+      ${linkBox()}${casesBox()}`;
+    p.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go)); wireLink(p);
   }
   function renderHome(p) {
     if (!isOwner()) return renderMemberHome(p);
@@ -463,8 +488,9 @@
         <div><b>${cfg.members.length}</b><span>${esc(T.sumTeam)}</span></div>
         <div><b>${covered}/${AREAS.length}</b><span>${esc(T.sumAreas)}</span></div>
         ${acc.trial ? `<div><b>${acc.daysLeft}</b><span>${esc(T.sumTrial)}</span></div>` : `<div><b>${esc((T.plans[acc.plan] || [''])[0] || '✓')}</b><span>${esc(T.sumPlan)}</span></div>`}
-      </div>`;
-    p.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+      </div>
+      ${linkBox()}${casesBox()}`;
+    p.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go)); wireLink(p);
   }
   function go(k) {
     tab = k; store.set('hl_tab', tab);
@@ -791,7 +817,7 @@
     btn.disabled = true; msg.className = ''; msg.textContent = T.saving;
     try {
       const j = await api('save', { config: cfg });
-      cfg = j.config; if (j.wa) wa = j.wa; if (j.access) acc = j.access; if (j.logins) logins = j.logins; setDirty(false); renderWho();
+      cfg = j.config; if (j.clientLink) clientLink = j.clientLink; if (j.cases) cases = j.cases; if (j.wa) wa = j.wa; if (j.access) acc = j.access; if (j.logins) logins = j.logins; setDirty(false); renderWho();
       if (tab !== 'test') renderPanel();
     } catch (x) {
       if (x.status === 401) { dirty = false; return renderAuth('login', x.message); }
