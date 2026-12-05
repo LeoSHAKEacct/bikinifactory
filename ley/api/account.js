@@ -5,6 +5,8 @@
 //   POST { action: 'logout' }
 //   POST { action: 'me' }                 -> { me, config }
 //   POST { action: 'save', config }       -> { config }
+//   POST { action: 'forgot', email }      sends a password-reset link by email (Resend) and/or WhatsApp
+//   POST { action: 'reset', token, password } sets a new password from that link and logs in
 // Storage (private Blob, see _store.js):
 // Storage: see _db.js (Supabase when configured, otherwise the private Blob store).
 // Every account gets a 15-day free trial; after that, saving and WhatsApp alerts need an active plan.
@@ -22,10 +24,10 @@ const AUTOS = ['agenda', 'recordatorios', 'documentos', 'plazos', 'estado', 'seg
 const LANGS = ['es', 'en', 'pt', 'br'];
 
 const MSG = {
-  es: { expired: 'Tu prueba gratuita terminó. Activa un plan para seguir usando a Holly.', many: 'Demasiados intentos. Prueba en unos minutos.', bad: 'Revisa los datos del formulario.', pass: 'La contraseña debe tener al menos 8 caracteres.', exists: 'Ya existe una cuenta con ese email. Entra con tu contraseña.', login: 'Email o contraseña incorrectos.', auth: 'Tu sesión terminó. Vuelve a entrar.', off: 'La plataforma no está disponible ahora mismo.', fail: 'No pudimos guardar. Inténtalo de nuevo.' },
-  en: { expired: 'Your free trial has ended. Choose a plan to keep using Holly.', many: 'Too many attempts. Please try again in a few minutes.', bad: 'Please check the form.', pass: 'Your password needs at least 8 characters.', exists: 'An account with that email already exists. Log in with your password.', login: 'Wrong email or password.', auth: 'Your session ended. Please log in again.', off: 'The platform is unavailable right now.', fail: "We couldn't save. Please try again." },
-  pt: { expired: 'O seu período de teste terminou. Ative um plano para continuar a usar a Holly.', many: 'Demasiadas tentativas. Tente daqui a uns minutos.', bad: 'Verifique os dados do formulário.', pass: 'A palavra-passe precisa de pelo menos 8 caracteres.', exists: 'Já existe uma conta com esse email. Entre com a sua palavra-passe.', login: 'Email ou palavra-passe incorretos.', auth: 'A sua sessão terminou. Entre novamente.', off: 'A plataforma não está disponível neste momento.', fail: 'Não foi possível guardar. Tente novamente.' },
-  br: { expired: 'Seu teste grátis terminou. Ative um plano para continuar usando a Holly.', many: 'Muitas tentativas. Tente de novo em alguns minutos.', bad: 'Confira os dados do formulário.', pass: 'A senha precisa ter pelo menos 8 caracteres.', exists: 'Já existe uma conta com esse email. Entre com sua senha.', login: 'Email ou senha incorretos.', auth: 'Sua sessão terminou. Entre de novo.', off: 'A plataforma não está disponível no momento.', fail: 'Não foi possível salvar. Tente de novo.' },
+  es: { expired: 'Tu prueba gratuita terminó. Activa un plan para seguir usando a Holly.', many: 'Demasiados intentos. Prueba en unos minutos.', bad: 'Revisa los datos del formulario.', pass: 'La contraseña debe tener al menos 8 caracteres.', exists: 'Ya existe una cuenta con ese email. Entra con tu contraseña.', login: 'Email o contraseña incorrectos.', auth: 'Tu sesión terminó. Vuelve a entrar.', off: 'La plataforma no está disponible ahora mismo.', fail: 'No pudimos guardar. Inténtalo de nuevo.', sent: 'Si hay una cuenta con ese email, te enviamos un enlace para crear una contraseña nueva. Revisa tu correo (y spam).', noSend: 'Escríbenos por WhatsApp y te enviamos el enlace para cambiar la contraseña.', resetBad: 'El enlace caducó o ya se usó. Pide uno nuevo.', mailSubj: 'Cambia tu contraseña de HollyAI', mailBody: 'Hola {n}:\n\nPara crear una contraseña nueva, abre este enlace (vale 2 horas):\n{u}\n\nSi no lo pediste, ignora este mensaje.\n\nHollyAI', waBody: 'Holly aquí. Para crear una contraseña nueva en tu panel, abre este enlace (vale 2 horas):\n{u}' },
+  en: { expired: 'Your free trial has ended. Choose a plan to keep using Holly.', many: 'Too many attempts. Please try again in a few minutes.', bad: 'Please check the form.', pass: 'Your password needs at least 8 characters.', exists: 'An account with that email already exists. Log in with your password.', login: 'Wrong email or password.', auth: 'Your session ended. Please log in again.', off: 'The platform is unavailable right now.', fail: "We couldn't save. Please try again.", sent: 'If an account exists for that email, we sent a link to set a new password. Check your inbox (and spam).', noSend: 'Message us on WhatsApp and we will send you a link to reset your password.', resetBad: 'This link has expired or was already used. Request a new one.', mailSubj: 'Reset your HollyAI password', mailBody: 'Hi {n},\n\nTo set a new password, open this link (valid for 2 hours):\n{u}\n\nIf you did not ask for this, ignore this message.\n\nHollyAI', waBody: 'Holly here. To set a new password for your dashboard, open this link (valid for 2 hours):\n{u}' },
+  pt: { expired: 'O seu período de teste terminou. Ative um plano para continuar a usar a Holly.', many: 'Demasiadas tentativas. Tente daqui a uns minutos.', bad: 'Verifique os dados do formulário.', pass: 'A palavra-passe precisa de pelo menos 8 caracteres.', exists: 'Já existe uma conta com esse email. Entre com a sua palavra-passe.', login: 'Email ou palavra-passe incorretos.', auth: 'A sua sessão terminou. Entre novamente.', off: 'A plataforma não está disponível neste momento.', fail: 'Não foi possível guardar. Tente novamente.', sent: 'Se existir uma conta com esse email, enviámos um link para criar uma nova palavra-passe. Veja o seu email (e o spam).', noSend: 'Escreva-nos por WhatsApp e enviamos o link para mudar a palavra-passe.', resetBad: 'O link expirou ou já foi usado. Peça um novo.', mailSubj: 'Mude a sua palavra-passe da HollyAI', mailBody: 'Olá {n},\n\nPara criar uma nova palavra-passe, abra este link (válido 2 horas):\n{u}\n\nSe não pediu isto, ignore esta mensagem.\n\nHollyAI', waBody: 'Aqui é a Holly. Para criar uma nova palavra-passe no seu painel, abra este link (válido 2 horas):\n{u}' },
+  br: { expired: 'Seu teste grátis terminou. Ative um plano para continuar usando a Holly.', many: 'Muitas tentativas. Tente de novo em alguns minutos.', bad: 'Confira os dados do formulário.', pass: 'A senha precisa ter pelo menos 8 caracteres.', exists: 'Já existe uma conta com esse email. Entre com sua senha.', login: 'Email ou senha incorretos.', auth: 'Sua sessão terminou. Entre de novo.', off: 'A plataforma não está disponível no momento.', fail: 'Não foi possível salvar. Tente de novo.', sent: 'Se existir uma conta com esse email, enviamos um link para criar uma senha nova. Confira seu email (e o spam).', noSend: 'Fale com a gente no WhatsApp e enviamos o link para trocar a senha.', resetBad: 'O link expirou ou já foi usado. Peça um novo.', mailSubj: 'Troque sua senha da HollyAI', mailBody: 'Oi {n},\n\nPara criar uma senha nova, abra este link (vale 2 horas):\n{u}\n\nSe você não pediu isso, ignore esta mensagem.\n\nHollyAI', waBody: 'Aqui é a Holly. Para criar uma senha nova no seu painel, abra este link (vale 2 horas):\n{u}' },
 };
 
 const hits = new Map();
@@ -40,13 +42,9 @@ const okPhone = p => { const d = p.replace(/\D/g, ''); return d.length >= 7 && d
 const hhmm = (v, d) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : d;
 const int = (v, min, max, d) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : d; };
 
-function secret() {
-  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
-  const t = process.env.BLOB_READ_WRITE_TOKEN || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return t ? crypto.createHash('sha256').update('ley-session|' + t).digest('hex') : '';
-}
-const b64 = s => Buffer.from(s).toString('base64url');
-const sign = data => crypto.createHmac('sha256', secret()).update(data).digest('base64url');
+const { secret, b64, sign, check, readReset, resetUrl } = require('./_auth');
+const { mailReady, sendMail } = require('./_mail');
+const wa = require('./_wa');
 function makeToken(user) {
   const data = b64(JSON.stringify({ e: user.email, f: user.firmId, x: Date.now() + DAYS * 864e5 }));
   return data + '.' + sign(data);
@@ -55,9 +53,7 @@ function readToken(req) {
   const m = String(req.headers.cookie || '').match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]+)'));
   if (!m || !secret()) return null;
   const [data, sig] = m[1].split('.');
-  if (!data || !sig) return null;
-  const a = Buffer.from(sig), b = Buffer.from(sign(data));
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  if (!check(data, sig)) return null;
   try { const t = JSON.parse(Buffer.from(data, 'base64url').toString()); return t.x > Date.now() ? t : null; } catch (_) { return null; }
 }
 const setCookie = (res, value, maxAge) =>
@@ -161,6 +157,38 @@ module.exports = async (req, res) => {
       const salt = user ? user.salt : crypto.randomBytes(16).toString('hex');
       const got = await scrypt(String(b.password || '').slice(0, 200), salt); // always hash, so timing doesn't reveal accounts
       if (!user || !crypto.timingSafeEqual(got, Buffer.from(user.hash, 'hex'))) return res.status(401).json({ error: M.login });
+      const config = await db.getConfig(user.firmId);
+      setCookie(res, makeToken(user), DAYS * 86400);
+      return res.json({ ok: true, me: { email: user.email, name: user.name, firm: config && config.firm.name }, config, wa: waInfo(), access: db.access(user), pay: payLinks() });
+    }
+
+    if (b.action === 'forgot') {
+      const email = clean(b.email, 160).toLowerCase();
+      if (!okEmail(email)) return res.status(400).json({ error: M.bad });
+      if (tooMany('f:' + ip, 8, 60 * 60 * 1000) || tooMany('fe:' + email, 3, 60 * 60 * 1000)) return res.status(429).json({ error: M.many });
+      const canSend = mailReady() || wa.waReady();
+      const user = await db.getUser(email);
+      if (user && canSend) {
+        const u = resetUrl(req, user, lang), fill = s => s.replace('{n}', user.name || '').replace('{u}', u);
+        try { await sendMail({ to: user.email, subject: M.mailSubj, text: fill(M.mailBody) }); } catch (_) {}
+        if (wa.waReady()) {
+          const cfg = await db.getConfig(user.firmId).catch(() => null);
+          const m = cfg && (cfg.members.find(x => x.email === user.email) || cfg.members[0]);
+          if (m && m.phone) { try { await wa.text(m.phone, fill(M.waBody)); } catch (_) {} }
+        }
+      }
+      // Same answer whether or not the account exists, so the form can't be used to find accounts.
+      return res.json({ ok: true, sent: canSend, msg: canSend ? M.sent : M.noSend, pay: payLinks() });
+    }
+
+    if (b.action === 'reset') {
+      if (tooMany('x:' + ip, 20, 60 * 60 * 1000)) return res.status(429).json({ error: M.many });
+      const password = String(b.password || '');
+      if (password.length < 8 || password.length > 200) return res.status(400).json({ error: M.pass });
+      const t = readReset(b.token), user = t && await db.getUser(t.e);
+      if (!user || user.hash.slice(0, 16) !== t.h) return res.status(400).json({ error: M.resetBad, bad: true });
+      const salt = crypto.randomBytes(16).toString('hex'), hash = (await scrypt(password, salt)).toString('hex');
+      await db.updateUser(user.email, { salt, hash });
       const config = await db.getConfig(user.firmId);
       setCookie(res, makeToken(user), DAYS * 86400);
       return res.json({ ok: true, me: { email: user.email, name: user.name, firm: config && config.firm.name }, config, wa: waInfo(), access: db.access(user), pay: payLinks() });

@@ -35,7 +35,7 @@ const fromMember = r => ({ id: r.id, name: r.name, phone: r.phone, email: r.emai
 const userPath = email => `users/${require('crypto').createHash('sha256').update(email).digest('hex')}.json`;
 
 async function getUser(email) {
-  if (SB()) return fromRow(one(await sb(`ley_accounts?email=eq.${enc(email)}&select=*`)));
+  if (SB()) return fromRow(one(await sb(`ley_accounts?email=eq.${enc(email)}&select=*`))) || migrateFromBlob(email);
   const u = await readJSON(userPath(email));
   if (u && !u.trialEnds) u.trialEnds = u.created + TRIAL_DAYS * 864e5; // accounts made before the trial existed
   return u;
@@ -52,11 +52,30 @@ async function createUser(u) {
   }
   try { await writeJSON(userPath(u.email), u, false); return true; } catch (_) { return false; }
 }
+// Accounts created before Supabase was connected live in the Blob store: copy them over the first time they're used.
+async function migrateFromBlob(email) {
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) return null;
+  let u;
+  try { u = await readJSON(userPath(email)); } catch (_) { return null; }
+  if (!u || !u.firmId) return null;
+  if (!u.trialEnds) u.trialEnds = u.created + TRIAL_DAYS * 864e5;
+  if (!one(await sb(`ley_firms?id=eq.${enc(u.firmId)}&select=id`))) {
+    const cfg = await readJSON(`firms/${u.firmId}/config.json`).catch(() => null);
+    if (cfg) await saveConfig(u.firmId, cfg);
+  }
+  try {
+    await sb('ley_accounts', { method: 'POST', prefer: 'return=minimal', body: { email: u.email, name: u.name, firm_id: u.firmId, salt: u.salt, hash: u.hash,
+      created_at: new Date(u.created).toISOString(), trial_ends_at: new Date(u.trialEnds).toISOString(),
+      paid_until: u.paidUntil ? new Date(u.paidUntil).toISOString() : null, plan: u.plan || '' } });
+  } catch (e) { if (e.status !== 409) throw e; }
+  return fromRow(one(await sb(`ley_accounts?email=eq.${enc(email)}&select=*`)));
+}
 async function updateUser(email, patch) {
   if (SB()) {
     const body = {};
     if ('paidUntil' in patch) body.paid_until = patch.paidUntil ? new Date(patch.paidUntil).toISOString() : null;
     if ('plan' in patch) body.plan = patch.plan;
+    if ('salt' in patch) { body.salt = patch.salt; body.hash = patch.hash; }
     if ('trialEnds' in patch) body.trial_ends_at = new Date(patch.trialEnds).toISOString();
     await sb(`ley_accounts?email=eq.${enc(email)}`, { method: 'PATCH', body, prefer: 'return=minimal' });
     return;
