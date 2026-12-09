@@ -1330,7 +1330,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 .gbg+#about{position:relative;z-index:1;background:none!important}
 #about .eyebrow{color:#d4af6a!important}#about .eyebrow::before{background:#d4af6a!important}
 
-/* Contact (last page): Dubai film shots behind it (Atlantis at sunset, an abra on the lake, the Dubai Frame), darkened */
+/* Contact (last page): the Dubai film behind it, darkened */
 .gbg.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
 .gbg.film::before{background:linear-gradient(100deg,rgba(5,7,12,.88) 0%,rgba(5,7,12,.7) 45%,rgba(5,7,12,.5) 100%),linear-gradient(180deg,rgba(5,7,12,.55),transparent 30%,transparent 70%,rgba(5,7,12,.75))!important}
 .gbg.film::after{opacity:.08}
@@ -1744,7 +1744,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 
 </div>
 <div class="pnl">
-<div class="gbg film" aria-hidden="true"><video muted loop playsinline preload="none" poster="/film/contact.jpg" data-src="/film/contact.mp4"></video></div>
+<div class="gbg film" aria-hidden="true"><video muted loop playsinline preload="none" poster="/film/dubai.jpg" data-src="/film/dubai.mp4"></video></div>
 <section id="contact" class="bg-alt photo-band">
   <div class="bandimg" data-img="9n7rZJLWY7o"></div>
   <div class="wrap contact">
@@ -1948,11 +1948,10 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
 (() => {
   const SPEED = 1.5;   // opening videos play 1.5x faster; a slide changes when its clip ends (~3.3s)
   const bg = document.getElementById("heroBg"), ids = ["j-nRfGUHswQ", "2fqptw4fKWI", "lRCWtOEPwiY"];   // Burj skyline always first, then coastline, then Downtown at night
-  // computers also get the widescreen Dubai film shots (downtown, the Palm, Bluewaters, the Marina) between them;
-  // phones keep the tall clips (the film is widescreen and too soft cropped to a phone's shape)
-  const wide = innerWidth > 700;
-  const list = wide ? [["hero/1", ids[0]], ["film/h1"], ["hero/2", ids[1]], ["film/h2"], ["hero/3", ids[2]], ["film/h3"], ["film/h4"]] : [["hero/1", ids[0]], ["hero/2", ids[1]], ["hero/3", ids[2]]];
-  const slides = list.map(([file, id], n) => { const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
+  // after the Burj Khalifa clip, one Dubai film (the Marina from the water, downtown from above, the Address towers and the lake)
+  // plays at normal speed, then the other short clips
+  const list = [["hero/1", ids[0]], ["film/dubai", null, 1], ["hero/2", ids[1]], ["hero/3", ids[2]]];
+  const slides = list.map(([file, id, rate], n) => { const SPD = rate || SPEED; const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
     const own = new Image();   // self-hosted copy loads reliably on phones; Unsplash is only the backup
     own.onload = () => { s.style.backgroundImage = `url("${own.src}")`; s.classList.add("loaded"); };
     own.onerror = () => { if (id) setBg(s, id, n ? 1920 : 1400); };
@@ -1964,8 +1963,8 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
       v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = !!reduce;
       ["muted", "playsinline", "webkit-playsinline"].forEach(a => v.setAttribute(a, ""));
       v.preload = n ? "metadata" : "auto";
-      v.defaultPlaybackRate = v.playbackRate = SPEED;   // the clips play faster than real time
-      v.addEventListener("loadedmetadata", () => { v.playbackRate = SPEED; });
+      v.defaultPlaybackRate = v.playbackRate = SPD;   // the short clips play faster than real time; the film plays at normal speed
+      v.addEventListener("loadedmetadata", () => { v.playbackRate = SPD; }); v.spd = SPD;
       v.src = `${file}.mp4`;
       v.addEventListener("playing", () => { v.classList.add("ready"); s.classList.add("vready"); document.body.classList.add("vid"); });
       v.addEventListener("error", () => v.remove());
@@ -1982,12 +1981,13 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
     for (let n = 0; n < slides.length; n++) { const s = slides[k++ % slides.length]; if (s.classList.contains("loaded")) {
       slides.forEach(x => { if (x !== s && x.classList.contains("on") && x.video) setTimeout(() => x.video && x.video.pause(), 2000); x.classList.remove("on"); });
       s.classList.add("on");
-      if (s.video) { try { s.video.currentTime = 0; } catch (_) {} s.video.playbackRate = SPEED; playV(s.video); }
+      if (s.video) { try { s.video.currentTime = 0; } catch (_) {} s.video.playbackRate = s.video.spd || SPEED; playV(s.video); }
       setTimeout(() => document.body.classList.remove("nophoto"), 900); return; } }
   };
-  // a slide with a playing video moves on when its 5s clip ends (about 3.3s at 1.5x); a photo-only slide stays 4.5s
+  // a slide with a video moves on when its clip ends (the 5s clips take about 3.3s at 1.5x; the film its full 26s); a photo-only slide stays 4.5s
   const tick = () => { const cur = slides.find(x => x.classList.contains("on")), v = cur && cur.video;
-    setTimeout(() => { next(); tick(); }, v && v.isConnected && !v.error ? Math.round(5000 / SPEED) : 4500); };
+    const len = v && v.isConnected && !v.error ? Math.round(((isFinite(v.duration) && v.duration) || 5) * 1000 / (v.spd || SPEED)) - 150 : 4500;
+    setTimeout(() => { next(); tick(); }, Math.max(2500, len)); };
   // start on the Burj photo; if it's slow (phones), don't wait more than 2.5s: show whichever photo is ready
   const t0 = performance.now();
   const first = setInterval(() => {

@@ -248,3 +248,4 @@ body.app{--r:10px}
 .caselist .cmeta{text-align:right;flex:0 0 auto}
 .caselist .pill.off{opacity:.6}
 @media (max-width:640px){.caselist li{flex-direction:column;gap:6px}.caselist .cmeta{text-align:left}}
+.note.okbox{border-left:3px solid #3f6b4a;padding:10px 14px;background:var(--card);margin:0 0 22px;border-radius:14px}
