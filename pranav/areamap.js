@@ -24,7 +24,7 @@
     map = L.map(ov.querySelector(".pm-map"), { zoomControl: true }).setView([25.12, 55.22], 11);
     map.attributionControl.setPrefix(false);
     L.tileLayer(TILES, { maxZoom: 18, attribution: ATTR }).addTo(map);
-    AREAS().forEach(a => pin(L, a, false).addTo(map).bindPopup(`<div class="pm-card"><small>Area guide</small><h4>${esc(a.name)}</h4><p>${esc(a.note)}</p>
+    AREAS().forEach(a => (marks[a.name] = pin(L, a, false)).addTo(map).bindPopup(`<div class="pm-card"><small>Area guide</small><h4>${esc(a.name)}</h4><p>${esc(a.note)}</p>
       <dl><div><dt>Price level</dt><dd><span class="pm-tier">${"●".repeat(a.tier)}<i>${"●".repeat(4 - a.tier)}</i></span></dd></div><div><dt>Rental demand</dt><dd>${esc(a.demand)}</dd></div><div><dt>Homes</dt><dd>${esc(a.homes)}</dd></div><div><dt>Best for</dt><dd>${esc(a.best)}</dd></div></dl>
       <button type="button" class="pm-ask" data-name="${esc(a.name)}">Ask Pranav about ${esc(a.name)} →</button></div>`, { maxWidth: 290, minWidth: 250, className: "pm-pop", autoPanPadding: [20, 80] }));
     ov.querySelector(".pm-x").onclick = close;
@@ -34,10 +34,12 @@
     ov.addEventListener("click", e => { const b = e.target.closest(".pm-ask"); if (!b) return; close();
       if (window.prefillContact) window.prefillContact("Buy a property", `I'm interested in ${b.dataset.name}. Please send me what's available there.`); });
   }
-  async function open() {
+  const marks = {};
+  async function open(name) {
     const L = await leaflet(); if (!ov) build(L);
     ov.classList.add("on"); document.documentElement.classList.add("pmap-open");
-    requestAnimationFrame(() => { map.invalidateSize(); const pts = AREAS().map(a => [a.lat, a.lon]); if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(.12), { maxZoom: 12 }); ov.focus(); });
+    requestAnimationFrame(() => { map.invalidateSize(); const pts = AREAS().map(a => [a.lat, a.lon]); if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(.12), { maxZoom: 12 }); ov.focus();
+      const m = typeof name === "string" && marks[name]; if (m) setTimeout(() => { map.setView(m.getLatLng(), 13); m.openPopup(); }, 250); });
   }
   function close() { if (!ov) return; ov.classList.remove("on"); document.documentElement.classList.remove("pmap-open"); }
 
