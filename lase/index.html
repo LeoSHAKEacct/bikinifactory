@@ -1216,7 +1216,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
   .bn-txt i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bn-go{width:44px;height:44px}
   #projects .sec-head{margin-bottom:clamp(14px,2.5vh,30px)}
-  .pfull .pimg img{max-height:calc(100dvh - 430px);object-fit:cover}
+  .pfull .pimg img{max-height:calc(100dvh - 460px);object-fit:cover}
 }
 
 @media(max-width:700px){
@@ -2398,7 +2398,8 @@ const PROJECTS = [
   requestAnimationFrame(frame);
   const push = d => { if (!d) return; dir = d > 0 ? 1 : -1; boost = Math.max(-1400, Math.min(1400, boost + d * 9)); };
   // wheel / trackpad over the logos (up/down or sideways) pushes them; the page stays put meanwhile
-  belt.addEventListener("wheel", e => { if (e.ctrlKey) return; e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; push(-d * (e.deltaMode === 1 ? 30 : 1) / 8); }, {passive: false});
+  // only a sideways swipe moves the belt; scrolling up/down goes on to the page (it never gets stuck on the logos)
+  belt.addEventListener("wheel", e => { if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); push(-e.deltaX * (e.deltaMode === 1 ? 30 : 1) / 8); }, {passive: false});
   // drag with a finger or the mouse: the rows follow, then fly on in that direction
   let px = 0, pt = 0, vel = 0;
   belt.addEventListener("pointerdown", e => { dragging = e.pointerId; px = e.clientX; pt = e.timeStamp; vel = 0; moved = 0; boost = 0; });
@@ -2576,7 +2577,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
 })();
 </script>
 <script>
-/* listings carousel: scrolling up/down (wheel or swipe) moves it sideways; once it reaches the end, the next scroll moves the page */
+/* listings carousel: a sideways swipe moves it (trackpad, finger, drag, arrows); scrolling up/down moves the page */
 (() => {
   const box = document.getElementById("listings"); if (!box) return;
   const panel = box.closest(".pnl"), max = () => box.scrollWidth - box.clientWidth;
@@ -2585,7 +2586,9 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   panel.addEventListener("wheel", e => {
     if (e.ctrlKey || box.hidden || !box.children.length) return;
     const r = box.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) return;
-    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1);
+    // only a sideways trackpad swipe moves the homes; scrolling down always moves on to the next page
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) { held = false; return; }
+    const d = e.deltaX * (e.deltaMode === 1 ? 30 : 1);
     const now = e.timeStamp, mag = Math.abs(d), fresh = (now - lastT > 220 && mag > 12) || mag > lastMag * 1.4 + 4; lastT = now; lastMag = mag;
     if (canGo(d)) { e.preventDefault(); box.classList.add("drag"); box.scrollLeft += d * .7; held = true; clearTimeout(box._t); box._t = setTimeout(() => box.classList.remove("drag"), 160); return; }
     if (held && !fresh) { e.preventDefault(); return; }   // the rest of the flick that reached the end
@@ -2597,7 +2600,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   box.addEventListener("touchmove", e => {
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
     if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dy) > Math.abs(dx) ? "y" : "x";
-    if (axis === "y" && (dy < 0 ? sl < max() - 2 : sl > 2)) { e.preventDefault(); box.classList.add("drag"); box.scrollLeft = sl - dy * 1.5; window.__lstUsed = true; }
+    if (axis === "x") window.__lstUsed = true;   // a sideways swipe moves the homes; an up/down swipe moves the page
   }, {passive: false});
   box.addEventListener("touchend", () => { if (!box.classList.contains("drag")) return; box.classList.remove("drag");
     const cards = [...box.children], x = box.scrollLeft, dir = Math.sign(box.scrollLeft - sl);
