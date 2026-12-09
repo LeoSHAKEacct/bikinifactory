@@ -1367,6 +1367,13 @@ body.vid .hero .btn-ghost{background:rgba(5,7,12,.35);backdrop-filter:blur(6px)}
 
 body.vid .hero .gilt-text,body.vid .hero .gold,body.vid .hero .stat b .gold{text-shadow:none!important;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
 body.vid .hero .stat b:has(.gold){text-shadow:none!important}
+
+/* computers: on the opening the LASE logo sits large in the middle of the video; the first scroll sends it up into the top bar */
+@media(min-width:701px){
+  #nav .logo{transition:transform .9s cubic-bezier(.2,.8,.2,1),letter-spacing .9s ease}
+  body.intro #nav .logo{transform:translate(-50%,calc(-50% + 50vh - 36px)) scale(2.1);text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  body.intro .pgback{opacity:0!important}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -2854,11 +2861,6 @@ window.LASE_PROJECTS = [
   document.addEventListener("scroll", e => { const o = e.target; if (o && o.classList && o.classList.contains("allp")) requestAnimationFrame(() => run(o)); }, {passive: true, capture: true});
   addEventListener("load", () => pnls.forEach(run));
 })();
-</script>
-<script>
-/* first page: the headline shows by itself once the opening has played, so one scroll moves on to Properties */
-(() => { const B = document.body, hs = document.getElementById("hs");
-  setTimeout(() => { if (B.classList.contains("intro") && hs && hs.scrollLeft < 5) B.classList.remove("intro"); }, 2600); })();
 </script>
 <script>
 /* the Contact page's film starts when its page comes into view and pauses when it leaves */
