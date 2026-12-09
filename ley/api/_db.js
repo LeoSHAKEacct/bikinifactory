@@ -3,7 +3,8 @@
 //   accounts  one login per firm: email, password hash, 15-day trial, paid_until, plan
 //   firms     firm settings (routing, hot-case rules, routine tasks) as JSON
 //   members   the team list: one row per person, with WhatsApp, role, areas and capacity
-//   cases     cases Holly creates (for now, test cases sent over WhatsApp)
+//   cases     cases Holly creates: test cases ("prueba") and real ones from client chats
+//   chats     client conversations on WhatsApp (ley_chats + ley_chat_msgs)
 const { readJSON, writeJSON } = require('./_store');
 const { list } = require('@vercel/blob');
 
@@ -26,7 +27,7 @@ const one = rows => (Array.isArray(rows) && rows[0]) || null;
 const enc = encodeURIComponent;
 
 const fromRow = a => a && ({ email: a.email, name: a.name, firmId: a.firm_id, salt: a.salt, hash: a.hash, created: Date.parse(a.created_at),
-  trialEnds: Date.parse(a.trial_ends_at), paidUntil: a.paid_until ? Date.parse(a.paid_until) : 0, plan: a.plan || '' });
+  trialEnds: Date.parse(a.trial_ends_at), paidUntil: a.paid_until ? Date.parse(a.paid_until) : 0, plan: a.plan || '', role: a.role || 'owner' });
 const memberRow = (firmId, m) => ({ firm_id: firmId, id: m.id, name: m.name, phone: m.phone, phone_digits: digits(m.phone), email: m.email || null,
   role: m.role, areas: m.areas, max_per_day: m.max, active: m.active });
 const fromMember = r => ({ id: r.id, name: r.name, phone: r.phone, email: r.email || '', role: r.role, areas: r.areas || [], max: r.max_per_day, active: r.active });
@@ -42,15 +43,38 @@ async function getUser(email) {
 }
 // Returns false if the email is already taken.
 async function createUser(u) {
-  u.trialEnds = u.created + TRIAL_DAYS * 864e5; u.paidUntil = 0; u.plan = '';
+  u.trialEnds = u.created + TRIAL_DAYS * 864e5; u.paidUntil = 0; u.plan = ''; u.role = u.role || 'owner';
   if (SB()) {
     try {
-      await sb('ley_accounts', { method: 'POST', prefer: 'return=minimal', body: { email: u.email, name: u.name, firm_id: u.firmId, salt: u.salt, hash: u.hash,
+      await sb('ley_accounts', { method: 'POST', prefer: 'return=minimal', body: { email: u.email, name: u.name, firm_id: u.firmId, salt: u.salt, hash: u.hash, role: u.role,
         created_at: new Date(u.created).toISOString(), trial_ends_at: new Date(u.trialEnds).toISOString() } });
       return true;
     } catch (e) { if (e.status === 409) return false; throw e; }
   }
-  try { await writeJSON(userPath(u.email), u, false); return true; } catch (_) { return false; }
+  try { await writeJSON(userPath(u.email), u, false); } catch (_) { return false; }
+  if (u.role === 'member') { const l = (await readJSON(`firms/${u.firmId}/logins.json`)) || []; await writeJSON(`firms/${u.firmId}/logins.json`, [...new Set([...l, u.email])]); }
+  return true;
+}
+// Everyone who can log in to a firm: [{ email, name, role, pending }] (pending = invited, no password yet).
+async function firmLogins(firmId) {
+  let us;
+  if (SB()) us = (await sb(`ley_accounts?firm_id=eq.${enc(firmId)}&select=*&order=created_at.asc`)).map(fromRow);
+  else {
+    const o = await readJSON(`firms/${firmId}/owner.json`), l = (await readJSON(`firms/${firmId}/logins.json`)) || [];
+    us = (await Promise.all([o && o.email, ...l].filter(Boolean).map(getUser))).filter(u => u && u.firmId === firmId);
+  }
+  return us.map(u => ({ email: u.email, name: u.name, role: u.role || 'owner', pending: !u.hash }));
+}
+async function firmOwner(firmId) {
+  if (SB()) return fromRow(one(await sb(`ley_accounts?firm_id=eq.${enc(firmId)}&role=eq.owner&select=*&order=created_at.asc&limit=1`)));
+  const o = await readJSON(`firms/${firmId}/owner.json`); return o ? getUser(o.email) : null;
+}
+// Removes a member's login (never an owner's).
+async function deleteMember(email, firmId) {
+  if (SB()) return sb(`ley_accounts?email=eq.${enc(email)}&firm_id=eq.${enc(firmId)}&role=eq.member`, { method: 'DELETE', prefer: 'return=minimal' });
+  const u = await getUser(email); if (!u || u.firmId !== firmId || u.role !== 'member') return;
+  const { del } = require('@vercel/blob'); await del(userPath(email)).catch(() => {});
+  const l = (await readJSON(`firms/${firmId}/logins.json`)) || []; await writeJSON(`firms/${firmId}/logins.json`, l.filter(e => e !== email));
 }
 // Accounts created before Supabase was connected live in the Blob store: copy them over the first time they're used.
 async function migrateFromBlob(email) {
@@ -66,7 +90,7 @@ async function migrateFromBlob(email) {
   try {
     await sb('ley_accounts', { method: 'POST', prefer: 'return=minimal', body: { email: u.email, name: u.name, firm_id: u.firmId, salt: u.salt, hash: u.hash,
       created_at: new Date(u.created).toISOString(), trial_ends_at: new Date(u.trialEnds).toISOString(),
-      paid_until: u.paidUntil ? new Date(u.paidUntil).toISOString() : null, plan: u.plan || '' } });
+      paid_until: u.paidUntil ? new Date(u.paidUntil).toISOString() : null, plan: u.plan || '', role: u.role || 'owner' } });
   } catch (e) { if (e.status !== 409) throw e; }
   return fromRow(one(await sb(`ley_accounts?email=eq.${enc(email)}&select=*`)));
 }
@@ -76,6 +100,7 @@ async function updateUser(email, patch) {
     if ('paidUntil' in patch) body.paid_until = patch.paidUntil ? new Date(patch.paidUntil).toISOString() : null;
     if ('plan' in patch) body.plan = patch.plan;
     if ('salt' in patch) { body.salt = patch.salt; body.hash = patch.hash; }
+    if ('name' in patch) body.name = patch.name;
     if ('trialEnds' in patch) body.trial_ends_at = new Date(patch.trialEnds).toISOString();
     await sb(`ley_accounts?email=eq.${enc(email)}`, { method: 'PATCH', body, prefer: 'return=minimal' });
     return;
@@ -85,7 +110,7 @@ async function updateUser(email, patch) {
 }
 async function allUsers() {
   if (SB()) {
-    const rows = await sb('ley_accounts?select=*,ley_firms(name,whatsapp)&order=created_at.desc&limit=1000');
+    const rows = await sb('ley_accounts?role=eq.owner&select=*,ley_firms(name,whatsapp)&order=created_at.desc&limit=1000');
     return rows.map(r => Object.assign(fromRow(r), { firm: r.ley_firms && r.ley_firms.name, phone: r.ley_firms && r.ley_firms.whatsapp }));
   }
   const out = []; let cursor;
@@ -93,6 +118,7 @@ async function allUsers() {
     const r = await list({ prefix: 'users/', cursor, limit: 1000 });
     for (const b of r.blobs) { const u = await readJSON(b.pathname); if (!u) continue;
       if (!u.trialEnds) u.trialEnds = u.created + TRIAL_DAYS * 864e5;
+      if (u.role === 'member') continue;
       const c = await readJSON(`firms/${u.firmId}/config.json`); out.push(Object.assign(u, { firm: c && c.firm.name, phone: c && c.firm.whatsapp })); }
     cursor = r.hasMore ? r.cursor : undefined;
   } while (cursor);
@@ -152,25 +178,68 @@ async function findByPhone(waId) {
   const cfg = await getConfig(hit.firmId);
   const member = cfg && cfg.members.find(m => m.id === hit.memberId && phoneVariants(m.phone).some(v => vs.includes(v)));
   if (!member) return null;
-  const owner = SB() ? fromRow(one(await sb(`ley_accounts?firm_id=eq.${enc(hit.firmId)}&select=*`))) : await ownerByFirm(hit.firmId, cfg);
+  const owner = SB() ? await firmOwner(hit.firmId) : await ownerByFirm(hit.firmId, cfg);
   return { firmId: hit.firmId, cfg, member, account: owner };
 }
 async function ownerByFirm(firmId, cfg) {
-  for (const m of cfg.members) if (m.email) { const u = await getUser(m.email); if (u && u.firmId === firmId) return u; }
+  for (const m of cfg.members) if (m.email) { const u = await getUser(m.email); if (u && u.firmId === firmId && u.role !== 'member') return u; }
   const c = await readJSON(`firms/${firmId}/owner.json`);
   return c ? getUser(c.email) : null;
 }
 async function rememberOwner(firmId, email) { if (!SB()) await writeJSON(`firms/${firmId}/owner.json`, { email }); }
 
 // ---------- cases ----------
+// A case from a real client carries details (Holly's summary), the client's WhatsApp and any documents sent.
+const fromCase = r => r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at),
+  phone: r.phone || '', hot: !!r.hot, details: r.details || null };
 async function getCase(firmId, id) {
-  if (SB()) { const r = one(await sb(`ley_cases?firm_id=eq.${enc(firmId)}&id=eq.${enc(id)}&select=*`)); return r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at) }; }
+  if (SB()) return fromCase(one(await sb(`ley_cases?firm_id=eq.${enc(firmId)}&id=eq.${enc(id)}&select=*`)));
   return readJSON(`firms/${firmId}/cases/${id}.json`);
 }
 async function saveCase(firmId, c) {
   if (SB()) return sb('ley_cases?on_conflict=firm_id,id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
-    body: { firm_id: firmId, id: c.id, client: c.client, area: c.area, status: c.status, assigned_to: c.to, created_at: new Date(c.created).toISOString() } });
+    body: { firm_id: firmId, id: c.id, client: c.client, area: c.area, status: c.status, assigned_to: c.to, created_at: new Date(c.created).toISOString(),
+      phone: c.phone || '', hot: !!c.hot, details: c.details || null } });
   return writeJSON(`firms/${firmId}/cases/${c.id}.json`, c);
 }
+// Real cases from the last 24 h (for load-based routing and daily limits).
+async function recentCases(firmId) {
+  if (!SB()) return [];
+  const since = new Date(Date.now() - 864e5).toISOString();
+  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&created_at=gte.${enc(since)}&phone=neq.&select=*`)).map(fromCase);
+}
+async function listCases(firmId, limit = 50) {
+  if (!SB()) return [];
+  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&phone=neq.&select=*&order=created_at.desc&limit=${limit}`)).map(fromCase);
+}
 
-module.exports = { TRIAL_DAYS, usingSupabase: () => !!SB(), getUser, createUser, updateUser, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase };
+// ---------- client chats (Supabase only) ----------
+// One chat per client WhatsApp number; messages are insert-only rows so quick bursts never overwrite each other.
+const firmCode = firmId => String(firmId || '').slice(0, 6).toUpperCase();
+async function firmByCode(code) {
+  if (!SB() || !/^[A-Z0-9]{6}$/i.test(code)) return null;
+  const f = one(await sb(`ley_firms?id=like.${enc(code.toLowerCase())}*&select=id&limit=1`));
+  return f ? f.id : null;
+}
+async function getChat(phone) {
+  if (!SB()) return null;
+  const r = one(await sb(`ley_chats?phone=eq.${enc(digits(phone))}&select=*`));
+  return r && { phone: r.phone, firmId: r.firm_id, status: r.status, caseId: r.case_id || '', started: Date.parse(r.started_at), updated: Date.parse(r.updated_at), name: r.name || '' };
+}
+async function saveChat(c) {
+  const now = new Date().toISOString();
+  await sb('ley_chats?on_conflict=phone', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+    body: { phone: digits(c.phone), firm_id: c.firmId, status: c.status, case_id: c.caseId || null, name: c.name || '',
+      started_at: new Date(c.started || Date.now()).toISOString(), updated_at: now } });
+}
+async function addChatMsg(phone, role, text, media) {
+  const r = await sb('ley_chat_msgs', { method: 'POST', prefer: 'return=representation',
+    body: { phone: digits(phone), role, text: String(text || '').slice(0, 4000), media: media || null } });
+  return one(r);
+}
+async function chatMsgs(phone, since) {
+  return sb(`ley_chat_msgs?phone=eq.${enc(digits(phone))}&created_at=gte.${enc(new Date(since).toISOString())}&select=id,role,text,media,created_at&order=id.asc&limit=80`);
+}
+
+module.exports = { TRIAL_DAYS, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
+  firmCode, firmByCode, getChat, saveChat, addChatMsg, chatMsgs };

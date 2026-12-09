@@ -1,13 +1,17 @@
-// WhatsApp webhook for Holly's number (Meta Cloud API). Lets a lawyer test HollyAI from their own phone:
-//   1. The lawyer adds their WhatsApp to their team in /app and saves.
-//   2. They write anything (e.g. "prueba") to Holly's number.
-//   3. Holly answers with a 🔥 hot-case alert and buttons: take it, pass it to a colleague, see the summary.
-//   4. "Pass it on" lists the colleagues from their team; the chosen one gets the alert on their WhatsApp.
-// GET answers Meta's webhook verification; POST receives messages (signature checked with META_APP_SECRET).
+// WhatsApp webhook for Holly's number (Meta Cloud API).
+// Clients: a person opens the firm's link (wa.me/<Holly>?text=… (ref ABC123)). Holly (Claude, see _intake.js)
+//   interviews them, writes the summary, routes the case with the firm's rules and alerts the lawyer.
+//   A lawyer plays the client by writing anything except "prueba" (and "salir" to stop).
+// Lawyers (phones on a firm's team): get case alerts with buttons: take it, pass it to a colleague, see the summary.
+//   "prueba" from a lawyer sends a sample case to try the buttons.
+// GET answers Meta's webhook verification; POST receives messages (X-Hub-Signature-256 checked with META_APP_SECRET, the 32-char App secret).
 const crypto = require('crypto');
 const { ready } = require('./_store');
 const db = require('./_db');
-const { waReady, digits, text, buttons, listMsg } = require('./_wa');
+const { waReady, digits, send, text, buttons, listMsg } = require('./_wa');
+const intake = require('./_intake');
+const { sendMail } = require('./_mail');
+let waitUntil = p => p; try { ({ waitUntil } = require('@vercel/functions')); } catch (_) {}
 
 const L = {
   es: {
@@ -63,6 +67,82 @@ L.br = Object.assign({}, L.pt, {
   summary: c => `📄 Resumo · ${c.client}\n\nÁrea: ${c.area}\nFatos: trabalhou 4 anos com carteira assinada; foi demitido na sexta sem receber a rescisão.\nPendente: verbas rescisórias, férias, 13º, FGTS + 40%.\nProvas: CTPS, carta de demissão, holerites.\nUrgência: alta · verificar prazo prescricional.\nReunião: quinta 10:00.\n\n(Resumo preliminar para revisão do advogado.)`,
   gone: 'Esse caso não está mais disponível. Mande “teste” para receber outro.',
 });
+// Real cases (from client chats): alerts, summary, and what Holly tells the client.
+const R = {
+  es: {
+    hot: a => `🔥 Caso prioritario · ${a}`, fresh: a => `📥 Caso nuevo · ${a}`,
+    why: { plazo: 'Plazo cercano', detencion: 'Persona detenida', medidas: 'Medida urgente', monto: 'Cuantía alta', cliente: 'Ya es cliente', palabras: 'Palabra clave' },
+    docs: n => `📎 ${n} documento${n === 1 ? '' : 's'}`, avail: '🗓️ ', by: w => `↪️ Te lo pasó ${w}.`,
+    taken: c => `Listo ✅ El caso de ${c.client} es tuyo. Le avisé que lo contactarás. Escríbele aquí: https://wa.me/${c.phone}`,
+    already: n => `Este caso ya lo tomó ${n}.`,
+    toClient: (n, f) => `Buenas noticias: ${n}, de ${f}, llevará tu caso y te escribirá pronto.`,
+    passed: (c, n) => `Listo ✅ Asignado a ${n}. Le envié el caso de ${c.client}.`,
+    lab: { area: 'Área', facts: 'Hechos', wants: 'Quiere', other: 'Contraparte', dates: 'Fechas clave', amount: 'Cuantía', docs: 'Documentos', missing: 'Falta', avail: 'Disponibilidad', urgency: 'Urgencia', phone: 'WhatsApp' },
+    urg: { alta: 'alta', media: 'media', baja: 'baja' }, foot: '(Resumen de Holly para revisión del abogado.)', other: 'Otro',
+    off: f => `Gracias por escribir a ${f}. Un abogado revisará tu mensaje y te contactará pronto por aquí.`,
+    err: 'Perdona, tuve un problema técnico. ¿Me repites tu último mensaje?',
+    closed: f => `Gracias por escribir a ${f}. En este momento no podemos recibir casos por aquí; por favor contacta directamente con la firma.`,
+    docOk: 'Recibido ✅ Se lo pasé al abogado de tu caso.', docNew: c => `📎 ${c.client} envió un documento nuevo para su caso (${c.area}).`,
+    exit: 'Listo, saliste del modo cliente. Escribe «prueba» para recibir un caso de ejemplo o «cliente» para volver a probar como cliente.',
+    unknown: 'Hola 👋 Soy Holly, de HollyAI Ley.\n\n¿Eres cliente de una firma? Escríbeles desde el enlace de WhatsApp de su web para que tu mensaje llegue a la firma correcta.\n\n¿Eres abogado? Crea tu cuenta en https://ley.hollyai.app/app, añade tu WhatsApp en «Equipo» y escríbeme «prueba».',
+    mailSubj: (c, a) => `Caso nuevo de ${c.client} · ${a}`,
+    mailIntro: n => `Hola ${n},\n\nHolly recibió un caso nuevo para ti. No pudimos enviártelo por WhatsApp (WhatsApp solo deja escribirte si le has escrito a Holly en las últimas 24 h; escríbele «hola» para recibir los próximos ahí).\n\n`,
+  },
+  en: {
+    hot: a => `🔥 Hot case · ${a}`, fresh: a => `📥 New case · ${a}`,
+    why: { plazo: 'Close deadline', detencion: 'Person in custody', medidas: 'Urgent measure', monto: 'High value', cliente: 'Existing client', palabras: 'Keyword' },
+    docs: n => `📎 ${n} document${n === 1 ? '' : 's'}`, avail: '🗓️ ', by: w => `↪️ Passed to you by ${w}.`,
+    taken: c => `Done ✅ ${c.client}’s case is yours. I told them you’ll reach out. Message them here: https://wa.me/${c.phone}`,
+    already: n => `${n} already took this case.`,
+    toClient: (n, f) => `Good news: ${n} from ${f} will handle your case and will message you soon.`,
+    passed: (c, n) => `Done ✅ Assigned to ${n}. I sent them ${c.client}’s case.`,
+    lab: { area: 'Area', facts: 'Facts', wants: 'Wants', other: 'Other party', dates: 'Key dates', amount: 'Amount', docs: 'Documents', missing: 'Missing', avail: 'Availability', urgency: 'Urgency', phone: 'WhatsApp' },
+    urg: { alta: 'high', media: 'medium', baja: 'low' }, foot: '(Holly’s summary for attorney review.)', other: 'Other',
+    off: f => `Thanks for writing to ${f}. An attorney will review your message and get back to you here soon.`,
+    err: 'Sorry, I had a technical problem. Could you send your last message again?',
+    closed: f => `Thanks for writing to ${f}. We can’t take cases here right now; please contact the firm directly.`,
+    docOk: 'Got it ✅ I passed it to the attorney on your case.', docNew: c => `📎 ${c.client} sent a new document for their case (${c.area}).`,
+    exit: 'Done, you left client mode. Text “test” for a sample case or “client” to try the client side again.',
+    unknown: 'Hi 👋 I’m Holly from HollyAI Law.\n\nAre you a law firm’s client? Write to them from the WhatsApp link on their website so your message reaches the right firm.\n\nAre you an attorney? Create your account at https://law.hollyai.app/app, add your WhatsApp under “Team” and text me “test”.',
+    mailSubj: (c, a) => `New case from ${c.client} · ${a}`,
+    mailIntro: n => `Hi ${n},\n\nHolly received a new case for you. We couldn’t send it on WhatsApp (WhatsApp only allows it if you texted Holly in the last 24 hours; text her “hi” to get the next ones there).\n\n`,
+  },
+  pt: {
+    hot: a => `🔥 Caso prioritário · ${a}`, fresh: a => `📥 Caso novo · ${a}`,
+    why: { plazo: 'Prazo próximo', detencion: 'Pessoa detida', medidas: 'Medida urgente', monto: 'Valor elevado', cliente: 'Já é cliente', palabras: 'Palavra-chave' },
+    docs: n => `📎 ${n} documento${n === 1 ? '' : 's'}`, avail: '🗓️ ', by: w => `↪️ Passado por ${w}.`,
+    taken: c => `Feito ✅ O caso de ${c.client} é seu. Avisei que vai entrar em contacto. Escreva-lhe aqui: https://wa.me/${c.phone}`,
+    already: n => `${n} já ficou com este caso.`,
+    toClient: (n, f) => `Boas notícias: ${n}, da ${f}, vai tratar do seu caso e vai escrever-lhe em breve.`,
+    passed: (c, n) => `Feito ✅ Atribuído a ${n}. Enviei-lhe o caso de ${c.client}.`,
+    lab: { area: 'Área', facts: 'Factos', wants: 'Pretende', other: 'Contraparte', dates: 'Datas-chave', amount: 'Valor', docs: 'Documentos', missing: 'Em falta', avail: 'Disponibilidade', urgency: 'Urgência', phone: 'WhatsApp' },
+    urg: { alta: 'alta', media: 'média', baja: 'baixa' }, foot: '(Resumo da Holly para revisão do advogado.)', other: 'Outro',
+    off: f => `Obrigado por escrever à ${f}. Um advogado vai rever a sua mensagem e responder-lhe aqui em breve.`,
+    err: 'Desculpe, tive um problema técnico. Pode repetir a última mensagem?',
+    closed: f => `Obrigado por escrever à ${f}. Neste momento não recebemos casos por aqui; contacte diretamente o escritório.`,
+    docOk: 'Recebido ✅ Passei ao advogado do seu caso.', docNew: c => `📎 ${c.client} enviou um documento novo para o caso (${c.area}).`,
+    exit: 'Feito, saiu do modo cliente. Escreva «teste» para receber um caso de exemplo ou «cliente» para voltar a testar como cliente.',
+    unknown: 'Olá 👋 Sou a Holly, da HollyAI Lei.\n\nÉ cliente de um escritório? Escreva-lhe pelo link de WhatsApp do site dele para a mensagem chegar ao escritório certo.\n\nÉ advogado? Crie a sua conta em https://ley.hollyai.app/app?lang=pt, adicione o seu WhatsApp em «Equipa» e escreva-me «teste».',
+    mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
+    mailIntro: n => `Olá ${n},\n\nA Holly recebeu um caso novo para si. Não foi possível enviá-lo por WhatsApp (o WhatsApp só o permite se escreveu à Holly nas últimas 24 h; envie-lhe «olá» para receber os próximos lá).\n\n`,
+  },
+};
+R.br = Object.assign({}, R.pt, {
+  taken: c => `Pronto ✅ O caso de ${c.client} é seu. Avisei que você vai entrar em contato. Mande mensagem aqui: https://wa.me/${c.phone}`,
+  already: n => `${n} já assumiu este caso.`,
+  toClient: (n, f) => `Boa notícia: ${n}, do ${f}, vai cuidar do seu caso e vai te mandar mensagem em breve.`,
+  passed: (c, n) => `Pronto ✅ Direcionado para ${n}. Enviei o caso de ${c.client}.`,
+  lab: Object.assign({}, R.pt.lab, { facts: 'Fatos', wants: 'Quer', dates: 'Datas importantes', missing: 'Falta' }),
+  urg: { alta: 'alta', media: 'média', baja: 'baixa' },
+  off: f => `Obrigado por escrever para ${f}. Um advogado vai analisar sua mensagem e responder aqui em breve.`,
+  err: 'Desculpe, tive um problema técnico. Pode mandar sua última mensagem de novo?',
+  closed: f => `Obrigado por escrever para ${f}. No momento não recebemos casos por aqui; fale direto com o escritório.`,
+  docOk: 'Recebido ✅ Passei para o advogado do seu caso.',
+  exit: 'Pronto, você saiu do modo cliente. Mande “teste” para receber um caso de exemplo ou “cliente” para testar como cliente de novo.',
+  unknown: 'Oi 👋 Sou a Holly, da HollyAI Lei.\n\nVocê é cliente de um escritório? Mande mensagem pelo link de WhatsApp do site dele para chegar ao escritório certo.\n\nVocê é advogado? Crie sua conta em https://ley.hollyai.app/app?lang=br, adicione seu WhatsApp em “Equipe” e me mande “teste”.',
+  mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
+  mailIntro: n => `Oi ${n},\n\nA Holly recebeu um caso novo para você. Não deu para enviar por WhatsApp (o WhatsApp só deixa se você mandou mensagem para a Holly nas últimas 24 h; mande “oi” para receber os próximos lá).\n\n`,
+});
 const AREA = {
   es: { laboral: 'Laboral', familia: 'Familia', penal: 'Penal', civil: 'Civil', comercial: 'Comercial', fiscal: 'Tributario', inmobiliario: 'Inmobiliario', administrativo: 'Administrativo', migratorio: 'Migratorio', consumo: 'Consumidor' },
   en: { laboral: 'Employment', familia: 'Family', penal: 'Criminal', civil: 'Civil', comercial: 'Business', fiscal: 'Tax', inmobiliario: 'Real estate', administrativo: 'Administrative', migratorio: 'Immigration', consumo: 'Consumer' },
@@ -93,7 +173,7 @@ async function rawBody(req) {
   return Buffer.concat(chunks).toString('utf8');
 }
 function signed(req, raw) {
-  const secret = process.env.META_APP_SECRET;
+  const secret = (process.env.META_APP_SECRET || "").trim();
   if (!secret) return true;
   const got = String(req.headers['x-hub-signature-256'] || '');
   const want = 'sha256=' + crypto.createHmac('sha256', secret).update(raw, 'utf8').digest('hex');
@@ -108,26 +188,209 @@ async function newAlert(to, firmId, lang, by) {
   await buttons(to.phone, T.alert(c, by), [['take:' + c.id, T.take], ['pass:' + c.id, T.pass], ['sum:' + c.id, T.sum]]);
 }
 
-async function handle(msg) {
+// ---------- real cases ----------
+const langOfCfg = cfg => (L[cfg.firm.lang] ? cfg.firm.lang : 'es');
+const reasonText = (k, lang) => { const [key, w] = k.split(':'); return R[lang].why[key] + (w ? ` «${w}»` : ''); };
+function alertText(c, lang, by) {
+  const T = R[lang], d = c.details || {};
+  const lines = [(c.hot ? T.hot : T.fresh)(c.area), `${c.client} · ${d.title || ''}`.trim()];
+  if (c.hot && d.reasons && d.reasons.length) lines.push('⚠️ ' + d.reasons.map(k => reasonText(k, lang)).join(' · '));
+  const extra = [];
+  if (d.key_dates) extra.push('📅 ' + d.key_dates);
+  if (d.docs && d.docs.length) extra.push(T.docs(d.docs.length));
+  if (extra.length) lines.push(extra.join(' · '));
+  if (d.availability) lines.push(T.avail + d.availability);
+  if (by) lines.push('', T.by(by));
+  return lines.join('\n');
+}
+function summaryText(c, lang) {
+  const T = R[lang], d = c.details || {}, l = T.lab, rows = [`📄 ${L[lang].sum.replace(/^📄\s*/, '')} · ${c.client}`, ''];
+  const add = (k, v) => { if (v && String(v).trim()) rows.push(`${l[k]}: ${v}`); };
+  add('area', c.area); add('facts', d.facts); add('wants', d.wants); add('other', d.other_party); add('dates', d.key_dates); add('amount', d.amount);
+  add('docs', (d.documents || []).join(', ')); add('missing', (d.missing || []).join(', ')); add('avail', d.availability);
+  add('urgency', (T.urg[d.urgency] || d.urgency || '') + (d.reasons && d.reasons.length ? ' · ' + d.reasons.map(k => reasonText(k, lang)).join(', ') : ''));
+  add('phone', '+' + c.phone);
+  rows.push('', T.foot);
+  return rows.join('\n');
+}
+async function emailAlert(m, c, lang, firmId) {
+  let to = m.email;
+  if (!to) { const o = await db.firmOwner(firmId).catch(() => null); to = o && o.email; }
+  if (!to) return false;
+  const T = R[lang];
+  return sendMail({ to, subject: T.mailSubj(c, c.area), text: T.mailIntro(m.name) + alertText(c, lang) + '\n\n' + summaryText(c, lang) }).catch(() => false);
+}
+async function alertMember(m, c, lang, firmId, by) {
+  if (m.phone) {
+    try { return await buttons(m.phone, alertText(c, lang, by), [['take:' + c.id, L[lang].take], ['pass:' + c.id, L[lang].pass], ['sum:' + c.id, L[lang].sum]]); }
+    catch (e) { console.error('alert wa', e.code || '', e.message); }
+  }
+  return emailAlert(m, c, lang, firmId);
+}
+async function sendDocs(to, docs) {
+  for (const d of (docs || []).slice(0, 8)) {
+    const body = { id: d.id }; if (d.type === 'document' && d.filename) body.filename = d.filename;
+    try { await send(to, { type: d.type, [d.type]: body }); } catch (e) { console.error('doc fwd', e.message); }
+  }
+}
+
+// What the client sent, as text for Holly, plus the media to keep.
+function incoming(msg) {
+  const t = msg.type;
+  if (t === 'text') return { text: msg.text.body || '' };
+  if (['image', 'document', 'video', 'audio', 'sticker'].includes(t)) {
+    const m = msg[t] || {}, cap = m.caption ? `: ${m.caption}` : '';
+    const media = t === 'sticker' ? null : { type: t, id: m.id, filename: m.filename || '', mime: m.mime_type || '' };
+    const note = t === 'audio' ? '[The client sent a voice note. You cannot listen to it: ask them kindly to write it instead.]'
+      : t === 'image' ? `[The client sent a photo${cap}]` : t === 'document' ? `[The client sent a document "${m.filename || 'file'}"${cap}]`
+      : t === 'video' ? `[The client sent a video${cap}]` : '[sticker]';
+    return { text: note, media };
+  }
+  if (t === 'location') return { text: `[The client shared a location: ${msg.location.name || ''} ${msg.location.address || ''}]` };
+  return { text: `[unsupported message: ${t}]` };
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function clientTurn(from, chat, msg, profileName) {
+  const cfg = await db.getConfig(chat.firmId);
+  if (!cfg) return;
+  const lang = langOfCfg(cfg), T = R[lang], firm = cfg.firm.name || 'la firma';
+  const owner = await db.firmOwner(chat.firmId).catch(() => null);
+  if (owner && !db.access(owner).active) return text(from, T.closed(firm));
+  const inc = incoming(msg);
+  const row = await db.addChatMsg(from, 'user', inc.text, inc.media);
+  await sleep(2500); // the client often sends several messages in a row: answer once, after the last one
+  const msgs = await db.chatMsgs(from, chat.started);
+  const last = msgs[msgs.length - 1];
+  if (!row || !last || last.id !== row.id) return;
+
+  const routing = cfg.routing || {};
+  const areas = intake.AREAS.filter(a => !routing[a] || routing[a].mode !== 'no').map(a => AREA[lang][a]);
+  const declined = intake.AREAS.filter(a => routing[a] && routing[a].mode === 'no').map(a => AREA[lang][a]);
+  let prior = '';
+  if (chat.caseId) { const pc = await db.getCase(chat.firmId, chat.caseId).catch(() => null); prior = pc && pc.details ? pc.details.title : ''; }
+
+  let res = null;
+  try { res = await intake.turn({ firm, lang, areas, declined, prior, history: msgs.map(m => ({ role: m.role, text: m.text })) }); }
+  catch (e) { console.error('intake', e.status || '', e.message); }
+  if (!res) {
+    if (intake.ready()) return text(from, T.err);
+    // No Claude key: pass the first message on as it is.
+    const said = msgs.filter(m => m.role === 'user').map(m => m.text).join('\n');
+    res = { reply: T.off(firm), done: true, case: { client_name: profileName || '', area: 'otro', title: said.slice(0, 70), facts: said, wants: '', other_party: '',
+      key_dates: '', amount: '', amount_value: 0, documents: [], missing: [], availability: '', urgency: 'media', deadline_days: -1, in_custody: false, urgent_measure: false, existing_client: false } };
+  }
+  await db.addChatMsg(from, 'assistant', res.reply);
+  await text(from, res.reply);
+  if (res.done) await finishCase(from, chat, cfg, res.case || {}, msgs, profileName);
+}
+
+async function finishCase(from, chat, cfg, k, msgs, profileName) {
+  const lang = langOfCfg(cfg), firmId = chat.firmId;
+  const areaKey = intake.AREAS.includes(k.area) ? k.area : 'otro';
+  const rt = intake.route(cfg, areaKey, await db.recentCases(firmId).catch(() => []));
+  const said = msgs.filter(m => m.role === 'user').map(m => m.text).join('\n');
+  const reasons = rt.declined ? [] : intake.hotReasons(cfg, k, said);
+  const docs = msgs.filter(m => m.media && m.media.id).map(m => m.media);
+  const c = {
+    id: crypto.randomBytes(5).toString('hex'), client: (k.client_name || profileName || '+' + digits(from)).slice(0, 80),
+    area: AREA[lang][areaKey] || R[lang].other, status: rt.declined ? 'declinado' : 'nuevo', to: rt.to ? rt.to.id : null,
+    created: Date.now(), phone: digits(from), hot: reasons.length > 0,
+    details: Object.assign({}, k, { areaKey, reasons, docs, lang }),
+  };
+  await db.saveCase(firmId, c);
+  await db.saveChat(Object.assign({}, chat, { status: 'done', caseId: c.id }));
+  if (rt.declined || !rt.to) return;
+  const who = new Map([[rt.to.id, rt.to]]);
+  if (rt.cc) who.set(rt.cc.id, rt.cc);
+  const notify = (cfg.hot || {}).notify;
+  if (c.hot && notify === 'socios') cfg.members.filter(m => m.role === 'socio' && m.active).forEach(m => who.set(m.id, m));
+  if (c.hot && notify === 'todos') rt.pool.forEach(m => who.set(m.id, m));
+  for (const m of who.values()) await alertMember(m, c, lang, firmId);
+}
+
+async function startChat(from, firmId, profileName, prior) {
+  const chat = { phone: digits(from), firmId, status: 'open', caseId: prior || '', started: Date.now(), name: profileName || '' };
+  await db.saveChat(chat);
+  return chat;
+}
+
+async function addDoc(from, chat, c, media) {
+  const cfg = await db.getConfig(chat.firmId); const lang = langOfCfg(cfg);
+  c.details.docs = (c.details.docs || []).concat(media); await db.saveCase(chat.firmId, c);
+  await text(from, R[lang].docOk);
+  const m = cfg.members.find(x => x.id === c.to);
+  if (m && m.phone) { try { await text(m.phone, R[lang].docNew(c)); await sendDocs(m.phone, [media]); } catch (e) { console.error('doc to lawyer', e.message); } }
+}
+
+const CLIENT_WORD = /^\s*(cliente|client|soy cliente|sou cliente)\s*[.!]?\s*$/i;
+const DEMO_WORD = /^\s*(prueba|test|teste|demo)\s*[.!]?\s*$/i;
+const EXIT_WORD = /^\s*(salir|exit|sair|stop)\s*[.!]?\s*$/i;
+const DAY = 864e5;
+
+async function handle(msg, profileName) {
   const from = msg.from;
+  const isButton = msg.type === 'interactive' || msg.type === 'button';
   const who = await db.findByPhone(from);
-  if (!who) return text(from, L[langOf(from)].unknown);
+
+  if (!isButton && db.usingSupabase()) {
+    const body = msg.type === 'text' ? msg.text.body || '' : '';
+    const ref = body.match(/\bref[\s:#.]*([a-z0-9]{6})\b/i);
+    let chat = await db.getChat(from).catch(() => null);
+    const refFirm = ref ? await db.firmByCode(ref[1]) : null;
+    // A document sent after Holly handed the case over goes to that case and its lawyer.
+    const inc = incoming(msg);
+    if (!refFirm && inc.media && chat && chat.status === 'done' && chat.caseId && Date.now() - chat.updated < 3 * DAY) {
+      const c = await db.getCase(chat.firmId, chat.caseId).catch(() => null);
+      if (c && c.details) return addDoc(from, chat, c, inc.media);
+    }
+    if (refFirm) {
+      const same = chat && chat.firmId === refFirm && chat.status === 'open' && Date.now() - chat.updated < DAY;
+      return clientTurn(from, same ? chat : await startChat(from, refFirm, profileName, chat && chat.firmId === refFirm ? chat.caseId : ''), msg, profileName);
+    }
+    // A lawyer writing anything but "prueba" plays the client (to try the intake from their own phone).
+    const openChat = chat && chat.status === 'open' && Date.now() - chat.updated < 7 * DAY;
+    if (who && !openChat && !DEMO_WORD.test(body) && !EXIT_WORD.test(body) && (CLIENT_WORD.test(body) || body.trim() || msg.type !== 'text'))
+      return clientTurn(from, await startChat(from, who.firmId, profileName), msg, profileName);
+    if (chat && chat.status === 'open' && Date.now() - chat.updated < 7 * DAY) {
+      if (who && EXIT_WORD.test(body)) { await db.saveChat(Object.assign({}, chat, { status: 'done' })); return text(from, R[langOfCfg(who.cfg)].exit); }
+      await db.saveChat(chat); // keeps the chat fresh
+      return clientTurn(from, chat, msg, profileName);
+    }
+    if (!who && chat && Date.now() - chat.updated < 60 * DAY)
+      return clientTurn(from, await startChat(from, chat.firmId, profileName, chat.caseId), msg, profileName);
+  }
+
+  if (!who) return text(from, R[langOf(from)].unknown);
   const { firmId, cfg, member, account } = who;
-  const lang = L[cfg.firm.lang] ? cfg.firm.lang : 'es', T = L[lang];
+  const lang = langOfCfg(cfg), T = L[lang];
   if (account && !db.access(account).active) return text(from, T.expired);
   const me = Object.assign({}, member, { phone: from });
 
   const id = msg.type === 'interactive' ? (msg.interactive.button_reply || msg.interactive.list_reply || {}).id
     : msg.type === 'button' ? msg.button.payload : '';
-  if (!id) return newAlert(me, firmId, lang); // any text starts a test case
+  if (!id) return newAlert(me, firmId, lang); // "prueba" starts a test case
 
   const [kind, caseId, mateId] = String(id).split(':');
   if (!/^[a-f0-9]{10}$/.test(caseId || '')) return newAlert(me, firmId, lang);
   const c = await db.getCase(firmId, caseId);
   if (!c) return text(from, T.gone);
+  const real = !!(c.details && c.phone);
+  const nameOf = mid => (cfg.members.find(m => m.id === mid) || {}).name || '';
 
-  if (kind === 'take') { c.status = 'asignado'; c.to = member.id; await db.saveCase(firmId, c); return text(from, T.taken(c)); }
-  if (kind === 'sum') return text(from, T.summary(c));
+  if (kind === 'take') {
+    if (real && c.status === 'asignado' && c.to && c.to !== member.id) return text(from, R[lang].already(nameOf(c.to)));
+    c.status = 'asignado'; c.to = member.id; await db.saveCase(firmId, c);
+    if (!real) return text(from, T.taken(c));
+    await text(from, R[lang].taken(c));
+    try { await text(c.phone, R[lang].toClient(member.name, cfg.firm.name)); } catch (e) { console.error('client notify', e.message); }
+    return;
+  }
+  if (kind === 'sum') {
+    if (!real) return text(from, T.summary(c));
+    await text(from, summaryText(c, lang));
+    return sendDocs(from, c.details.docs);
+  }
   if (kind === 'pass') {
     const mates = cfg.members.filter(m => m.id !== member.id && m.active && m.phone);
     if (!mates.length) return text(from, T.noMates);
@@ -138,6 +401,7 @@ async function handle(msg) {
     const mate = cfg.members.find(m => m.id === mateId);
     if (!mate) return text(from, T.gone);
     c.status = 'reasignado'; c.to = mate.id; await db.saveCase(firmId, c);
+    if (real) { const ok = await alertMember(mate, c, lang, firmId, member.name); return text(from, ok ? R[lang].passed(c, mate.name) : T.failMate(mate.name)); }
     try { await newAlert(mate, firmId, lang, member.name); }
     catch (e) { return text(from, T.failMate(mate.name)); }
     return text(from, T.passed(c, mate.name));
@@ -158,10 +422,18 @@ module.exports = async (req, res) => {
   let body; try { body = JSON.parse(raw || '{}'); } catch (_) { return res.status(400).send('bad json'); }
   if (!waReady() || (!ready() && !db.usingSupabase())) return res.status(200).json({ ok: false, reason: 'not configured' });
   const msgs = [];
-  for (const e of body.entry || []) for (const ch of e.changes || []) for (const m of (ch.value && ch.value.messages) || []) msgs.push(m);
-  for (const m of msgs) {
-    if (dup(m.id)) continue;
-    try { await handle(m); } catch (e) { console.error('wa handle', e.code || '', e.message); }
+  for (const e of body.entry || []) for (const ch of e.changes || []) {
+    const v = ch.value || {}, names = {};
+    for (const c of v.contacts || []) names[c.wa_id] = c.profile && c.profile.name;
+    for (const m of v.messages || []) msgs.push([m, names[m.from] || '']);
   }
+  // Answer Meta right away (it retries slow webhooks) and do the work after the response.
+  const work = (async () => {
+    for (const [m, name] of msgs) {
+      if (dup(m.id)) continue;
+      try { await handle(m, name); } catch (e) { console.error('wa handle', e.code || '', e.message); }
+    }
+  })();
+  waitUntil(work);
   return res.status(200).json({ ok: true });
 };

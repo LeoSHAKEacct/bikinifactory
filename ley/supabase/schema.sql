@@ -14,7 +14,9 @@ create table if not exists ley_firms (
   updated_at  timestamptz not null default now()
 );
 
--- One login per firm. 15-day free trial, then paid_until decides access.
+-- Logins. The owner (role 'owner') created the firm and holds the trial/plan; people the owner invites
+-- get role 'member' (no billing, can't change firm settings). Members start with an empty hash until
+-- they set a password from the invite link.
 create table if not exists ley_accounts (
   email          text primary key,
   name           text not null,
@@ -24,8 +26,11 @@ create table if not exists ley_accounts (
   plan           text not null default '',          -- esencial | inicial | redes
   created_at     timestamptz not null default now(),
   trial_ends_at  timestamptz not null default now() + interval '15 days',
-  paid_until     timestamptz
+  paid_until     timestamptz,
+  role           text not null default 'owner'      -- owner | member
 );
+-- Added 2026-12-05 to an existing table:
+alter table ley_accounts add column if not exists role text not null default 'owner';
 create index if not exists accounts_firm on ley_accounts(firm_id);
 
 -- The team list: who receives ley_cases on WhatsApp.
@@ -60,3 +65,30 @@ alter table ley_firms    enable row level security;
 alter table ley_accounts enable row level security;
 alter table ley_members  enable row level security;
 alter table ley_cases    enable row level security;
+
+-- Added 2026-12-05: real cases from client chats.
+alter table ley_cases add column if not exists phone   text    not null default '';   -- client's WhatsApp (digits)
+alter table ley_cases add column if not exists hot     boolean not null default false;
+alter table ley_cases add column if not exists details jsonb;                         -- Holly's summary + documents
+
+-- Client conversations on Holly's WhatsApp. One row per client number; messages are insert-only.
+create table if not exists ley_chats (
+  phone       text primary key,                     -- digits
+  firm_id     text not null references ley_firms(id) on delete cascade,
+  status      text not null default 'open',         -- open | done
+  case_id     text,
+  name        text not null default '',             -- WhatsApp profile name
+  started_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create table if not exists ley_chat_msgs (
+  id          bigserial primary key,
+  phone       text not null,
+  role        text not null,                        -- user | assistant
+  text        text not null default '',
+  media       jsonb,                                -- {type, id, filename, mime} for photos/documents
+  created_at  timestamptz not null default now()
+);
+create index if not exists chat_msgs_phone on ley_chat_msgs(phone, id);
+alter table ley_chats     enable row level security;
+alter table ley_chat_msgs enable row level security;

@@ -1,6 +1,11 @@
 {
   "ignoreCommand": "[ -f ../scripts/vercel-ignore.sh ] && sh ../scripts/vercel-ignore.sh || exit 1",
   "cleanUrls": true,
+  "functions": {
+    "api/wa.js": {
+      "maxDuration": 60
+    }
+  },
   "trailingSlash": false,
   "headers": [
     {
@@ -63,6 +68,20 @@
         }
       ],
       "destination": "/en"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "law.hollyai.app"
+        }
+      ],
+      "destination": "/en/privacy"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/en/privacy"
     }
   ]
 }
