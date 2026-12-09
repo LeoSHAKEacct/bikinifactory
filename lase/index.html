@@ -1225,6 +1225,21 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
   #lang>button{padding:0 9px;min-width:40px;justify-content:center}
   .pnl>#life .life-in{padding-top:142px!important}
 }
+
+/* Why LASE: a smooth, rich background drawn in CSS (no stretched photo): espresso brown into black with soft gold light that drifts */
+.gbg.brown{background:#0a0705}
+.gbg.brown i{filter:none!important;background:
+  radial-gradient(ellipse 42% 38% at 22% 28%,rgba(196,140,72,.42),transparent 70%),
+  radial-gradient(ellipse 38% 46% at 82% 72%,rgba(150,92,44,.38),transparent 72%),
+  radial-gradient(ellipse 60% 50% at 55% 50%,rgba(74,44,24,.55),transparent 75%),
+  linear-gradient(160deg,#2a1a10 0%,#160e09 45%,#080605 100%)!important;animation:gdrift2 26s ease-in-out infinite alternate}
+.gbg.brown::before{background:radial-gradient(ellipse 120% 90% at 50% 50%,transparent 45%,rgba(5,4,3,.7) 100%),linear-gradient(180deg,rgba(5,4,3,.35),transparent 25%,transparent 75%,rgba(5,4,3,.5))!important}
+.gbg.brown::after{opacity:.12!important}
+.gbg.brown b{position:absolute;inset:-20%;z-index:1;pointer-events:none;background:conic-gradient(from 200deg at 30% 20%,transparent 0deg,rgba(243,220,164,.07) 18deg,transparent 40deg,transparent 360deg);animation:gbeam 34s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes gdrift2{0%{transform:scale(1.05) translate(0,0)}50%{transform:scale(1.15) translate(4%,-3%)}100%{transform:scale(1.08) translate(-3%,3%)}}
+@keyframes gbeam{0%{transform:rotate(-6deg)}100%{transform:rotate(8deg) translateX(6%)}}
+@media(prefers-reduced-motion:reduce){.gbg.brown b{animation:none}}
+#why .why{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))!important;border-color:rgba(212,175,106,.18)!important;backdrop-filter:blur(6px)}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1481,7 +1496,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </section>
 </div>
 <div class="pnl">
-<div class="gbg brown" aria-hidden="true"><i></i></div>
+<div class="gbg brown" aria-hidden="true"><i></i><b></b></div>
 <section id="why">
   <div class="wrap">
     <div class="sec-head reveal">
