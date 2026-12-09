@@ -1240,6 +1240,24 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 @keyframes gbeam{0%{transform:rotate(-6deg)}100%{transform:rotate(8deg) translateX(6%)}}
 @media(prefers-reduced-motion:reduce){.gbg.brown b{animation:none}}
 #why .why{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))!important;border-color:rgba(212,175,106,.18)!important;backdrop-filter:blur(6px)}
+
+/* Track Record: Samana and Sobha shown tall like Empire Lake View, framed on the building */
+#track .pcard.tall>img{aspect-ratio:10/17;height:auto;object-fit:cover}
+#track .pcard.tall>img[src*="samana"]{object-position:96% 50%}
+#track .pcard.tall>img[src*="sobha"]{object-position:100% 70%}
+.ap-img img[src*="samana"],.ap-img img[src*="sobha"]{aspect-ratio:10/17;object-fit:cover;max-height:none;width:min(100%,420px);margin:0 auto}
+.ap-img img[src*="samana"]{object-position:96% 50%}.ap-img img[src*="sobha"]{object-position:100% 70%}
+.ap-img:has(img[src*="samana"]),.ap-img:has(img[src*="sobha"]),.ap-img:has(img[src*="empire"]){justify-self:center;width:min(100%,420px)}
+.ap-img img[src*="empire"]{max-height:none}
+
+/* computers: the back pill sits in the top bar's left corner, the LASE logo in the middle */
+@media(min-width:701px) and (hover:hover){
+  #nav .wrap{position:relative}
+  #nav .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  #nav .nav-right{margin-left:auto}
+  .pgback{top:15px;left:max(20px,calc(50% - 600px));transform:none;z-index:60}
+  .pgback:not(.on){transform:translateX(-8px)}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1397,13 +1415,13 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
           <a href="#contact" class="btn btn-gilt" data-goal="Channel partnership" data-msg="I'd like to discuss a joint venture / project like Empire Lake View.">Discuss a Joint Venture →</a>
         </div>
       </article>
-      <article class="pcard reveal">
+      <article class="pcard tall reveal">
         <img src="past/samana-barari-views.jpg" alt="Samana Barari Views II by Samana Developers, Majan, Dubai" loading="lazy">
         <div class="body"><small>Majan · Dubai</small><h3>Samana Barari Views II</h3><p>By Samana Developers. Exceptional amenities and one of the longest payment plans in the market.</p>
           <div class="chips2"><span>642 units</span><span>8-year plan</span><span>From AED 670K</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Off-plan investment" data-msg="I'm interested in projects like Samana Barari Views II (Majan).">Ask about similar →</a></div>
       </article>
-      <article class="pcard reveal">
+      <article class="pcard tall reveal">
         <img src="past/sobha-one-golf-ridges.jpg" alt="Sobha One Villas, Golf Ridges edition" loading="lazy">
         <div class="body"><small>Golf Ridges · Sobha One</small><h3>Sobha One Villas</h3><p>Only 49 villas overlooking the golf course, with internal lifts and two parking spaces each.</p>
           <div class="chips2"><span>4–5 beds</span><span>Mid-2027</span><span>From AED 6.7M</span></div>
