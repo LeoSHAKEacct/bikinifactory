@@ -12,8 +12,8 @@ const db = require('./_db');
 const KEY = () => process.env.STRIPE_SECRET_KEY || '';
 const on = () => !!KEY();
 
-// Monthly price per plan, in each site language's currency (whole units). Inicial is quoted as a range on
-// the site; the checkout uses its starting price.
+// Monthly price per plan, in each site language's currency (whole units). Keep in sync with the prices
+// shown on the home pages and in app/app.js.
 const PRICES = {
   es: { cur: 'cop', esencial: 200000, inicial: 300000, redes: 1000000 },
   en: { cur: 'usd', esencial: 50, inicial: 75, redes: 250 },
