@@ -1849,6 +1849,34 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </a>
 
 <script>
+/* going to a page: a neighbouring page slides in; a page further away is reached straight away
+   (a quick fade, no sliding past every page in between) */
+window.LASE_JUMP = (target, opts = {}) => {
+  const hs = document.getElementById("hs"); if (!hs) return;
+  const pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
+  const i = typeof target === "number" ? target : pnls.findIndex(p => p.contains(target)); if (i < 0 || !pnls[i]) return;
+  const el = typeof target === "number" ? pnls[i] : target, p = pnls[i];
+  B.classList.remove("intro");
+  const cur = Math.round(hs.scrollLeft / hs.clientWidth);
+  const within = () => { if (opts.keep) return; if (el === p || el.parentElement === p) p.scrollTop = 0; else p.scrollTop = Math.max(0, el.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - 90); };
+  if (Math.abs(i - cur) <= 1 || matchMedia("(prefers-reduced-motion:reduce)").matches && false) { within(); hs.scrollTo({left: i * hs.clientWidth, behavior: "smooth"}); return; }
+  let v = document.getElementById("jumpVeil");
+  if (!v) { v = document.createElement("div"); v.id = "jumpVeil"; v.style.cssText = "position:fixed;inset:0;z-index:99;background:#05070c;opacity:0;pointer-events:none;transition:opacity .14s ease"; document.body.appendChild(v); }
+  v.style.opacity = "1";
+  setTimeout(() => {
+    const snap = hs.style.scrollSnapType; hs.style.scrollBehavior = "auto"; hs.style.scrollSnapType = "none";
+    hs.scrollLeft = i * hs.clientWidth; within();
+    requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; v.style.transition = "opacity .26s ease"; v.style.opacity = "0"; setTimeout(() => { v.style.transition = "opacity .14s ease"; }, 300); });
+  }, 150);
+};
+// every link to a part of the page (menu, buttons like "Get a Free Valuation", the lists) goes there this way
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+  const h = a.getAttribute("href"); if (h.length < 2) return; const t = document.querySelector(h); if (!t) return;
+  e.preventDefault(); window.LASE_JUMP(t);
+});
+</script>
+<script>
 /* language picker: English is the original; other languages are machine-translated live by Google Translate */
 (() => {
   const LANGS = [["en", "🇬🇧", "English"], ["ar", "🇦🇪", "العربية"], ["ru", "🇷🇺", "Русский"], ["zh-CN", "🇨🇳", "中文"], ["hi", "🇮🇳", "हिन्दी"], ["fr", "🇫🇷", "Français"]];
@@ -2156,7 +2184,7 @@ const PROJECTS = [
   const pages = [...document.querySelectorAll("header.hero, section")];
   const B = document.body;
   const pager = document.createElement("div"); pager.className = "pager"; pager.setAttribute("role", "navigation"); pager.setAttribute("aria-label", "Sections");
-  pages.forEach((p, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Go to section " + (i + 1)); b.onclick = () => { B.classList.remove("intro"); p.scrollIntoView({behavior: "smooth"}); }; pager.appendChild(b); });
+  pages.forEach((p, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Go to section " + (i + 1)); b.onclick = () => { window.LASE_JUMP(p); }; pager.appendChild(b); });
   document.body.appendChild(pager);
   const mark = () => { let c = 0; pages.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) c = i; }); [...pager.children].forEach((b, i) => b.classList.toggle("on", i === c)); };
   addEventListener("scroll", mark, {passive: true}); mark();
@@ -2170,7 +2198,7 @@ const PROJECTS = [
   const atTop = () => { const h = document.getElementById("hs"), p = document.getElementById("p-top"); return !h || (h.scrollLeft < 5 && p.scrollTop < 5); };
   function intro(on) { B.classList.toggle("intro", on); t0 = performance.now(); lock = t0 + 450; lockEnd = t0 + 1000; lastAbs = 0; if (!on) setTimeout(() => document.querySelectorAll(".stats [data-count]").forEach(count), 450); }
   if (scrollY > 10 || location.hash) B.classList.remove("intro");
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = a.getAttribute("href").length > 1 && document.querySelector(a.getAttribute("href")); B.classList.remove("intro"); if (t) { e.preventDefault(); t.scrollIntoView({behavior: "smooth", block: "nearest"}); } }));
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => B.classList.remove("intro")));
   const skip = t => t.closest && t.closest("input,select,textarea,.calc,.form");
   addEventListener("wheel", e => {
     if (e.ctrlKey || skip(e.target)) return;
@@ -2356,7 +2384,7 @@ const PROJECTS = [
   const hs = document.getElementById("hs"), p0 = document.getElementById("p-top");
   const upd = () => b.classList.toggle("show", hs.scrollLeft > innerWidth * .5);
   hs.addEventListener("scroll", upd, {passive: true}); upd();
-  b.onclick = () => { p0.scrollTop = 0; hs.scrollTo({left: 0, behavior: reduce ? "auto" : "smooth"}); };
+  b.onclick = () => { p0.scrollTop = 0; window.LASE_JUMP(0); };
 })();
 /* reveal + counters + timeline */
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -2455,7 +2483,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const hs = document.getElementById("hs"), pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
-  const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
+  const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
   dots.innerHTML = pnls.map(() => "<i></i>").join("");
   dots.querySelectorAll("i").forEach((d, i) => d.onclick = () => go(i));
   const mark = () => { const i = idx(); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === i)); prev.disabled = i === 0; nextB.disabled = i === pnls.length - 1; document.getElementById("hpFirst").hidden = i === 0; };
