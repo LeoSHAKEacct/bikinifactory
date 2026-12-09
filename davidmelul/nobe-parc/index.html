@@ -7,13 +7,13 @@
 <meta name="description" content="Recorrido inmersivo por NoBe Parc Residences en North Beach, Miami Beach: 232 residencias amuebladas por Crate & Barrel, club de playa y sin restricciones de alquiler. Con David Melul, eXp Realty.">
 <meta property="og:title" content="NoBe Parc Residences · Recorrido inmersivo">
 <meta property="og:description" content="232 residencias amuebladas en North Beach, Miami Beach. Sin restricciones de alquiler. Desde $580,000.">
-<meta property="og:image" content="/img/exterior.webp">
+<meta property="og:image" content="../img/exterior.webp">
 <meta name="theme-color" content="#14110f">
-<link rel="icon" href="/img/logo-black.png">
+<link rel="icon" href="../img/logo-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/img/exterior.webp">
+<link rel="preload" as="image" href="../img/exterior.webp">
 <style>
 :root{
   --ink:#14110f; --ink2:#2a2420; --ivory:#f7f2ea; --sand:#ece3d6; --oak:#b48a5a; --oak2:#8c6a43;
@@ -53,7 +53,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* ---------- intro ---------- */
 .intro{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--ink)}
-.intro .bg{position:absolute;inset:-4%;background:url(/img/exterior.webp) center 30%/cover;animation:drift 22s var(--ease) infinite alternate;transform-origin:45% 60%}
+.intro .bg{position:absolute;inset:-4%;background:url(../img/exterior.webp) center 30%/cover;animation:drift 22s var(--ease) infinite alternate;transform-origin:45% 60%}
 @keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,1%,0)}}
 .intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,.05) 35%,rgba(10,8,6,.15) 55%,rgba(10,8,6,.82) 100%)}
 .intro .in{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 clamp(20px,5vw,72px) clamp(34px,7vh,80px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
@@ -220,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media (max-width:860px){.loc{grid-template-columns:1fr}}
 
 .contact{background:var(--ink);color:var(--ivory);position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;inset:0;background:url(/img/pool.webp) center/cover;opacity:.16}
+.contact::before{content:"";position:absolute;inset:0;background:url(../img/pool.webp) center/cover;opacity:.16}
 .contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
 .contact .h2 em{color:#f3dcc0}
 .agent{display:flex;gap:16px;align-items:center;margin-top:34px}
@@ -257,8 +257,8 @@ body.in-walk .fab{opacity:0;pointer-events:none}
 <body>
 
 <header class="bar" id="bar">
-  <a class="brand" href="/" aria-label="David Melul">
-    <img class="lw" src="/img/logo-white.png" alt=""><img class="lb" src="/img/logo-black.png" alt="">
+  <a class="brand" href="#top" aria-label="David Melul">
+    <img class="lw" src="../img/logo-white.png" alt=""><img class="lb" src="../img/logo-black.png" alt="">
     <span><b>David Melul</b><small data-t="brandsub">Real Estate · eXp Realty</small></span>
   </a>
   <nav class="nav">
@@ -346,7 +346,7 @@ body.in-walk .fab{opacity:0;pointer-events:none}
     <div class="types" id="types"></div>
 
     <div class="feat">
-      <div class="ph reveal"><img id="featImg" src="/img/residence.webp" alt="Residencia NoBe Parc" loading="lazy"></div>
+      <div class="ph reveal"><img id="featImg" src="../img/residence.webp" alt="Residencia NoBe Parc" loading="lazy"></div>
       <div class="reveal">
         <div class="eyebrow" style="color:var(--oak2)" data-t="f0">Características de las residencias</div>
         <ul id="feats" style="margin-top:14px"></ul>
@@ -421,7 +421,7 @@ body.in-walk .fab{opacity:0;pointer-events:none}
       <h2 class="h2" data-t="c1">Recibe planos, precios y <em>disponibilidad</em></h2>
       <p class="sub" style="color:rgba(247,242,234,.75)" data-t="c2">Ingeniero civil establecido en Miami desde 2003, David asesora a inversionistas de toda Latinoamérica en preconstrucción en Miami y Orlando.</p>
       <div class="agent">
-        <img src="/img/logo-white.png" alt="">
+        <img src="../img/logo-white.png" alt="">
         <div><b>David Melul</b><span data-t="c3">Asesor Inmobiliario Internacional · eXp Realty Florida · Lic. 3380770</span></div>
       </div>
       <div class="clinks">
@@ -551,7 +551,7 @@ function buildScenes(){
   SC.forEach(function(sc,i){
     var d=document.createElement("div");d.className="scene"+(sc.dusk?" dusk":"");
     var fr=document.createElement("div");fr.className="frame";
-    var im=new Image();im.src="/img/"+sc.img+".webp";im.alt=L.scenes[i].t;im.decoding="async";if(i>1)im.loading="lazy";
+    var im=new Image();im.src="../img/"+sc.img+".webp";im.alt=L.scenes[i].t;im.decoding="async";if(i>1)im.loading="lazy";
     fr.appendChild(im);
     if(sc.dusk){var tn=document.createElement("div");tn.className="tint";fr.appendChild(tn)}
     sc.hs.forEach(function(h,k){
@@ -723,7 +723,7 @@ function calc(){
 ["mPrice","mDown","mRate","mYears"].forEach(function(id){$("#"+id).addEventListener("input",function(){if(id==="mPrice")this.dataset.touched=1;calc()})});
 
 /* feature list swaps photo */
-$("#feats").addEventListener("mouseover",function(e){var li=e.target.closest("li");if(!li)return;var im=$("#featImg"),src="/img/"+li.dataset.img+".webp";if(im.getAttribute("src")!==src){im.style.opacity=0;setTimeout(function(){im.src=src;im.style.opacity=1},250)}});
+$("#feats").addEventListener("mouseover",function(e){var li=e.target.closest("li");if(!li)return;var im=$("#featImg"),src="../img/"+li.dataset.img+".webp";if(im.getAttribute("src")!==src){im.style.opacity=0;setTimeout(function(){im.src=src;im.style.opacity=1},250)}});
 
 /* reveal on scroll */
 var io;
