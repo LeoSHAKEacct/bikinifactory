@@ -1329,6 +1329,13 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 .gbg.sun::after{opacity:.1}
 .gbg+#about{position:relative;z-index:1;background:none!important}
 #about .eyebrow{color:#d4af6a!important}#about .eyebrow::before{background:#d4af6a!important}
+
+/* Contact (last page): Dubai film shots behind it (Atlantis at sunset, an abra on the lake, the Dubai Frame), darkened */
+.gbg.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.gbg.film::before{background:linear-gradient(100deg,rgba(5,7,12,.88) 0%,rgba(5,7,12,.7) 45%,rgba(5,7,12,.5) 100%),linear-gradient(180deg,rgba(5,7,12,.55),transparent 30%,transparent 70%,rgba(5,7,12,.75))!important}
+.gbg.film::after{opacity:.08}
+.gbg+#contact{position:relative;z-index:1;background:none!important}
+.pnl:has(>.gbg.film)>footer,.pnl:has(>.gbg.film)>*:not(.gbg){position:relative;z-index:1}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1737,6 +1744,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 
 </div>
 <div class="pnl">
+<div class="gbg film" aria-hidden="true"><video muted loop playsinline preload="none" poster="/film/contact.jpg" data-src="/film/contact.mp4"></video></div>
 <section id="contact" class="bg-alt photo-band">
   <div class="bandimg" data-img="9n7rZJLWY7o"></div>
   <div class="wrap contact">
@@ -1940,11 +1948,15 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
 (() => {
   const SPEED = 1.5;   // opening videos play 1.5x faster; a slide changes when its clip ends (~3.3s)
   const bg = document.getElementById("heroBg"), ids = ["j-nRfGUHswQ", "2fqptw4fKWI", "lRCWtOEPwiY"];   // Burj skyline always first, then coastline, then Downtown at night
-  const slides = ids.map((id, n) => { const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
+  // computers also get the widescreen Dubai film shots (downtown, the Palm, Bluewaters, the Marina) between them;
+  // phones keep the tall clips (the film is widescreen and too soft cropped to a phone's shape)
+  const wide = innerWidth > 700;
+  const list = wide ? [["hero/1", ids[0]], ["film/h1"], ["hero/2", ids[1]], ["film/h2"], ["hero/3", ids[2]], ["film/h3"], ["film/h4"]] : [["hero/1", ids[0]], ["hero/2", ids[1]], ["hero/3", ids[2]]];
+  const slides = list.map(([file, id], n) => { const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
     const own = new Image();   // self-hosted copy loads reliably on phones; Unsplash is only the backup
     own.onload = () => { s.style.backgroundImage = `url("${own.src}")`; s.classList.add("loaded"); };
-    own.onerror = () => setBg(s, id, n ? 1920 : 1400);
-    own.src = `hero/${n + 1}.jpg`;
+    own.onerror = () => { if (id) setBg(s, id, n ? 1920 : 1400); };
+    own.src = `${file}.jpg`;
     // the photo's short video plays over it (silent, slow, so it also plays with Reduce Motion on); skipped on data-saver,
     // and the photo stays if the video fails
     if (!(navigator.connection && navigator.connection.saveData)) {
@@ -1954,7 +1966,7 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
       v.preload = n ? "metadata" : "auto";
       v.defaultPlaybackRate = v.playbackRate = SPEED;   // the clips play faster than real time
       v.addEventListener("loadedmetadata", () => { v.playbackRate = SPEED; });
-      v.src = `hero/${n + 1}.mp4`;
+      v.src = `${file}.mp4`;
       v.addEventListener("playing", () => { v.classList.add("ready"); s.classList.add("vready"); document.body.classList.add("vid"); });
       v.addEventListener("error", () => v.remove());
       s.appendChild(v); s.video = v;
@@ -2814,6 +2826,11 @@ window.LASE_PROJECTS = [
 /* first page: the headline shows by itself once the opening has played, so one scroll moves on to Properties */
 (() => { const B = document.body, hs = document.getElementById("hs");
   setTimeout(() => { if (B.classList.contains("intro") && hs && hs.scrollLeft < 5) B.classList.remove("intro"); }, 2600); })();
+</script>
+<script>
+/* the Contact page's film starts when its page comes into view and pauses when it leaves */
+(() => { const v = document.querySelector(".gbg.film video"); if (!v) return;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), {threshold: .2}).observe(v.parentElement); })();
 </script>
 <script src="/map.js" defer></script>
 <script src="/game.js" defer></script>
