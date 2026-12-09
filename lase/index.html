@@ -1315,6 +1315,20 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 #projects .pfull .info h3,#projects .pfull .row2 b{color:#11151d}
 #projects .pfull .info small{color:#a8823e}
 #projects .pj-more span{color:#5d6472}
+
+/* Our Markets: Dubai's towers in the fog behind the page, slowly drifting, darkened so the white text reads */
+.gbg.city i{background:url(/clouds/fog-towers.jpg) center 55%/cover no-repeat;animation:gdrift 34s ease-in-out infinite alternate;filter:saturate(.9)}
+.gbg.city::before{background:linear-gradient(100deg,rgba(5,9,20,.9) 0%,rgba(6,14,32,.78) 45%,rgba(8,20,45,.55) 100%),linear-gradient(180deg,rgba(5,7,12,.5),transparent 30%,transparent 70%,rgba(5,7,12,.6))!important}
+.gbg.city::after{opacity:.12}
+.gbg+#markets{position:relative;z-index:1;background:none!important}
+#markets .mkts div{background:rgba(8,14,28,.55);backdrop-filter:blur(8px)}
+
+/* About LASE: sunset above the clouds behind the page, slowly drifting, darkened so the text reads */
+.gbg.sun i{background:url(/clouds/clouds-sunset.jpg) center 45%/cover no-repeat;animation:gdrift 36s ease-in-out infinite alternate}
+.gbg.sun::before{background:linear-gradient(180deg,rgba(5,7,12,.82) 0%,rgba(8,12,24,.62) 40%,rgba(8,12,24,.55) 65%,rgba(5,7,12,.85) 100%),radial-gradient(ellipse 70% 60% at 50% 45%,transparent 30%,rgba(5,7,12,.45) 100%)!important}
+.gbg.sun::after{opacity:.1}
+.gbg+#about{position:relative;z-index:1;background:none!important}
+#about .eyebrow{color:#d4af6a!important}#about .eyebrow::before{background:#d4af6a!important}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1653,7 +1667,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </section>
 </div>
 <div class="pnl">
-<div class="gbg blue" aria-hidden="true"><i></i></div>
+<div class="gbg city" aria-hidden="true"><i></i></div>
 <section id="markets">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1706,6 +1720,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </section>
 </div>
 <div class="pnl">
+<div class="gbg sun" aria-hidden="true"><i></i></div>
 <section id="about">
   <div class="wrap about">
     <div class="reveal">
@@ -2712,7 +2727,7 @@ window.LASE_PROJECTS = [
   const P = window.LASE_PROJECTS, esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const pad = n => String(n).padStart(2, "0");
   const list = document.getElementById("bnow");
-  if (list) list.innerHTML = P.map((p, i) => `<button type="button" class="bn-row reveal" data-proj="${i}"><span class="bn-img"><img src="/${p.img}" alt="" loading="lazy"></span>
+  if (list) list.innerHTML = P.map((p, i) => `<button type="button" class="bn-row" data-proj="${i}"><span class="bn-img"><img src="/${p.img}" alt="" loading="lazy"></span>
     <span class="bn-txt"><small>${pad(i + 1)}</small><b>${esc(p.name)}</b><em>${esc(p.kind)}</em><i>${esc(p.where)} · ${esc(p.meta)}</i></span><span class="bn-go" aria-hidden="true">→</span></button>`).join("");
   // the full-screen view of every project
   let ov = null;
