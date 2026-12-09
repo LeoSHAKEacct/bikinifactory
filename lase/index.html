@@ -6,7 +6,7 @@
 <title>LASE Properties — Dubai Real Estate & Development</title>
 <meta name="description" content="LASE Properties LLC: real estate brokerage and development in Dubai. Buy, sell, rent and invest in off-plan projects, serving clients locally and globally.">
 <meta name="theme-color" content="#05070c">
-<link rel="preload" as="image" href="film/dubai.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="film/burj-w.jpg" fetchpriority="high" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="film/burj-t.jpg" fetchpriority="high" media="(max-aspect-ratio:1/1)">
 <link rel="preload" as="script" href="/vendor/leaflet/leaflet.js">
 <link rel="preload" as="style" href="/vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://unsplash.com">
@@ -1987,7 +1987,11 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
   const SPEED = 1.5;   // opening videos play 1.5x faster; a slide changes when its clip ends (~3.3s)
   const bg = document.getElementById("heroBg"), ids = ["j-nRfGUHswQ", "2fqptw4fKWI", "lRCWtOEPwiY"];   // Burj skyline always first, then coastline, then Downtown at night
   // the opening plays one Dubai film (the Marina from the water, downtown from above, the Address towers and the lake) at normal speed
-  const list = [["film/dubai", ids[0], 1]];   // only the licensed Dubai film (the old short clips are gone); it loops
+  // the opening: the Burj Khalifa at dusk first, then the Marina from the water and the city from above; computers get the wide cuts,
+  // phones the tall ones. All licensed; they play at normal speed and loop.
+  const wide = innerWidth > innerHeight;
+  const cut = n => `film/${n}-${wide ? "w" : "t"}`;
+  const list = [[cut("burj"), ids[0], 1], [cut("marina1"), null, 1], [cut("aerial1"), null, 1], [cut("marina2"), null, 1], [cut("aerial2"), null, 1]];
   const slides = list.map(([file, id, rate], n) => { const SPD = rate || SPEED; const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
     const own = new Image();   // self-hosted copy loads reliably on phones; Unsplash is only the backup
     own.onload = () => { s.style.backgroundImage = `url("${own.src}")`; s.classList.add("loaded"); };
@@ -2022,8 +2026,9 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
       setTimeout(() => document.body.classList.remove("nophoto"), 900); return; } }
   };
   // a slide with a video moves on when its clip ends (the 5s clips take about 3.3s at 1.5x; the film its full 26s); a photo-only slide stays 4.5s
-  const tick = () => { const cur = slides.find(x => x.classList.contains("on")), v = cur && cur.video;
-    const len = v && v.isConnected && !v.error ? Math.round(((isFinite(v.duration) && v.duration) || 5) * 1000 / (v.spd || SPEED)) - 150 : 4500;
+  const tick = () => { const cur = slides.find(x => x.classList.contains("on")), v = cur && cur.video, live = v && v.isConnected && !v.error;
+    if (live && !(isFinite(v.duration) && v.duration)) { setTimeout(tick, 300); return; }   // its length isn't known yet: wait for it
+    const len = live ? Math.round((v.duration - (v.currentTime || 0)) * 1000 / (v.spd || SPEED)) - 150 : 4500;   // what is left of the clip
     setTimeout(() => { next(); tick(); }, Math.max(2500, len)); };
   // start on the Burj photo; if it's slow (phones), don't wait more than 2.5s: show whichever photo is ready
   const t0 = performance.now();
@@ -2542,20 +2547,23 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   prev.onclick = () => go(idx() - 1); nextB.onclick = () => go(idx() + 1);
   // wheel / trackpad: one flick = one page once the panel can't scroll further. Momentum after a move (or after the
   // flick that revealed the title) is absorbed, but a new flick is recognised straight away, so it never feels stuck.
-  let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1, roomAt = -1e9;
+  let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1, roomAt = -1e9, rise = 0;
   addEventListener("wheel", e => {
     const side = Math.abs(e.deltaX) > Math.abs(e.deltaY), dd = (side ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1), now = e.timeStamp || performance.now(), mag = Math.abs(dd);
     // a new flick: after a pause, or a sharp rise in speed (momentum tails only fade, with small wobbles)
-    const fresh = (now - lastT > 240 && mag > 8) || (mag > 24 && mag > lastMag * 1.8 + 12); lastMag = mag; lastT = now;
+    // (quicker to spot than before: a short pause, a clear jump, or speed rising two events in a row)
+    rise = mag > lastMag + 3 ? rise + 1 : 0;
+    const fresh = (now - lastT > 160 && mag > 6) || (mag > 18 && mag > lastMag * 1.45 + 6) || (rise >= 2 && mag > 12); lastMag = mag; lastT = now;
     if (B.classList.contains("intro")) { absorbing = true; lastMove = now; return; }        // the title reveal handles this flick
     if (e.defaultPrevented || e.ctrlKey || B.classList.contains("lsearch-on")) return;
     if (e.target.closest && e.target.closest("textarea,select,.brand-pop,.lmap,.mnav")) return;
     if (side) e.preventDefault();                                                            // sideways trackpad swipes page the same way (never native, which could skip)
     const moving = now - lastMove < 750, cur = moving && target >= 0 ? target : idx(), p = pnls[cur], down = dd > 0;
-    if (absorbing && fresh && now - lastMove >= 600) absorbing = false;
+    // the glide after a move is ignored only briefly: a new swipe counts after 0.4s, and after 1s any real swipe does
+    if (absorbing && ((fresh && now - lastMove >= 400) || (now - lastMove >= 1000 && mag >= 10))) absorbing = false;
     const room = !side && (down ? p.scrollHeight - p.clientHeight - p.scrollTop > 2 : p.scrollTop > 2);
     if (room && !absorbing) { roomAt = now; return; }                                       // let the panel scroll first
-    if (!fresh && now - roomAt < 400) { e.preventDefault(); return; }                        // the tail of a flick that reached the panel end
+    if (!fresh && now - roomAt < 250) { e.preventDefault(); return; }                        // the tail of a flick that reached the panel end
     if (!down && cur === 0) return;                                                          // top of the first panel: the title reveal handles it
     e.preventDefault();
     if (absorbing) return;
@@ -2866,6 +2874,10 @@ window.LASE_PROJECTS = [
 /* the Contact page's film starts when its page comes into view and pauses when it leaves */
 (() => { const v = document.querySelector(".gbg.film video"); if (!v) return;
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), {threshold: .2}).observe(v.parentElement); })();
+</script>
+<script>
+/* phones: every new touch starts clean, so a sideways swipe on the homes or the calculator never blocks the next page swipe */
+addEventListener("touchstart", () => { window.__lstUsed = false; }, {passive: true, capture: true});
 </script>
 <script src="/map.js" defer></script>
 <script src="/game.js" defer></script>
