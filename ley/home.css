@@ -82,17 +82,14 @@ a{color:inherit}
 @keyframes cue{to{transform:translateY(12px);opacity:0}}
 @media (max-width:640px){.scroll-cue{display:none}}
 
-/* ---------- full-screen film ---------- */
-.film{position:relative;height:100svh;background:#0b0b0a;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.film video{width:100%;height:100%;object-fit:contain;background:#0b0b0a}
+/* ---------- full-screen film (cream, same as the video's own background) ---------- */
+.film{position:relative;height:100svh;background:#f6f5ee;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.film video{width:100%;height:100%;object-fit:contain;background:#f6f5ee}
 @media (min-aspect-ratio:16/9){.film video{object-fit:cover}}
-.film-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px clamp(20px,4vw,48px);
-  background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);color:#fff;pointer-events:none}
-.film-ui p{margin:0;font:300 clamp(20px,2.2vw,30px)/1.2 var(--serif)}
-.film-ui p small{display:block;font:13px var(--sans);opacity:.7;margin-top:6px}
-.film-ui .row{display:flex;gap:8px;pointer-events:auto}
-.film-ui button{font:500 13px var(--sans);color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 14px;cursor:pointer;backdrop-filter:blur(8px)}
-.film-ui button:hover{background:rgba(255,255,255,.26)}
+.film-ui{position:absolute;right:clamp(14px,3vw,36px);bottom:clamp(14px,3vw,30px);display:flex;gap:8px}
+.film-ui button{font:500 13px var(--sans);color:#fff;background:rgba(28,26,23,.72);border:0;border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(8px)}
+.film-ui button:hover{background:#1c1a17}
+:fullscreen .film-ui,.film:fullscreen .film-ui{display:none}
 
 /* ---------- sections ---------- */
 .sec{padding:clamp(80px,12vw,150px) 0}
@@ -201,9 +198,9 @@ h2 em{font-style:italic;color:#7d7368}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-bg,.hero-owl,.scroll-cue::after{animation:none}html{scroll-behavior:auto}}
 /* portrait screens: the 16:9 film fits the width; full screen is one tap */
 @media (max-aspect-ratio:1/1){
-  .film{height:auto;flex-direction:column}
+  .film{height:auto;flex-direction:column;padding:70px 0 0}
   .film video{height:auto;aspect-ratio:16/9}
-  .film-ui{position:static;background:#0b0b0a;padding:18px 20px 26px;flex-wrap:wrap}
+  .film-ui{position:static;justify-content:center;padding:14px 0 30px}
 }
 .plan .price{font-size:clamp(30px,3vw,38px)}
 .plan .price small{white-space:nowrap}

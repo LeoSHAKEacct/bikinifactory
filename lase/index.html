@@ -1258,6 +1258,30 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
   .pgback{top:15px;left:max(20px,calc(50% - 600px));transform:none;z-index:60}
   .pgback:not(.on){transform:translateX(-8px)}
 }
+
+/* ===== first scroll: the headline turns into clouds, then Dubai above the clouds ===== */
+.cloudx{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden}
+.cloudx>i{position:absolute;inset:-6%;background:center/cover no-repeat;opacity:0}
+.cloudx .cx-a{background-image:url(/clouds/clouds-sunset.jpg);transform:scale(1.35) translateY(8%);filter:blur(14px);transition:opacity .9s ease .25s,transform 1.6s cubic-bezier(.2,.8,.2,1) .2s,filter 1.2s ease .2s}
+.cloudx .cx-b{background-image:url(/clouds/dubai-above-clouds.webp);transform:scale(1.18);transition:opacity .8s ease,transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.cloudx.go .cx-a{opacity:1;transform:scale(1.05);filter:blur(0)}
+.cloudx.dubai .cx-b{opacity:1;transform:scale(1.02)}
+.cloudx.out{transition:opacity .9s ease,filter .9s ease;opacity:0;filter:blur(10px) brightness(1.4)}
+.cx-puff{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,.55) 40%,transparent 70%);filter:blur(6px);opacity:0;animation:cxpuff 1.5s cubic-bezier(.2,.7,.2,1) forwards;z-index:3}
+@keyframes cxpuff{0%{opacity:0;transform:scale(.3)}25%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2.6)}}
+.hero.to-clouds .hero-inner,.hero.to-clouds .stats{transition:filter .9s ease,opacity .9s ease,transform 1.2s ease,letter-spacing 1.2s ease;filter:blur(18px);opacity:0;transform:scale(1.06) translateY(-20px)}
+.hero.to-clouds h1{letter-spacing:.08em}
+
+/* light pages: Dubai in the fog behind them, a different photo on each page */
+.pnl:has(>#properties){background:#fff url(/clouds/fog-towers.jpg) center 60%/cover no-repeat!important}
+.pnl>#properties{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.62) 45%,rgba(255,255,255,.8))!important}
+@media(min-width:701px){
+  .pnl:has(>#dubai){background:#fff url(/clouds/fog-emirates.jpg) center 35%/cover no-repeat!important}
+  .pnl:has(>#dubai)>#dubai{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6) 50%,rgba(255,255,255,.78))!important}
+  .pnl:has(>#dubai)>.marquee{background:rgba(255,255,255,.75)}
+}
+@media(max-width:700px){.pnl:has(>#dubai){background:#fff url(/clouds/fog-emirates.jpg) center 20%/cover no-repeat!important}
+  .pnl:has(>#dubai)>#dubai .sec-head{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.75));margin:0 -30px 0 -20px;padding:4px 30px 10px 20px}}
 </style>
 </head>
 <body class="intro nophoto">
@@ -2706,6 +2730,57 @@ window.LASE_PROJECTS = [
   pnls.forEach(p => p.addEventListener("scroll", () => requestAnimationFrame(() => run(p)), {passive: true}));
   document.addEventListener("scroll", e => { const o = e.target; if (o && o.classList && o.classList.contains("allp")) requestAnimationFrame(() => run(o)); }, {passive: true, capture: true});
   addEventListener("load", () => pnls.forEach(run));
+})();
+</script>
+<script>
+/* first page: the headline shows by itself after the opening; the first scroll down turns the words into clouds,
+   the sky fills with clouds, then Dubai's towers above the clouds, and the page lands on page 2 */
+(() => {
+  const B = document.body, hs = document.getElementById("hs"), hero = document.querySelector("#p-top .hero"); if (!hs || !hero) return;
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const IMG = ["/clouds/clouds-sunset.jpg", "/clouds/dubai-above-clouds.webp", "/clouds/fog-towers.jpg"];
+  addEventListener("load", () => IMG.forEach(u => { const i = new Image(); i.src = u; }));
+  // the headline appears on its own once the opening has played
+  setTimeout(() => { if (B.classList.contains("intro") && hs.scrollLeft < 5) B.classList.remove("intro"); }, 2600);
+  const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
+  let busy = false, quietUntil = 0;
+  function clouds() {
+    if (busy) return; busy = true; quietUntil = performance.now() + 2600;
+    B.classList.remove("intro");
+    if (reduce) { hs.scrollTo({left: hs.clientWidth}); busy = false; return; }
+    const ov = document.createElement("div"); ov.className = "cloudx";
+    ov.innerHTML = `<i class="cx-a"></i><i class="cx-b"></i>`; document.body.appendChild(ov);
+    // the words break into soft cloud puffs where they stand
+    const box = (hero.querySelector("h1") || hero).getBoundingClientRect(), lead = hero.querySelector(".lead");
+    const lr = lead ? lead.getBoundingClientRect() : box, top = box.top, bot = Math.max(box.bottom, lr.bottom);
+    for (let k = 0; k < 46; k++) { const p = document.createElement("b"); p.className = "cx-puff";
+      const x = box.left + Math.random() * box.width, y = top + Math.random() * (bot - top), s = 60 + Math.random() * 140;
+      p.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;--dx:${(Math.random() - .5) * 220}px;--dy:${-60 - Math.random() * 180}px;animation-delay:${(Math.random() * .25).toFixed(2)}s`;
+      ov.appendChild(p); }
+    hero.classList.add("to-clouds");
+    requestAnimationFrame(() => ov.classList.add("go"));
+    setTimeout(() => ov.classList.add("dubai"), 950);                  // Dubai's towers above the clouds
+    setTimeout(() => { hs.style.scrollBehavior = "auto"; const sb = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.scrollLeft = hs.clientWidth;
+      const p = hs.querySelectorAll(":scope > .pnl")[1]; if (p) p.scrollTop = 0;
+      requestAnimationFrame(() => { hs.style.scrollSnapType = sb; hs.style.scrollBehavior = ""; }); }, 1900);
+    setTimeout(() => ov.classList.add("out"), 2050);                   // the clouds part onto page 2
+    setTimeout(() => { ov.remove(); hero.classList.remove("to-clouds"); busy = false; }, 3000);
+  }
+  const onHero = () => idx() === 0 && !document.documentElement.matches(".fmenu-open,.allp-open,.lmap-open");
+  const skip = t => t.closest && t.closest("input,select,textarea,.lmap,.fmenu,.allp,.tio");
+  addEventListener("wheel", e => {
+    if (busy || performance.now() < quietUntil) { if (idx() <= 1) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
+    if (e.ctrlKey || skip(e.target) || !onHero()) return;
+    if (e.deltaY > 4 || e.deltaX > 4) { e.preventDefault(); e.stopImmediatePropagation(); clouds(); }
+  }, {passive: false, capture: true});
+  addEventListener("keydown", e => { if (skip(e.target) || !onHero() || busy) return;
+    if (["ArrowDown", "PageDown", " ", "ArrowRight"].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); clouds(); } }, true);
+  let ty = null, tx = null;
+  addEventListener("touchstart", e => { if (skip(e.target)) { ty = null; return; } ty = e.touches[0].clientY; tx = e.touches[0].clientX; }, {passive: true, capture: true});
+  addEventListener("touchmove", e => { if (busy || (ty !== null && onHero())) e.preventDefault(); }, {passive: false, capture: true});
+  addEventListener("touchend", e => { if (ty === null || busy || !onHero()) return; const t = e.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX; ty = null;
+    if (dy > 30 || dx > 40) { e.stopImmediatePropagation(); clouds(); } }, {capture: true});
+  window.LASE_CLOUDS = clouds;
 })();
 </script>
 <script src="/map.js" defer></script>
