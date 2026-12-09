@@ -6,7 +6,7 @@
 <title>LASE Properties — Dubai Real Estate & Development</title>
 <meta name="description" content="LASE Properties LLC: real estate brokerage and development in Dubai. Buy, sell, rent and invest in off-plan projects, serving clients locally and globally.">
 <meta name="theme-color" content="#05070c">
-<link rel="preload" as="image" href="hero/1.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="film/dubai.jpg" fetchpriority="high">
 <link rel="preload" as="script" href="/vendor/leaflet/leaflet.js">
 <link rel="preload" as="style" href="/vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://unsplash.com">
@@ -1336,6 +1336,26 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 .gbg.film::after{opacity:.08}
 .gbg+#contact{position:relative;z-index:1;background:none!important}
 .pnl:has(>.gbg.film)>footer,.pnl:has(>.gbg.film)>*:not(.gbg){position:relative;z-index:1}
+
+/* top bar, minimalist: the menu is just three lines, the back link just an arrow and the page name, no circles or pills */
+.burger{width:36px!important;height:36px!important;border:0!important;background:none!important;backdrop-filter:none!important;border-radius:0!important;gap:6px!important}
+.burger i{width:24px!important;height:1.6px!important;background:#f3dca4!important}
+.burger i:nth-child(2){width:16px!important;justify-self:end}
+.burger:hover i{background:#fff!important}
+.burger.x i:nth-child(1){transform:translateY(7.6px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+.pgback{border:0!important;background:none!important;backdrop-filter:none!important;padding:0 6px 0 0!important;height:42px;gap:6px!important;color:#e9dcc0!important;font-weight:500!important;letter-spacing:.06em!important}
+.pgback svg{width:16px!important;height:16px!important}
+.pgback:hover{color:#fff!important}
+.pgback span{position:relative}.pgback span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.pgback:hover span::after{transform:scaleX(1)}
+#lang>button{border:0!important;background:none!important;backdrop-filter:none!important}
+
+@media(max-width:700px){
+  .mnav{gap:16px!important;padding:0 18px 10px!important}
+  .mnav a{padding:6px 0!important;border:0!important;border-radius:0!important;background:none!important;color:rgba(232,236,243,.62)!important;font-weight:500!important;position:relative}
+  .mnav a.on{color:#f3dca4!important}
+  .mnav a.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:#d4af6a;border-radius:2px}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1948,9 +1968,8 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
 (() => {
   const SPEED = 1.5;   // opening videos play 1.5x faster; a slide changes when its clip ends (~3.3s)
   const bg = document.getElementById("heroBg"), ids = ["j-nRfGUHswQ", "2fqptw4fKWI", "lRCWtOEPwiY"];   // Burj skyline always first, then coastline, then Downtown at night
-  // after the Burj Khalifa clip, one Dubai film (the Marina from the water, downtown from above, the Address towers and the lake)
-  // plays at normal speed, then the other short clips
-  const list = [["hero/1", ids[0]], ["film/dubai", null, 1], ["hero/2", ids[1]], ["hero/3", ids[2]]];
+  // the opening plays one Dubai film (the Marina from the water, downtown from above, the Address towers and the lake) at normal speed
+  const list = [["film/dubai", ids[0], 1]];   // only the licensed Dubai film (the old short clips are gone); it loops
   const slides = list.map(([file, id, rate], n) => { const SPD = rate || SPEED; const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
     const own = new Image();   // self-hosted copy loads reliably on phones; Unsplash is only the backup
     own.onload = () => { s.style.backgroundImage = `url("${own.src}")`; s.classList.add("loaded"); };
