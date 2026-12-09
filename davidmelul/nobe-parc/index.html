@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoBe Parc Residences · North Beach · David Melul</title>
+<meta name="description" content="Recorrido inmersivo por NoBe Parc Residences en North Beach, Miami Beach: 232 residencias amuebladas por Crate & Barrel, club de playa y sin restricciones de alquiler. Con David Melul, eXp Realty.">
+<meta property="og:title" content="NoBe Parc Residences · Recorrido inmersivo">
+<meta property="og:description" content="232 residencias amuebladas en North Beach, Miami Beach. Sin restricciones de alquiler. Desde $580,000.">
+<meta property="og:image" content="/img/exterior.webp">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="/img/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/exterior.webp">
+<style>
+:root{
+  --ink:#14110f; --ink2:#2a2420; --ivory:#f7f2ea; --sand:#ece3d6; --oak:#b48a5a; --oak2:#8c6a43;
+  --sea:#5fb0bf; --line:rgba(20,17,15,.12); --wline:rgba(255,255,255,.22);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:max(14px,env(safe-area-inset-top)) clamp(16px,3vw,36px) 14px;color:#fff;transition:background .4s,color .4s,backdrop-filter .4s}
+.bar.solid{background:rgba(247,242,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:34px;height:auto}
+.brand .lw{display:block}.brand .lb{display:none}
+.bar.solid .brand .lw{display:none}.bar.solid .brand .lb{display:block}
+.brand b{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.02em}
+.brand small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-top:-2px}
+.nav{display:flex;align-items:center;gap:clamp(10px,2vw,26px);font-size:13px}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
+.nav .links{display:flex;gap:clamp(10px,2vw,26px)}
+.lang{display:flex;border:1px solid currentColor;border-radius:99px;overflow:hidden;opacity:.9}
+.lang button{padding:5px 10px;font-size:11px;letter-spacing:.12em}
+.lang button.on{background:currentColor}
+.lang button.on span{color:var(--ink)}
+.bar.solid .lang button.on span{color:var(--ivory)}
+.cta{border:1px solid currentColor;border-radius:99px;padding:8px 16px;font-size:12px;letter-spacing:.08em;text-decoration:none}
+@media (max-width:820px){.nav .links{display:none}}
+
+/* ---------- intro ---------- */
+.intro{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--ink)}
+.intro .bg{position:absolute;inset:-4%;background:url(/img/exterior.webp) center 30%/cover;animation:drift 22s var(--ease) infinite alternate;transform-origin:45% 60%}
+@keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,1%,0)}}
+.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,.05) 35%,rgba(10,8,6,.15) 55%,rgba(10,8,6,.82) 100%)}
+.intro .in{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 clamp(20px,5vw,72px) clamp(34px,7vh,80px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:clamp(56px,11vw,168px);line-height:.86;letter-spacing:-.025em}
+.intro h1 em{font-style:italic;font-weight:400;color:#f3dcc0}
+.intro p.lead{max-width:520px;margin-top:20px;font-size:clamp(15px,1.3vw,18px);font-weight:300;opacity:.92}
+.intro .meta{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.intro .meta div{border-left:1px solid var(--wline);padding-left:14px}
+.intro .meta b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;line-height:1}
+.intro .meta span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.start{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ring{width:132px;height:132px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;position:relative;transition:transform .5s var(--ease)}
+.ring::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,255,255,.18);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
+.ring:hover{transform:scale(1.06)}
+.ring svg{width:26px;height:26px;margin-left:4px}
+.start small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.scrollhint{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint i{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:820px){.brand small{display:none}.intro::after{background:linear-gradient(180deg,rgba(10,8,6,.5) 0%,rgba(10,8,6,.1) 25%,rgba(10,8,6,.6) 50%,rgba(10,8,6,.92) 100%)}.intro .in{grid-template-columns:1fr}.start{flex-direction:row;justify-content:flex-start}.ring{width:76px;height:76px}.ring svg{width:18px;height:18px}.scrollhint{display:none}}
+
+/* ---------- walkthrough ---------- */
+.walk{position:relative;background:#0c0a09}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+#scenes{position:absolute;inset:0;z-index:0}
+.scene{position:absolute;inset:0;visibility:hidden;will-change:clip-path,opacity}
+.frame{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.frame img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.scene .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,6,5,.72) 0%,rgba(8,6,5,.25) 42%,rgba(8,6,5,0) 62%),linear-gradient(0deg,rgba(8,6,5,.55),rgba(8,6,5,0) 35%)}
+.scene.dusk .tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(180deg,#ff9a5a 0%,#c25a7c 45%,#24305e 100%);opacity:.9}
+.scene.dusk .sun{position:absolute;right:12%;top:16%;width:34vmin;height:34vmin;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,220,170,.95) 0%,rgba(255,170,110,.45) 30%,rgba(255,140,90,0) 70%);mix-blend-mode:screen;animation:sun 6s ease-in-out infinite alternate}
+@keyframes sun{from{transform:translateY(8px) scale(.96)}to{transform:translateY(-8px) scale(1.04)}}
+
+.hs{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));z-index:3;opacity:0;transition:opacity .5s}
+.scene.show-hs .hs{opacity:1}
+.hs button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.8);display:grid;place-items:center;position:relative}
+.hs button::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+.hs button::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,255,255,.6);animation:pulse 2.2s ease-out infinite}
+.hs .tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);min-width:190px;max-width:240px;padding:12px 14px;border-radius:12px;
+  background:rgba(247,242,234,.96);color:var(--ink);font-size:13px;line-height:1.4;opacity:0;pointer-events:none;transition:.3s var(--ease);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.hs .tip b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:2px}
+.hs.open .tip,.hs:hover .tip{opacity:1;transform:translate(-50%,0)}
+.hs.left .tip{left:auto;right:-8px;transform:translate(0,6px)}.hs.left.open .tip,.hs.left:hover .tip{transform:translate(0,0)}
+.hs.right .tip{left:-8px;transform:translate(0,6px)}.hs.right.open .tip,.hs.right:hover .tip{transform:translate(0,0)}
+
+.copy{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(90px,14vh,140px);max-width:min(480px,84vw);z-index:4;pointer-events:none}
+.copy .eyebrow{color:#f3dcc0;display:flex;align-items:center;gap:12px}
+.copy .eyebrow i{width:36px;height:1px;background:currentColor}
+.copy h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,88px);line-height:.95;margin:14px 0 14px;letter-spacing:-.02em}
+.copy p{font-size:clamp(14px,1.15vw,17px);font-weight:300;opacity:.92}
+.copy > *{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.copy.on > *{opacity:1;transform:none}
+.copy.on > *:nth-child(2){transition-delay:.08s}.copy.on > *:nth-child(3){transition-delay:.16s}.copy.on > *:nth-child(4){transition-delay:.24s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:12px;padding:6px 12px;border:1px solid var(--wline);border-radius:99px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+
+.elev{position:absolute;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:6;display:flex;gap:14px;align-items:stretch}
+.elev ol{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.elev li button{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;transition:opacity .3s;padding:4px 0}
+.elev li button:hover{opacity:.9}
+.elev li button i{width:8px;height:8px;border-radius:50%;border:1px solid #fff;transition:.3s}
+.elev li.on button{opacity:1}.elev li.on button i{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.elev .shaft{width:2px;background:rgba(255,255,255,.2);border-radius:2px;position:relative}
+.elev .shaft b{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:2px;height:0}
+@media (max-width:820px){.elev li button span{display:none}.elev{right:10px}.scene .shade{background:linear-gradient(0deg,rgba(8,6,5,.85) 0%,rgba(8,6,5,.45) 40%,rgba(8,6,5,0) 65%)}}
+.elev li button{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+.hud{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:16px;padding:16px clamp(20px,5vw,72px) max(18px,env(safe-area-inset-bottom))}
+.hud .pbar{flex:1;height:2px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.hud .pbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3dcc0,#fff)}
+.hud .count{font-size:12px;letter-spacing:.14em;font-variant-numeric:tabular-nums;opacity:.8}
+.pill{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid var(--wline);background:rgba(20,17,15,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;letter-spacing:.08em}
+.pill svg{width:12px;height:12px}
+.pill:hover{background:rgba(255,255,255,.14)}
+.hud .navb{width:38px;height:38px;justify-content:center;padding:0}
+@media (max-width:560px){.hud .count{display:none}.pill .lbl{display:none}.pill{padding:9px 12px}}
+.mute-note{position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:6;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .4s}
+.walk.touring .mute-note{opacity:.75}
+
+/* ---------- sections ---------- */
+section.s{padding:clamp(80px,12vw,150px) clamp(20px,5vw,72px)}
+.wrap{max-width:1240px;margin:0 auto}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.02em}
+.h2 em{font-style:italic;color:var(--oak2)}
+.sub{font-size:17px;font-weight:300;color:#4b433c;max-width:560px;margin-top:18px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.why{background:var(--ink);color:var(--ivory);padding-block:clamp(56px,8vw,96px)}
+.why .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.why .grid div{padding:26px 18px 6px 0;border-right:1px solid rgba(255,255,255,.08);padding-left:18px}
+.why .grid div:first-child{padding-left:0}.why .grid div:last-child{border-right:0}
+.why b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3vw,44px);line-height:1;color:#f3dcc0}
+.why span{display:block;font-size:13px;opacity:.75;margin-top:10px}
+@media (max-width:980px){.why .grid{grid-template-columns:repeat(3,1fr)}.why .grid div:nth-child(3){border-right:0}.why .grid div:nth-child(4){padding-left:0}}
+@media (max-width:560px){.why .grid{grid-template-columns:repeat(2,1fr)}.why .grid div{padding-left:0!important;border-right:0}}
+
+.res-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.type{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:#fff;display:flex;flex-direction:column;gap:12px;transition:transform .4s var(--ease),box-shadow .4s}
+.type:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(20,17,15,.08)}
+.type .n{font-family:var(--serif);font-size:60px;line-height:.9;color:var(--oak)}
+.type h3{font-family:var(--serif);font-weight:600;font-size:24px}
+.type p{font-size:14px;color:#5c534b;flex:1}
+.type a{font-size:13px;font-weight:500;text-decoration:none;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between}
+@media (max-width:980px){.types{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.types{grid-template-columns:1fr}}
+
+.feat{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);margin-top:70px;align-items:start}
+.feat .ph{position:sticky;top:90px;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
+.feat .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s var(--ease)}
+.feat ul{list-style:none}
+.feat li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15.5px;cursor:default}
+.feat li span{font-family:var(--serif);color:var(--oak);font-size:18px}
+@media (max-width:860px){.feat{grid-template-columns:1fr}.feat .ph{position:relative;top:0;aspect-ratio:16/10}}
+
+.amen{background:var(--sand)}
+.amen .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:48px}
+.amen .grid div{background:var(--sand);padding:28px 22px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.amen .grid div:hover{background:#f4ede3}
+.amen .grid svg{width:26px;height:26px;stroke:var(--oak2);fill:none;stroke-width:1.3}
+.amen .grid h4{font-weight:500;font-size:15px;margin-top:18px}
+.amen .grid .wide{grid-column:span 2}
+@media (max-width:860px){.amen .grid{grid-template-columns:repeat(2,1fr)}}
+
+.pay{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.price-box{background:var(--ink);color:var(--ivory);border-radius:22px;padding:clamp(24px,3vw,40px)}
+.price-box label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.price-box .big{font-family:var(--serif);font-size:clamp(46px,5vw,68px);line-height:1;margin:10px 0 20px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:rgba(255,255,255,.25);border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#f3dcc0;border:4px solid var(--ink);box-shadow:0 0 0 1px #f3dcc0}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f3dcc0;border:4px solid var(--ink)}
+.range-l{display:flex;justify-content:space-between;font-size:12px;opacity:.6;margin-top:10px}
+.steps{margin-top:30px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+.step .pc{font-family:var(--serif);font-size:30px;color:#f3dcc0}
+.step small{display:block;font-size:12px;opacity:.6}
+.step .amt{font-variant-numeric:tabular-nums;font-weight:500}
+.tl{position:relative;margin-top:40px;height:64px}
+.tl .ln{position:absolute;left:0;right:0;top:20px;height:2px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:20px;height:2px;background:var(--oak);width:0;transition:width 1.6s var(--ease)}
+.tl .dot{position:absolute;top:14px;width:14px;height:14px;border-radius:50%;background:var(--ivory);border:2px solid var(--oak);transform:translateX(-50%)}
+.tl .dot span{position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#5c534b}
+.tl .dot:first-of-type span{left:-2px;transform:none}.tl .dot:last-child span{left:auto;right:-2px;transform:none}
+.calc{margin-top:40px;border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff}
+.calc h3{font-family:var(--serif);font-size:26px;font-weight:600}
+.calc .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.calc label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a7067;display:block}
+.calc input,.calc select{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--ivory)}
+.calc .out{margin-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.calc .out b{font-family:var(--serif);font-size:42px;font-weight:500}
+.note{font-size:12px;color:#7a7067;margin-top:12px}
+@media (max-width:860px){.pay{grid-template-columns:1fr}.calc .row{grid-template-columns:1fr 1fr}}
+
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,5vw,80px);align-items:center}
+.map{border-radius:22px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line);background:var(--sand);position:relative}
+.map a{position:absolute;right:14px;bottom:14px;z-index:2;background:var(--ink);color:var(--ivory);padding:10px 16px;border-radius:99px;font-size:13px;text-decoration:none}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.15) contrast(.95)}
+.near{list-style:none;margin-top:28px}
+.near li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.near li span{color:#7a7067}
+@media (max-width:860px){.loc{grid-template-columns:1fr}}
+
+.contact{background:var(--ink);color:var(--ivory);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:url(/img/pool.webp) center/cover;opacity:.16}
+.contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.contact .h2 em{color:#f3dcc0}
+.agent{display:flex;gap:16px;align-items:center;margin-top:34px}
+.agent img{width:64px;height:auto;filter:invert(0)}
+.agent b{font-family:var(--serif);font-size:24px;font-weight:600;display:block}
+.agent span{font-size:13px;opacity:.75}
+.clinks{margin-top:26px;display:grid;gap:10px;font-size:15px}
+.clinks a{text-decoration:none;display:flex;gap:12px;align-items:center;opacity:.9}
+.clinks a:hover{opacity:1}
+.clinks svg{width:18px;height:18px;stroke:#f3dcc0;fill:none;stroke-width:1.5}
+form{background:rgba(247,242,234,.97);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form h3{grid-column:1/-1;font-family:var(--serif);font-size:30px;font-weight:600}
+form label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a7067}
+form input,form select,form textarea{width:100%;margin-top:6px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+form textarea{min-height:90px;resize:vertical}
+form .full{grid-column:1/-1}
+form .btns{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none}
+.btn.wa{background:#1f8f4e;color:#fff}.btn.wa:hover{background:#18773f}
+.btn.ghost{border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+footer{background:#0c0a09;color:rgba(247,242,234,.6);font-size:12px;padding:34px clamp(20px,5vw,72px) calc(34px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{max-width:720px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s,opacity .3s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:28px;height:28px;fill:#fff}
+body.in-walk .fab{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="brand" href="/" aria-label="David Melul">
+    <img class="lw" src="/img/logo-white.png" alt=""><img class="lb" src="/img/logo-black.png" alt="">
+    <span><b>David Melul</b><small data-t="brandsub">Real Estate · eXp Realty</small></span>
+  </a>
+  <nav class="nav">
+    <div class="links">
+      <a href="#walk" data-t="n1">Recorrido</a>
+      <a href="#residencias" data-t="n2">Residencias</a>
+      <a href="#pago" data-t="n3">Plan de pago</a>
+      <a href="#ubicacion" data-t="n4">Ubicación</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="es" class="on"><span>ES</span></button><button data-lang="en"><span>EN</span></button>
+    </div>
+    <a class="cta" href="#contacto" data-t="n5">Contacto</a>
+  </nav>
+</header>
+
+<!-- ============ INTRO ============ -->
+<section class="intro" id="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <div class="eyebrow" data-t="i0">North Beach · Miami Beach</div>
+      <h1>NoBe <em>Parc</em></h1>
+      <p class="lead" data-t="i1">Dando forma al futuro. 232 residencias amuebladas por Crate &amp; Barrel en la calle 72 y Abbott Ave, con club de playa y sin restricciones de alquiler.</p>
+      <div class="meta">
+        <div><b>232</b><span data-t="i2">Residencias</span></div>
+        <div><b>14</b><span data-t="i3">Pisos</span></div>
+        <div><b>$580K</b><span data-t="i4">Desde</span></div>
+        <div><b>2029</b><span data-t="i5">Entrega estimada</span></div>
+      </div>
+    </div>
+    <button class="start" id="startTour" aria-label="Comenzar recorrido">
+      <span class="ring"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <small data-t="i6">Comenzar recorrido</small>
+    </button>
+  </div>
+  <div class="scrollhint"><span data-t="i7">Desliza para entrar</span><i></i></div>
+</section>
+
+<!-- ============ WALKTHROUGH ============ -->
+<section class="walk" id="walk">
+  <div class="stage" id="stage">
+    <div id="scenes"></div>
+    <div class="copy" id="copy"></div>
+    <div class="elev" id="elev" aria-label="Pisos">
+      <ol id="floors"></ol>
+      <div class="shaft"><b id="shaft"></b></div>
+    </div>
+    <div class="mute-note" data-t="w0">Recorrido automático · toca para pausar</div>
+    <div class="hud">
+      <button class="pill navb" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="pill" id="play"><svg id="playIco" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg><span class="lbl" id="playLbl">Recorrido automático</span></button>
+      <button class="pill navb" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="pbar"><b id="pbar"></b></div>
+      <div class="count" id="count">01 / 06</div>
+      <a class="pill" href="#residencias" id="skip"><span data-t="w1">Saltar</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="s why">
+  <div class="wrap">
+    <div class="grid reveal">
+      <div><b>0</b><span data-t="y1">Restricciones de alquiler</span></div>
+      <div><b>C&amp;B</b><span data-t="y2">Amuebladas por Crate &amp; Barrel</span></div>
+      <div><b data-t="y3b">Club</b><span data-t="y3">Acceso a club de playa</span></div>
+      <div><b>V Starr</b><span data-t="y4">Diseño de interiores</span></div>
+      <div><b>20%</b><span data-t="y5">Para reservar a la firma</span></div>
+      <div><b>✓</b><span data-t="y6">Financiamiento para extranjeros</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESIDENCES ============ -->
+<section class="s" id="residencias">
+  <div class="wrap">
+    <div class="res-head reveal">
+      <div>
+        <div class="eyebrow" style="color:var(--oak2)" data-t="r0">Las residencias</div>
+        <h2 class="h2" data-t="r1">Listas para vivir, <em>listas para rentar</em></h2>
+      </div>
+      <p class="sub" data-t="r2">Desde estudios hasta 3 dormitorios con estudio (den). Completamente terminadas y amuebladas, con un programa de propiedad flexible y sin restricciones de alquiler.</p>
+    </div>
+    <div class="types" id="types"></div>
+
+    <div class="feat">
+      <div class="ph reveal"><img id="featImg" src="/img/residence.webp" alt="Residencia NoBe Parc" loading="lazy"></div>
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--oak2)" data-t="f0">Características de las residencias</div>
+        <ul id="feats" style="margin-top:14px"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMENITIES ============ -->
+<section class="s amen" id="amenidades">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="color:var(--oak2)" data-t="a0">Características del edificio</div>
+    <h2 class="h2 reveal" data-t="a1">Bienestar en <em>cada nivel</em></h2>
+    <div class="grid reveal" id="amenGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PAYMENT ============ -->
+<section class="s" id="pago">
+  <div class="wrap pay">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--oak2)" data-t="p0">Estructura de pago</div>
+      <h2 class="h2" data-t="p1">Solo <em>40%</em> antes de la entrega</h2>
+      <p class="sub" data-t="p2">Reserva con el 20% a la firma y paga el resto por etapas de construcción. Mueve el precio para ver cada pago.</p>
+      <div class="tl" id="tl"><div class="ln"></div><div class="fill" id="tlFill"></div></div>
+      <div class="calc">
+        <h3 data-t="m0">Calculadora de hipoteca</h3>
+        <div class="row">
+          <div><label data-t="m1">Precio</label><input id="mPrice" type="number" min="0" step="1000"></div>
+          <div><label data-t="m2">Inicial %</label><input id="mDown" type="number" min="0" max="100" value="40"></div>
+          <div><label data-t="m3">Tasa %</label><input id="mRate" type="number" step="0.05" value="7"></div>
+          <div><label data-t="m4">Plazo</label><select id="mYears"><option value="30">30</option><option value="25">25</option><option value="20">20</option><option value="15">15</option></select></div>
+          <div><label data-t="m5">Préstamo</label><input id="mLoan" type="text" readonly></div>
+          <div><label data-t="m6">Inicial</label><input id="mDownAmt" type="text" readonly></div>
+        </div>
+        <div class="out"><span data-t="m7">Pago mensual estimado (capital e intereses)</span><b id="mOut">$0</b></div>
+        <p class="note" data-t="m8">Estimación orientativa. No incluye impuestos, seguro ni cuotas de mantenimiento. Financiamiento disponible para extranjeros: consulta condiciones con David.</p>
+      </div>
+    </div>
+    <div class="price-box reveal">
+      <label data-t="p3">Precio de la residencia</label>
+      <div class="big" id="priceOut">$580,000</div>
+      <input type="range" id="price" min="580000" max="2000000" step="5000" value="580000" aria-label="Precio">
+      <div class="range-l"><span>$580K</span><span>$2M</span></div>
+      <div class="steps" id="steps"></div>
+      <p class="note" style="color:rgba(247,242,234,.55)" data-t="p4">El precio y la disponibilidad, así como los términos y condiciones, están sujetos a cambios sin previo aviso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="s" id="ubicacion" style="background:#fff">
+  <div class="wrap loc">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--oak2)" data-t="l0">Mapa / Ubicación</div>
+      <h2 class="h2" data-t="l1">Calle 72 &amp; <em>Abbott Ave</em></h2>
+      <p class="sub" data-t="l2">En el corazón de North Beach, Miami Beach: a una cuadra del océano, con la playa, los parques y la vida de Collins Avenue a pasos.</p>
+      <ul class="near" id="near"></ul>
+    </div>
+    <div class="map reveal">
+      <a href="https://maps.google.com/?q=72nd+St+%26+Abbott+Ave,+Miami+Beach,+FL+33141" target="_blank" rel="noopener" data-t="l3">Abrir en Google Maps ↗</a>
+      <iframe title="Mapa NoBe Parc" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-80.1325%2C25.8500%2C-80.1110%2C25.8640&amp;layer=mapnik&amp;marker=25.8570%2C-80.1218"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="s contact" id="contacto">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" style="color:#f3dcc0" data-t="c0">Contáctame</div>
+      <h2 class="h2" data-t="c1">Recibe planos, precios y <em>disponibilidad</em></h2>
+      <p class="sub" style="color:rgba(247,242,234,.75)" data-t="c2">Ingeniero civil establecido en Miami desde 2003, David asesora a inversionistas de toda Latinoamérica en preconstrucción en Miami y Orlando.</p>
+      <div class="agent">
+        <img src="/img/logo-white.png" alt="">
+        <div><b>David Melul</b><span data-t="c3">Asesor Inmobiliario Internacional · eXp Realty Florida · Lic. 3380770</span></div>
+      </div>
+      <div class="clinks">
+        <a href="tel:+17863507509"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>(786) 350 75 09</a>
+        <a href="mailto:david@davidmelul.com?subject=NoBe%20Parc"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>david@davidmelul.com</a>
+        <a href="https://maps.google.com/?q=356+NE+194th+Ter+Miami+FL+33179" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>356 NE 194th Ter, Miami, FL 33179</a>
+      </div>
+    </div>
+    <form id="form" class="reveal" novalidate>
+      <h3 data-t="c4">Quiero información</h3>
+      <div><label data-t="c5">Nombre</label><input name="n" required autocomplete="given-name"></div>
+      <div><label data-t="c6">Apellido</label><input name="a" autocomplete="family-name"></div>
+      <div><label>Email</label><input name="e" type="email" autocomplete="email"></div>
+      <div><label data-t="c7">Móvil</label><input name="p" type="tel" autocomplete="tel"></div>
+      <div class="full"><label data-t="c8">Me interesa</label>
+        <select name="i" id="interest"></select></div>
+      <div class="full"><label data-t="c9">Mensaje</label><textarea name="m"></textarea></div>
+      <div class="btns">
+        <button class="btn wa" type="submit"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-t="c10">Enviar por WhatsApp</span></button>
+        <button class="btn ghost" type="button" id="mailBtn" data-t="c11">Enviar por email</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p data-t="ft">Representaciones artísticas conceptuales; el desarrollador puede realizar cambios sin previo aviso. El precio y la disponibilidad, así como los términos y condiciones, están sujetos a cambios sin previo aviso. Esta no es una oferta de venta donde esté prohibida por la ley.</p>
+    <p>© <span id="yr"></span> David Melul · eXp Realty</p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/17863507509" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+(function(){
+"use strict";
+var WA="17863507509";
+var lang=(localStorage.getItem("dm-lang")||((navigator.language||"es").slice(0,2)==="en"?"en":"es"));
+
+/* ---------------- text ---------------- */
+var T={
+es:{brandsub:"Real Estate · eXp Realty",n1:"Recorrido",n2:"Residencias",n3:"Plan de pago",n4:"Ubicación",n5:"Contacto",
+i0:"North Beach · Miami Beach",i1:"Dando forma al futuro. 232 residencias amuebladas por Crate & Barrel en la calle 72 y Abbott Ave, con club de playa y sin restricciones de alquiler.",i2:"Residencias",i3:"Pisos",i4:"Desde",i5:"Entrega estimada",i6:"Comenzar recorrido",i7:"Desliza para entrar",
+w0:"Recorrido automático · toca para pausar",w1:"Saltar",play:"Recorrido automático",pause:"Pausar",
+y1:"Restricciones de alquiler",y2:"Amuebladas por Crate & Barrel",y3b:"Club",y3:"Acceso a club de playa",y4:"Diseño de interiores",y5:"Para reservar a la firma",y6:"Financiamiento para extranjeros",
+r0:"Las residencias",r1:"Listas para vivir, <em>listas para rentar</em>",r2:"Desde estudios hasta 3 dormitorios con estudio (den). Completamente terminadas y amuebladas, con un programa de propiedad flexible y sin restricciones de alquiler.",
+f0:"Características de las residencias",a0:"Características del edificio",a1:"Bienestar en <em>cada nivel</em>",
+p0:"Estructura de pago",p1:"Solo <em>40%</em> antes de la entrega",p2:"Reserva con el 20% a la firma y paga el resto por etapas de construcción. Mueve el precio para ver cada pago.",p3:"Precio de la residencia",p4:"El precio y la disponibilidad, así como los términos y condiciones, están sujetos a cambios sin previo aviso.",
+m0:"Calculadora de hipoteca",m1:"Precio",m2:"Inicial %",m3:"Tasa %",m4:"Plazo (años)",m5:"Préstamo",m6:"Inicial",m7:"Pago mensual estimado (capital e intereses)",m8:"Estimación orientativa. No incluye impuestos, seguro ni cuotas de mantenimiento. Financiamiento disponible para extranjeros: consulta condiciones con David.",
+l0:"Mapa / Ubicación",l1:"Calle 72 & <em>Abbott Ave</em>",l3:"Abrir en Google Maps ↗",l2:"En el corazón de North Beach, Miami Beach: a una cuadra del océano, con la playa, los parques y la vida de Collins Avenue a pasos.",
+c0:"Contáctame",c1:"Recibe planos, precios y <em>disponibilidad</em>",c2:"Ingeniero civil establecido en Miami desde 2003, David asesora a inversionistas de toda Latinoamérica en preconstrucción en Miami y Orlando.",c3:"Asesor Inmobiliario Internacional · eXp Realty Florida · Lic. 3380770",c4:"Quiero información",c5:"Nombre",c6:"Apellido",c7:"Móvil",c8:"Me interesa",c9:"Mensaje",c10:"Enviar por WhatsApp",c11:"Enviar por email",
+ft:"Representaciones artísticas conceptuales; el desarrollador puede realizar cambios sin previo aviso. El precio y la disponibilidad, así como los términos y condiciones, están sujetos a cambios sin previo aviso. Esta no es una oferta de venta donde esté prohibida por la ley.",
+req:"Escribe tu nombre para continuar.",ask:"Solicitar planos y precios",msgHi:"Hola David, me interesa NoBe Parc Residences.",
+types:[["Estudio","Para el inversionista que busca rentabilidad: amueblado y listo para alquilar."],["1 Dormitorio","El equilibrio ideal entre vivir en la playa y generar ingresos."],["2 Dormitorios","Espacio para la familia o para compartir, con terraza privada."],["3 Dormitorios + Den","La residencia más amplia, con estudio adicional para trabajar desde casa."]],
+feats:["Residencias completamente terminadas y amuebladas, diseñadas por V Starr y amuebladas por Crate & Barrel","Programa de propiedad flexible","Vistas panorámicas al océano, la bahía y la ciudad en residencias seleccionadas","Techos altos en diferentes configuraciones","Ventanas de gran formato con vidrio resistente a impactos y cortinas","Terrazas privadas terminadas, conectadas mediante puertas corredizas de vidrio","Cocinas y baños con gabinetes italianos de diseño exclusivo y encimeras de cuarzo","Grifos de níquel cepillado con fregadero de acero inoxidable bajo encimera","Electrodomésticos de última generación: horno rápido, refrigerador/congelador integrado y lavavajillas","Mamparas de ducha de vidrio","Lavadoras y secadoras de alta gama en cada unidad","Closets terminados de alta calidad"],
+amen:["Vestíbulo","Gimnasio","Sala de correo","Terraza de servicios","Salón social","Espacios de coworking","Spa","Terraza con piscina estilo resort","Sala de juegos infantiles","Jardín social","Azotea con cabañas, yoga al amanecer y área zen","Club de playa"],
+steps:[["A la firma del contrato","Hoy"],["Inicio de la construcción","Q1 2027"],["Al alcanzar la altura máxima","Q3 2028"],["Al cierre","Q2 2029"]],
+near:[["Océano Atlántico y playa","1 cuadra"],["North Beach Bandshell","A pasos"],["Collins Avenue: tiendas y restaurantes","A pasos"],["North Beach Oceanside Park","Cerca"]],
+interest:["Estudio","1 Dormitorio","2 Dormitorios","3 Dormitorios + Den","Aún no lo sé"],
+scenes:[
+ {floor:"Llegada",eb:"Calle 72 & Abbott Ave",t:"Llegada",p:"Una joya de 14 pisos en North Beach. Fachada de balcones curvos, vestíbulo de doble altura y la playa a una cuadra.",chips:["14 pisos","232 residencias","Club de playa"],
+  hs:[["Vestíbulo","Recepción, sala de correo y acceso al gimnasio."],["Terrazas privadas","Cada residencia con terraza terminada y puertas corredizas de vidrio."],["Azotea","Cabañas, yoga al amanecer y área zen en el último nivel."]]},
+ {floor:"Residencia",eb:"Dentro de tu residencia",t:"Amueblada y lista",p:"Diseñada por V Starr y amueblada por Crate & Barrel. Gira la llave y empieza a vivir, o a rentar.",chips:["Crate & Barrel","V Starr","Techos altos"],
+  hs:[["Gabinetes italianos","Diseño exclusivo en cocina y baños."],["Encimeras de cuarzo","Con fregadero bajo encimera y grifería de níquel cepillado."],["Electrodomésticos","Horno rápido, refrigerador integrado y lavavajillas."],["Totalmente amueblada","Mobiliario de Crate & Barrel incluido."]]},
+ {floor:"Coworking",eb:"Espacios de coworking",t:"Trabaja desde casa",p:"Un salón para trabajar con luz natural, bancas privadas y vistas a la bahía. Tu oficina, un piso más abajo.",chips:["Coworking","Wi-Fi","Vistas a la bahía"],
+  hs:[["Barra de trabajo","Puestos frente a la ventana para concentrarte."],["Vistas","Bahía y ciudad desde ventanales de piso a techo."],["Reuniones","Bancas privadas para llamadas y reuniones."]]},
+ {floor:"Salón social",eb:"Salón social",t:"Para compartir",p:"Billar, cocina de entretenimiento y una terraza abierta sobre North Beach. El lugar de encuentro del edificio.",chips:["Salón social","Juegos","Terraza"],
+  hs:[["Juegos","Mesa de billar y áreas de estar."],["Terraza","Ventanales corredizos que se abren al exterior."],["Vistas","La bahía de Biscayne en el horizonte."]]},
+ {floor:"Piscina",eb:"Terraza de piscina",t:"Resort en casa",p:"Piscina estilo resort rodeada de palmeras, camastros y cabañas, con el océano a la vista.",chips:["Piscina","Cabañas","Spa"],
+  hs:[["Piscina estilo resort","Con zona de playa para tomar sol dentro del agua."],["Cabañas","Sombra privada para pasar el día."],["Océano","El Atlántico a una cuadra."]]},
+ {floor:"Azotea",eb:"Terraza en la azotea",t:"Al atardecer",p:"Cabañas, una terraza para practicar yoga al amanecer y un área de relajación zen en lo más alto de NoBe Parc.",chips:["Cabañas","Yoga al amanecer","Área zen"],
+  hs:[["Yoga al amanecer","Una terraza dedicada al bienestar."],["Área zen","Relajación con vistas al océano y la ciudad."]]}
+]},
+en:{brandsub:"Real Estate · eXp Realty",n1:"Walkthrough",n2:"Residences",n3:"Payment plan",n4:"Location",n5:"Contact",
+i0:"North Beach · Miami Beach",i1:"Shaping the future. 232 residences furnished by Crate & Barrel at 72nd Street and Abbott Ave, with beach club access and no rental restrictions.",i2:"Residences",i3:"Floors",i4:"From",i5:"Est. delivery",i6:"Start the walkthrough",i7:"Scroll to enter",
+w0:"Auto tour · tap to pause",w1:"Skip",play:"Auto tour",pause:"Pause",
+y1:"Rental restrictions",y2:"Furnished by Crate & Barrel",y3b:"Club",y3:"Beach club access",y4:"Interior design",y5:"Deposit at contract",y6:"Financing for foreign buyers",
+r0:"The residences",r1:"Ready to live, <em>ready to rent</em>",r2:"From studios to 3 bedrooms plus den. Fully finished and furnished, with a flexible ownership program and no rental restrictions.",
+f0:"Residence features",a0:"Building features",a1:"Wellness on <em>every level</em>",
+p0:"Payment structure",p1:"Only <em>40%</em> before delivery",p2:"Reserve with 20% at contract and pay the rest as construction advances. Move the price to see each payment.",p3:"Residence price",p4:"Price and availability, as well as terms and conditions, are subject to change without notice.",
+m0:"Mortgage calculator",m1:"Price",m2:"Down %",m3:"Rate %",m4:"Term (years)",m5:"Loan",m6:"Down payment",m7:"Estimated monthly payment (principal & interest)",m8:"Estimate only. Excludes taxes, insurance and association fees. Financing available for foreign buyers: ask David for terms.",
+l0:"Map / Location",l1:"72nd Street & <em>Abbott Ave</em>",l3:"Open in Google Maps ↗",l2:"In the heart of North Beach, Miami Beach: one block from the ocean, steps from the beach, the parks and Collins Avenue.",
+c0:"Contact me",c1:"Get floor plans, prices and <em>availability</em>",c2:"A civil engineer based in Miami since 2003, David advises investors across Latin America on pre-construction in Miami and Orlando.",c3:"International Real Estate Advisor · eXp Realty Florida · Lic. 3380770",c4:"Request information",c5:"First name",c6:"Last name",c7:"Mobile",c8:"I'm interested in",c9:"Message",c10:"Send via WhatsApp",c11:"Send via email",
+ft:"Artist conceptual renderings; the developer may make changes without notice. Price and availability, as well as terms and conditions, are subject to change without notice. This is not an offer to sell where prohibited by law.",
+req:"Please enter your name to continue.",ask:"Request plans & prices",msgHi:"Hi David, I'm interested in NoBe Parc Residences.",
+types:[["Studio","For the yield-minded investor: furnished and ready to rent."],["1 Bedroom","The right balance between beach living and rental income."],["2 Bedrooms","Room for family or sharing, with a private terrace."],["3 Bedrooms + Den","The largest layout, with an extra den to work from home."]],
+feats:["Fully finished and furnished residences designed by V Starr and furnished by Crate & Barrel","Flexible ownership program","Panoramic ocean, bay and city views in select residences","High ceilings in various configurations","Large-format impact-resistant windows with window treatments","Finished private terraces through sliding glass doors","Kitchens and baths with custom Italian cabinetry and quartz countertops","Brushed-nickel fixtures with undermount stainless steel sink","State-of-the-art appliances: speed oven, integrated fridge/freezer and dishwasher","Glass shower enclosures","High-end washer and dryer in every unit","Finished high-quality closets"],
+amen:["Lobby","Fitness center","Mail room","Services terrace","Social lounge","Coworking spaces","Spa","Resort-style pool deck","Kids' playroom","Social garden","Rooftop with cabanas, sunrise yoga and zen lounge","Beach club"],
+steps:[["At contract","Today"],["Construction start","Q1 2027"],["Topping off","Q3 2028"],["At closing","Q2 2029"]],
+near:[["Atlantic Ocean & beach","1 block"],["North Beach Bandshell","Steps away"],["Collins Avenue shops & dining","Steps away"],["North Beach Oceanside Park","Nearby"]],
+interest:["Studio","1 Bedroom","2 Bedrooms","3 Bedrooms + Den","Not sure yet"],
+scenes:[
+ {floor:"Arrival",eb:"72nd St & Abbott Ave",t:"Arrival",p:"A 14-story gem in North Beach. Curved balconies, a double-height lobby and the beach one block away.",chips:["14 floors","232 residences","Beach club"],
+  hs:[["Lobby","Reception, mail room and access to the gym."],["Private terraces","Every residence has a finished terrace with sliding glass doors."],["Rooftop","Cabanas, sunrise yoga and a zen lounge on the top level."]]},
+ {floor:"Residence",eb:"Inside your residence",t:"Furnished & ready",p:"Designed by V Starr and furnished by Crate & Barrel. Turn the key and start living, or renting.",chips:["Crate & Barrel","V Starr","High ceilings"],
+  hs:[["Italian cabinetry","Custom design in kitchens and baths."],["Quartz countertops","With undermount sink and brushed-nickel fixtures."],["Appliances","Speed oven, integrated fridge and dishwasher."],["Fully furnished","Crate & Barrel furniture included."]]},
+ {floor:"Coworking",eb:"Coworking spaces",t:"Work from home",p:"A lounge to work in, with natural light, private booths and bay views. Your office, just downstairs.",chips:["Coworking","Wi-Fi","Bay views"],
+  hs:[["Work bar","Window-facing seats to focus."],["Views","Bay and city through floor-to-ceiling glass."],["Meetings","Private booths for calls and meetings."]]},
+ {floor:"Social lounge",eb:"Social lounge",t:"Made to share",p:"Billiards, an entertaining kitchen and an open terrace over North Beach. The building's meeting place.",chips:["Social lounge","Games","Terrace"],
+  hs:[["Games","Billiards table and lounge seating."],["Terrace","Sliding glass walls open to the outdoors."],["Views","Biscayne Bay on the horizon."]]},
+ {floor:"Pool",eb:"Pool deck",t:"Resort at home",p:"A resort-style pool framed by palms, loungers and cabanas, with the ocean in view.",chips:["Pool","Cabanas","Spa"],
+  hs:[["Resort-style pool","With a sun shelf to lounge in the water."],["Cabanas","Private shade for the whole day."],["Ocean","The Atlantic one block away."]]},
+ {floor:"Rooftop",eb:"Rooftop terrace",t:"At golden hour",p:"Cabanas, a sunrise yoga terrace and a zen relaxation area at the very top of NoBe Parc.",chips:["Cabanas","Sunrise yoga","Zen area"],
+  hs:[["Sunrise yoga","A terrace devoted to wellness."],["Zen area","Relax with ocean and city views."]]}
+]}};
+
+/* ---------------- scenes (camera + hotspot positions) ---------------- */
+// focal (fx,fy) as fraction of the image; scale from s0 to s1; hotspots [x,y,side]
+var SC=[
+ {img:"exterior",f:[.42,.80],s:[1.0,1.42],hs:[[.40,.86,""],[.66,.42,"right"],[.43,.06,""]]},
+ {img:"residence",f:[.62,.48],s:[1.04,1.30],hs:[[.62,.27,""],[.70,.58,""],[.85,.68,"left"],[.88,.80,"left"]]},
+ {img:"cowork",f:[.55,.62],s:[1.04,1.28],hs:[[.88,.74,"left"],[.96,.50,"left"],[.10,.70,"right"]]},
+ {img:"club",f:[.55,.60],s:[1.04,1.30],hs:[[.68,.70,""],[.92,.58,"left"],[.60,.42,""]]},
+ {img:"pool",f:[.50,.62],s:[1.02,1.30],hs:[[.42,.74,""],[.76,.62,"left"],[.86,.42,"left"]]},
+ {img:"exterior",f:[.42,.12],s:[1.18,1.45],dusk:1,hs:[[.36,.10,"right"],[.50,.16,""]]}
+];
+var AR=1000/600;
+var N=SC.length;
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var scenesEl=$("#scenes"),copy=$("#copy"),floors=$("#floors");
+var layers=[];
+function buildScenes(){
+  scenesEl.innerHTML="";floors.innerHTML="";layers=[];
+  var L=T[lang];
+  SC.forEach(function(sc,i){
+    var d=document.createElement("div");d.className="scene"+(sc.dusk?" dusk":"");
+    var fr=document.createElement("div");fr.className="frame";
+    var im=new Image();im.src="/img/"+sc.img+".webp";im.alt=L.scenes[i].t;im.decoding="async";if(i>1)im.loading="lazy";
+    fr.appendChild(im);
+    if(sc.dusk){var tn=document.createElement("div");tn.className="tint";fr.appendChild(tn)}
+    sc.hs.forEach(function(h,k){
+      var tx=L.scenes[i].hs[k];if(!tx)return;
+      var b=document.createElement("div");b.className="hs "+h[2];b.style.left=(h[0]*100)+"%";b.style.top=(h[1]*100)+"%";
+      b.innerHTML='<button aria-label="'+tx[0]+'"></button><div class="tip"><b>'+tx[0]+'</b>'+tx[1]+'</div>';
+      b.querySelector("button").addEventListener("click",function(e){e.stopPropagation();var o=b.classList.contains("open");document.querySelectorAll(".hs.open").forEach(function(x){x.classList.remove("open")});if(!o)b.classList.add("open");stopTour()});
+      fr.appendChild(b);
+    });
+    d.appendChild(fr);
+    var sh=document.createElement("div");sh.className="shade";d.appendChild(sh);
+    if(sc.dusk){var sun=document.createElement("div");sun.className="sun";d.appendChild(sun)}
+    scenesEl.appendChild(d);layers.push({el:d,fr:fr});
+  });
+  for(var i=N-1;i>=0;i--){
+    var li=document.createElement("li");li.dataset.i=i;
+    li.innerHTML='<button><span>'+L.scenes[i].floor+'</span><i></i></button>';
+    li.querySelector("button").addEventListener("click",(function(j){return function(){stopTour();goScene(j)}})(i));
+    floors.appendChild(li);
+  }
+  curCopy=-1;
+}
+
+/* ---------------- scroll engine ---------------- */
+var walk=$("#walk"),stage=$("#stage"),pbar=$("#pbar"),count=$("#count"),shaft=$("#shaft");
+var SEG=1.25; // viewport heights per scene
+function setHeight(){walk.style.height=(N*SEG*innerHeight+innerHeight)+"px"}
+var curCopy=-1;
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function lerp(a,b,t){return a+(b-a)*t}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function progress(){var r=walk.getBoundingClientRect();var tot=walk.offsetHeight-innerHeight;return clamp(-r.top/tot,0,1)}
+function render(){
+  var vw=innerWidth,vh=innerHeight;
+  var W=Math.max(vw,vh*AR),H=W/AR;
+  var P=progress()*N; // 0..N
+  var active=Math.min(N-1,Math.floor(P));
+  var FADE=.22;
+  for(var i=0;i<N;i++){
+    var local=P-i; // <0 before, 0..1 during
+    var ly=layers[i];if(!ly)continue;
+    var vis=(local>-FADE&&local<1+FADE)||(i===0&&local<=0)||(i===N-1&&local>=1);
+    ly.el.style.visibility=vis?"visible":"hidden";
+    if(!vis)continue;
+    var sc=SC[i];
+    var t=ease(clamp(local,0,1));
+    var s=lerp(sc.s[0],sc.s[1],t);
+    // entering: circular reveal from focal point
+    if(i>0&&local<0){
+      var k=clamp((local+FADE)/FADE,0,1);
+      ly.el.style.clipPath="circle("+(ease(k)*150)+"% at 50% 55%)";
+      t=0;s=sc.s[0]*(1+(1-k)*.08);
+    }else ly.el.style.clipPath="none";
+    ly.el.style.zIndex=i;
+    var fx=sc.f[0]*W*s,fy=sc.f[1]*H*s;
+    var nx=(vw-W)/2+sc.f[0]*W,ny=(vh-H)/2+sc.f[1]*H;
+    var px=lerp(nx,vw*.5,.35+.65*t),py=lerp(ny,vh*.55,.35+.65*t);
+    var L=clamp(px-fx,vw-W*s,0),Tp=clamp(py-fy,vh-H*s,0);
+    ly.fr.style.width=W+"px";ly.fr.style.height=H+"px";
+    ly.fr.style.transform="translate3d("+L.toFixed(1)+"px,"+Tp.toFixed(1)+"px,0) scale("+s.toFixed(4)+")";
+    ly.fr.style.setProperty("--inv",(1/s).toFixed(4));
+    ly.el.classList.toggle("show-hs",local>.12&&local<.95);
+  }
+  if(active!==curCopy){curCopy=active;showCopy(active)}
+  var g=P/N;
+  pbar.style.width=(g*100)+"%";shaft.style.height=(clamp(P/(N-1),0,1)*100)+"%";
+  count.textContent=String(active+1).padStart(2,"0")+" / "+String(N).padStart(2,"0");
+  floors.querySelectorAll("li").forEach(function(li){li.classList.toggle("on",+li.dataset.i===active)});
+  var r=walk.getBoundingClientRect();
+  document.body.classList.toggle("in-walk",r.top<=0&&r.bottom>=innerHeight);
+  $("#bar").classList.toggle("solid",r.bottom<80);
+  $("#bar").style.opacity=(r.top<=0&&r.bottom>innerHeight)?".0":"1";
+  $("#bar").style.pointerEvents=(r.top<=0&&r.bottom>innerHeight)?"none":"auto";
+}
+function showCopy(i){
+  var s=T[lang].scenes[i];
+  copy.classList.remove("on");
+  setTimeout(function(){
+    copy.innerHTML='<div class="eyebrow"><i></i>'+s.eb+'</div><h2>'+s.t+'</h2><p>'+s.p+'</p><div class="chips">'+s.chips.map(function(c){return"<span>"+c+"</span>"}).join("")+'</div>';
+    void copy.offsetWidth;copy.classList.add("on");
+  },180);
+}
+function sceneY(i){var tot=walk.offsetHeight-innerHeight;return walk.offsetTop+tot*((i+.18)/N)}
+function goScene(i){i=clamp(i,0,N-1);scrollTo({top:sceneY(i),behavior:"smooth"})}
+
+var ticking=false;
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;render();reveal()})}}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",function(){setHeight();render()});
+
+/* ---------------- auto tour ---------------- */
+var touring=false,last=0,raf=0,SPEED_S=7.5; // seconds per scene
+function tourStep(ts){
+  if(!touring)return;
+  if(!last)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+  var tot=walk.offsetHeight-innerHeight;
+  var y=scrollY+tot/N/SPEED_S*dt;
+  var end=walk.offsetTop+tot;
+  if(y>=end){scrollTo(0,end);stopTour();return}
+  scrollTo(0,y);raf=requestAnimationFrame(tourStep);
+}
+function startTour(){
+  touring=true;last=0;walk.classList.add("touring");
+  $("#playIco").innerHTML='<rect x="6" y="5" width="4" height="14" fill="#fff"/><rect x="14" y="5" width="4" height="14" fill="#fff"/>';
+  $("#playLbl").textContent=T[lang].pause;
+  var r=walk.getBoundingClientRect();
+  if(r.top>2||r.bottom<innerHeight+2){scrollTo({top:walk.offsetTop+1,behavior:"smooth"});setTimeout(function(){if(touring){last=0;raf=requestAnimationFrame(tourStep)}},900)}
+  else raf=requestAnimationFrame(tourStep);
+}
+function stopTour(){
+  if(!touring)return;touring=false;cancelAnimationFrame(raf);walk.classList.remove("touring");
+  $("#playIco").innerHTML='<path d="M7 4.5v15l13-7.5z" fill="#fff"/>';$("#playLbl").textContent=T[lang].play;
+}
+$("#play").addEventListener("click",function(e){e.stopPropagation();touring?stopTour():startTour()});
+$("#startTour").addEventListener("click",startTour);
+["wheel","touchstart","keydown"].forEach(function(ev){addEventListener(ev,function(e){if(touring&&!(e.target.closest&&e.target.closest("#play,#startTour")))stopTour()},{passive:true})});
+stage.addEventListener("click",function(){document.querySelectorAll(".hs.open").forEach(function(x){x.classList.remove("open")})});
+$("#prev").addEventListener("click",function(e){e.stopPropagation();stopTour();goScene(curCopy-1)});
+$("#next").addEventListener("click",function(e){e.stopPropagation();stopTour();if(curCopy>=N-1)$("#residencias").scrollIntoView({behavior:"smooth"});else goScene(curCopy+1)});
+addEventListener("keydown",function(e){
+  var r=walk.getBoundingClientRect();if(!(r.top<=0&&r.bottom>=innerHeight))return;
+  if(e.key==="ArrowRight"){e.preventDefault();goScene(curCopy+1)}
+  if(e.key==="ArrowLeft"){e.preventDefault();goScene(curCopy-1)}
+});
+
+/* ---------------- sections ---------------- */
+var ICONS=[
+'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>','<path d="M3 12h3M18 12h3M6 8v8M18 8v8M8 10v4M16 10v4M8 12h8"/>','<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 5 9-5"/>','<path d="M3 20h18M5 20V10h14v10M8 10V6h8v4"/>',
+'<path d="M4 18v-5a3 3 0 013-3h10a3 3 0 013 3v5M4 18h16M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3"/>','<rect x="3" y="5" width="18" height="11" rx="1"/><path d="M8 20h8M12 16v4"/>','<path d="M12 21c-4 0-7-3-7-7 3 0 5 1 7 3 2-2 4-3 7-3 0 4-3 7-7 7zM12 17V9M9 6c0 2 3 3 3 3s3-1 3-3-3-3-3-3-3 1-3 3z"/>','<path d="M2 16c2 0 2 1.5 4 1.5S8 16 10 16s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5M5 13V5a2 2 0 014 0M13 13V5a2 2 0 014 0M5 8h8M5 11h8"/>',
+'<circle cx="12" cy="8" r="3"/><path d="M6 21v-3a6 6 0 0112 0v3"/>','<path d="M12 21V11M12 11c-4 0-6-3-6-7 4 0 6 3 6 7zM12 14c3 0 6-2 6-6-3 0-6 2-6 6z"/>','<circle cx="12" cy="7" r="3"/><path d="M3 17h18M6 17l2-5h8l2 5M5 21h14"/>','<path d="M3 18c3 0 3-2 6-2s3 2 6 2 3-2 6-2M12 3v9M7 8l5-5 5 5"/>'];
+function buildSections(){
+  var L=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(function(el){var k=el.dataset.t;if(L[k]!=null)el.innerHTML=L[k]});
+  document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===lang)});
+  $("#playLbl").textContent=touring?L.pause:L.play;
+  $("#types").innerHTML=L.types.map(function(t,i){
+    var msg=encodeURIComponent(L.msgHi+" ("+t[0]+")");
+    return '<div class="type reveal"><div class="n">0'+(i+1)+'</div><h3>'+t[0]+'</h3><p>'+t[1]+'</p><a href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">'+L.ask+'<span>→</span></a></div>';
+  }).join("");
+  var imgs=["residence","residence","residence","club","club","residence","residence","residence","residence","residence","residence","residence"];
+  $("#feats").innerHTML=L.feats.map(function(f,i){return '<li data-img="'+imgs[i]+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+f+'</li>'}).join("");
+  $("#amenGrid").innerHTML=L.amen.map(function(a,i){return '<div><svg viewBox="0 0 24 24">'+ICONS[i]+'</svg><h4>'+a+'</h4></div>'}).join("");
+  $("#near").innerHTML=L.near.map(function(n){return '<li>'+n[0]+'<span>'+n[1]+'</span></li>'}).join("");
+  $("#interest").innerHTML=L.interest.map(function(o){return "<option>"+o+"</option>"}).join("");
+  $("#fab").href="https://wa.me/"+WA+"?text="+encodeURIComponent(L.msgHi);
+  buildScenes();setHeight();render();updatePay();observe();
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.dataset.lang;localStorage.setItem("dm-lang",lang);buildSections()})});
+
+/* payment plan */
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var PCT=[20,10,10,60];
+function updatePay(){
+  var L=T[lang],v=+$("#price").value;
+  $("#priceOut").textContent=fmt(v);
+  $("#steps").innerHTML=L.steps.map(function(s,i){return '<div class="step"><div class="pc">'+PCT[i]+'%</div><div>'+s[0]+'<small>'+s[1]+'</small></div><div class="amt">'+fmt(v*PCT[i]/100)+'</div></div>'}).join("");
+  var tl=$("#tl");tl.querySelectorAll(".dot").forEach(function(d){d.remove()});
+  var acc=0;[0,20,30,40].forEach(function(p,i){var d=document.createElement("div");d.className="dot";d.style.left=(i===0?0:i===3?100:(i*33.3))+"%";d.innerHTML="<span>"+L.steps[i][1]+"</span>";tl.appendChild(d)});
+  if(!$("#mPrice").dataset.touched)$("#mPrice").value=v;
+  calc();
+}
+$("#price").addEventListener("input",updatePay);
+function calc(){
+  var P=+$("#mPrice").value||0,d=clamp(+$("#mDown").value||0,0,100),r=(+$("#mRate").value||0)/100/12,n=(+$("#mYears").value)*12;
+  var loan=P*(1-d/100);var m=r?loan*r/(1-Math.pow(1+r,-n)):loan/n;
+  $("#mLoan").value=fmt(loan);$("#mDownAmt").value=fmt(P*d/100);$("#mOut").textContent=fmt(m||0);
+}
+["mPrice","mDown","mRate","mYears"].forEach(function(id){$("#"+id).addEventListener("input",function(){if(id==="mPrice")this.dataset.touched=1;calc()})});
+
+/* feature list swaps photo */
+$("#feats").addEventListener("mouseover",function(e){var li=e.target.closest("li");if(!li)return;var im=$("#featImg"),src="/img/"+li.dataset.img+".webp";if(im.getAttribute("src")!==src){im.style.opacity=0;setTimeout(function(){im.src=src;im.style.opacity=1},250)}});
+
+/* reveal on scroll */
+var io;
+function observe(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.id==="tl"||e.target.contains($("#tl")))$("#tlFill").style.width="100%"}})},{threshold:.15});
+  document.querySelectorAll(".reveal:not(.in)").forEach(function(el){io.observe(el)});
+}
+function reveal(){}
+
+/* contact form */
+function formMsg(){
+  var f=$("#form"),L=T[lang],g=function(n){return (f.elements[n].value||"").trim()};
+  if(!g("n")){alert(L.req);f.elements.n.focus();return null}
+  var lines=[L.msgHi,"",(lang==="es"?"Nombre: ":"Name: ")+g("n")+" "+g("a")];
+  if(g("e"))lines.push("Email: "+g("e"));if(g("p"))lines.push((lang==="es"?"Móvil: ":"Mobile: ")+g("p"));
+  lines.push((lang==="es"?"Me interesa: ":"Interested in: ")+g("i"));if(g("m"))lines.push("",g("m"));
+  return lines.join("\n");
+}
+$("#form").addEventListener("submit",function(e){e.preventDefault();var m=formMsg();if(m)window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank","noopener")});
+$("#mailBtn").addEventListener("click",function(){var m=formMsg();if(m)location.href="mailto:david@davidmelul.com?subject="+encodeURIComponent("NoBe Parc Residences")+"&body="+encodeURIComponent(m)});
+
+$("#yr").textContent=new Date().getFullYear();
+buildSections();
+})();
+</script>
+</body>
+</html>
