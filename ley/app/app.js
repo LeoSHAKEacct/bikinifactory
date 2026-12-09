@@ -18,6 +18,7 @@
     planPaid: 'Tu plan está activo hasta el {d}. Para renovarlo o cambiarlo, elige un plan.', planKeep: 'Tu configuración está guardada y vuelve a funcionar en cuanto pagues.',
     plans: { esencial: ['Esencial', 'COP 200.000', 'Recepción por WhatsApp, clasificación, citas y recordatorios.'], inicial: ['Inicial', 'COP 300.000 – 500.000', 'Todo lo Esencial + casos prioritarios y reparto a tu equipo.'], redes: ['Redes Sociales', 'COP 1.000.000', 'Todo lo Inicial + gestión de redes y captación de clientes.'] },
     per: '/ mes', payBtn: 'Pagar', salesBtn: 'Activar', salesMsg: 'Hola, quiero activar el plan {p} para {f}.', locale: 'es-CO',
+    manage: 'Gestionar suscripción', opening: 'Abriendo el pago…', activated: '¡Pago recibido! Tu plan está activo.', payPending: 'Aún no vemos el pago. Si ya pagaste, recarga en un minuto.', payFree: 'Pago seguro con Stripe. Los días de prueba que te quedan no se cobran; puedes cancelar cuando quieras.',
     phoneHint: 'con código de país', waH: 'Pruébalo en tu WhatsApp', waSteps: ['Añade tu WhatsApp (con código de país) en «Equipo» y guarda.', 'Escribe «prueba» al número de Holly.', 'Recibirás un caso prioritario con botones: tómalo o pásalo a un colega de tu equipo.'], waBtn: 'Abrir WhatsApp', waTry: 'prueba', waOff: 'El número de Holly se está conectando. Te avisaremos cuando puedas probarlo.', waMate: 'Para pasar casos a un colega, esa persona debe haber escrito antes a Holly (regla de WhatsApp de 24 h).',
     htmlLang: 'es', brand: 'Ley', site: '/', title: 'HollyAI · Panel de tu firma',
     authH: 'Configura a Holly <i>para tu firma.</i>',
@@ -87,6 +88,7 @@
     planPaid: 'Your plan is active until {d}. To renew or change it, choose a plan.', planKeep: 'Your setup is saved and starts working again as soon as you pay.',
     plans: { esencial: ['Essential', '$50', 'WhatsApp intake, case classification, booking and reminders.'], inicial: ['Starter', '$75 – $125', 'Everything in Essential + hot-case alerts and routing to your team.'], redes: ['Social Media', '$250', 'Everything in Starter + social media management and client acquisition.'] },
     per: '/ month', payBtn: 'Pay', salesBtn: 'Activate', salesMsg: 'Hi, I want to activate the {p} plan for {f}.', locale: 'en-US',
+    manage: 'Manage subscription', opening: 'Opening checkout…', activated: 'Payment received! Your plan is active.', payPending: "We don't see the payment yet. If you paid, reload in a minute.", payFree: 'Secure payment with Stripe. Your remaining trial days are free; cancel anytime.',
     phoneHint: 'with country code', waH: 'Try it on your WhatsApp', waSteps: ['Add your WhatsApp (with country code) under “Team” and save.', 'Text “test” to Holly’s number.', 'You’ll get a hot case with buttons: take it or pass it to someone on your team.'], waBtn: 'Open WhatsApp', waTry: 'test', waOff: 'Holly’s number is being connected. We’ll let you know when you can try it.', waMate: 'To pass cases to a colleague, they must have texted Holly first (WhatsApp’s 24-hour rule).',
     htmlLang: 'en', brand: 'Law', site: 'https://law.hollyai.app/', title: 'HollyAI · Firm dashboard',
     authH: 'Set up Holly <i>for your firm.</i>',
@@ -156,6 +158,7 @@
     planPaid: 'O seu plano está ativo até {d}. Para renovar ou mudar, escolha um plano.', planKeep: 'A sua configuração está guardada e volta a funcionar assim que pagar.',
     plans: { esencial: ['Essencial', '45 €', 'Receção por WhatsApp, classificação, marcações e lembretes.'], inicial: ['Inicial', '65 – 110 €', 'Tudo do Essencial + casos prioritários e distribuição pela equipa.'], redes: ['Redes Sociais', '220 €', 'Tudo do Inicial + gestão de redes e angariação de clientes.'] },
     per: '/ mês', payBtn: 'Pagar', salesBtn: 'Ativar', salesMsg: 'Olá, quero ativar o plano {p} para {f}.', locale: 'pt-PT',
+    manage: 'Gerir subscrição', opening: 'A abrir o pagamento…', activated: 'Pagamento recebido! O seu plano está ativo.', payPending: 'Ainda não vemos o pagamento. Se já pagou, recarregue daqui a um minuto.', payFree: 'Pagamento seguro com Stripe. Os dias de teste que faltam não são cobrados; pode cancelar quando quiser.',
     phoneHint: 'com indicativo', waH: 'Teste no seu WhatsApp', waSteps: ['Adicione o seu WhatsApp (com indicativo) em «Equipa» e guarde.', 'Escreva «teste» para o número da Holly.', 'Vai receber um caso prioritário com botões: fique com ele ou passe-o a um colega.'], waBtn: 'Abrir WhatsApp', waTry: 'teste', waOff: 'O número da Holly está a ser ligado. Avisamos quando puder testar.', waMate: 'Para passar casos a um colega, essa pessoa tem de ter escrito antes à Holly (regra de 24 h do WhatsApp).',
     htmlLang: 'pt-PT', brand: 'Lei', site: '/pt', title: 'HollyAI · Painel do escritório',
     authH: 'Configure a Holly <i>para o seu escritório.</i>',
@@ -225,6 +228,7 @@
     planPaid: 'Seu plano está ativo até {d}. Para renovar ou mudar, escolha um plano.', planKeep: 'Sua configuração está salva e volta a funcionar assim que você pagar.',
     plans: { esencial: ['Essencial', 'R$ 270', 'Atendimento pelo WhatsApp, classificação, agendamentos e lembretes.'], inicial: ['Inicial', 'R$ 400 – 680', 'Tudo do Essencial + casos prioritários e distribuição para a equipe.'], redes: ['Redes Sociais', 'R$ 1.350', 'Tudo do Inicial + gestão de redes e captação de clientes.'] },
     salesBtn: 'Ativar', salesMsg: 'Oi, quero ativar o plano {p} para {f}.', locale: 'pt-BR',
+    manage: 'Gerenciar assinatura', opening: 'Abrindo o pagamento…', activated: 'Pagamento recebido! Seu plano está ativo.', payPending: 'Ainda não vemos o pagamento. Se já pagou, recarregue em um minuto.', payFree: 'Pagamento seguro com Stripe. Os dias de teste que faltam não são cobrados; cancele quando quiser.',
     phoneHint: 'com DDI', waH: 'Teste no seu WhatsApp', waSteps: ['Adicione seu WhatsApp (com DDI) em “Equipe” e salve.', 'Mande “teste” para o número da Holly.', 'Você vai receber um caso prioritário com botões: assuma ou passe para um colega.'], waBtn: 'Abrir WhatsApp', waTry: 'teste', waOff: 'O número da Holly está sendo conectado. Avisamos quando puder testar.', waMate: 'Para passar casos para um colega, a pessoa precisa ter mandado mensagem para a Holly antes (regra de 24 h do WhatsApp).',
     htmlLang: 'pt-BR', site: '/br', title: 'HollyAI · Painel do escritório',
     authP: 'Crie sua conta e decida, sem ligar para ninguém, quais casos chegam para quem e o que a Holly faz pela sua equipe.',
@@ -314,7 +318,7 @@
     else dirty = false;
   });
 
-  let me = null, clientLink = '', cases = [], wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, logins = [], cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
+  let me = null, clientLink = '', cases = [], wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, payMsg = '', logins = [], cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
   if (!T.tabs[tab] && tab !== 'profile') tab = 'home';
   const isOwner = () => !me || me.role !== 'member';
   const navTabs = () => Object.keys(T.tabs).filter(k => isOwner() || k !== 'plan');
@@ -620,12 +624,22 @@
       const sales = p => pay.sales ? `https://wa.me/${pay.sales}?text=${encodeURIComponent(fmt(T.salesMsg, { p: T.plans[p][0], f: cfg.firm.name || me.name }))}` : (T.site.startsWith('http') ? T.site : '/' + T.site.replace(/^\//, '')) + '#empezar';
       p.innerHTML = `
         <h2>${T.planH}</h2>
+        ${payMsg ? `<p class="note ${payMsg === T.activated ? 'okbox' : 'warnbox'}">${esc(payMsg)}</p>` : ''}
         <p class="lead">${esc(!acc.active ? T.planExpired : acc.trial ? fmt(T.planTrial, { n: acc.daysLeft }) : fmt(T.planPaid, { d: day(acc.until) }))}</p>
         <div class="paycards">${Object.keys(T.plans).map(k => `<div class="paycard${k === 'inicial' ? ' feat' : ''}${acc.plan === k ? ' current' : ''}">
           <h3>${esc(T.plans[k][0])}</h3><p class="price">${esc(T.plans[k][1])} <span>${esc(T.per)}</span></p><p>${esc(T.plans[k][2])}</p>
-          ${pay[k] ? `<a class="btn" href="${esc(pay[k])}" target="_blank" rel="noopener">${esc(T.payBtn)}</a>` : `<a class="btn${k === 'inicial' ? '' : ' ghost'}" href="${esc(sales(k))}" target="_blank" rel="noopener">${esc(T.salesBtn)}</a>`}
+          ${pay.stripe ? `<button type="button" class="btn${k === 'inicial' ? '' : ' ghost'}" data-buy="${k}">${esc(T.salesBtn)}</button>` : pay[k] ? `<a class="btn" href="${esc(pay[k])}" target="_blank" rel="noopener">${esc(T.payBtn)}</a>` : `<a class="btn${k === 'inicial' ? '' : ' ghost'}" href="${esc(sales(k))}" target="_blank" rel="noopener">${esc(T.salesBtn)}</a>`}
         </div>`).join('')}</div>
+        ${pay.stripe ? `<p class="note">${esc(T.payFree)}</p>` : ''}
+        ${pay.portal ? `<p><button type="button" class="btn ghost" id="portalBtn">${esc(T.manage)}</button></p>` : ''}
         ${!acc.active ? `<p class="note">${esc(T.planKeep)}</p>` : ''}`;
+      const go = async (btn, action, data) => {
+        const was = btn.textContent; btn.disabled = true; btn.textContent = T.opening;
+        try { const j = await api(action, data); if (j.url) { location.href = j.url; return; } throw new Error(T.errNet); }
+        catch (x) { btn.disabled = false; btn.textContent = was; payMsg = x.message; renderDash(); }
+      };
+      p.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => go(b, 'checkout', { plan: b.dataset.buy })));
+      const pb = p.querySelector('#portalBtn'); if (pb) pb.addEventListener('click', () => go(pb, 'portal'));
     }
     if (!isOwner() && ['team', 'routing', 'hot', 'autos'].includes(tab)) lockPanel(p);
     $('#savebar').hidden = !isOwner() || !acc.active || (['home', 'plan', 'profile'].includes(tab) && !dirty);
@@ -857,5 +871,12 @@
   // ---------- boot ----------
   // First visit opens "Create account"; anyone who has logged in on this browser before gets "Log in".
   if (resetToken()) renderAuth('reset');
+  else if (/^cs_\w+$/.test(new URLSearchParams(location.search).get('paid') || '')) {
+    // back from Stripe Checkout: confirm the payment, then show the plan tab
+    const sid = new URLSearchParams(location.search).get('paid');
+    history.replaceState(null, '', location.pathname + '?lang=' + LANG);
+    api('paid', { session: sid }).then(j => { payMsg = j.activated ? T.activated : T.payPending; tab = 'plan'; start(j); })
+      .catch(x => renderAuth(store.get('hl_had') ? 'login' : 'reg', x.status === 401 ? '' : x.message));
+  }
   else api('me').then(start).catch(x => renderAuth(store.get('hl_had') ? 'login' : 'reg', x.status === 401 ? '' : x.message));
 })();

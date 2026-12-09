@@ -31,6 +31,9 @@ create table if not exists ley_accounts (
 );
 -- Added 2026-12-05 to an existing table:
 alter table ley_accounts add column if not exists role text not null default 'owner';
+-- Added 2026-12-09: Stripe billing (see api/_stripe.js)
+alter table ley_accounts add column if not exists stripe_customer text;
+alter table ley_accounts add column if not exists stripe_sub text;
 create index if not exists accounts_firm on ley_accounts(firm_id);
 
 -- The team list: who receives ley_cases on WhatsApp.
