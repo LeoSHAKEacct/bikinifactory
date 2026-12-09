@@ -1080,7 +1080,7 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
 
 /* ===== The Dubai life: full-page banner, photo on the right with a blue fade carrying the words (photo: /banner/life.jpg) ===== */
 .pnl:has(>#life){background:#0b3a8a}
-.life{position:relative;min-height:100%;height:100%;display:flex;align-items:center;overflow:hidden;padding:0!important;background:linear-gradient(90deg,#0a3a92,#0b3f9c 40%,#1556b8)}
+.life{position:relative;min-height:100%;height:100%;display:flex;align-items:flex-start;overflow:hidden;padding:0!important;background:linear-gradient(90deg,#0a3a92,#0b3f9c 40%,#1556b8)}
 .life-bg{position:absolute;top:0;bottom:0;right:0;left:41%;background:url(/banner/life.jpg?v=2) 60% center/cover no-repeat;animation:lifezoom 30s ease-in-out infinite alternate;transform-origin:70% 50%}
 .life-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b3f9c 0%,rgba(11,63,156,.75) 12%,rgba(18,84,180,.25) 26%,transparent 40%)}
 @keyframes lifezoom{from{transform:scale(1)}to{transform:scale(1.06)}}
@@ -1122,6 +1122,109 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
 #properties .sell-panel .gold{background-image:linear-gradient(100deg,#c79d4f,#a8823e 50%,#7a5a22)}
 .lm-dcap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){.lm-dcap b{display:none}}
+
+/* ===== menu button (three bars), always visible, and the full-screen menu ===== */
+.burger{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,106,.55);background:rgba(5,7,12,.55);backdrop-filter:blur(8px);cursor:pointer;display:grid;place-content:center;gap:5px;z-index:2}
+.burger i{display:block;width:18px;height:2px;border-radius:2px;background:#f3dca4;transition:transform .35s,opacity .25s}
+.burger:hover{border-color:#f3dca4}
+.burger.x i:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+html.fmenu-open #nav{z-index:120}
+.fmenu{position:fixed;inset:0;z-index:110;background:rgba(5,7,12,.94);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;overflow-y:auto;overscroll-behavior:contain}
+.fmenu.on{opacity:1;visibility:visible;transition:opacity .35s}
+.fm-in{max-width:1200px;margin:0 auto;padding:110px 20px 60px;display:grid;grid-template-columns:1.4fr .8fr;gap:60px}
+.fm-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px}
+.fm-links a{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);font:500 clamp(20px,2.2vw,28px) "Space Grotesk",sans-serif;color:#eef1f7;transition:color .2s,padding .3s}
+.fm-links a small{font-size:12px;color:#d4af6a;letter-spacing:.1em}
+.fm-links a:hover{color:#f3dca4;padding-left:8px}
+.fm-side{display:flex;flex-direction:column;gap:14px;padding-top:12px}
+.fm-side a:not(.btn){color:#c9d0dc;font-size:16px}.fm-side a:not(.btn):hover{color:#f3dca4}
+.fm-side .btn{align-self:flex-start;margin-top:10px}
+.fmenu.on .fm-links a{animation:fin .45s both}
+@media(max-width:700px){
+  .burger{width:40px;height:40px}
+  .fm-in{grid-template-columns:1fr;gap:30px;padding:150px 22px 90px}
+  .fm-links{grid-template-columns:1fr}
+  .fm-links a{font-size:22px;padding:9px 0}
+}
+#nav .links{display:none}
+.nav-cta{white-space:nowrap}
+body.intro .burger{opacity:1!important;visibility:visible!important}
+
+/* ===== Projects: one project on the page, the rest behind "All LASE projects" ===== */
+.pj-more{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(18px,3vh,34px)}
+.pj-more span{color:var(--muted);font-size:14px}
+.projects:has(.pfull){gap:0!important}
+
+/* ===== Where LASE is building now: preview rows ===== */
+.bnow{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid rgba(255,255,255,.09)}
+.bn-row{display:grid;grid-template-columns:clamp(96px,9vw,130px) 1fr 52px;gap:clamp(14px,2vw,24px);align-items:center;padding:clamp(12px,2vh,20px) 0;border:0;border-bottom:1px solid rgba(255,255,255,.09);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.bn-img{display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#0d1220}
+.bn-img img{display:block;width:100%;height:124%;margin-top:-12%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bn-row:hover .bn-img img{transform:scale(1.06)}
+.bn-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bn-txt small{font:500 13px "Space Grotesk";color:var(--muted);letter-spacing:.08em}
+.bn-txt b{font:600 clamp(20px,1.9vw,26px)/1.15 "Space Grotesk",sans-serif;color:#eef1f7}
+.bn-txt em{font-style:normal;color:#c9d0dc;font-size:14.5px}
+.bn-txt i{font-style:normal;color:var(--muted);font-size:13.5px}
+.bn-go{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,106,.35);color:#f3dca4;font-size:20px;transition:.3s}
+.bn-row:hover .bn-go{background:linear-gradient(140deg,#f3dca4,#d4af6a);color:#1a1205;transform:translateX(4px)}
+.bn-row:hover b{color:#f3dca4}
+#building .sec-head{margin-bottom:clamp(16px,3vh,36px)}
+@media(max-width:900px){.bnow{grid-template-columns:1fr}}
+@media(max-width:700px){.bn-row{grid-template-columns:92px 1fr 40px;gap:14px}.bn-img{border-radius:14px}.bn-go{width:40px;height:40px;font-size:17px}.bn-txt b{font-size:19px}}
+
+/* ===== All LASE projects (full screen) ===== */
+html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hidden}
+.allp{position:fixed;inset:0;z-index:105;background:#05070c;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.allp.on{opacity:1;visibility:visible;transition:opacity .35s}
+.ap-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(20px,calc(50% - 600px));background:rgba(5,7,12,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,106,.25)}
+.ap-bar b{display:block;font:600 22px "Space Grotesk";margin-top:4px}
+.ap-x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,175,106,.55);background:none;color:#f3dca4;font-size:26px;cursor:pointer}
+.ap-list{max-width:1200px;margin:0 auto;padding:40px 20px 80px;display:flex;flex-direction:column;gap:clamp(50px,9vh,100px)}
+.ap-item{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ap-item:nth-child(even) .ap-img{order:2}
+.ap-img{border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,106,.28);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.ap-img img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#0a0f18}
+.ap-txt small{font:500 12px "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:#d4af6a}
+.ap-txt h3{font-size:clamp(30px,3.4vw,48px);margin:10px 0 6px}
+.ap-txt em{display:block;font-style:normal;color:#c9d0dc;margin-bottom:12px}
+.ap-txt p{color:var(--muted);max-width:520px}
+.ap-meta{display:inline-block;margin:16px 0 20px;padding:7px 14px;border-radius:999px;border:1px solid rgba(212,175,106,.4);color:#f3dca4;font:600 13px "Space Grotesk"}
+.ap-txt .btn{display:flex;width:max-content}
+.ap-soon{text-align:center;padding:40px 20px;border:1px dashed rgba(212,175,106,.35);border-radius:24px}
+.ap-soon h3{font-size:28px;margin:12px 0 8px}.ap-soon p{color:var(--muted);margin-bottom:18px}
+@media(max-width:700px){.ap-item{grid-template-columns:1fr;gap:18px}.ap-item:nth-child(even) .ap-img{order:0}.ap-list{padding-top:24px}}
+
+/* parallax room for photos inside frames */
+#dubai .tile .img{inset:-12% 0}
+
+.life-in{padding-top:clamp(0px,2vh,24px)}
+@media(max-width:700px){
+  .life{flex-direction:column;align-items:stretch}
+  .life-in{order:1;padding-top:16px!important;padding-bottom:22px}
+  .life-bg{position:relative!important;order:2;flex:1 1 auto;top:auto!important;left:auto!important;right:auto;bottom:auto;min-height:220px;background-position:50% 30%!important;margin-top:-1px}
+  .life-bg::after{background:linear-gradient(180deg,#0b3f9c 0%,rgba(11,63,156,0) 22%)!important}
+  .life-btn{background:transparent!important;color:#fff!important;box-shadow:none!important}
+  .life-line{display:block!important}
+}
+
+@media(min-width:701px){
+  #building .sec-head h2{font-size:clamp(34px,3.8vw,52px)}
+  #building .sec-head p{font-size:15.5px;margin-top:10px;max-width:640px}
+  .bn-row{grid-template-columns:clamp(84px,7.5vw,108px) 1fr 46px;padding:clamp(10px,1.6vh,16px) 0}
+  .bn-txt b{font-size:clamp(19px,1.6vw,23px)}
+  .bn-txt i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bn-go{width:44px;height:44px}
+  #projects .sec-head{margin-bottom:clamp(14px,2.5vh,30px)}
+  .pfull .pimg img{max-height:calc(100dvh - 430px);object-fit:cover}
+}
+
+@media(max-width:700px){
+  #nav .nav-right{gap:8px}
+  #lang #langNm,#lang>button>svg{display:none}
+  #lang>button{padding:0 9px;min-width:40px;justify-content:center}
+  .pnl>#life .life-in{padding-top:142px!important}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1141,7 +1244,7 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
       <a href="#contact" class="btn btn-gilt nav-cta">Talk to Us</a>
     </div>
   </div>
-  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#properties">Properties</a><a href="#life">The Dubai life</a><a href="#dubai">Where we work</a><a href="#projects">Projects</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
+  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#properties">Properties</a><a href="#life">The Dubai life</a><a href="#dubai">Where we work</a><a href="#projects">Projects</a><a href="#building">Building now</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
 </nav>
 
 <main class="hs" id="hs">
@@ -1242,6 +1345,18 @@ body.intro .pgback,body.lsearch-on .pgback,html.lmap-open .pgback{opacity:0!impo
       <div class="sketch" id="sketch" aria-hidden="true"><small>LASE · Tower A · perspective</small></div>
     </div>
     <div class="projects" id="projectList"></div>
+  </div>
+</section>
+</div>
+<div class="pnl">
+<section id="building">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">LASE projects</span>
+      <h2>Where LASE is <span class="gilt-text">building now.</span></h2>
+      <p>Our own developments, joint ventures and the launches we bring to market, from Palm Jumeirah to the GCC waterfront. Pick one to see it.</p>
+    </div>
+    <div class="bnow" id="bnow"></div>
   </div>
 </section>
 </div>
@@ -1918,9 +2033,9 @@ const PROJECTS = [
   res.addEventListener("click", e => { if (flip(e)) return; const a = e.target.closest("a"); if (a) { if (a.getAttribute("href") === "#contact") setTimeout(leave, 0); return; }
     const c = e.target.closest(".lst[data-href]"); if (c) location.href = c.dataset.href; });
   show("buy");
-  document.getElementById("projectList").innerHTML = PROJECTS.map(p => `<a class="pfull reveal" href="${p.url}" target="_blank" rel="noopener"><div class="pimg"><img src="${p.img}" alt="${p.name}, ${p.area}" loading="lazy"></div>
+  document.getElementById("projectList").innerHTML = PROJECTS.slice(0, 1).map(p => `<a class="pfull reveal" href="${p.url}" target="_blank" rel="noopener"><div class="pimg"><img src="${p.img}" alt="${p.name}, ${p.area}" loading="lazy"></div>
     <div class="info"><small>${p.area}</small><h3>${p.name}</h3><p>${p.desc}</p><div class="row2"><b>${p.price}</b><span class="go">Explore project ↗</span></div></div></a>`).join("")
-    + `<div class="proj soon reveal"><div><span class="eyebrow">Coming soon</span><h3>More projects launching</h3><p>New developments across Dubai are on the way. Register your interest to hear first.</p><a href="#contact" class="btn btn-gold" data-goal="Off-plan investment">Register Interest →</a></div></div>`;
+    + `<div class="pj-more reveal"><button type="button" class="btn btn-gilt" data-allproj>All LASE projects →</button><span>${window.LASE_PROJECTS ? window.LASE_PROJECTS.length : 5} projects across Dubai and the GCC</span></div>`;
   /* any button with data-goal pre-fills the lead form */
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-goal]"); if (!a) return;
@@ -2485,6 +2600,79 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     box.scrollTo({left: Math.min(max(), c[k].offsetLeft - box.offsetLeft - 2), behavior: "smooth"});
     const eat = ev => { ev.stopPropagation(); ev.preventDefault(); }; box.addEventListener("click", eat, {capture: true, once: true}); setTimeout(() => box.removeEventListener("click", eat, {capture: true}), 80); });
   box.addEventListener("dragstart", e => e.preventDefault());
+})();
+</script>
+<script>
+/* LASE projects: one list for "Where LASE is building now" (preview rows) and the full-screen "All LASE projects" view */
+window.LASE_PROJECTS = [
+  {name: "Villa Noor", where: "Palm Jumeirah · Dubai", kind: "Beachfront villa · LASE project", meta: "6 beds · 22 m pool · AED 48.5M", img: "projects/villa-noor.jpg",
+   desc: "Six-bedroom beachfront villa with a 22-metre pool. 1,850 m² plot, 1,240 m² built.", url: "https://villa-noor-dubai-shake1.vercel.app/"},
+  {name: "Empire Lake View", where: "Dubai · Empire Developments", kind: "Joint venture · Latest launch", meta: "Landmark lakeside tower", img: "past/empire-lake-view.jpg",
+   desc: "LASE's CEO, Azeem Akhtar, assisted the joint-venture deal behind this landmark lakeside tower by Empire Developments.", goal: "Off-plan investment"},
+  {name: "Samana Barari Views II", where: "Majan · Dubai", kind: "Apartments · Samana Developers", meta: "642 units · 8-year plan · From AED 670K", img: "past/samana-barari-views.jpg",
+   desc: "Exceptional amenities and one of the longest payment plans in the market.", goal: "Off-plan investment"},
+  {name: "Sobha One Villas", where: "Golf Ridges · Dubai", kind: "Villas · Sobha", meta: "4–5 beds · Mid-2027 · From AED 6.7M", img: "past/sobha-one-golf-ridges.jpg",
+   desc: "Only 49 villas overlooking the golf course, with internal lifts and two parking spaces each.", goal: "Off-plan investment"},
+  {name: "GCC Waterfront Opportunity", where: "Manama Waterfront · Bahrain", kind: "JV plots · UAE, Bahrain, Qatar, KSA, Oman", meta: "JV plots · Asset swap · Flexible payment", img: "manama-waterfront.jpg",
+   desc: "Prime waterfront plots for joint-venture partners across the UAE, Bahrain, Qatar, KSA and Oman.", goal: "Channel partnership"},
+];
+(() => {
+  const P = window.LASE_PROJECTS, esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const list = document.getElementById("bnow");
+  if (list) list.innerHTML = P.map((p, i) => `<button type="button" class="bn-row reveal" data-proj="${i}"><span class="bn-img"><img src="/${p.img}" alt="" loading="lazy"></span>
+    <span class="bn-txt"><small>${pad(i + 1)}</small><b>${esc(p.name)}</b><em>${esc(p.kind)}</em><i>${esc(p.where)} · ${esc(p.meta)}</i></span><span class="bn-go" aria-hidden="true">→</span></button>`).join("");
+  // the full-screen view of every project
+  let ov = null;
+  const build = () => {
+    ov = document.createElement("div"); ov.className = "allp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "All LASE projects"); ov.tabIndex = -1;
+    ov.innerHTML = `<div class="ap-bar"><div><span class="eyebrow">LASE projects</span><b>All our projects</b></div><button type="button" class="ap-x" aria-label="Close">×</button></div>
+      <div class="ap-list">${P.map((p, i) => `<article class="ap-item" id="ap${i}"><div class="ap-img"><img src="/${p.img}" alt="${esc(p.name)}, ${esc(p.where)}" loading="lazy"></div>
+        <div class="ap-txt"><small>${pad(i + 1)} · ${esc(p.where)}</small><h3>${esc(p.name)}</h3><em>${esc(p.kind)}</em><p>${esc(p.desc)}</p><span class="ap-meta">${esc(p.meta)}</span>
+        ${p.url ? `<a class="btn btn-gilt" href="${p.url}" target="_blank" rel="noopener">Explore project ↗</a>` : `<a class="btn btn-gilt" href="#contact" data-goal="${esc(p.goal)}" data-msg="I'd like details on ${esc(p.name)} (${esc(p.where)}).">Ask about ${esc(p.name)} →</a>`}</div></article>`).join("")}
+      <div class="ap-soon"><span class="eyebrow">Coming soon</span><h3>More projects launching</h3><p>New developments across Dubai are on the way. Register your interest to hear first.</p><a href="#contact" class="btn btn-ghost" data-goal="Off-plan investment">Register interest →</a></div></div>`;
+    document.body.appendChild(ov);
+    ov.querySelector(".ap-x").onclick = close;
+    ["wheel", "touchstart", "touchmove", "touchend"].forEach(t => ov.addEventListener(t, e => e.stopPropagation(), {passive: true}));
+    ov.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape") close(); });
+    ov.addEventListener("click", e => { if (e.target.closest('a[href="#contact"]')) close(); });
+  };
+  const open = i => { if (!ov) build(); ov.classList.add("on"); document.documentElement.classList.add("allp-open"); ov.focus({preventScroll: true});
+    const t = ov.querySelector("#ap" + (i || 0)); ov.scrollTop = i ? t.offsetTop - 90 : 0; };
+  function close() { if (!ov) return; ov.classList.remove("on"); document.documentElement.classList.remove("allp-open"); }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-allproj],[data-proj]"); if (!b) return; e.preventDefault(); open(+(b.dataset.proj || 0)); });
+  window.LASE_ALLP = { open, close };
+})();
+</script>
+<script>
+/* the menu button (three bars): always in the top bar, on every page, computers and phones; opens every page of the site */
+(() => {
+  const right = document.querySelector("#nav .nav-right"), src = document.getElementById("mnav"); if (!right || !src) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "burger"; b.setAttribute("aria-label", "Menu"); b.setAttribute("aria-expanded", "false");
+  b.innerHTML = "<i></i><i></i><i></i>"; right.appendChild(b);
+  const seen = new Set(), links = [...src.querySelectorAll("a")].filter(a => { const k = a.textContent.trim(); if (seen.has(k)) return false; seen.add(k); return true; });
+  const m = document.createElement("div"); m.className = "fmenu"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "Menu");
+  m.innerHTML = `<div class="fm-in"><div class="fm-links">${links.map((a, i) => `<a href="${a.getAttribute("href")}"><small>${String(i + 1).padStart(2, "0")}</small>${a.textContent.trim()}</a>`).join("")}</div>
+    <div class="fm-side"><span class="eyebrow">Talk to us</span><a href="https://wa.me/971555902523" target="_blank" rel="noopener">WhatsApp · +971 55 590 2523</a><a href="mailto:gm@laseproperties.com">gm@laseproperties.com</a><a href="#contact" class="btn btn-gilt">Book a consultation →</a></div></div>`;
+  document.body.appendChild(m);
+  const set = on => { m.classList.toggle("on", on); b.classList.toggle("x", on); b.setAttribute("aria-expanded", on); document.documentElement.classList.toggle("fmenu-open", on); };
+  b.onclick = () => set(!m.classList.contains("on"));
+  m.addEventListener("click", e => { if (e.target.closest("a") || e.target === m) set(false); });
+  ["wheel", "touchstart", "touchmove", "touchend"].forEach(t => m.addEventListener(t, e => e.stopPropagation(), {passive: true}));
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+})();
+</script>
+<script>
+/* pictures move a little slower than the page as you scroll down a page (depth, like a parallax) */
+(() => {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const sel = ".pfull .pimg, #track .pcard>img, #track .pcard .fimg, .bn-img img, #dubai .tile .img, .life-bg, .ap-img";
+  const pnls = [...document.querySelectorAll("#hs > .pnl")];
+  const run = p => { const H = innerHeight; p.querySelectorAll(sel).forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > H + 200) return;
+    const k = el.matches(".tile .img,.bn-img img") ? .12 : el.matches(".life-bg") ? .18 : .07; el.style.translate = `0 ${((r.top + r.height / 2 - H / 2) * -k).toFixed(1)}px`; }); };
+  pnls.forEach(p => p.addEventListener("scroll", () => requestAnimationFrame(() => run(p)), {passive: true}));
+  document.addEventListener("scroll", e => { const o = e.target; if (o && o.classList && o.classList.contains("allp")) requestAnimationFrame(() => run(o)); }, {passive: true, capture: true});
+  addEventListener("load", () => pnls.forEach(run));
 })();
 </script>
 <script src="/map.js" defer></script>
