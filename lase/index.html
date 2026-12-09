@@ -1258,6 +1258,84 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
   .pgback{top:15px;left:max(20px,calc(50% - 600px));transform:none;z-index:60}
   .pgback:not(.on){transform:translateX(-8px)}
 }
+
+/* light pages: Dubai in the fog behind them, a different photo on each page */
+.pnl:has(>#properties){background:#fff url(/clouds/dubai-above-clouds.webp) center 70%/cover no-repeat!important}
+.pnl>#properties{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 28%,rgba(255,255,255,.18) 60%,rgba(255,255,255,.35) 100%)!important}
+@media(min-width:701px){
+  .pnl:has(>#dubai){background:#fff url(/clouds/fog-emirates.jpg) center 35%/cover no-repeat!important}
+  .pnl:has(>#dubai)>#dubai{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6) 50%,rgba(255,255,255,.78))!important}
+  .pnl:has(>#dubai)>.marquee{background:rgba(255,255,255,.75)}
+}
+@media(max-width:700px){.pnl:has(>#dubai){background:#fff url(/clouds/fog-emirates.jpg) center 20%/cover no-repeat!important}
+  .pnl:has(>#dubai)>#dubai .sec-head{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.75));margin:0 -30px 0 -20px;padding:4px 30px 10px 20px}}
+
+/* ===== The Dubai life: two photos as a collage on the blue (neither needs to fill the screen) ===== */
+.life .life-bg{display:none!important}
+.life{background:radial-gradient(ellipse 60% 70% at 78% 45%,rgba(80,150,230,.35),transparent 70%),linear-gradient(110deg,#0a3a92,#0b3f9c 45%,#1556b8)!important}
+.life-pics{position:absolute;z-index:1;right:max(20px,calc(50% - 600px));top:50%;width:min(52vw,700px);aspect-ratio:1.18;transform:translateY(-46%)}
+.life-pics figure{position:absolute;margin:0;overflow:hidden;border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,10,40,.75);border:1px solid rgba(255,255,255,.22)}
+.life-pics img{display:block;width:100%;height:100%;object-fit:cover}
+.lp-big{right:0;top:0;width:82%;aspect-ratio:3/2.15}
+.lp-big img{object-position:50% 40%}
+.lp-small{left:0;bottom:0;width:48%;aspect-ratio:4/3.2;border:5px solid #0b3f9c!important;outline:1px solid rgba(255,255,255,.25)}
+.lp-small img{object-position:55% 40%}
+.life-in{z-index:2}
+.life-in>*{max-width:min(520px,42vw)}
+@media(max-width:1000px) and (min-width:701px){.life-pics{width:46vw}.life-in>*{max-width:44vw}}
+@media(max-width:700px){
+  .life-pics{position:relative;order:2;right:auto;top:auto;transform:none;width:calc(100% - 40px);margin:0 auto 18px;flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .lp-big{position:absolute;right:0;top:0;width:84%;height:74%;aspect-ratio:auto}
+  .lp-small{position:absolute;left:0;bottom:0;width:52%;height:44%;aspect-ratio:auto;border-width:4px!important}
+  .life-pics figure{border-radius:16px}
+  .life-in>*{max-width:none}
+}
+
+.life-in h2{max-width:min(640px,47vw)!important;font-size:clamp(38px,4.4vw,64px)!important}
+@media(max-width:700px){
+  .life-in h2{max-width:none!important;font-size:34px!important;margin:10px 0 10px!important}
+  .life .life-line{display:none!important}
+  .life-sub{font-size:14.5px!important}
+  .life-btn{margin-top:14px!important}
+  .life-in{padding-bottom:14px!important}
+  .life-pics{min-height:250px!important}
+  .lp-big{height:70%!important}.lp-small{height:50%!important;width:56%!important}
+}
+
+/* Projects we're building: a white page */
+.pnl:has(>#projects){--bg:#fff;--bg2:#f6f4ef;--panel:#fff;--line:rgba(12,16,26,.12);--text:#11151d;--muted:#5d6472;background:#fff!important;color:var(--text)}
+.pnl>#projects{background:#fff!important}
+#projects .eyebrow{color:#a8823e}#projects .eyebrow::before{background:#a8823e}
+#projects .sec-head h2 .gold{background-image:linear-gradient(100deg,#c79d4f,#a8823e 50%,#7a5a22)}
+#projects .sketch path{stroke:#6b5534}
+#projects .sketch::before{opacity:.35}
+#projects .sketch small{color:rgba(122,90,34,.8)}
+#projects .sketch .g-hint{background:#fff;color:#7a5a22;border-color:rgba(168,130,62,.55)}
+#projects .pfull .pimg{border-color:rgba(12,16,26,.08);box-shadow:0 40px 80px -40px rgba(12,16,26,.55)}
+#projects .pfull .info h3,#projects .pfull .row2 b{color:#11151d}
+#projects .pfull .info small{color:#a8823e}
+#projects .pj-more span{color:#5d6472}
+
+/* Our Markets: Dubai's towers in the fog behind the page, slowly drifting, darkened so the white text reads */
+.gbg.city i{background:url(/clouds/fog-towers.jpg) center 55%/cover no-repeat;animation:gdrift 34s ease-in-out infinite alternate;filter:saturate(.9)}
+.gbg.city::before{background:linear-gradient(100deg,rgba(5,9,20,.9) 0%,rgba(6,14,32,.78) 45%,rgba(8,20,45,.55) 100%),linear-gradient(180deg,rgba(5,7,12,.5),transparent 30%,transparent 70%,rgba(5,7,12,.6))!important}
+.gbg.city::after{opacity:.12}
+.gbg+#markets{position:relative;z-index:1;background:none!important}
+#markets .mkts div{background:rgba(8,14,28,.55);backdrop-filter:blur(8px)}
+
+/* About LASE: sunset above the clouds behind the page, slowly drifting, darkened so the text reads */
+.gbg.sun i{background:url(/clouds/clouds-sunset.jpg) center 45%/cover no-repeat;animation:gdrift 36s ease-in-out infinite alternate}
+.gbg.sun::before{background:linear-gradient(180deg,rgba(5,7,12,.82) 0%,rgba(8,12,24,.62) 40%,rgba(8,12,24,.55) 65%,rgba(5,7,12,.85) 100%),radial-gradient(ellipse 70% 60% at 50% 45%,transparent 30%,rgba(5,7,12,.45) 100%)!important}
+.gbg.sun::after{opacity:.1}
+.gbg+#about{position:relative;z-index:1;background:none!important}
+#about .eyebrow{color:#d4af6a!important}#about .eyebrow::before{background:#d4af6a!important}
+
+/* Contact (last page): Dubai film shots behind it (Atlantis at sunset, an abra on the lake, the Dubai Frame), darkened */
+.gbg.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.gbg.film::before{background:linear-gradient(100deg,rgba(5,7,12,.88) 0%,rgba(5,7,12,.7) 45%,rgba(5,7,12,.5) 100%),linear-gradient(180deg,rgba(5,7,12,.55),transparent 30%,transparent 70%,rgba(5,7,12,.75))!important}
+.gbg.film::after{opacity:.08}
+.gbg+#contact{position:relative;z-index:1;background:none!important}
+.pnl:has(>.gbg.film)>footer,.pnl:has(>.gbg.film)>*:not(.gbg){position:relative;z-index:1}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1338,7 +1416,10 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </div>
 <div class="pnl">
 <section id="life" class="life">
-  <div class="life-bg" aria-hidden="true"></div>
+  <div class="life-pics" aria-hidden="true">
+    <figure class="lp-big"><img src="/banner/life-beach.jpg" alt=""></figure>
+    <figure class="lp-small"><img src="/banner/life.jpg?v=2" alt=""></figure>
+  </div>
   <div class="wrap life-in">
     <span class="eyebrow">The Dubai life</span>
     <h2>Find the home.<br><b>Live the life.</b></h2>
@@ -1368,7 +1449,6 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 <div class="marquee"><div class="track" id="mq"></div></div>
 </div>
 <div class="pnl">
-<div class="gbg blue" aria-hidden="true"><i></i></div>
 <section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1594,7 +1674,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </section>
 </div>
 <div class="pnl">
-<div class="gbg blue" aria-hidden="true"><i></i></div>
+<div class="gbg city" aria-hidden="true"><i></i></div>
 <section id="markets">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1647,6 +1727,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </section>
 </div>
 <div class="pnl">
+<div class="gbg sun" aria-hidden="true"><i></i></div>
 <section id="about">
   <div class="wrap about">
     <div class="reveal">
@@ -1663,6 +1744,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 
 </div>
 <div class="pnl">
+<div class="gbg film" aria-hidden="true"><video muted loop playsinline preload="none" poster="/film/contact.jpg" data-src="/film/contact.mp4"></video></div>
 <section id="contact" class="bg-alt photo-band">
   <div class="bandimg" data-img="9n7rZJLWY7o"></div>
   <div class="wrap contact">
@@ -1775,6 +1857,34 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </a>
 
 <script>
+/* going to a page: a neighbouring page slides in; a page further away is reached straight away
+   (a quick fade, no sliding past every page in between) */
+window.LASE_JUMP = (target, opts = {}) => {
+  const hs = document.getElementById("hs"); if (!hs) return;
+  const pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
+  const i = typeof target === "number" ? target : pnls.findIndex(p => p.contains(target)); if (i < 0 || !pnls[i]) return;
+  const el = typeof target === "number" ? pnls[i] : target, p = pnls[i];
+  B.classList.remove("intro");
+  const cur = Math.round(hs.scrollLeft / hs.clientWidth);
+  const within = () => { if (opts.keep) return; if (el === p || el.parentElement === p) p.scrollTop = 0; else p.scrollTop = Math.max(0, el.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - 90); };
+  if (Math.abs(i - cur) <= 1 || matchMedia("(prefers-reduced-motion:reduce)").matches && false) { within(); hs.scrollTo({left: i * hs.clientWidth, behavior: "smooth"}); return; }
+  let v = document.getElementById("jumpVeil");
+  if (!v) { v = document.createElement("div"); v.id = "jumpVeil"; v.style.cssText = "position:fixed;inset:0;z-index:99;background:#05070c;opacity:0;pointer-events:none;transition:opacity .14s ease"; document.body.appendChild(v); }
+  v.style.opacity = "1";
+  setTimeout(() => {
+    const snap = hs.style.scrollSnapType; hs.style.scrollBehavior = "auto"; hs.style.scrollSnapType = "none";
+    hs.scrollLeft = i * hs.clientWidth; within();
+    requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; v.style.transition = "opacity .26s ease"; v.style.opacity = "0"; setTimeout(() => { v.style.transition = "opacity .14s ease"; }, 300); });
+  }, 150);
+};
+// every link to a part of the page (menu, buttons like "Get a Free Valuation", the lists) goes there this way
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+  const h = a.getAttribute("href"); if (h.length < 2) return; const t = document.querySelector(h); if (!t) return;
+  e.preventDefault(); window.LASE_JUMP(t);
+});
+</script>
+<script>
 /* language picker: English is the original; other languages are machine-translated live by Google Translate */
 (() => {
   const LANGS = [["en", "🇬🇧", "English"], ["ar", "🇦🇪", "العربية"], ["ru", "🇷🇺", "Русский"], ["zh-CN", "🇨🇳", "中文"], ["hi", "🇮🇳", "हिन्दी"], ["fr", "🇫🇷", "Français"]];
@@ -1838,11 +1948,15 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
 (() => {
   const SPEED = 1.5;   // opening videos play 1.5x faster; a slide changes when its clip ends (~3.3s)
   const bg = document.getElementById("heroBg"), ids = ["j-nRfGUHswQ", "2fqptw4fKWI", "lRCWtOEPwiY"];   // Burj skyline always first, then coastline, then Downtown at night
-  const slides = ids.map((id, n) => { const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
+  // computers also get the widescreen Dubai film shots (downtown, the Palm, Bluewaters, the Marina) between them;
+  // phones keep the tall clips (the film is widescreen and too soft cropped to a phone's shape)
+  const wide = innerWidth > 700;
+  const list = wide ? [["hero/1", ids[0]], ["film/h1"], ["hero/2", ids[1]], ["film/h2"], ["hero/3", ids[2]], ["film/h3"], ["film/h4"]] : [["hero/1", ids[0]], ["hero/2", ids[1]], ["hero/3", ids[2]]];
+  const slides = list.map(([file, id], n) => { const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
     const own = new Image();   // self-hosted copy loads reliably on phones; Unsplash is only the backup
     own.onload = () => { s.style.backgroundImage = `url("${own.src}")`; s.classList.add("loaded"); };
-    own.onerror = () => setBg(s, id, n ? 1920 : 1400);
-    own.src = `hero/${n + 1}.jpg`;
+    own.onerror = () => { if (id) setBg(s, id, n ? 1920 : 1400); };
+    own.src = `${file}.jpg`;
     // the photo's short video plays over it (silent, slow, so it also plays with Reduce Motion on); skipped on data-saver,
     // and the photo stays if the video fails
     if (!(navigator.connection && navigator.connection.saveData)) {
@@ -1852,7 +1966,7 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
       v.preload = n ? "metadata" : "auto";
       v.defaultPlaybackRate = v.playbackRate = SPEED;   // the clips play faster than real time
       v.addEventListener("loadedmetadata", () => { v.playbackRate = SPEED; });
-      v.src = `hero/${n + 1}.mp4`;
+      v.src = `${file}.mp4`;
       v.addEventListener("playing", () => { v.classList.add("ready"); s.classList.add("vready"); document.body.classList.add("vid"); });
       v.addEventListener("error", () => v.remove());
       s.appendChild(v); s.video = v;
@@ -2082,7 +2196,7 @@ const PROJECTS = [
   const pages = [...document.querySelectorAll("header.hero, section")];
   const B = document.body;
   const pager = document.createElement("div"); pager.className = "pager"; pager.setAttribute("role", "navigation"); pager.setAttribute("aria-label", "Sections");
-  pages.forEach((p, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Go to section " + (i + 1)); b.onclick = () => { B.classList.remove("intro"); p.scrollIntoView({behavior: "smooth"}); }; pager.appendChild(b); });
+  pages.forEach((p, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Go to section " + (i + 1)); b.onclick = () => { window.LASE_JUMP(p); }; pager.appendChild(b); });
   document.body.appendChild(pager);
   const mark = () => { let c = 0; pages.forEach((p, i) => { if (p.getBoundingClientRect().top <= innerHeight * .4) c = i; }); [...pager.children].forEach((b, i) => b.classList.toggle("on", i === c)); };
   addEventListener("scroll", mark, {passive: true}); mark();
@@ -2096,7 +2210,7 @@ const PROJECTS = [
   const atTop = () => { const h = document.getElementById("hs"), p = document.getElementById("p-top"); return !h || (h.scrollLeft < 5 && p.scrollTop < 5); };
   function intro(on) { B.classList.toggle("intro", on); t0 = performance.now(); lock = t0 + 450; lockEnd = t0 + 1000; lastAbs = 0; if (!on) setTimeout(() => document.querySelectorAll(".stats [data-count]").forEach(count), 450); }
   if (scrollY > 10 || location.hash) B.classList.remove("intro");
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = a.getAttribute("href").length > 1 && document.querySelector(a.getAttribute("href")); B.classList.remove("intro"); if (t) { e.preventDefault(); t.scrollIntoView({behavior: "smooth", block: "nearest"}); } }));
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => B.classList.remove("intro")));
   const skip = t => t.closest && t.closest("input,select,textarea,.calc,.form");
   addEventListener("wheel", e => {
     if (e.ctrlKey || skip(e.target)) return;
@@ -2282,7 +2396,7 @@ const PROJECTS = [
   const hs = document.getElementById("hs"), p0 = document.getElementById("p-top");
   const upd = () => b.classList.toggle("show", hs.scrollLeft > innerWidth * .5);
   hs.addEventListener("scroll", upd, {passive: true}); upd();
-  b.onclick = () => { p0.scrollTop = 0; hs.scrollTo({left: 0, behavior: reduce ? "auto" : "smooth"}); };
+  b.onclick = () => { p0.scrollTop = 0; window.LASE_JUMP(0); };
 })();
 /* reveal + counters + timeline */
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -2381,7 +2495,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const hs = document.getElementById("hs"), pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
-  const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
+  const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
   dots.innerHTML = pnls.map(() => "<i></i>").join("");
   dots.querySelectorAll("i").forEach((d, i) => d.onclick = () => go(i));
   const mark = () => { const i = idx(); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === i)); prev.disabled = i === 0; nextB.disabled = i === pnls.length - 1; document.getElementById("hpFirst").hidden = i === 0; };
@@ -2653,7 +2767,7 @@ window.LASE_PROJECTS = [
   const P = window.LASE_PROJECTS, esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const pad = n => String(n).padStart(2, "0");
   const list = document.getElementById("bnow");
-  if (list) list.innerHTML = P.map((p, i) => `<button type="button" class="bn-row reveal" data-proj="${i}"><span class="bn-img"><img src="/${p.img}" alt="" loading="lazy"></span>
+  if (list) list.innerHTML = P.map((p, i) => `<button type="button" class="bn-row" data-proj="${i}"><span class="bn-img"><img src="/${p.img}" alt="" loading="lazy"></span>
     <span class="bn-txt"><small>${pad(i + 1)}</small><b>${esc(p.name)}</b><em>${esc(p.kind)}</em><i>${esc(p.where)} · ${esc(p.meta)}</i></span><span class="bn-go" aria-hidden="true">→</span></button>`).join("");
   // the full-screen view of every project
   let ov = null;
@@ -2699,14 +2813,24 @@ window.LASE_PROJECTS = [
 /* pictures move a little slower than the page as you scroll down a page (depth, like a parallax) */
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const sel = ".pfull .pimg, #track .pcard>img, #track .pcard .fimg, .bn-img img, #dubai .tile .img, .life-bg, .ap-img";
+  const sel = ".pfull .pimg, #track .pcard>img, #track .pcard .fimg, .bn-img img, #dubai .tile .img, .life-bg, .ap-img, .lp-big, .lp-small";
   const pnls = [...document.querySelectorAll("#hs > .pnl")];
   const run = p => { const H = innerHeight; p.querySelectorAll(sel).forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > H + 200) return;
-    const k = el.matches(".tile .img,.bn-img img") ? .12 : el.matches(".life-bg") ? .18 : .07; el.style.translate = `0 ${((r.top + r.height / 2 - H / 2) * -k).toFixed(1)}px`; }); };
+    const k = el.matches(".tile .img,.bn-img img") ? .12 : el.matches(".life-bg") ? .18 : el.matches(".lp-small") ? -.06 : .07; el.style.translate = `0 ${((r.top + r.height / 2 - H / 2) * -k).toFixed(1)}px`; }); };
   pnls.forEach(p => p.addEventListener("scroll", () => requestAnimationFrame(() => run(p)), {passive: true}));
   document.addEventListener("scroll", e => { const o = e.target; if (o && o.classList && o.classList.contains("allp")) requestAnimationFrame(() => run(o)); }, {passive: true, capture: true});
   addEventListener("load", () => pnls.forEach(run));
 })();
+</script>
+<script>
+/* first page: the headline shows by itself once the opening has played, so one scroll moves on to Properties */
+(() => { const B = document.body, hs = document.getElementById("hs");
+  setTimeout(() => { if (B.classList.contains("intro") && hs && hs.scrollLeft < 5) B.classList.remove("intro"); }, 2600); })();
+</script>
+<script>
+/* the Contact page's film starts when its page comes into view and pauses when it leaves */
+(() => { const v = document.querySelector(".gbg.film video"); if (!v) return;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), {threshold: .2}).observe(v.parentElement); })();
 </script>
 <script src="/map.js" defer></script>
 <script src="/game.js" defer></script>
