@@ -20,6 +20,10 @@ window.PRANAV_CONTENT = {
   // Pranav's market takes, newest first: { date: "Nov 2026", title: "Crash or correction?", text: "Short take.", link: "" }
   takes: [],
 
+  // Projects Pranav is working on now, for "Where Pranav is building now" (until filled, that page previews his areas):
+  //   { name: "Project name", area: "Dubai Hills", kind: "Villas · Developer", from: "AED 2.1M", image: "/projects/x.jpg", url: "" }
+  projects: [],
+
   // Closed deals for the ticker on the opening screen, e.g. "3-bed · Dubai Marina · AED 4.2M · closed"
   deals: [],
 };
