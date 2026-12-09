@@ -96,7 +96,7 @@
       let x, y, s;
       const lg = document.querySelector("#nav .logo");
       if (big) { s = 1; if (innerWidth < 700) { x = Math.max(0, nav.left) + (lg ? lg.offsetLeft : 16); y = Math.max(0, nav.top) + 12; }   // phones: top left, where the logo normally sits
-        else { x = Math.max(12, lr.right - BW); y = nav.bottom + 6; } }
+        else { x = (innerWidth - BW) / 2; y = Math.max(0, nav.top) + 14; } }   // computers: centred at the top while the logo sits in the middle
       else { s = Math.min(sr.width / BW, sr.height / BH); x = sr.left + (sr.width - BW * s) / 2; y = sr.top + (sr.height - BH * s) / 2; }
       dock.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; dock.classList.toggle("big", big);
       // phones: on the opening screen the logo sits large in the middle; the first scroll sends it to its place top left
