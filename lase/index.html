@@ -1282,6 +1282,38 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 }
 @media(max-width:700px){.pnl:has(>#dubai){background:#fff url(/clouds/fog-emirates.jpg) center 20%/cover no-repeat!important}
   .pnl:has(>#dubai)>#dubai .sec-head{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.75));margin:0 -30px 0 -20px;padding:4px 30px 10px 20px}}
+
+/* ===== The Dubai life: two photos as a collage on the blue (neither needs to fill the screen) ===== */
+.life .life-bg{display:none!important}
+.life{background:radial-gradient(ellipse 60% 70% at 78% 45%,rgba(80,150,230,.35),transparent 70%),linear-gradient(110deg,#0a3a92,#0b3f9c 45%,#1556b8)!important}
+.life-pics{position:absolute;z-index:1;right:max(20px,calc(50% - 600px));top:50%;width:min(52vw,700px);aspect-ratio:1.18;transform:translateY(-46%)}
+.life-pics figure{position:absolute;margin:0;overflow:hidden;border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,10,40,.75);border:1px solid rgba(255,255,255,.22)}
+.life-pics img{display:block;width:100%;height:100%;object-fit:cover}
+.lp-big{right:0;top:0;width:82%;aspect-ratio:3/2.15}
+.lp-big img{object-position:50% 40%}
+.lp-small{left:0;bottom:0;width:48%;aspect-ratio:4/3.2;border:5px solid #0b3f9c!important;outline:1px solid rgba(255,255,255,.25)}
+.lp-small img{object-position:55% 40%}
+.life-in{z-index:2}
+.life-in>*{max-width:min(520px,42vw)}
+@media(max-width:1000px) and (min-width:701px){.life-pics{width:46vw}.life-in>*{max-width:44vw}}
+@media(max-width:700px){
+  .life-pics{position:relative;order:2;right:auto;top:auto;transform:none;width:calc(100% - 40px);margin:0 auto 18px;flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .lp-big{position:absolute;right:0;top:0;width:84%;height:74%;aspect-ratio:auto}
+  .lp-small{position:absolute;left:0;bottom:0;width:52%;height:44%;aspect-ratio:auto;border-width:4px!important}
+  .life-pics figure{border-radius:16px}
+  .life-in>*{max-width:none}
+}
+
+.life-in h2{max-width:min(640px,47vw)!important;font-size:clamp(38px,4.4vw,64px)!important}
+@media(max-width:700px){
+  .life-in h2{max-width:none!important;font-size:34px!important;margin:10px 0 10px!important}
+  .life .life-line{display:none!important}
+  .life-sub{font-size:14.5px!important}
+  .life-btn{margin-top:14px!important}
+  .life-in{padding-bottom:14px!important}
+  .life-pics{min-height:250px!important}
+  .lp-big{height:70%!important}.lp-small{height:50%!important;width:56%!important}
+}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1362,7 +1394,10 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 </div>
 <div class="pnl">
 <section id="life" class="life">
-  <div class="life-bg" aria-hidden="true"></div>
+  <div class="life-pics" aria-hidden="true">
+    <figure class="lp-big"><img src="/banner/life-beach.jpg" alt=""></figure>
+    <figure class="lp-small"><img src="/banner/life.jpg?v=2" alt=""></figure>
+  </div>
   <div class="wrap life-in">
     <span class="eyebrow">The Dubai life</span>
     <h2>Find the home.<br><b>Live the life.</b></h2>
@@ -2723,10 +2758,10 @@ window.LASE_PROJECTS = [
 /* pictures move a little slower than the page as you scroll down a page (depth, like a parallax) */
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const sel = ".pfull .pimg, #track .pcard>img, #track .pcard .fimg, .bn-img img, #dubai .tile .img, .life-bg, .ap-img";
+  const sel = ".pfull .pimg, #track .pcard>img, #track .pcard .fimg, .bn-img img, #dubai .tile .img, .life-bg, .ap-img, .lp-big, .lp-small";
   const pnls = [...document.querySelectorAll("#hs > .pnl")];
   const run = p => { const H = innerHeight; p.querySelectorAll(sel).forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > H + 200) return;
-    const k = el.matches(".tile .img,.bn-img img") ? .12 : el.matches(".life-bg") ? .18 : .07; el.style.translate = `0 ${((r.top + r.height / 2 - H / 2) * -k).toFixed(1)}px`; }); };
+    const k = el.matches(".tile .img,.bn-img img") ? .12 : el.matches(".life-bg") ? .18 : el.matches(".lp-small") ? -.06 : .07; el.style.translate = `0 ${((r.top + r.height / 2 - H / 2) * -k).toFixed(1)}px`; }); };
   pnls.forEach(p => p.addEventListener("scroll", () => requestAnimationFrame(() => run(p)), {passive: true}));
   document.addEventListener("scroll", e => { const o = e.target; if (o && o.classList && o.classList.contains("allp")) requestAnimationFrame(() => run(o)); }, {passive: true, capture: true});
   addEventListener("load", () => pnls.forEach(run));
