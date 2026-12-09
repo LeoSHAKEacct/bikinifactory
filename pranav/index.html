@@ -978,13 +978,13 @@ html.fmenu-open #nav{z-index:120}
   const projects = (C.projects || []).filter(p => p && p.name);
   if (projects.length) {
     document.getElementById("bnowLede").textContent = "The projects I'm on right now, from first drawing to handover. Pick one to ask about it.";
-    box.innerHTML = projects.map((p, i) => `<button type="button" class="bn-row reveal" data-goal="Off-plan investment" data-prefill="I'd like details on ${esc(p.name)} (${esc(p.area)}).">
+    box.innerHTML = projects.map((p, i) => `<button type="button" class="bn-row" data-goal="Off-plan investment" data-prefill="I'd like details on ${esc(p.name)} (${esc(p.area)}).">
       <span class="bn-img">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="bn-num">${pad(i + 1)}</span>`}</span>
       <span class="bn-txt"><small>${pad(i + 1)}</small><b>${esc(p.name)}</b><em>${esc(p.kind || "")}</em><i>${esc(p.area || "")}${p.from ? " · From " + esc(p.from) : ""}</i></span><span class="bn-go" aria-hidden="true">→</span></button>`).join("");
     return;
   }
   const areas = window.PRANAV_AREAS || [];
-  box.innerHTML = areas.map((a, i) => `<button type="button" class="bn-row reveal" data-area="${esc(a.name)}">
+  box.innerHTML = areas.map((a, i) => `<button type="button" class="bn-row" data-area="${esc(a.name)}">
     <span class="bn-img"><span class="bn-num">${pad(i + 1)}</span><span class="bn-tier">${"●".repeat(a.tier)}<i>${"●".repeat(4 - a.tier)}</i></span></span>
     <span class="bn-txt"><small>${esc(a.homes)}</small><b>${esc(a.name)}</b><em>${esc(a.best)}</em><i>Rental demand: ${esc(a.demand)}</i></span><span class="bn-go" aria-hidden="true">→</span></button>`).join("");
   box.addEventListener("click", e => { const r = e.target.closest("[data-area]"); if (!r) return;
