@@ -7,13 +7,13 @@
 <meta name="description" content="Recorrido inmersivo por NoBe Parc Residences en North Beach, Miami Beach: 232 residencias amuebladas por Crate & Barrel, club de playa y sin restricciones de alquiler. Con David Melul, eXp Realty.">
 <meta property="og:title" content="NoBe Parc Residences · Recorrido inmersivo">
 <meta property="og:description" content="232 residencias amuebladas en North Beach, Miami Beach. Sin restricciones de alquiler. Desde $580,000.">
-<meta property="og:image" content="../img/exterior.webp">
+<meta property="og:image" content="../img/oceanview.webp">
 <meta name="theme-color" content="#14110f">
 <link rel="icon" href="../img/logo-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../img/exterior.webp">
+<link rel="preload" as="image" href="../img/oceanview.webp">
 <style>
 :root{
   --ink:#14110f; --ink2:#2a2420; --ivory:#f7f2ea; --sand:#ece3d6; --oak:#b48a5a; --oak2:#8c6a43;
@@ -53,7 +53,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* ---------- intro ---------- */
 .intro{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:var(--ink)}
-.intro .bg{position:absolute;inset:-4%;background:url(../img/exterior.webp) center 30%/cover;animation:drift 22s var(--ease) infinite alternate;transform-origin:45% 60%}
+.intro .bg{position:absolute;inset:-4%;background:url(../img/oceanview.webp) 70% 40%/cover;animation:drift 22s var(--ease) infinite alternate;transform-origin:80% 45%}
 @keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,1%,0)}}
 .intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,.05) 35%,rgba(10,8,6,.15) 55%,rgba(10,8,6,.82) 100%)}
 .intro .in{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 clamp(20px,5vw,72px) clamp(34px,7vh,80px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
@@ -313,7 +313,7 @@ body.in-walk .fab{opacity:0;pointer-events:none}
       <button class="pill" id="play"><svg id="playIco" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg><span class="lbl" id="playLbl">Recorrido automático</span></button>
       <button class="pill navb" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="pbar"><b id="pbar"></b></div>
-      <div class="count" id="count">01 / 06</div>
+      <div class="count" id="count">01 / 08</div>
       <a class="pill" href="#residencias" id="skip"><span data-t="w1">Saltar</span></a>
     </div>
   </div>
@@ -483,18 +483,22 @@ steps:[["A la firma del contrato","Hoy"],["Inicio de la construcción","Q1 2027"
 near:[["Océano Atlántico y playa","1 cuadra"],["North Beach Bandshell","A pasos"],["Collins Avenue: tiendas y restaurantes","A pasos"],["North Beach Oceanside Park","Cerca"]],
 interest:["Estudio","1 Dormitorio","2 Dormitorios","3 Dormitorios + Den","Aún no lo sé"],
 scenes:[
- {floor:"Llegada",eb:"Calle 72 & Abbott Ave",t:"Llegada",p:"Una joya de 14 pisos en North Beach. Fachada de balcones curvos, vestíbulo de doble altura y la playa a una cuadra.",chips:["14 pisos","232 residencias","Club de playa"],
-  hs:[["Vestíbulo","Recepción, sala de correo y acceso al gimnasio."],["Terrazas privadas","Cada residencia con terraza terminada y puertas corredizas de vidrio."],["Azotea","Cabañas, yoga al amanecer y área zen en el último nivel."]]},
+ {floor:"Llegada",eb:"Calle 72 & Abbott Ave",t:"Llegada",p:"Una joya de 14 pisos en North Beach. Fachada de balcones curvos y la playa a una cuadra.",chips:["14 pisos","232 residencias","Club de playa"],
+  hs:[["Entrada","Acceso principal por Abbott Ave."],["Terrazas privadas","Cada residencia con terraza terminada y puertas corredizas de vidrio."],["Azotea","Cabañas, yoga al amanecer y área zen en el último nivel."]]},
+ {floor:"Vestíbulo",eb:"La entrada",t:"Bienvenido a casa",p:"Un vestíbulo de vidrio y madera que da paso al gimnasio, la sala de correo y los espacios comunes.",chips:["Vestíbulo","Gimnasio","Sala de correo"],
+  hs:[["Vestíbulo","Doble altura, luz natural y acabados cálidos."],["Terrazas","Balcones con barandas de vidrio en cada residencia."],["Ventanales","Vidrio resistente a impactos de gran formato."]]},
  {floor:"Residencia",eb:"Dentro de tu residencia",t:"Amueblada y lista",p:"Diseñada por V Starr y amueblada por Crate & Barrel. Gira la llave y empieza a vivir, o a rentar.",chips:["Crate & Barrel","V Starr","Techos altos"],
   hs:[["Gabinetes italianos","Diseño exclusivo en cocina y baños."],["Encimeras de cuarzo","Con fregadero bajo encimera y grifería de níquel cepillado."],["Electrodomésticos","Horno rápido, refrigerador integrado y lavavajillas."],["Totalmente amueblada","Mobiliario de Crate & Barrel incluido."]]},
- {floor:"Coworking",eb:"Espacios de coworking",t:"Trabaja desde casa",p:"Un salón para trabajar con luz natural, bancas privadas y vistas a la bahía. Tu oficina, un piso más abajo.",chips:["Coworking","Wi-Fi","Vistas a la bahía"],
+ {floor:"Coworking",eb:"Espacios de coworking",t:"Trabaja desde casa",p:"Un salón para trabajar con luz natural, bancas privadas y vistas a la bahía. Tu oficina, sin salir del edificio.",chips:["Coworking","Wi-Fi","Vistas a la bahía"],
   hs:[["Barra de trabajo","Puestos frente a la ventana para concentrarte."],["Vistas","Bahía y ciudad desde ventanales de piso a techo."],["Reuniones","Bancas privadas para llamadas y reuniones."]]},
- {floor:"Salón social",eb:"Salón social",t:"Para compartir",p:"Billar, cocina de entretenimiento y una terraza abierta sobre North Beach. El lugar de encuentro del edificio.",chips:["Salón social","Juegos","Terraza"],
+ {floor:"Salón social",eb:"Salón social",t:"Para compartir",p:"Billar, mesa comunal y ventanales abiertos sobre la bahía. El lugar de encuentro del edificio.",chips:["Salón social","Juegos","Vistas a la bahía"],
   hs:[["Juegos","Mesa de billar y áreas de estar."],["Terraza","Ventanales corredizos que se abren al exterior."],["Vistas","La bahía de Biscayne en el horizonte."]]},
  {floor:"Piscina",eb:"Terraza de piscina",t:"Resort en casa",p:"Piscina estilo resort rodeada de palmeras, camastros y cabañas, con el océano a la vista.",chips:["Piscina","Cabañas","Spa"],
-  hs:[["Piscina estilo resort","Con zona de playa para tomar sol dentro del agua."],["Cabañas","Sombra privada para pasar el día."],["Océano","El Atlántico a una cuadra."]]},
- {floor:"Azotea",eb:"Terraza en la azotea",t:"Al atardecer",p:"Cabañas, una terraza para practicar yoga al amanecer y un área de relajación zen en lo más alto de NoBe Parc.",chips:["Cabañas","Yoga al amanecer","Área zen"],
-  hs:[["Yoga al amanecer","Una terraza dedicada al bienestar."],["Área zen","Relajación con vistas al océano y la ciudad."]]}
+  hs:[["Piscina estilo resort","Con zona para tomar sol dentro del agua."],["Cabañas","Sombra privada para pasar el día."],["Océano","El Atlántico a una cuadra."]]},
+ {floor:"Azotea",eb:"Terraza en la azotea",t:"Lo más alto",p:"Cabañas, una terraza para practicar yoga al amanecer y un área de relajación zen sobre North Beach.",chips:["Cabañas","Yoga al amanecer","Área zen"],
+  hs:[["Área zen","Salas de estar al aire libre para relajarse."],["Vistas","La ciudad y la bahía en 360°."],["Juegos al aire libre","Espacios para compartir bajo el sol."]]},
+ {floor:"Vistas",eb:"Vistas al océano",t:"El Atlántico es tuyo",p:"Vistas panorámicas al océano, la bahía y la ciudad en residencias seleccionadas. La playa, a una cuadra.",chips:["Vistas al océano","Terrazas privadas","A 1 cuadra de la playa"],
+  hs:[["Océano Atlántico","Vistas panorámicas en residencias seleccionadas."],["Terrazas","Balcones curvos de vidrio hacia el mar."],["North Beach","Playa, parques y Collins Avenue a pasos."]]}
 ]},
 en:{brandsub:"Real Estate · eXp Realty",n1:"Walkthrough",n2:"Residences",n3:"Payment plan",n4:"Location",n5:"Contact",
 i0:"North Beach · Miami Beach",i1:"Shaping the future. 232 residences furnished by Crate & Barrel at 72nd Street and Abbott Ave, with beach club access and no rental restrictions.",i2:"Residences",i3:"Floors",i4:"From",i5:"Est. delivery",i6:"Start the walkthrough",i7:"Scroll to enter",
@@ -515,31 +519,36 @@ steps:[["At contract","Today"],["Construction start","Q1 2027"],["Topping off","
 near:[["Atlantic Ocean & beach","1 block"],["North Beach Bandshell","Steps away"],["Collins Avenue shops & dining","Steps away"],["North Beach Oceanside Park","Nearby"]],
 interest:["Studio","1 Bedroom","2 Bedrooms","3 Bedrooms + Den","Not sure yet"],
 scenes:[
- {floor:"Arrival",eb:"72nd St & Abbott Ave",t:"Arrival",p:"A 14-story gem in North Beach. Curved balconies, a double-height lobby and the beach one block away.",chips:["14 floors","232 residences","Beach club"],
-  hs:[["Lobby","Reception, mail room and access to the gym."],["Private terraces","Every residence has a finished terrace with sliding glass doors."],["Rooftop","Cabanas, sunrise yoga and a zen lounge on the top level."]]},
+ {floor:"Arrival",eb:"72nd St & Abbott Ave",t:"Arrival",p:"A 14-story gem in North Beach. Curved balconies and the beach one block away.",chips:["14 floors","232 residences","Beach club"],
+  hs:[["Entrance","Main entrance on Abbott Ave."],["Private terraces","Every residence has a finished terrace with sliding glass doors."],["Rooftop","Cabanas, sunrise yoga and a zen lounge on the top level."]]},
+ {floor:"Lobby",eb:"The entrance",t:"Welcome home",p:"A glass-and-wood lobby leading to the gym, the mail room and the shared spaces.",chips:["Lobby","Fitness center","Mail room"],
+  hs:[["Lobby","Double height, natural light and warm finishes."],["Terraces","Glass-railed balconies on every residence."],["Windows","Large-format impact-resistant glass."]]},
  {floor:"Residence",eb:"Inside your residence",t:"Furnished & ready",p:"Designed by V Starr and furnished by Crate & Barrel. Turn the key and start living, or renting.",chips:["Crate & Barrel","V Starr","High ceilings"],
   hs:[["Italian cabinetry","Custom design in kitchens and baths."],["Quartz countertops","With undermount sink and brushed-nickel fixtures."],["Appliances","Speed oven, integrated fridge and dishwasher."],["Fully furnished","Crate & Barrel furniture included."]]},
- {floor:"Coworking",eb:"Coworking spaces",t:"Work from home",p:"A lounge to work in, with natural light, private booths and bay views. Your office, just downstairs.",chips:["Coworking","Wi-Fi","Bay views"],
+ {floor:"Coworking",eb:"Coworking spaces",t:"Work from home",p:"A lounge to work in, with natural light, private booths and bay views. Your office, without leaving the building.",chips:["Coworking","Wi-Fi","Bay views"],
   hs:[["Work bar","Window-facing seats to focus."],["Views","Bay and city through floor-to-ceiling glass."],["Meetings","Private booths for calls and meetings."]]},
- {floor:"Social lounge",eb:"Social lounge",t:"Made to share",p:"Billiards, an entertaining kitchen and an open terrace over North Beach. The building's meeting place.",chips:["Social lounge","Games","Terrace"],
+ {floor:"Social lounge",eb:"Social lounge",t:"Made to share",p:"Billiards, a communal table and glass walls open to the bay. The building's meeting place.",chips:["Social lounge","Games","Bay views"],
   hs:[["Games","Billiards table and lounge seating."],["Terrace","Sliding glass walls open to the outdoors."],["Views","Biscayne Bay on the horizon."]]},
  {floor:"Pool",eb:"Pool deck",t:"Resort at home",p:"A resort-style pool framed by palms, loungers and cabanas, with the ocean in view.",chips:["Pool","Cabanas","Spa"],
   hs:[["Resort-style pool","With a sun shelf to lounge in the water."],["Cabanas","Private shade for the whole day."],["Ocean","The Atlantic one block away."]]},
- {floor:"Rooftop",eb:"Rooftop terrace",t:"At golden hour",p:"Cabanas, a sunrise yoga terrace and a zen relaxation area at the very top of NoBe Parc.",chips:["Cabanas","Sunrise yoga","Zen area"],
-  hs:[["Sunrise yoga","A terrace devoted to wellness."],["Zen area","Relax with ocean and city views."]]}
+ {floor:"Rooftop",eb:"Rooftop terrace",t:"On top of it all",p:"Cabanas, a sunrise yoga terrace and a zen relaxation area above North Beach.",chips:["Cabanas","Sunrise yoga","Zen area"],
+  hs:[["Zen area","Open-air lounges to unwind."],["Views","City and bay all around."],["Outdoor games","Room to share in the sun."]]},
+ {floor:"Views",eb:"Ocean views",t:"The Atlantic is yours",p:"Panoramic ocean, bay and city views in select residences. The beach, one block away.",chips:["Ocean views","Private terraces","1 block to the beach"],
+  hs:[["Atlantic Ocean","Panoramic views in select residences."],["Terraces","Curved glass balconies facing the sea."],["North Beach","Beach, parks and Collins Avenue steps away."]]}
 ]}};
 
 /* ---------------- scenes (camera + hotspot positions) ---------------- */
 // focal (fx,fy) as fraction of the image; scale from s0 to s1; hotspots [x,y,side]
 var SC=[
- {img:"exterior",f:[.42,.80],s:[1.0,1.42],hs:[[.40,.86,""],[.66,.42,"right"],[.43,.06,""]]},
- {img:"residence",f:[.62,.48],s:[1.04,1.30],hs:[[.62,.27,""],[.70,.58,""],[.85,.68,"left"],[.88,.80,"left"]]},
- {img:"cowork",f:[.55,.62],s:[1.04,1.28],hs:[[.88,.74,"left"],[.96,.50,"left"],[.10,.70,"right"]]},
- {img:"club",f:[.55,.60],s:[1.04,1.30],hs:[[.68,.70,""],[.92,.58,"left"],[.60,.42,""]]},
- {img:"pool",f:[.50,.62],s:[1.02,1.30],hs:[[.42,.74,""],[.76,.62,"left"],[.86,.42,"left"]]},
- {img:"exterior",f:[.42,.12],s:[1.18,1.45],dusk:1,hs:[[.36,.10,"right"],[.50,.16,""]]}
+ {img:"exterior",ar:1648/2176,f:[.46,.86],s:[1.0,1.22],hs:[[.46,.93,""],[.66,.66,"left"],[.47,.46,""]]},
+ {img:"entrance",ar:1648/1764,f:[.48,.82],s:[1.0,1.28],hs:[[.48,.78,""],[.15,.30,"right"],[.82,.72,"left"]]},
+ {img:"residence",ar:1000/600,f:[.62,.48],s:[1.02,1.16],hs:[[.62,.27,""],[.70,.58,""],[.85,.68,"left"],[.88,.80,"left"]]},
+ {img:"cowork",ar:1000/600,f:[.55,.62],s:[1.02,1.16],hs:[[.88,.74,"left"],[.96,.50,"left"],[.10,.70,"right"]]},
+ {img:"club",ar:1096/1086,f:[.55,.62],s:[1.0,1.22],hs:[[.62,.68,""],[.93,.50,"left"],[.45,.48,""]]},
+ {img:"pool",ar:1096/1086,f:[.50,.66],s:[1.0,1.22],hs:[[.40,.74,""],[.88,.60,"left"],[.84,.49,"left"]]},
+ {img:"rooftop",ar:2196/1088,f:[.55,.62],s:[1.0,1.24],hs:[[.58,.62,""],[.32,.42,"right"],[.75,.76,"left"]]},
+ {img:"oceanview",ar:2400/1399,f:[.55,.74],s:[1.0,1.2],hs:[[.30,.62,"right"],[.86,.46,"left"],[.45,.78,""]]}
 ];
-var AR=1000/600;
 var N=SC.length;
 
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -586,7 +595,7 @@ function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function progress(){var r=walk.getBoundingClientRect();var tot=walk.offsetHeight-innerHeight;return clamp(-r.top/tot,0,1)}
 function render(){
   var vw=innerWidth,vh=innerHeight;
-  var W=Math.max(vw,vh*AR),H=W/AR;
+  
   var P=progress()*N; // 0..N
   var active=Math.min(N-1,Math.floor(P));
   var FADE=.22;
@@ -596,7 +605,7 @@ function render(){
     var vis=(local>-FADE&&local<1+FADE)||(i===0&&local<=0)||(i===N-1&&local>=1);
     ly.el.style.visibility=vis?"visible":"hidden";
     if(!vis)continue;
-    var sc=SC[i];
+    var sc=SC[i];var W=Math.max(vw,vh*sc.ar),H=W/sc.ar;
     var t=ease(clamp(local,0,1));
     var s=lerp(sc.s[0],sc.s[1],t);
     // entering: circular reveal from focal point
