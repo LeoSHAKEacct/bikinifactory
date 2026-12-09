@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/", "destination": "/nobe-parc", "permanent": false },
+    { "source": "/nobe-parc-residences", "destination": "/nobe-parc", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/img/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] }
+  ],
+  "ignoreCommand": "[ -f ../scripts/vercel-ignore.sh ] && sh ../scripts/vercel-ignore.sh || exit 1"
+}
