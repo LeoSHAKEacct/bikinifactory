@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html data-l="en" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HollyAI Law · AI for law firms</title>
 <meta name="description" content="AI client intake, contract review, scheduling, case summaries and deadline tracking for law firms. The lawyer always decides.">
-<meta name="theme-color" content="#0e0e0c">
+<meta name="theme-color" content="#1c1f26">
 <link rel="canonical" href="https://law.hollyai.app/">
 <link rel="alternate" hreflang="es" href="https://ley.hollyai.app/">
 <link rel="alternate" hreflang="en" href="https://law.hollyai.app/">
@@ -13,316 +13,87 @@
 <link rel="alternate" hreflang="pt-BR" href="https://ley.hollyai.app/br">
 <meta property="og:title" content="HollyAI Law · AI for law firms">
 <meta property="og:description" content="Answer inquiries 24/7, prepare every case and never miss a deadline. Start today.">
-<meta property="og:image" content="https://ley.hollyai.app/img/owl-wave.webp">
+<meta property="og:image" content="https://ley.hollyai.app/img/paris.webp">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preload" as="image" href="/img/paris.webp" media="(min-width:900px)">
+<link rel="preload" as="image" href="/img/paris-m.webp" media="(max-width:899px)">
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<header class="topbar">
-  <a href="#top" class="brand"><img class="logo-owl" src="/img/owl-head.webp" alt="" width="34" height="34"> HollyAI <span>Law</span></a>
-  <nav class="links" aria-label="Sections">
-    <a href="#soluciones">Solutions</a>
-    <a href="#demo">Demo</a>
-    <a href="#precios">Pricing</a>
-    <a href="#seguridad">Security</a>
-  </nav>
-  <nav class="langs" aria-label="Language">
-    <a href="https://ley.hollyai.app/" hreflang="es" lang="es" title="Español">ES</a>
-    <a href="https://law.hollyai.app/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
-    <a href="https://ley.hollyai.app/pt" hreflang="pt-PT" lang="pt-PT" title="Português (Portugal)">PT</a>
-    <a href="https://ley.hollyai.app/br" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)">BR</a>
-  </nav>
-  <a href="/app?lang=en" class="login-link">Log in</a>
-  <a href="#empezar" class="btn sm">Get started</a>
+<header class="nav">
+  <a class="brand" href="/en"><img src="/img/owl-head.webp" alt="" width="30" height="30">HollyAI <span>Law</span></a>
+  <nav class="links"><a href="#como">How it works</a><a href="#precios">Pricing</a><a href="#faq">FAQ</a></nav>
+  <div class="langs"><a href="/">ES</a><a href="/en" aria-current="page">EN</a><a href="/pt">PT</a><a href="/br">BR</a></div>
+  <a class="login" href="/app?lang=en">Log in</a>
+  <a class="btn sm" href="/app?lang=en">Get started <span class="ar">→</span></a>
 </header>
-
-<main id="top">
-  <!-- HERO -->
-  <section class="hero dark">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">AI for law firms</p>
-        <h1>Your firm answers, schedules and prepares every case <em>while you practice law.</em></h1>
-        <p class="lead">Holly answers your clients at any hour, organizes documents, summarizes matters and watches your deadlines. It works alongside the software you already use. <b>Judgment always stays with the lawyer.</b></p>
-        <div class="row">
-          <a href="#empezar" class="btn lg">Get started</a>
-          <a href="#demo" class="btn ghost lg">See how it works</a>
-        </div>
-        <ul class="proof">
-          <li><b>24/7</b><span>instant response</span></li>
-          <li><b>3–30</b><span>lawyers per firm</span></li>
-          <li><b>0</b><span>software to replace</span></li>
-        </ul>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="phone">
-          <div class="phone-top"><img src="/img/owl-head.webp" alt=""><div><b>Intake · Law firm</b><small>online</small></div></div>
-          <div class="phone-chat">
-            <p class="m in">Hi, I was fired and they never paid my final wages. Can you help me?</p>
-            <p class="m out">Hi, I'm Holly, the firm's assistant. I'm sorry to hear that. When did your job end?</p>
-            <p class="m in">November 3rd.</p>
-            <p class="m out">Thanks. That's an employment matter we handle. I have Thursday at 10:00 am or Friday at 4:00 pm with the attorney. Which works for you? 📅</p>
-          </div>
-        </div>
-        <img class="hero-owl" src="/img/owl-phone.webp" alt="" width="220" height="220">
-      </div>
-    </div>
-  </section>
-
-  <!-- VIDEO -->
-  <section id="video" class="band film">
-    <div class="wrap">
-      <p class="eyebrow">Holly in 37 seconds</p>
-      <h2>See how Holly handles <i>a case, start to finish.</i></h2>
-      <p class="lead">A client writes at 11:14 PM. Holly replies, classifies the case, routes it to the right attorney and books the meeting.</p>
-      <div class="film-player">
-        <video id="film" controls playsinline preload="none" poster="/media/en/s1.webp" aria-label="Video: how HollyAI Law handles a real case" width="1280" height="720">
-          <source src="/media/en/holly.mp4" type="video/mp4">
-        </video>
-      </div>
-      <ol class="film-steps">
-        <li><button type="button" data-seek="4" aria-label="Play from this step: Replies instantly"><img src="/media/en/s2.webp" alt="" width="1280" height="720" loading="lazy"><span><b>01</b>Replies instantly</span></button></li>
-        <li><button type="button" data-seek="11.2" aria-label="Play from this step: Classifies the case"><img src="/media/en/s3.webp" alt="" width="1280" height="720" loading="lazy"><span><b>02</b>Classifies the case</span></button></li>
-        <li><button type="button" data-seek="16.4" aria-label="Play from this step: Routes it to the right attorney"><img src="/media/en/s4.webp" alt="" width="1280" height="720" loading="lazy"><span><b>03</b>Routes it to the right attorney</span></button></li>
-        <li><button type="button" data-seek="22.2" aria-label="Play from this step: Hot cases on your WhatsApp"><img src="/media/en/s5.webp" alt="" width="1280" height="720" loading="lazy"><span><b>04</b>Hot cases on your WhatsApp</span></button></li>
-        <li><button type="button" data-seek="28.6" aria-label="Play from this step: Calendar and deadlines"><img src="/media/en/s6.webp" alt="" width="1280" height="720" loading="lazy"><span><b>05</b>Calendar and deadlines</span></button></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- SOLUCIONES -->
-  <section id="soluciones" class="band">
-    <div class="wrap">
-      <p class="eyebrow">What Holly does for your firm</p>
-      <h2>Less repetitive work. More time for the law.</h2>
-      <div class="cards">
-        <article class="card svc" data-pose="phone" data-say="I reply instantly, day and night 🌙">
-          <div class="ic">01</div>
-          <h3>AI client intake</h3>
-          <p>Automatic replies to inquiries on WhatsApp, your website or email. Collects the case details and qualifies the service the client needs, 24 hours a day.</p>
-        </article>
-        <article class="card svc" data-pose="think" data-say="I flag clauses, dates and risks 🔍">
-          <div class="ic">02</div>
-          <h3>Contract and document review</h3>
-          <p>Pulls out key clauses, relevant dates and critical points to speed up review and keep information organized.</p>
-        </article>
-        <article class="card svc" data-pose="point" data-say="I book and remind appointments for you 📅">
-          <div class="ic">03</div>
-          <h3>Appointments and calendars</h3>
-          <p>Offers times from the firm's calendar, confirms bookings and sends reminders to cut no-shows.</p>
-        </article>
-        <article class="card svc" data-pose="phone" data-say="I'll ping your WhatsApp when something urgent comes in 🔥">
-          <div class="ic">04</div>
-          <h3>Hot cases on your WhatsApp</h3>
-          <p>When an urgent or high-value case comes in, Holly instantly sends a summary to your WhatsApp. Reply “I’ll take it” or pass it to a colleague, without opening any system.</p>
-        </article>
-        <article class="card svc" data-pose="shock" data-say="No deadline slips past us! ⏰">
-          <div class="ic">05</div>
-          <h3>Deadline tracking</h3>
-          <p>Tracks court dates and filing deadlines for each matter, with timely alerts for the responsible lawyer.</p>
-        </article>
-        <article class="card svc" data-pose="cheer" data-say="Every case reaches the right lawyer 🎯">
-          <div class="ic">06</div>
-          <h3>Automatic routing and internal processes</h3>
-          <p>For larger teams, Holly sends each inquiry that lands in the general inbox to the right lawyer, by practice area and workload. It also automates emails, documents and repetitive tasks.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DEMO / FLUJO -->
-  <section id="demo" class="band alt">
-    <div class="wrap demo-grid">
-      <div>
-        <p class="eyebrow">From first contact to a prepared consultation</p>
-        <h2>How Holly handles a real case</h2>
-        <p class="muted">Example: a prospective client messages on WhatsApp about an employment dispute. Click each step or play the demo.</p>
-        <ol class="steps" id="steps">
-          <li data-step="0"><b>Contact</b><span>The prospective client messages on WhatsApp about an employment dispute.</span></li>
-          <li data-step="1"><b>AI intake</b><span>Replies instantly, collects basic details and identifies the service.</span></li>
-          <li data-step="2"><b>Qualification and routing</b><span>Classifies the case, spots urgency and assigns it to the lawyer in the right practice area.</span></li>
-          <li data-step="3"><b>Appointment</b><span>Offers available times from the firm's calendar.</span></li>
-          <li data-step="4"><b>Documents</b><span>Sends a secure link to upload the contract and related documents.</span></li>
-          <li data-step="5"><b>Hot case</b><span>If it is urgent, the lawyer instantly gets a summary on their WhatsApp.</span></li>
-          <li data-step="6"><b>Take it or delegate</b><span>Reply “I’ll take it” or pass it to a colleague in one tap. Holly updates the client.</span></li>
-        </ol>
-        <button class="btn" id="play" type="button">▶ Play demo</button>
-      </div>
-      <div class="demo-screen card wa" aria-live="polite">
-        <div class="phone-top"><img src="/img/owl-head.webp" alt=""><div><b id="screen-title">WhatsApp · Law firm</b><small id="screen-sub">Holly online</small></div></div>
-        <div id="screen" class="screen-body"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PANEL / PRUEBA GRATIS -->
-  <section id="panel" class="band panel-band">
-    <div class="wrap panel-grid">
-      <div>
-        <p class="eyebrow">Your dashboard · 15 days free</p>
-        <h2>Set it up yourself, <i>in minutes.</i></h2>
-        <p class="lead">Create your account, add your team and decide which cases go to whom. Try it free for 15 days from your own WhatsApp, then pick your plan.</p>
-        <ul class="pticks"><li>Your team with their practice areas and daily capacity</li><li>Routing rules per area: rotation, fewest cases or a fixed person</li><li>What counts as a hot case for your firm</li><li>Routine tasks: daily agenda, reminders, documents, fee reminders</li></ul>
-        <a href="/app?lang=en" class="btn lg">Create free account</a>
-        <p class="small muted" style="margin-top:12px">No card needed. 15 days free.</p>
-      </div>
-      <a class="panel-shot" href="/app?lang=en" tabindex="-1" aria-hidden="true"><img src="/media/en/panel.webp" alt="HollyAI dashboard: case routing rules by practice area" width="1280" height="790" loading="lazy"></a>
-    </div>
-  </section>
-
-  <!-- PRECIOS -->
-  <section id="precios" class="band">
-    <div class="wrap">
-      <p class="eyebrow">Monthly plans and pricing</p>
-      <h2>Start small. Grow when you see results.</h2>
-      <div class="plans">
-        <article class="card plan" data-plan="esencial">
-          <h3>Essential Plan</h3>
-          <p class="sub">For solo lawyers and small offices</p>
-          <p class="price">$50<small>/ month</small></p>
-          <ul class="ticks">
-            <li>WhatsApp client intake</li>
-            <li>Automatic case classification</li>
-            <li>Appointment booking and reminders</li>
-          </ul>
-          <a href="#empezar" class="btn ghost block" data-pick="esencial">Start with Essential</a>
-        </article>
-        <article class="card plan" data-plan="inicial">
-          <h3>Starter Plan</h3>
-          <p class="sub">Office assistant</p>
-          <p class="price">$75 – $125<small>/ month</small></p>
-          <ul class="ticks">
-            <li>Everything in Essential</li>
-            <li>Hot-case summaries on your WhatsApp</li>
-            <li>Email assistance</li>
-            <li>Client and document onboarding</li>
-          </ul>
-          <a href="#empezar" class="btn ghost block" data-pick="inicial">Start with Starter</a>
-        </article>
-        <article class="card plan featured" data-plan="redes">
-          <span class="tag">Most complete</span>
-          <h3>Social Media Plan</h3>
-          <p class="sub">Office assistant + Social media</p>
-          <p class="price">$250<small>/ month</small></p>
-          <ul class="ticks">
-            <li>Everything in Starter</li>
-            <li>Social media management and automation</li>
-            <li>Posts and replies that bring in clients</li>
-          </ul>
-          <a href="#empezar" class="btn block" data-pick="redes">Start with Social Media</a>
-        </article>
-      </div>
-      <p class="note">Indicative monthly prices in US dollars. Initial setup is quoted separately. Plans may have limits on inquiries, documents or users. Contract review and deadline tracking are available as add-ons. <b>Firm with several lawyers?</b> Automatic routing of cases to the right lawyer is quoted based on team size.</p>
-    </div>
-  </section>
-
-  <!-- SEGURIDAD -->
-  <section id="seguridad" class="band dark">
-    <div class="wrap sec-grid">
-      <div>
-        <p class="eyebrow">Privacy, security and professional oversight</p>
-        <h2>Attorney–client privilege comes first.</h2>
-        <ul class="ticks big">
-          <li>Compliance with applicable data protection law, such as the <b>GDPR</b> in the EU and US state privacy laws where they apply.</li>
-          <li>Client information and privilege protected by strict access controls.</li>
-          <li>Encryption, secure storage, audit logs and defined retention policies.</li>
-          <li><b>Mandatory human oversight:</b> a lawyer approves before any legal advice or legal document is sent.</li>
-          <li>Upfront review of the rules that apply to AI and third-party vendors before any confidential matter is processed.</li>
-        </ul>
-      </div>
-      <div class="card callout">
-        <img src="/img/owl-think.webp" alt="" width="120" height="120">
-        <h3>Recommended rollout</h3>
-        <p>We start with a high-volume workflow such as <b>client intake and appointment booking</b>, so you see immediate gains in response time and more clients signed. Then we expand to contracts, summaries and deadlines.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- EMPEZAR -->
-  <section id="empezar" class="band start">
-    <div class="wrap start-grid">
-      <div class="start-copy">
-        <p class="eyebrow">Get started</p>
-        <h2>Leave your details and we'll set Holly up for your firm.</h2>
-        <ol class="mini">
-          <li><b>Today:</b> we receive your sign-up.</li>
-          <li><b>Within 1 business day:</b> we call or message you to learn about your firm.</li>
-          <li><b>First week:</b> Holly answers your inquiries and books your appointments.</li>
-        </ol>
-        <img class="start-owl" src="/img/owl-wave.webp" alt="" width="180" height="180">
-      </div>
-      <form id="start-form" class="card form" novalidate>
-        <div id="form-body">
-          <label for="f-name">Full name *</label>
-          <input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120">
-          <label for="f-email">Email *</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160">
-          <label for="f-phone">Phone / WhatsApp *</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 123 4567" maxlength="40">
-          <div class="two">
-            <div>
-              <label for="f-firm">Firm</label>
-              <input id="f-firm" name="firm" autocomplete="organization" maxlength="160">
-            </div>
-            <div>
-              <label for="f-size">Lawyers</label>
-              <select id="f-size" name="size">
-                <option value="">—</option><option>1–2</option><option>3–10</option><option>11–30</option><option value="Más de 30">More than 30</option>
-              </select>
-            </div>
-          </div>
-          <fieldset>
-            <legend>Plan</legend>
-            <div class="chips" id="plan-chips">
-              <button type="button" class="chip" data-plan="esencial" aria-pressed="false">Essential</button>
-              <button type="button" class="chip" data-plan="inicial" aria-pressed="false">Starter</button>
-              <button type="button" class="chip" data-plan="redes" aria-pressed="false">Social Media</button>
-              <button type="button" class="chip" data-plan="nose" aria-pressed="false">Not sure yet</button>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>What are you interested in? <span class="muted">(optional)</span></legend>
-            <div class="chips" id="int-chips">
-              <button type="button" class="chip" data-int="recepcion" aria-pressed="false">AI intake</button>
-              <button type="button" class="chip" data-int="contratos" aria-pressed="false">Contracts</button>
-              <button type="button" class="chip" data-int="citas" aria-pressed="false">Appointments</button>
-              <button type="button" class="chip" data-int="alertas" aria-pressed="false">Hot cases on WhatsApp</button>
-              <button type="button" class="chip" data-int="plazos" aria-pressed="false">Deadlines</button>
-              <button type="button" class="chip" data-int="procesos" aria-pressed="false">Internal processes</button>
-              <button type="button" class="chip" data-int="reparto" aria-pressed="false">Routing between lawyers</button>
-              <button type="button" class="chip" data-int="redes" aria-pressed="false">Social media</button>
-            </div>
-          </fieldset>
-          <label for="f-msg">Tell us about your firm <span class="muted">(optional)</span></label>
-          <textarea id="f-msg" name="msg" maxlength="1500" placeholder="Practice area, how many inquiries you get, what takes up most of your time…"></textarea>
-          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="check"><input type="checkbox" id="f-ok" required> I agree that HollyAI may use these details to contact me about the service.</label>
-          <p class="err" id="form-err" role="alert"></p>
-          <button class="btn lg block" type="submit" id="submit">Get started</button>
-        </div>
-        <div id="form-done" class="form-done" hidden>
-          <img src="/img/owl-cheer.webp" alt="" width="140" height="140">
-          <h3>You're all set, <span id="done-name"></span>!</h3>
-          <p>We have your details. We'll be in touch within 1 business day to set Holly up at your firm.</p>
-        </div>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p><img src="/img/owl-head.webp" alt="" width="24" height="24"> <b>HollyAI Law</b> · AI for law firms</p>
-    <p class="muted small">Holly does not give legal advice: it organizes, summarizes and schedules. Every legal decision and communication is approved by a lawyer.</p>
-      <p><a class="legal-link" href="/privacy">Privacy policy</a></p>
+<main>
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Paris"></div>
+  <div class="hero-in">
+    <a class="badge" href="#video"><b>New</b>Holly now answers on WhatsApp</a>
+    <h1>Every client, answered.<em>Even at 3 a.m.</em></h1>
+    <p class="sub">Holly answers your firm's WhatsApp, understands each case and hands it to the right lawyer. Around the clock.</p>
+    <div class="ctas"><a class="btn light" href="/app?lang=en">Try 15 days free <span class="ar">→</span></a><a class="btn glass" href="#video">▶ Watch the video</a></div>
+    <p class="fine">No card · Ready in 10 minutes · The lawyer always decides</p>
   </div>
-</footer>
-
-<script src="/mascot.js"></script>
-<script src="/app.js"></script>
+  <div class="hero-owl"><div class="ring">Hi, I'm Holly 👋<br>How can I help?<small>Feno Law · now</small></div><img src="/img/owl-phone.webp" alt="Holly" width="358" height="358"></div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+<section class="film" id="video">
+  <video muted playsinline loop preload="metadata" poster="/media/en/s1.webp"><source src="/media/en/holly.mp4" type="video/mp4"></video>
+  <div class="film-ui"><p>How Holly works.<small>37 seconds, no sound.</small></p><div class="row"><button type="button" id="vplay">Pause</button><button type="button" id="vfull">⛶ Full screen</button></div></div>
+</section>
+<section class="sec" id="como"><div class="wrap">
+  <div class="rv"><p class="kicker">How it works</p><h2>Your firm never leaves <em>a client waiting.</em></h2><p class="lede">No new apps for your clients or your team. It all happens in WhatsApp.</p></div>
+  <ol class="steps rv"><li><b>The client writes</b><span>From your firm's link, any time, in their language.</span></li><li><b>Holly interviews</b><span>Asks what matters, takes documents and writes a clear case summary.</span></li><li><b>The right lawyer decides</b><span>It lands on their WhatsApp with the summary. 🔥 if there is a deadline or an emergency.</span></li></ol>
+  <div class="stage rv"><div class="glass preview">
+    <div class="pane"><h4>Client · WhatsApp<i>● online</i></h4><div class="msgs"><div class="msg in">Hi, I was fired yesterday and they didn't pay my severance.</div><div class="msg out">I'm sorry. How long did you work there, and do you have the termination letter?</div><div class="msg in">6 years. Sending the letter 📄</div><div class="msg out">Thanks, Maria. I'm passing this to our employment lawyer now.</div></div></div>
+    <div class="pane"><h4>Lawyer · WhatsApp<i>1 min ago</i></h4><div class="alert"><b class="warn">🔥 Priority case · Employment</b><b>Maria Lopez · fired without severance</b>6 years at the company. Letter attached.<br>Deadline: 3 days to file.<div class="qbtns"><span>I'll take it</span><span>Pass to colleague</span><span>View summary</span></div></div></div>
+  </div></div>
+  <p class="cap">A real example of what your client and your lawyer see.</p>
+</div></section>
+<section class="sec" id="precios" style="padding-top:0"><div class="wrap">
+  <div class="rv"><p class="kicker">Pricing</p><h2>Start small. <em>Grow when you see results.</em></h2></div>
+  <div class="plans rv"><article class="plan"><h3>Essential</h3><p class="for">Solo lawyers and small offices</p><p class="price">$50<small>/ month</small></p><ul><li>WhatsApp inquiries 24/7</li><li>Automatic case sorting</li><li>Appointments and reminders</li></ul><a class="btn line block" href="/app?lang=en">Try it free <span class="ar">→</span></a></article><article class="plan"><h3>Starter</h3><p class="for">Firms with a team</p><p class="price">$75 – $125<small>/ month</small></p><ul><li>Everything in Essential</li><li>Priority cases on your WhatsApp</li><li>Routing to the right lawyer</li><li>Client documents</li></ul><a class="btn line block" href="/app?lang=en">Try it free <span class="ar">→</span></a></article><article class="plan top"><span class="tag">Most complete</span><h3>With Social</h3><p class="for">Office assistant + social media</p><p class="price">$250<small>/ month</small></p><ul><li>Everything in Starter</li><li>Social media management</li><li>Posts that bring in clients</li></ul><a class="btn block" href="/app?lang=en">Try it free <span class="ar">→</span></a></article></div>
+  <p class="note">Indicative prices. 15 days free on any plan. Initial setup is quoted separately.</p>
+  <div class="trust rv"><div><b>The lawyer decides</b><span>Holly gives no legal advice. It gathers, organizes and alerts; the decision is always yours.</span></div><div><b>Data protected</b><span>Handled under GDPR and US state privacy laws where they apply. Your cases never train models.</span></div><div><b>Your WhatsApp, your team</b><span>Works in the WhatsApp everyone already uses. Nothing to install.</span></div></div>
+</div></section>
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap center">
+  <div class="rv"><p class="kicker">FAQ</p><h2>Questions, <em>answered.</em></h2></div>
+  <div class="faq" style="text-align:left"><details><summary>Does Holly give legal advice?</summary><p>No. Holly answers, asks what is needed and prepares the case. Legal advice always comes from a lawyer at your firm.</p></details><details><summary>What about urgent cases?</summary><p>Holly spots short deadlines, arrests, urgent measures or large amounts and flags them 🔥 so the lawyer sees them first.</p></details><details><summary>How do clients reach Holly?</summary><p>Your firm gets its own link. Put it on your site, socials or card, and every conversation reaches your team.</p></details><details><summary>How are cases assigned?</summary><p>You choose: by practice area, in rotation, by each lawyer's load or to one person. Change it in a minute in the portal.</p></details><details><summary>Do I need a card for the trial?</summary><p>No. You get 15 days free to try it with real cases. Then you decide whether to activate it.</p></details></div>
+</div></section>
+<section class="sec" id="empezar" style="padding-top:0"><div class="wrap">
+  <div class="final rv">
+    <div><h2>Start today. <em>Your first case, tonight.</em></h2><p class="lede">Create your firm's account in 2 minutes, or leave your details and we'll help you set it up.</p><a class="btn light" href="/app?lang=en">Try 15 days free <span class="ar">→</span></a></div>
+    <form class="form" id="start-form" novalidate>
+      <div id="form-body">
+        <h3>I'd rather get a call</h3><p class="muted">We'll message you on WhatsApp within one business day.</p>
+        <div class="two"><div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-phone">WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
+        <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
+        <div class="two"><div><label for="f-firm">Firm</label><input id="f-firm" name="firm" autocomplete="organization"></div>
+        <div><label for="f-size">Lawyers</label><select id="f-size" name="size"><option value="">—</option><option>1–2</option><option>3–10</option><option>11–30</option><option value="Más de 30">More than 30</option></select></div></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input type="checkbox" id="f-ok"> <span>I agree that HollyAI may use this data to contact me, per the <a href="/privacy">privacy policy</a>.</span></label>
+        <button class="btn block" id="submit" type="submit">Call me <span class="ar">→</span></button>
+        <p class="err" id="form-err" role="alert"></p>
+      </div>
+      <div id="form-done" class="done" hidden><img src="/img/owl-cheer.webp" alt=""><h3>You're all set, <span id="done-name"></span>!</h3><p class="muted">We'll be in touch very soon.</p></div>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="/en"><img src="/img/owl-head.webp" alt="" width="30" height="30">HollyAI <span>Law</span></a>
+  <div class="langs"><a href="/">ES</a><a href="/en" aria-current="page">EN</a><a href="/pt">PT</a><a href="/br">BR</a></div>
+  <p><a href="/privacy">Privacy policy</a></p><p>© 2026 HollyAI · Made for law firms</p>
+</div></footer>
+<script type="application/json" id="t">{"name": "Enter your name.", "email": "Check the email.", "phone": "Check the WhatsApp number.", "consent": "Please accept the privacy policy.", "sending": "Sending…", "fail": "Couldn't send. Please try again.", "play": "Play", "pause": "Pause"}</script>
+<script src="/home.js" defer></script>
 </body>
 </html>
