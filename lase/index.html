@@ -6,7 +6,7 @@
 <title>LASE Properties — Dubai Real Estate & Development</title>
 <meta name="description" content="LASE Properties LLC: real estate brokerage and development in Dubai. Buy, sell, rent and invest in off-plan projects, serving clients locally and globally.">
 <meta name="theme-color" content="#05070c">
-<link rel="preload" as="image" href="film/burj-w.jpg" fetchpriority="high" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="film/burj-t.jpg" fetchpriority="high" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="film/marina1-w.jpg" fetchpriority="high" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="film/burj-t.jpg" fetchpriority="high" media="(max-aspect-ratio:1/1)">
 <link rel="preload" as="script" href="/vendor/leaflet/leaflet.js">
 <link rel="preload" as="style" href="/vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://unsplash.com">
@@ -1991,7 +1991,8 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
   // phones the tall ones. All licensed; they play at normal speed and loop.
   const wide = innerWidth > innerHeight;
   const cut = n => `film/${n}-${wide ? "w" : "t"}`;
-  const list = [[cut("burj"), ids[0], 1], [cut("marina1"), null, 1], [cut("aerial1"), null, 1], [cut("marina2"), null, 1], [cut("aerial2"), null, 1]];
+  // the tall Burj Khalifa clip opens on phones only; computers start with the Marina
+  const list = [...(wide ? [] : [[cut("burj"), ids[0], 1]]), [cut("marina1"), wide ? ids[0] : null, 1], [cut("aerial1"), null, 1], [cut("marina2"), null, 1], [cut("aerial2"), null, 1]];
   const slides = list.map(([file, id, rate], n) => { const SPD = rate || SPEED; const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
     const own = new Image();   // self-hosted copy loads reliably on phones; Unsplash is only the backup
     own.onload = () => { s.style.backgroundImage = `url("${own.src}")`; s.classList.add("loaded"); };
