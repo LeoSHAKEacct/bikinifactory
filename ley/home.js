@@ -9,6 +9,27 @@
   const solid = () => nav.classList.toggle('solid', scrollY > (hero ? hero.offsetHeight - 80 : 40));
   addEventListener('scroll', solid, { passive: true }); solid();
 
+  // Holly looks at the mouse (or the finger): pupils move inside the iris, the head tilts a little
+  const owl = $('.owl'), pupils = $$('.eye b');
+  if (owl && pupils.length) {
+    let tx = innerWidth / 2, ty = innerHeight * .35, raf = 0;
+    const look = () => {
+      raf = 0;
+      pupils.forEach(p => {
+        const e = p.parentNode.getBoundingClientRect(), cx = e.left + e.width / 2, cy = e.top + e.height / 2;
+        const dx = tx - cx, dy = ty - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160), m = e.width * .17;
+        p.style.transform = `translate(${(dx / d) * m * k}px,${(dy / d) * m * k}px)`;
+      });
+      const o = owl.getBoundingClientRect(), rx = (tx - (o.left + o.width / 2)) / innerWidth;
+      owl.style.transform = `rotate(${Math.max(-8, Math.min(8, rx * 14))}deg)`;
+    };
+    const at = (x, y) => { tx = x; ty = y; if (!raf) raf = requestAnimationFrame(look); };
+    addEventListener('mousemove', e => at(e.clientX, e.clientY), { passive: true });
+    addEventListener('touchmove', e => { const t = e.touches[0]; if (t) at(t.clientX, t.clientY); }, { passive: true });
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
+    look();
+  }
+
   // reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   $$('.rv').forEach(el => io.observe(el));

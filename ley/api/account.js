@@ -11,6 +11,9 @@
 //   POST { action: 'password', current, password } change your password (any login)
 //   POST { action: 'invite', email }  owner only: lets a team member (by their email on the team list) log in
 //   POST { action: 'revoke', email }  owner only: removes that member's login
+//   POST { action: 'checkout', plan }  owner only: Stripe Checkout URL for that plan (see _stripe.js)
+//   POST { action: 'paid', session }   owner only: activates the plan after Stripe sends the owner back
+//   POST { action: 'portal' }          owner only: Stripe billing portal URL
 // Roles: the owner created the account and holds the plan; members see the firm's setup but can't change
 // firm settings or see billing.
 // Storage (private Blob, see _store.js):
@@ -20,6 +23,7 @@
 const crypto = require('crypto');
 const { ready, saveLead } = require('./_store');
 const db = require('./_db');
+const billing = require('./_stripe');
 
 const COOKIE = 'hl_session', DAYS = 30;
 const AREAS = ['laboral', 'familia', 'penal', 'civil', 'comercial', 'fiscal', 'inmobiliario', 'administrativo', 'migratorio', 'consumo'];
@@ -128,10 +132,10 @@ function sanitize(c, prev) {
 // What the dashboard gets after login / me / save. Members see the firm's access (from the owner) but
 // no payment links and no list of logins.
 async function payload(user, config) {
-  const owner = user.role === 'member' ? (await db.firmOwner(user.firmId)) || user : user;
+  const owner = await billing.fresh(user.role === 'member' ? (await db.firmOwner(user.firmId)) || user : user);
   const out = { ok: true, me: { email: user.email, name: user.name, role: user.role || 'owner', firm: config && config.firm.name, owner: owner.name },
     config, wa: waInfo(), access: db.access(owner) };
-  if (out.me.role === 'owner') { out.pay = payLinks(); out.logins = await db.firmLogins(user.firmId); }
+  if (out.me.role === 'owner') { out.pay = Object.assign(payLinks(), { stripe: billing.on(), portal: !!owner.stripeCustomer }); out.logins = await db.firmLogins(user.firmId); }
   // The link the firm puts on its website: opens Holly's WhatsApp with the firm's code, so the chat reaches this firm.
   const n = waInfo().number, fl = (config && config.firm.lang) || 'es';
   if (n && db.usingSupabase()) out.clientLink = `https://wa.me/${n}?text=${encodeURIComponent(`${HELLO[fl] || HELLO.es} ${config.firm.name} (ref ${db.firmCode(user.firmId)})`)}`;
@@ -234,7 +238,7 @@ module.exports = async (req, res) => {
     if (b.action === 'save') {
       if (!isOwner) return res.status(403).json({ error: M.owner });
       if (tooMany('s:' + t.f, 60, 10 * 60 * 1000)) return res.status(429).json({ error: M.many });
-      const acc = db.access(user);
+      const acc = db.access(await billing.fresh(user));
       if (!acc.active) return res.status(402).json({ error: M.expired, access: acc });
       const config = sanitize(b.config, prev);
       await db.saveConfig(user.firmId, config);
@@ -282,8 +286,20 @@ module.exports = async (req, res) => {
       const sent = await sendMail({ to: email, subject: fill(M.invSubj, o), text: fill(M.invBody, o) }).catch(() => false);
       return res.json(Object.assign(await payload(user, prev), { invited: { email, sent, link: sent ? '' : link } }));
     }
+    if (['checkout', 'paid', 'portal'].includes(b.action)) {
+      if (!isOwner) return res.status(403).json({ error: M.owner });
+      if (!billing.on()) return res.status(503).json({ error: M.off });
+      if (tooMany('b:' + t.f, 30, 10 * 60 * 1000)) return res.status(429).json({ error: M.many });
+      const origin = 'https://' + String(req.headers['x-forwarded-host'] || req.headers.host || 'ley.hollyai.app').split(',')[0].trim();
+      const l = LANGS.includes(b.lang) ? b.lang : lang;
+      if (b.action === 'checkout') return res.json({ url: await billing.checkout(user, String(b.plan || ''), l, origin) });
+      if (b.action === 'portal') return res.json({ url: await billing.portal(user, l, origin) });
+      const done = await billing.confirm(user, String(b.session || ''));
+      return res.json(Object.assign(await payload(done || user, prev), { activated: !!done }));
+    }
     return res.status(400).json({ error: M.bad });
   } catch (e) {
+    console.error('account', b && b.action, e.message);
     return res.status(500).json({ error: M.fail });
   }
 };

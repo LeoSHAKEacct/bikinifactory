@@ -27,7 +27,8 @@ const one = rows => (Array.isArray(rows) && rows[0]) || null;
 const enc = encodeURIComponent;
 
 const fromRow = a => a && ({ email: a.email, name: a.name, firmId: a.firm_id, salt: a.salt, hash: a.hash, created: Date.parse(a.created_at),
-  trialEnds: Date.parse(a.trial_ends_at), paidUntil: a.paid_until ? Date.parse(a.paid_until) : 0, plan: a.plan || '', role: a.role || 'owner' });
+  trialEnds: Date.parse(a.trial_ends_at), paidUntil: a.paid_until ? Date.parse(a.paid_until) : 0, plan: a.plan || '', role: a.role || 'owner',
+  stripeCustomer: a.stripe_customer || '', stripeSub: a.stripe_sub || '' });
 const memberRow = (firmId, m) => ({ firm_id: firmId, id: m.id, name: m.name, phone: m.phone, phone_digits: digits(m.phone), email: m.email || null,
   role: m.role, areas: m.areas, max_per_day: m.max, active: m.active });
 const fromMember = r => ({ id: r.id, name: r.name, phone: r.phone, email: r.email || '', role: r.role, areas: r.areas || [], max: r.max_per_day, active: r.active });
@@ -99,6 +100,8 @@ async function updateUser(email, patch) {
     const body = {};
     if ('paidUntil' in patch) body.paid_until = patch.paidUntil ? new Date(patch.paidUntil).toISOString() : null;
     if ('plan' in patch) body.plan = patch.plan;
+    if ('stripeCustomer' in patch) body.stripe_customer = patch.stripeCustomer || null;
+    if ('stripeSub' in patch) body.stripe_sub = patch.stripeSub || null;
     if ('salt' in patch) { body.salt = patch.salt; body.hash = patch.hash; }
     if ('name' in patch) body.name = patch.name;
     if ('trialEnds' in patch) body.trial_ends_at = new Date(patch.trialEnds).toISOString();

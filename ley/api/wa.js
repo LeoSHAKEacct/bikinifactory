@@ -8,6 +8,7 @@
 const crypto = require('crypto');
 const { ready } = require('./_store');
 const db = require('./_db');
+const billing = require('./_stripe');
 const { waReady, digits, send, text, buttons, listMsg } = require('./_wa');
 const intake = require('./_intake');
 const { sendMail } = require('./_mail');
@@ -256,6 +257,7 @@ async function clientTurn(from, chat, msg, profileName) {
   if (!cfg) return;
   const lang = langOfCfg(cfg), T = R[lang], firm = cfg.firm.name || 'la firma';
   const owner = await db.firmOwner(chat.firmId).catch(() => null);
+  if (owner) await billing.fresh(owner);
   if (owner && !db.access(owner).active) return text(from, T.closed(firm));
   const inc = incoming(msg);
   const row = await db.addChatMsg(from, 'user', inc.text, inc.media);
@@ -364,6 +366,7 @@ async function handle(msg, profileName) {
   if (!who) return text(from, R[langOf(from)].unknown);
   const { firmId, cfg, member, account } = who;
   const lang = langOfCfg(cfg), T = L[lang];
+  if (account) await billing.fresh(account);
   if (account && !db.access(account).active) return text(from, T.expired);
   const me = Object.assign({}, member, { phone: from });
 

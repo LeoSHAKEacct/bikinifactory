@@ -67,16 +67,16 @@ a{color:inherit}
 .hero .sub{font-size:clamp(17px,1.6vw,20px);line-height:1.55;max-width:600px;margin:0 auto 34px;color:rgba(255,255,255,.88)}
 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .fine{font-size:13.5px;margin-top:20px;color:rgba(255,255,255,.7)}
-.hero-owl{position:absolute;right:max(2vw,calc(50% - 720px));bottom:0;width:clamp(150px,22vw,330px);z-index:0;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));
+.hero-owl{position:absolute;right:max(3vw,calc(50% - 700px));bottom:0;width:clamp(110px,13vw,200px);z-index:0;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));
   animation:bob 5s ease-in-out infinite}
 .hero-owl img{width:100%;height:auto}
-.ring{position:absolute;top:-24%;left:-30%;background:rgba(255,255,255,.95);color:var(--ink);font-size:13.5px;line-height:1.35;text-align:left;
+.ring{position:absolute;top:-30%;right:80%;background:rgba(255,255,255,.95);color:var(--ink);font-size:13.5px;line-height:1.35;text-align:left;
   padding:10px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 12px 30px rgba(0,0,0,.25);width:max-content;max-width:210px;animation:pop .6s 1.2s both}
 .ring small{display:block;color:var(--muted);font-size:11.5px}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.95)}}
 @media (max-width:900px){.hero-owl{opacity:.95;right:-10px}.ring{display:none}}
-@media (max-width:640px){.hero{padding-bottom:180px}.hero-owl{width:150px;right:50%;transform:translateX(50%);animation:none}}
+@media (max-width:640px){.hero{padding-bottom:140px}.hero-owl{width:112px;right:50%;transform:translateX(50%);animation:none}}
 .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid rgba(255,255,255,.6);border-radius:12px}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
 @keyframes cue{to{transform:translateY(12px);opacity:0}}
@@ -204,3 +204,14 @@ h2 em{font-style:italic;color:#7d7368}
 }
 .plan .price{font-size:clamp(30px,3vw,38px)}
 .plan .price small{white-space:nowrap}
+
+/* Holly's eyes follow the mouse: new irises and pupils drawn exactly over the painted ones */
+.owl{position:relative;transform-origin:50% 90%;transition:transform .35s ease-out}
+.eye{position:absolute;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 55%,#ffc566 0 38%,#f3a64c 62%,#d27a35 88%,#9c4d22 100%);box-shadow:inset 0 3px 3px rgba(110,45,15,.55)}
+.eye.er{left:36.17%;top:28.9%;width:11.73%;height:11.67%}
+.eye.el{left:18.16%;top:34.44%;width:8.94%;height:10.83%}
+.eye b{position:absolute;left:15%;top:15%;width:70%;height:70%;border-radius:50%;will-change:transform;
+  background:radial-gradient(circle at 50% 55%,#5e2208 0 40%,#3a1104 62%,#220903 100%)}
+.eye b::after{content:"";position:absolute;left:20%;top:16%;width:26%;height:26%;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(255,255,255,.8)}
+.eye b::before{content:"";position:absolute;right:20%;bottom:18%;width:10%;height:10%;border-radius:50%;background:rgba(255,255,255,.7)}
