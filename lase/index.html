@@ -335,7 +335,7 @@ body.intro{overflow:hidden}
 /* stop at every section: native snap, handled by the browser (fast, trackpad-safe) */
 /* horizontal page: each section is a full-screen panel, side by side */
 html,body{height:100%;overflow:hidden}
-.hs{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.hs{position:fixed;inset:0;display:flex;overflow-x:hidden;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 body.intro .hs{overflow:hidden}
 .hs::-webkit-scrollbar,.pnl::-webkit-scrollbar{display:none}
 .pnl{position:relative;flex:0 0 100vw;width:100vw;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:none;overscroll-behavior-y:contain}
@@ -2539,13 +2539,17 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const hs = document.getElementById("hs"), pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
+  // the four main pages that scrolling and swiping move between; every other page is opened from the menu
+  const MAIN = ["top", "properties", "projects", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
+  const nextMain = (cur, down) => { if (down) { const m = MAIN.find(i => i > cur); return m == null ? MAIN[0] : m; } const m = [...MAIN].reverse().find(i => i < cur); return m == null ? cur : m; };
+  window.LASE_MAIN = MAIN; window.LASE_NEXT_MAIN = nextMain;
   const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
-  dots.innerHTML = pnls.map(() => "<i></i>").join("");
-  dots.querySelectorAll("i").forEach((d, i) => d.onclick = () => go(i));
-  const mark = () => { const i = idx(); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === i)); prev.disabled = i === 0; nextB.disabled = i === pnls.length - 1; document.getElementById("hpFirst").hidden = i === 0; };
+  dots.innerHTML = MAIN.map(() => "<i></i>").join("");   // one dot per main page
+  dots.querySelectorAll("i").forEach((d, k) => d.onclick = () => go(MAIN[k]));
+  const mark = () => { const i = idx(), on = MAIN.reduce((a, m, k) => m <= i ? k : a, 0); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === on)); prev.disabled = i === 0; nextB.disabled = false; document.getElementById("hpFirst").hidden = i === 0; };
   hs.addEventListener("scroll", mark, {passive: true}); mark();
   document.getElementById("hpFirst").onclick = () => { pnls[0].scrollTop = 0; go(0); };
-  prev.onclick = () => go(idx() - 1); nextB.onclick = () => go(idx() + 1);
+  prev.onclick = () => go(nextMain(idx(), false)); nextB.onclick = () => go(nextMain(idx(), true));
   // wheel / trackpad: one flick = one page once the panel can't scroll further. Momentum after a move (or after the
   // flick that revealed the title) is absorbed, but a new flick is recognised straight away, so it never feels stuck.
   let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1, roomAt = -1e9, rise = 0;
@@ -2568,7 +2572,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     if (!down && cur === 0) return;                                                          // top of the first panel: the title reveal handles it
     e.preventDefault();
     if (absorbing) return;
-    const next = down && cur === pnls.length - 1 ? 0 : Math.max(0, Math.min(pnls.length - 1, cur + (down ? 1 : -1))); if (next === cur) return;   // the last page loops to the first
+    const next = nextMain(cur, down); if (next === cur) return;   // main pages only; after Contact it loops to Home
     lastMove = now; target = next; absorbing = true; go(next, down);
   }, {passive: false});
   // phones: swiping up at the end of a page moves to the next page (down at its top: back); a slide stopped halfway settles
@@ -2577,16 +2581,17 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
       if (B.classList.contains("intro") || (e.target.closest && e.target.closest("input,textarea,select,.lmap,.brand-pop"))) return;
       tY = e.touches[0].clientY; tX = e.touches[0].clientX; tTop = pnls[i].scrollTop; }, {passive: true});
     hs.addEventListener("touchend", e => { if (tY == null || window.__lstUsed || B.classList.contains("lsearch-on")) { tY = null; return; } const i = idx(), p = pnls[i], t = e.changedTouches[0], dy = t.clientY - tY, dx = t.clientX - tX; tY = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) { if (dx < 0 || i > 0) go(nextMain(i, dx < 0)); return; }   // a sideways swipe moves between the main pages too
       if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
       const down = dy < 0, atEdge = down ? tTop >= p.scrollHeight - p.clientHeight - 48 : tTop <= 2;   // a sliver left below counts as the end
-      if (atEdge && (down || i > 0)) go(down && i === pnls.length - 1 ? 0 : i + (down ? 1 : -1), down); }, {passive: true});
+      if (atEdge && (down || i > 0)) go(nextMain(i, down), down); }, {passive: true});
     const settle = () => { clearTimeout(st); st = setTimeout(() => { if (touching) return; const W = hs.clientWidth, x = hs.scrollLeft, n = Math.round(x / W); if (Math.abs(x - n * W) > 2) hs.scrollTo({left: n * W, behavior: reduce ? "auto" : "smooth"}); }, 240); };
     addEventListener("touchend", () => { touching = false; settle(); }, {passive: true}); addEventListener("touchcancel", () => { touching = false; settle(); }, {passive: true});
     hs.addEventListener("scroll", settle, {passive: true}); }
   addEventListener("keydown", e => {
     if (e.defaultPrevented || B.classList.contains("intro") || (e.target.closest && e.target.closest("input,textarea,select"))) return;
-    if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(idx() + 1); }
-    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(idx() - 1); }
+    if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(nextMain(idx(), true)); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(nextMain(idx(), false)); }
   });
   addEventListener("resize", () => { hs.scrollLeft = idx() * hs.clientWidth; });
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)), i = t ? pnls.findIndex(p => p.contains(t)) : -1; if (i > 0) requestAnimationFrame(() => { B.classList.remove("intro"); hs.scrollLeft = i * hs.clientWidth; mark(); }); }
@@ -2762,7 +2767,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const name = p => { const e = p && p.querySelector(".eyebrow"); return e ? e.textContent.trim().replace(/\s+/g, " ") : "Home"; };
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
   const mark = () => { const i = idx(); b.classList.toggle("on", i > 0);
-    if (i > 0) { const t = i === 1 ? "Home" : name(pnls[i - 1]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); } };
+    if (i > 0) { const pm = window.LASE_NEXT_MAIN ? window.LASE_NEXT_MAIN(i, false) : i - 1, t = pm === 0 ? "Home" : name(pnls[pm]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); } };
   b.onclick = () => { const p = document.getElementById("hpPrev"); if (p) p.click(); else hs.scrollTo({left: (idx() - 1) * hs.clientWidth, behavior: "smooth"}); };
   hs.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true}); mark();
 })();
