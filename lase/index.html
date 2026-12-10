@@ -845,7 +845,7 @@ body.intro .lm-dock{z-index:56}
 
 /* the LASE heartbeat logo closes the site, small, under the "How can we help you?" box */
 .about{grid-template-columns:1fr!important;max-width:820px}
-.end-logo{display:flex;justify-content:flex-end;margin-top:26px;mix-blend-mode:screen}
+.end-logo{display:none!important;justify-content:flex-end;margin-top:26px;mix-blend-mode:screen}
 .end-logo .portrait{width:min(240px,55vw)}
 @media(max-width:900px){.end-logo{justify-content:center;margin-top:30px}}
 
@@ -2545,8 +2545,8 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const hs = document.getElementById("hs"), pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
-  // the four main pages that scrolling and swiping move between; every other page is opened from the menu
-  const MAIN = ["top", "properties", "projects", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
+  // the five main pages that scrolling and swiping move between; every other page is opened from the menu
+  const MAIN = ["top", "properties", "projects", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
   const nextMain = (cur, down) => { if (down) { const m = MAIN.find(i => i > cur); return m == null ? MAIN[0] : m; } const m = [...MAIN].reverse().find(i => i < cur); return m == null ? cur : m; };
   window.LASE_MAIN = MAIN; window.LASE_NEXT_MAIN = nextMain;
   const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
