@@ -2591,23 +2591,29 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   let vBusy = false;
   const vslide = (cur, i) => {
     if (vBusy) return; vBusy = true; B.classList.remove("intro");
-    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, down = i > cur, sg = down ? 1 : -1, dx = (cur - i) * W, ease = "cubic-bezier(.65,0,.25,1)", out = "cubic-bezier(.5,0,.75,0)";
+    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, sg = i > cur ? 1 : -1, dx = (cur - i) * W;
+    const settle = "cubic-bezier(.16,.84,.24,1)", lift = "cubic-bezier(.55,0,.8,.3)";
     T.scrollTop = 0;
+    // the leaving pictures lift off the page (copies on top of everything) and fly away at different speeds
+    const gone = [...C.querySelectorAll(".lp-big,.lp-small,.tile")], flyers = gone.map((x, k) => {
+      const r = x.getBoundingClientRect(), c = x.cloneNode(true);
+      c.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:90;pointer-events:none;transition:none;translate:0 0;transform:none`;
+      document.body.appendChild(c); x.style.visibility = "hidden"; return c; });
     [C, T].forEach(x => { x.style.position = "relative"; x.style.transition = "none"; });
-    T.style.zIndex = 6; C.style.zIndex = 5; T.style.transform = `translate(${dx}px,${sg * H}px)`;
-    // the leaving page's pictures fly away at different speeds; the arriving page's squares rise one after another
-    const gone = [...C.querySelectorAll(".lp-big,.lp-small,.tile")], come = [...T.querySelectorAll(".lp-big,.lp-small,.tile")];
-    gone.forEach(x => { x.style.transition = "none"; });
-    come.forEach((x, k) => { x.style.transition = "none"; x.style.translate = `0 ${sg * (220 + k * 170)}px`; x.style.opacity = "0"; });
+    T.style.zIndex = 6; C.style.zIndex = 5; T.style.transform = `translate(${dx}px,0)`; T.style.opacity = "0";
+    // the arriving squares: the far-right ones first, as if chasing the pictures that leave
+    const come = [...T.querySelectorAll(".lp-big,.lp-small,.tile")].sort((p, q) => q.offsetLeft + q.offsetWidth - (p.offsetLeft + p.offsetWidth) || q.offsetTop - p.offsetTop);
+    come.forEach((x, k) => { x.style.transition = "none"; x.style.translate = `0 ${sg * (H * .95 + k * 90)}px`; });
     T.offsetHeight;
-    T.style.transition = `transform .9s ${ease}`; C.style.transition = `transform 1s ${ease}, opacity .8s`;
-    T.style.transform = `translate(${dx}px,0)`; C.style.transform = `translateY(${-sg * .18 * H}px)`; C.style.opacity = "0";
-    gone.forEach((x, k) => { const d = .55 + k * .22; x.style.transition = `translate ${d}s ${out}, opacity ${d}s`; x.style.translate = `0 ${-sg * (H * (1 + k * .45))}px`; x.style.opacity = ".2"; });
-    come.forEach((x, k) => { const d = .9 + k * .16, w = .12 + k * .1; x.style.transition = `translate ${d}s ${ease} ${w}s, opacity ${d * .7}s ease ${w}s`; x.style.translate = "0 0"; x.style.opacity = "1"; });
-    const total = Math.max(1000, (come.length ? 900 + (come.length - 1) * 160 + 120 + (come.length - 1) * 100 : 0)) + 80;
+    T.style.transition = "opacity .45s ease"; T.style.opacity = "1";
+    C.style.transition = `opacity .45s ease, transform .6s ${lift}`; C.style.opacity = "0"; C.style.transform = `translateY(${-sg * .08 * H}px)`;
+    flyers.forEach((c, k) => { const d = .62 + k * .2; c.style.transition = `translate ${d}s ${lift}, opacity ${d}s ease`; c.style.translate = `0 ${-sg * (H + 200 + k * 120)}px`; c.style.opacity = ".85"; });
+    come.forEach((x, k) => { const d = .82 + k * .1, w = .04 + k * .09; x.style.transition = `translate ${d}s ${settle} ${w}s`; x.style.translate = "0 0"; });
+    const total = Math.max(1100, come.length ? Math.round((.82 + (come.length - 1) * .1 + .04 + (come.length - 1) * .09) * 1000) : 0) + 60;
     setTimeout(() => { const snap = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.style.scrollBehavior = "auto"; hs.scrollLeft = i * W;
       [C, T].forEach(x => { x.style.transition = "none"; x.style.transform = ""; x.style.opacity = ""; x.style.zIndex = ""; });
-      [...gone, ...come].forEach(x => { x.style.transition = ""; x.style.translate = ""; x.style.opacity = ""; });
+      come.forEach(x => { x.style.transition = ""; x.style.translate = ""; });
+      flyers.forEach(c => c.remove()); gone.forEach(x => { x.style.visibility = ""; });
       requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; vBusy = false; }); }, total);
   };
   const go = (i, fromTop = true) => { if (VIDS[0] >= 0 && VIDS[1] >= 0 && ((idx() === VIDS[0] && i === VIDS[1]) || (idx() === VIDS[1] && i === VIDS[0]))) { vslide(idx(), i); return; } i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
