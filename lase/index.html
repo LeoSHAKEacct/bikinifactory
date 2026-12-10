@@ -2578,19 +2578,24 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   let vBusy = false;
   const vslide = (cur, i) => {
     if (vBusy) return; vBusy = true; B.classList.remove("intro");
-    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, down = i > cur, dx = (cur - i) * W, ease = "cubic-bezier(.65,0,.25,1)";
+    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, down = i > cur, sg = down ? 1 : -1, dx = (cur - i) * W, ease = "cubic-bezier(.65,0,.25,1)", out = "cubic-bezier(.5,0,.75,0)";
     T.scrollTop = 0;
     [C, T].forEach(x => { x.style.position = "relative"; x.style.transition = "none"; });
-    T.style.zIndex = 6; C.style.zIndex = 5; T.style.transform = `translate(${dx}px,${down ? H : -H}px)`;
-    const pics = C.querySelectorAll(".lp-big,.lp-small,.tile"); pics.forEach(x => { x.style.transition = `translate .85s ${ease}`; });
+    T.style.zIndex = 6; C.style.zIndex = 5; T.style.transform = `translate(${dx}px,${sg * H}px)`;
+    // the leaving page's pictures fly away at different speeds; the arriving page's squares rise one after another
+    const gone = [...C.querySelectorAll(".lp-big,.lp-small,.tile")], come = [...T.querySelectorAll(".lp-big,.lp-small,.tile")];
+    gone.forEach(x => { x.style.transition = "none"; });
+    come.forEach((x, k) => { x.style.transition = "none"; x.style.translate = `0 ${sg * (220 + k * 170)}px`; x.style.opacity = "0"; });
     T.offsetHeight;
-    T.style.transition = `transform .85s ${ease}`; C.style.transition = `transform .85s ${ease}, opacity .85s`;
-    T.style.transform = `translate(${dx}px,0)`; C.style.transform = `translateY(${down ? -.3 * H : .3 * H}px)`; C.style.opacity = ".35";
-    pics.forEach((x, k) => { x.style.translate = `0 ${(down ? -1 : 1) * (60 + k * 40)}px`; });
+    T.style.transition = `transform .9s ${ease}`; C.style.transition = `transform 1s ${ease}, opacity .8s`;
+    T.style.transform = `translate(${dx}px,0)`; C.style.transform = `translateY(${-sg * .18 * H}px)`; C.style.opacity = "0";
+    gone.forEach((x, k) => { const d = .55 + k * .22; x.style.transition = `translate ${d}s ${out}, opacity ${d}s`; x.style.translate = `0 ${-sg * (H * (1 + k * .45))}px`; x.style.opacity = ".2"; });
+    come.forEach((x, k) => { const d = .9 + k * .16, w = .12 + k * .1; x.style.transition = `translate ${d}s ${ease} ${w}s, opacity ${d * .7}s ease ${w}s`; x.style.translate = "0 0"; x.style.opacity = "1"; });
+    const total = Math.max(1000, (come.length ? 900 + (come.length - 1) * 160 + 120 + (come.length - 1) * 100 : 0)) + 80;
     setTimeout(() => { const snap = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.style.scrollBehavior = "auto"; hs.scrollLeft = i * W;
       [C, T].forEach(x => { x.style.transition = "none"; x.style.transform = ""; x.style.opacity = ""; x.style.zIndex = ""; });
-      pics.forEach(x => { x.style.transition = ""; x.style.translate = ""; });
-      requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; vBusy = false; }); }, 880);
+      [...gone, ...come].forEach(x => { x.style.transition = ""; x.style.translate = ""; x.style.opacity = ""; });
+      requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; vBusy = false; }); }, total);
   };
   const go = (i, fromTop = true) => { if (VIDS[0] >= 0 && VIDS[1] >= 0 && ((idx() === VIDS[0] && i === VIDS[1]) || (idx() === VIDS[1] && i === VIDS[0]))) { vslide(idx(), i); return; } i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
   dots.innerHTML = MAIN.map(() => "<i></i>").join("");   // one dot per main page
