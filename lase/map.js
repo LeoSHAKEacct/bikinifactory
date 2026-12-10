@@ -84,7 +84,10 @@
      shrinks into the empty space between the logo and the language picker. A click on it opens the big map. ---- */
   const right = document.querySelector("#nav .nav-right"), lang = document.getElementById("lang");
   if (right && lang) {
-    const slot = document.createElement("span"); slot.className = "lm-slot"; slot.setAttribute("aria-hidden", "true"); right.insertBefore(slot, lang);
+    const slot = document.createElement("span"); slot.className = "lm-slot"; slot.setAttribute("aria-hidden", "true");
+    // computers: the small map sits on the left of the top bar (balancing the language picker and button on the right);
+    // phones: next to the language picker
+    if (innerWidth > 700) { const w = document.querySelector("#nav .wrap"); w.insertBefore(slot, w.firstChild); } else right.insertBefore(slot, lang);
     const dock = document.createElement("button"); dock.type = "button"; dock.className = "lm-dock big"; dock.setAttribute("aria-label", "Open the map of our properties");
     dock.innerHTML = `<div class="lm-dmap"></div><span class="lm-dcap">Our properties <b>· tap to open</b></span>`;
     document.body.appendChild(dock);
