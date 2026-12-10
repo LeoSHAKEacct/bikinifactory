@@ -2552,17 +2552,20 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
   // the main pages that scrolling and swiping move between; every other page is opened from the menu
-  const MAIN = ["top", "properties", "life", "dubai", "projects", "brands", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
-  // after a page is opened from the menu, scrolling shows every page in order from there; back on Home it's main pages only again
+  const MAIN = ["top", "properties", "life", "dubai", "projects", "track", "land", "brands", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
+  // two flows: plain scrolling (flow A) moves between the main pages; once a page is opened from the menu, scrolling
+  // shows every page in order (flow B) for the rest of the visit
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".fmenu a[href^='#'],.mnav a[href^='#']")) window.__seqAll = true; }, true);
-  hs.addEventListener("scroll", () => { if (hs.scrollLeft < 5) window.__seqAll = false; }, {passive: true});
   const nextMain = (cur, down) => { if (window.__seqAll) return down ? (cur + 1) % pnls.length : Math.max(0, cur - 1);
     if (down) { const m = MAIN.find(i => i > cur); return m == null ? MAIN[0] : m; } const m = [...MAIN].reverse().find(i => i < cur); return m == null ? cur : m; };
   window.LASE_MAIN = MAIN; window.LASE_NEXT_MAIN = nextMain;
   const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
   dots.innerHTML = MAIN.map(() => "<i></i>").join("");   // one dot per main page
   dots.querySelectorAll("i").forEach((d, k) => d.onclick = () => go(MAIN[k]));
-  const mark = () => { const i = idx(), on = MAIN.reduce((a, m, k) => m <= i ? k : a, 0); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === on)); prev.disabled = i === 0; nextB.disabled = false; document.getElementById("hpFirst").hidden = i === 0; };
+  let dotsAll = false;
+  const setDots = () => { const all = !!window.__seqAll; if (all === dotsAll && dots.children.length) return; dotsAll = all; const list = all ? pnls.map((_, k) => k) : MAIN;
+    dots.innerHTML = list.map(() => "<i></i>").join(""); dots.querySelectorAll("i").forEach((d, k) => d.onclick = () => go(list[k])); };
+  const mark = () => { setDots(); const i = idx(), on = dotsAll ? i : MAIN.reduce((a, m, k) => m <= i ? k : a, 0); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === on)); prev.disabled = i === 0; nextB.disabled = false; document.getElementById("hpFirst").hidden = i === 0; };
   hs.addEventListener("scroll", mark, {passive: true}); mark();
   document.getElementById("hpFirst").onclick = () => { pnls[0].scrollTop = 0; go(0); };
   prev.onclick = () => go(nextMain(idx(), false)); nextB.onclick = () => go(nextMain(idx(), true));
