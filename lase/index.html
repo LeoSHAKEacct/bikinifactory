@@ -1400,6 +1400,13 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
 #track .pcard.tall>img[src*="samana"]{object-position:80% 50%!important}
 #track .pcard.tall>img[src*="sobha"]{object-position:76% 60%!important}
 #track .pcard.tall>img[src*="manama"]{object-position:78% 60%!important}
+
+/* Track Record: Samana, Sobha One and the GCC towers whole and large, taller than the screen, sliding past as you scroll */
+@media(min-width:701px){
+  #track .pcard.big{grid-template-columns:minmax(0,600px) 1fr!important}
+  #track .pcard.big:nth-child(even){grid-template-columns:1fr minmax(0,600px)!important}
+}
+#track .pcard.big>img{aspect-ratio:auto!important;width:100%;height:auto;object-fit:contain}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1559,20 +1566,20 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
           <a href="#contact" class="btn btn-gilt" data-goal="Channel partnership" data-msg="I'd like to discuss a joint venture / project like Empire Lake View.">Discuss a Joint Venture →</a>
         </div>
       </article>
-      <article class="pcard tall reveal">
-        <img src="past/samana-barari-views.jpg" alt="Samana Barari Views II by Samana Developers, Majan, Dubai" loading="lazy">
+      <article class="pcard big reveal">
+        <img src="past/samana-tower.jpg" alt="Samana Barari Views II by Samana Developers, Majan, Dubai" loading="lazy">
         <div class="body"><small>Majan · Dubai</small><h3>Samana Barari Views II</h3><p>By Samana Developers. Exceptional amenities and one of the longest payment plans in the market.</p>
           <div class="chips2"><span>642 units</span><span>8-year plan</span><span>From AED 670K</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Off-plan investment" data-msg="I'm interested in projects like Samana Barari Views II (Majan).">Ask about similar →</a></div>
       </article>
-      <article class="pcard tall reveal">
-        <img src="past/sobha-one-golf-ridges.jpg" alt="Sobha One Villas, Golf Ridges edition" loading="lazy">
+      <article class="pcard big reveal">
+        <img src="past/sobha-tower.jpg" alt="Sobha One Villas, Golf Ridges edition" loading="lazy">
         <div class="body"><small>Golf Ridges · Sobha One</small><h3>Sobha One Villas</h3><p>Only 49 villas overlooking the golf course, with internal lifts and two parking spaces each.</p>
           <div class="chips2"><span>4–5 beds</span><span>Mid-2027</span><span>From AED 6.7M</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Off-plan investment" data-msg="I'm interested in villas like Sobha One Golf Ridges.">Ask about similar →</a></div>
       </article>
-      <article class="pcard tall reveal">
-        <img src="manama-waterfront.jpg" alt="GCC waterfront development opportunity, Manama waterfront, Bahrain" loading="lazy">
+      <article class="pcard big reveal">
+        <img src="past/bahrain-wtc.jpg" alt="GCC waterfront development opportunity, Manama waterfront, Bahrain" loading="lazy">
         <div class="body"><small>Manama Waterfront · Bahrain</small><h3>GCC Waterfront Opportunity</h3><p>Prime waterfront plots for joint-venture partners across the UAE, Bahrain, Qatar, KSA and Oman.</p>
           <div class="chips2"><span>JV plots</span><span>Asset swap</span><span>Flexible payment</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Channel partnership" data-msg="I'd like to discuss GCC waterfront development / JV opportunities.">Discuss a partnership →</a></div>
@@ -2877,11 +2884,11 @@ window.LASE_PROJECTS = [
    desc: "Six-bedroom beachfront villa with a 22-metre pool. 1,850 m² plot, 1,240 m² built.", url: "https://villa-noor-dubai-shake1.vercel.app/"},
   {name: "Empire Lake View", where: "Dubai · Empire Developments", kind: "Joint venture · Latest launch", meta: "Landmark lakeside tower", img: "past/empire-lake-view.jpg",
    desc: "LASE's CEO, Azeem Akhtar, assisted the joint-venture deal behind this landmark lakeside tower by Empire Developments.", goal: "Off-plan investment"},
-  {name: "Samana Barari Views II", where: "Majan · Dubai", kind: "Apartments · Samana Developers", meta: "642 units · 8-year plan · From AED 670K", img: "past/samana-barari-views.jpg",
+  {name: "Samana Barari Views II", where: "Majan · Dubai", kind: "Apartments · Samana Developers", meta: "642 units · 8-year plan · From AED 670K", img: "past/samana-tower.jpg",
    desc: "Exceptional amenities and one of the longest payment plans in the market.", goal: "Off-plan investment"},
-  {name: "Sobha One Villas", where: "Golf Ridges · Dubai", kind: "Villas · Sobha", meta: "4–5 beds · Mid-2027 · From AED 6.7M", img: "past/sobha-one-golf-ridges.jpg",
+  {name: "Sobha One Villas", where: "Golf Ridges · Dubai", kind: "Villas · Sobha", meta: "4–5 beds · Mid-2027 · From AED 6.7M", img: "past/sobha-tower.jpg",
    desc: "Only 49 villas overlooking the golf course, with internal lifts and two parking spaces each.", goal: "Off-plan investment"},
-  {name: "GCC Waterfront Opportunity", where: "Manama Waterfront · Bahrain", kind: "JV plots · UAE, Bahrain, Qatar, KSA, Oman", meta: "JV plots · Asset swap · Flexible payment", img: "manama-waterfront.jpg",
+  {name: "GCC Waterfront Opportunity", where: "Manama Waterfront · Bahrain", kind: "JV plots · UAE, Bahrain, Qatar, KSA, Oman", meta: "JV plots · Asset swap · Flexible payment", img: "past/bahrain-wtc.jpg",
    desc: "Prime waterfront plots for joint-venture partners across the UAE, Bahrain, Qatar, KSA and Oman.", goal: "Channel partnership"},
 ];
 (() => {
