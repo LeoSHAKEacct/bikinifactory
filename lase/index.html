@@ -1378,7 +1378,7 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
 /* computers: the back link sits just right of the small map on the left of the top bar */
 @media(min-width:701px) and (hover:hover){
   #nav .wrap>.lm-slot{margin-right:auto}
-  .pgback{left:calc(max(20px,50% - 600px) + 74px + 18px)!important}
+  .pgback{left:24px!important}   /* the back link at the left edge of the screen, the map after it */
 }
 
 .life-pics figure{pointer-events:auto;transition:transform .4s,box-shadow .4s}
@@ -2819,7 +2819,11 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const name = p => { const e = p && p.querySelector(".eyebrow"); return e ? e.textContent.trim().replace(/\s+/g, " ") : "Home"; };
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
   const mark = () => { const i = idx(); b.classList.toggle("on", i > 0);
-    if (i > 0) { const pm = window.LASE_NEXT_MAIN ? window.LASE_NEXT_MAIN(i, false) : i - 1, t = pm === 0 ? "Home" : name(pnls[pm]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); } };
+    if (i > 0) { const pm = window.LASE_NEXT_MAIN ? window.LASE_NEXT_MAIN(i, false) : i - 1, t = pm === 0 ? "Home" : name(pnls[pm]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); }
+    // the small map always sits after the back link (on narrower screens it steps right to make room)
+    const slot = document.querySelector("#nav .wrap>.lm-slot");
+    if (slot) { const prev = slot.style.marginLeft; slot.style.marginLeft = "0px"; const need = i > 0 ? Math.max(0, b.getBoundingClientRect().right + 18 - slot.getBoundingClientRect().left) : 0;
+      slot.style.marginLeft = need + "px"; if (prev !== slot.style.marginLeft) dispatchEvent(new Event("resize")); } };
   b.onclick = () => { const p = document.getElementById("hpPrev"); if (p) p.click(); else hs.scrollTo({left: (idx() - 1) * hs.clientWidth, behavior: "smooth"}); };
   hs.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true}); mark();
 })();
