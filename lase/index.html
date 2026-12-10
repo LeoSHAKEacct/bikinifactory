@@ -1374,6 +1374,12 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
   body.intro #nav .logo{transform:translate(-50%,calc(-50% + 50vh - 36px)) scale(2.1);text-shadow:0 4px 30px rgba(0,0,0,.45)}
   body.intro .pgback{opacity:0!important}
 }
+
+/* computers: the back link sits just right of the small map on the left of the top bar */
+@media(min-width:701px) and (hover:hover){
+  #nav .wrap>.lm-slot{margin-right:auto}
+  .pgback{left:calc(max(20px,50% - 600px) + 74px + 18px)!important}
+}
 </style>
 </head>
 <body class="intro nophoto">
