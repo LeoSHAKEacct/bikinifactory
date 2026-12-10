@@ -1394,6 +1394,12 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
 .lm-pa{position:absolute;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,7,12,.55);backdrop-filter:blur(6px);color:#fff;font:400 20px/1 sans-serif;cursor:pointer;padding:0}
 .lm-pa:hover{border-color:#d4af6a}.lm-pv{left:10px}.lm-nx{right:10px}
 .lm-cnt{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(5,7,12,.65);color:#fff;font:600 11px "Space Grotesk",sans-serif}
+
+/* Track Record: every project as tall as Empire Lake View (same shape), framed on its building */
+#track .pcard.tall>img{aspect-ratio:409/1140!important;width:100%;height:auto;object-fit:cover}
+#track .pcard.tall>img[src*="samana"]{object-position:80% 50%!important}
+#track .pcard.tall>img[src*="sobha"]{object-position:76% 60%!important}
+#track .pcard.tall>img[src*="manama"]{object-position:78% 60%!important}
 </style>
 </head>
 <body class="intro nophoto">
@@ -1565,7 +1571,7 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
           <div class="chips2"><span>4–5 beds</span><span>Mid-2027</span><span>From AED 6.7M</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Off-plan investment" data-msg="I'm interested in villas like Sobha One Golf Ridges.">Ask about similar →</a></div>
       </article>
-      <article class="pcard reveal">
+      <article class="pcard tall reveal">
         <img src="manama-waterfront.jpg" alt="GCC waterfront development opportunity, Manama waterfront, Bahrain" loading="lazy">
         <div class="body"><small>Manama Waterfront · Bahrain</small><h3>GCC Waterfront Opportunity</h3><p>Prime waterfront plots for joint-venture partners across the UAE, Bahrain, Qatar, KSA and Oman.</p>
           <div class="chips2"><span>JV plots</span><span>Asset swap</span><span>Flexible payment</span></div>
