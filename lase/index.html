@@ -2544,7 +2544,11 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
   // the five main pages that scrolling and swiping move between; every other page is opened from the menu
   const MAIN = ["top", "properties", "projects", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
-  const nextMain = (cur, down) => { if (down) { const m = MAIN.find(i => i > cur); return m == null ? MAIN[0] : m; } const m = [...MAIN].reverse().find(i => i < cur); return m == null ? cur : m; };
+  // after a page is opened from the menu, scrolling shows every page in order from there; back on Home it's main pages only again
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".fmenu a[href^='#'],.mnav a[href^='#']")) window.__seqAll = true; }, true);
+  hs.addEventListener("scroll", () => { if (hs.scrollLeft < 5) window.__seqAll = false; }, {passive: true});
+  const nextMain = (cur, down) => { if (window.__seqAll) return down ? (cur + 1) % pnls.length : Math.max(0, cur - 1);
+    if (down) { const m = MAIN.find(i => i > cur); return m == null ? MAIN[0] : m; } const m = [...MAIN].reverse().find(i => i < cur); return m == null ? cur : m; };
   window.LASE_MAIN = MAIN; window.LASE_NEXT_MAIN = nextMain;
   const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
   dots.innerHTML = MAIN.map(() => "<i></i>").join("");   // one dot per main page
