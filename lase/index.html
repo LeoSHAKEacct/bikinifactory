@@ -1380,6 +1380,14 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
   #nav .wrap>.lm-slot{margin-right:auto}
   .pgback{left:calc(max(20px,50% - 600px) + 74px + 18px)!important}
 }
+
+.life-pics figure{pointer-events:auto;transition:transform .4s,box-shadow .4s}
+.life-pics figure:hover{transform:translateY(-4px);box-shadow:0 50px 90px -30px rgba(0,10,40,.85)}
+.life-pics{pointer-events:none}
+.life-in{pointer-events:none}.life-in a,.life-in button,.life-in p,.life-in h2{pointer-events:auto}
+.life-pics{z-index:3}
+#dubai .tile .lbl b::after{content:" →";opacity:0;transition:opacity .3s}
+#dubai .tile:hover .lbl b::after{opacity:1}
 </style>
 </head>
 <body class="intro nophoto">
@@ -2559,7 +2567,26 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const nextMain = (cur, down) => { if (window.__seqAll) return down ? (cur + 1) % pnls.length : Math.max(0, cur - 1);
     if (down) { const m = MAIN.find(i => i > cur); return m == null ? MAIN[0] : m; } const m = [...MAIN].reverse().find(i => i < cur); return m == null ? cur : m; };
   window.LASE_MAIN = MAIN; window.LASE_NEXT_MAIN = nextMain;
-  const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
+  // The Dubai life <-> Where We Work: the next page rises from below (vertical), the photos drift upward as it comes in
+  const VIDS = ["life", "dubai"].map(id => pnls.findIndex(p => p.querySelector("#" + id)));
+  let vBusy = false;
+  const vslide = (cur, i) => {
+    if (vBusy) return; vBusy = true; B.classList.remove("intro");
+    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, down = i > cur, dx = (cur - i) * W, ease = "cubic-bezier(.65,0,.25,1)";
+    T.scrollTop = 0;
+    [C, T].forEach(x => { x.style.position = "relative"; x.style.transition = "none"; });
+    T.style.zIndex = 6; C.style.zIndex = 5; T.style.transform = `translate(${dx}px,${down ? H : -H}px)`;
+    const pics = C.querySelectorAll(".lp-big,.lp-small,.tile"); pics.forEach(x => { x.style.transition = `translate .85s ${ease}`; });
+    T.offsetHeight;
+    T.style.transition = `transform .85s ${ease}`; C.style.transition = `transform .85s ${ease}, opacity .85s`;
+    T.style.transform = `translate(${dx}px,0)`; C.style.transform = `translateY(${down ? -.3 * H : .3 * H}px)`; C.style.opacity = ".35";
+    pics.forEach((x, k) => { x.style.translate = `0 ${(down ? -1 : 1) * (60 + k * 40)}px`; });
+    setTimeout(() => { const snap = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.style.scrollBehavior = "auto"; hs.scrollLeft = i * W;
+      [C, T].forEach(x => { x.style.transition = "none"; x.style.transform = ""; x.style.opacity = ""; x.style.zIndex = ""; });
+      pics.forEach(x => { x.style.transition = ""; x.style.translate = ""; });
+      requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; vBusy = false; }); }, 880);
+  };
+  const go = (i, fromTop = true) => { if (VIDS[0] >= 0 && VIDS[1] >= 0 && ((idx() === VIDS[0] && i === VIDS[1]) || (idx() === VIDS[1] && i === VIDS[0]))) { vslide(idx(), i); return; } i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
   dots.innerHTML = MAIN.map(() => "<i></i>").join("");   // one dot per main page
   dots.querySelectorAll("i").forEach((d, k) => d.onclick = () => go(MAIN[k]));
   let dotsAll = false;
@@ -2903,6 +2930,16 @@ window.LASE_PROJECTS = [
 <script>
 /* phones: every new touch starts clean, so a sideways swipe on the homes or the calculator never blocks the next page swipe */
 addEventListener("touchstart", () => { window.__lstUsed = false; }, {passive: true, capture: true});
+</script>
+<script>
+/* pictures that lead somewhere: The Dubai life photos open the homes (Properties); Where We Work's places open what the site has on them */
+(() => {
+  const J = t => window.LASE_JUMP && window.LASE_JUMP(document.getElementById(t));
+  document.querySelectorAll(".life-pics figure").forEach(f => { f.style.cursor = "pointer"; f.title = "See our homes"; f.onclick = () => J("properties"); });
+  const tiles = document.querySelectorAll("#dubai .tile");
+  const act = [() => J("properties"), () => J("land"), () => window.LASE_ALLP && window.LASE_ALLP.open(4), () => J("properties")];
+  tiles.forEach((t, k) => { if (!act[k]) return; t.style.cursor = "pointer"; t.setAttribute("role", "link"); t.tabIndex = 0; t.onclick = act[k]; t.onkeydown = e => { if (e.key === "Enter") act[k](); }; });
+})();
 </script>
 <script src="/map.js" defer></script>
 <script src="/game.js" defer></script>
