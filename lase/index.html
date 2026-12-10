@@ -2542,8 +2542,8 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const hs = document.getElementById("hs"), pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
-  // the five main pages that scrolling and swiping move between; every other page is opened from the menu
-  const MAIN = ["top", "properties", "projects", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
+  // the main pages that scrolling and swiping move between; every other page is opened from the menu
+  const MAIN = ["top", "properties", "dubai", "projects", "brands", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
   // after a page is opened from the menu, scrolling shows every page in order from there; back on Home it's main pages only again
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".fmenu a[href^='#'],.mnav a[href^='#']")) window.__seqAll = true; }, true);
   hs.addEventListener("scroll", () => { if (hs.scrollLeft < 5) window.__seqAll = false; }, {passive: true});
