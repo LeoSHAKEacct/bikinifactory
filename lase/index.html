@@ -1419,6 +1419,13 @@ body.vid .hero .stat b:has(.gold){text-shadow:none!important}
 }
 #track .pcard.big>img{aspect-ratio:auto!important;width:100%;height:auto;object-fit:contain}
 </style>
+<!-- visitor analytics (Vercel Web Analytics): pages, countries, devices, sources, and the key clicks below -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a,button");if(!a)return;const h=a.getAttribute("href")||"";
+let n=null;if(/wa\.me|whatsapp/i.test(h))n="WhatsApp click";else if(h.startsWith("tel:"))n="Phone click";else if(h.startsWith("mailto:"))n="Email click";else if(a.classList.contains("nav-cta"))n="Talk to Us click";else if(/instagram\.com/.test(h))n="Instagram click";
+if(n)window.va("event",{name:n,data:{page:location.pathname}});},true);
+document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:{form:(e.target.id||e.target.className||"form").toString().slice(0,40),page:location.pathname}});},true);</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="intro nophoto">
 <div id="cursor"></div>
@@ -2611,13 +2618,28 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
     [C, T].forEach(x => { keep(x); x.style.position = "relative"; x.style.transition = "none"; });
     T.style.transform = `translate(${dx}px,0)`;
     const gone = pics(C), come = pics(T).sort((p, q) => fwd ? (q.offsetLeft + q.offsetWidth) - (p.offsetLeft + p.offsetWidth) || p.offsetTop - q.offsetTop : 0);
-    let blue = null, late = [];
+    let blue = null, late = [], mosaic = null;
     if (fwd) {
       // the couple pictures fly up off the blue page; Where We Work's squares arrive over that same blue (its own background is held back), then the blue melts into its own background
       T.style.zIndex = 6; C.style.zIndex = 5; T.style.setProperty("background", "transparent", "important");
       const sec = T.querySelector("#dubai"); if (sec) { keep(sec); sec.style.setProperty("background", "transparent", "important"); }
       late = [...T.querySelectorAll("#dubai .sec-head, #dubai .marquee, :scope>.marquee, :scope>.dbg")].map(x => { keep(x); x.style.transition = "none"; x.style.opacity = "0"; return x; });
       const txt = C.querySelector(".life-in"); if (txt) { keep(txt); txt.style.transition = "opacity .35s ease"; }
+      if (matchMedia("(max-width:700px)").matches) {
+        // phones show this page as one photo with labels, so the squares are drawn just for the move: they rise over the blue, then melt into the photo
+        const tl = [...T.querySelectorAll("#dubai .tile")], area = ["1/1/3/2", "1/2/2/3", "1/3/2/4", "2/2/3/4"];
+        mosaic = document.createElement("div");
+        mosaic.style.cssText = `position:fixed;left:20px;right:20px;top:${Math.round(H * .2)}px;height:${Math.round(H * .56)}px;z-index:3;pointer-events:none;display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px`;
+        const sq = tl.slice(0, 4).map((t, k) => { const im = t.querySelector(".img"), bg = im ? (im.style.backgroundImage || getComputedStyle(im).backgroundImage) : "";
+          const d = document.createElement("div"); d.style.cssText = `grid-area:${area[k]};position:relative;overflow:hidden;border-radius:14px;background:#0b1a3a center/cover no-repeat;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)`;
+          if (bg && bg !== "none") d.style.backgroundImage = bg;
+          const b = document.createElement("span"); b.textContent = (t.querySelector(".lbl b") || {}).textContent || "";
+          b.style.cssText = "position:absolute;left:10px;right:8px;bottom:8px;font:600 12px/1.2 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.85)";
+          d.appendChild(b); mosaic.appendChild(d); return d; });
+        T.appendChild(mosaic);
+        late.push(...[...T.querySelectorAll("#dubai .gallery")].map(x => { keep(x); x.style.transition = "none"; x.style.opacity = "0"; return x; }));
+        come.splice(0, come.length, ...[2, 3, 1, 0].map(k => sq[k]).filter(Boolean));   // far right first, the big one last
+      }
       come.forEach((x, k) => { keep(x); x.style.transition = "none"; x.style.translate = `0 ${H + 60 + k * 70}px`; });
       T.offsetHeight;
       if (txt) txt.style.opacity = "0";
@@ -2649,6 +2671,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
         restore.forEach(([el, css]) => { if (el === sec) { el.style.cssText = css; el.style.position = "relative"; el.style.zIndex = 1; } });
         const L = blue(); T.offsetHeight;
         L.forEach(d => d.style.opacity = "0");
+        if (mosaic) { mosaic.style.transition = "opacity 1s ease"; mosaic.style.opacity = "0"; setTimeout(() => mosaic.remove(), 1100); }
         late.forEach(x => { x.style.transition = "opacity .8s ease .2s"; x.style.opacity = "1"; });
         setTimeout(() => { L.forEach(d => d.remove()); restore.forEach(([el, css]) => { if (late.includes(el) || el === sec || el.parentElement === sec) el.style.cssText = css; }); }, 1100);
       }
