@@ -1912,14 +1912,11 @@ window.LASE_JUMP = (target, opts = {}) => {
   const cur = Math.round(hs.scrollLeft / hs.clientWidth);
   const within = () => { if (opts.keep) return; if (el === p || el.parentElement === p) p.scrollTop = 0; else p.scrollTop = Math.max(0, el.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - 90); };
   if (Math.abs(i - cur) <= 1 || matchMedia("(prefers-reduced-motion:reduce)").matches && false) { within(); hs.scrollTo({left: i * hs.clientWidth, behavior: "smooth"}); return; }
-  let v = document.getElementById("jumpVeil");
-  if (!v) { v = document.createElement("div"); v.id = "jumpVeil"; v.style.cssText = "position:fixed;inset:0;z-index:99;background:#05070c;opacity:0;pointer-events:none;transition:opacity .14s ease"; document.body.appendChild(v); }
-  v.style.opacity = "1";
-  setTimeout(() => {
-    const snap = hs.style.scrollSnapType; hs.style.scrollBehavior = "auto"; hs.style.scrollSnapType = "none";
-    hs.scrollLeft = i * hs.clientWidth; within();
-    requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; v.style.transition = "opacity .26s ease"; v.style.opacity = "0"; setTimeout(() => { v.style.transition = "opacity .14s ease"; }, 300); });
-  }, 150);
+  // no flash: move unseen to the page right next to the target, then slide the last step like a normal page change
+  const dir = i > cur ? 1 : -1, snap = hs.style.scrollSnapType;
+  hs.style.scrollBehavior = "auto"; hs.style.scrollSnapType = "none";
+  hs.scrollLeft = (i - dir) * hs.clientWidth; within();
+  requestAnimationFrame(() => { hs.scrollTo({left: i * hs.clientWidth, behavior: "smooth"}); setTimeout(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; }, 700); });
 };
 // every link to a part of the page (menu, buttons like "Get a Free Valuation", the lists) goes there this way
 document.addEventListener("click", e => {
