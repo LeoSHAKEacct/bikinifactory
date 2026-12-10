@@ -2602,30 +2602,57 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   let vBusy = false;
   const vslide = (cur, i) => {
     if (vBusy) return; vBusy = true; B.classList.remove("intro");
-    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, sg = i > cur ? 1 : -1, dx = (cur - i) * W;
-    const settle = "cubic-bezier(.16,.84,.24,1)", lift = "cubic-bezier(.55,0,.8,.3)";
+    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, fwd = i > cur, dx = (cur - i) * W;
+    const settle = "cubic-bezier(.16,.84,.24,1)", lift = "cubic-bezier(.5,0,.75,.2)";
+    const pics = el => [...el.querySelectorAll(".lp-big,.lp-small,.tile")];
+    const restore = [];   // [element, cssText] to put back at the end
+    const keep = el => { if (!restore.some(r => r[0] === el)) restore.push([el, el.style.cssText]); return el; };
     T.scrollTop = 0;
-    // the leaving pictures lift off the page (copies on top of everything) and fly away at different speeds
-    const gone = [...C.querySelectorAll(".lp-big,.lp-small,.tile")], flyers = gone.map((x, k) => {
-      const r = x.getBoundingClientRect(), c = x.cloneNode(true);
-      c.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:90;pointer-events:none;transition:none;translate:0 0;transform:none`;
-      document.body.appendChild(c); x.style.visibility = "hidden"; return c; });
-    [C, T].forEach(x => { x.style.position = "relative"; x.style.transition = "none"; });
-    T.style.zIndex = 6; C.style.zIndex = 5; T.style.transform = `translate(${dx}px,0)`; T.style.opacity = "0";
-    // the arriving squares: the far-right ones first, as if chasing the pictures that leave
-    const come = [...T.querySelectorAll(".lp-big,.lp-small,.tile")].sort((p, q) => q.offsetLeft + q.offsetWidth - (p.offsetLeft + p.offsetWidth) || q.offsetTop - p.offsetTop);
-    come.forEach((x, k) => { x.style.transition = "none"; x.style.translate = `0 ${sg * (H * .95 + k * 90)}px`; });
-    T.offsetHeight;
-    T.style.transition = "opacity .45s ease"; T.style.opacity = "1";
-    C.style.transition = `opacity .45s ease, transform .6s ${lift}`; C.style.opacity = "0"; C.style.transform = `translateY(${-sg * .08 * H}px)`;
-    flyers.forEach((c, k) => { const d = .62 + k * .2; c.style.transition = `translate ${d}s ${lift}, opacity ${d}s ease`; c.style.translate = `0 ${-sg * (H + 200 + k * 120)}px`; c.style.opacity = ".85"; });
-    come.forEach((x, k) => { const d = .82 + k * .1, w = .04 + k * .09; x.style.transition = `translate ${d}s ${settle} ${w}s`; x.style.translate = "0 0"; });
-    const total = Math.max(1100, come.length ? Math.round((.82 + (come.length - 1) * .1 + .04 + (come.length - 1) * .09) * 1000) : 0) + 60;
-    setTimeout(() => { const snap = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.style.scrollBehavior = "auto"; hs.scrollLeft = i * W;
-      [C, T].forEach(x => { x.style.transition = "none"; x.style.transform = ""; x.style.opacity = ""; x.style.zIndex = ""; });
-      come.forEach(x => { x.style.transition = ""; x.style.translate = ""; });
-      flyers.forEach(c => c.remove()); gone.forEach(x => { x.style.visibility = ""; });
-      requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; vBusy = false; }); }, total);
+    [C, T].forEach(x => { keep(x); x.style.position = "relative"; x.style.transition = "none"; });
+    T.style.transform = `translate(${dx}px,0)`;
+    const gone = pics(C), come = pics(T).sort((p, q) => fwd ? (q.offsetLeft + q.offsetWidth) - (p.offsetLeft + p.offsetWidth) || p.offsetTop - q.offsetTop : 0);
+    let blue = null, late = [];
+    if (fwd) {
+      // the couple pictures fly up off the blue page; Where We Work's squares arrive over that same blue (its own background is held back), then the blue melts into its own background
+      T.style.zIndex = 6; C.style.zIndex = 5; T.style.setProperty("background", "transparent", "important");
+      const sec = T.querySelector("#dubai"); if (sec) { keep(sec); sec.style.setProperty("background", "transparent", "important"); }
+      late = [...T.querySelectorAll("#dubai .sec-head, #dubai .marquee, :scope>.marquee, :scope>.dbg")].map(x => { keep(x); x.style.transition = "none"; x.style.opacity = "0"; return x; });
+      const txt = C.querySelector(".life-in"); if (txt) { keep(txt); txt.style.transition = "opacity .35s ease"; }
+      come.forEach((x, k) => { keep(x); x.style.transition = "none"; x.style.translate = `0 ${H + 60 + k * 70}px`; });
+      T.offsetHeight;
+      if (txt) txt.style.opacity = "0";
+      gone.forEach((x, k) => { keep(x); const d = .7 + k * .28; x.style.transition = `translate ${d}s ${lift}`; x.style.translate = `0 ${-(H + 160 + k * 140)}px`; });
+      come.forEach((x, k) => { const d = .78 + k * .08, w = .1 + k * .1; x.style.transition = `translate ${d}s ${settle} ${w}s`; x.style.translate = "0 0"; });
+      blue = () => {   // at the switch: the same blue, now inside the new page, fading away to show its own background
+        const mk = (host, h) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${h}px;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0a3a92,#0b3f9c 40%,#1556b8);transition:opacity 1s ease`; host.prepend(d); return d; };
+        const L = [mk(T, Math.max(H, T.scrollHeight))];
+        if (sec) { const w = sec.querySelector(".wrap"); sec.style.position = "relative"; sec.style.zIndex = 1; if (w) { keep(w).style.position = "relative"; w.style.zIndex = 1; } L.push(mk(sec, sec.offsetHeight)); }
+        return L;
+      };
+    } else {
+      // back up: the squares drop away and the blue page with its pictures comes down into place
+      T.style.zIndex = 6; C.style.zIndex = 5; T.style.opacity = "0";
+      come.forEach((x, k) => { keep(x); x.style.transition = "none"; x.style.translate = `0 ${-(H * .7 + k * 90)}px`; });
+      T.offsetHeight;
+      T.style.transition = "opacity .45s ease"; T.style.opacity = "1";
+      gone.forEach((x, k) => { keep(x); const d = .6 + k * .12; x.style.transition = `translate ${d}s ${lift}`; x.style.translate = `0 ${H + 100 + k * 80}px`; });
+      come.forEach((x, k) => { const d = .85 + k * .15, w = .08 + k * .12; x.style.transition = `translate ${d}s ${settle} ${w}s`; x.style.translate = "0 0"; });
+    }
+    const total = fwd ? 1450 : 1250;
+    setTimeout(() => {
+      const snap = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.style.scrollBehavior = "auto"; hs.scrollLeft = i * W;
+      // put every touched element back as it was, except the fading blue and the heading, which finish on their own
+      restore.forEach(([el, css]) => { if (!late.includes(el) && el !== T.querySelector("#dubai")) el.style.cssText = css; });
+      requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; vBusy = false; });
+      if (blue) {
+        const sec = T.querySelector("#dubai");
+        restore.forEach(([el, css]) => { if (el === sec) { el.style.cssText = css; el.style.position = "relative"; el.style.zIndex = 1; } });
+        const L = blue(); T.offsetHeight;
+        L.forEach(d => d.style.opacity = "0");
+        late.forEach(x => { x.style.transition = "opacity .8s ease .2s"; x.style.opacity = "1"; });
+        setTimeout(() => { L.forEach(d => d.remove()); restore.forEach(([el, css]) => { if (late.includes(el) || el === sec || el.parentElement === sec) el.style.cssText = css; }); }, 1100);
+      }
+    }, total);
   };
   const go = (i, fromTop = true) => { if (VIDS[0] >= 0 && VIDS[1] >= 0 && ((idx() === VIDS[0] && i === VIDS[1]) || (idx() === VIDS[1] && i === VIDS[0]))) { vslide(idx(), i); return; } i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
   dots.innerHTML = MAIN.map(() => "<i></i>").join("");   // one dot per main page
