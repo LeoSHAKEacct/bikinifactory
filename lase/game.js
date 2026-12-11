@@ -104,7 +104,7 @@
     celebrate.t = t;
     // then the words and the choice: keep building (clock resumes), play again, or build it for real
     setTimeout(() => { if (state !== "win") return;
-      ov.querySelector("#gmMsg").insertAdjacentHTML("beforeend", `<div class="gm-after"><h3>A full street, built!</h3><p>Every plot is standing. Keep the city growing, start over, or let's build one for real.</p>
+      ov.querySelector("#gmMsg").insertAdjacentHTML("beforeend", `<div class="gm-after"><h3>A full street, built!</h3><p>Every plot is standing. Keep the city growing.</p>
         <div class="gm-btns"><button data-act="more" class="btn btn-gilt">Keep building →</button><button data-act="play" class="btn btn-ghost">Play again</button><button data-act="real" class="btn btn-ghost">Build it for real →</button></div></div>`); }, 1900);
   }
   function reset(go) { celebrate.n = 0; score = 0; floats = []; active = null; timeLeft = 60; layout(); ov.querySelector("#gmS").textContent = 0; ov.querySelector("#gmT").textContent = 60;

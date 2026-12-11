@@ -53,6 +53,11 @@
     layer = L.layerGroup().addTo(map);
     ov.querySelector(".lm-x").onclick = close;
     ov.querySelectorAll(".lm-tabs button").forEach(b => b.onclick = () => { filter = b.dataset.f; draw(L, true); });
+    // arrows on a property's photo flip through its photos
+    ov.addEventListener("click", e => { const b = e.target.closest(".lm-pa"); if (!b) return; e.preventDefault(); e.stopPropagation();
+      const ph = b.closest(".lm-ph"), ps = JSON.parse(ph.dataset.ps), i = ((+ph.dataset.i || 0) + (b.classList.contains("lm-nx") ? 1 : -1) + ps.length) % ps.length;
+      ph.dataset.i = i; ph.style.backgroundImage = `url('${String(ps[i]).replace(/'/g, "%27")}')`; ph.querySelector(".lm-cnt").textContent = `${i + 1} / ${ps.length}`;
+      if (ps.length > 1) new Image().src = ps[(i + 1) % ps.length]; });
     ov.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape") close(); });   // the page's arrow keys stay off while the map is open
   }
   function draw(L, fit) {
@@ -62,7 +67,8 @@
     list.forEach(l => {
       const m = pin(L, l, false).addTo(layer); pts.push(m.getLatLng());
       const specs = [l.beds, l.baths, l.size].filter(Boolean).map(esc).join(" · ");
-      m.bindPopup(`<div class="lm-card">${photo(l) ? `<div class="lm-ph" style="background-image:url('${esc(photo(l))}')"></div>` : ""}<div class="lm-in">
+      const ps = (Array.isArray(l.imgs) && l.imgs.length ? l.imgs : [l.img]).filter(Boolean);
+      m.bindPopup(`<div class="lm-card">${ps.length ? `<div class="lm-ph" data-ps="${esc(JSON.stringify(ps))}" data-i="0" style="background-image:url('${esc(ps[0])}')">${ps.length > 1 ? `<button type="button" class="lm-pa lm-pv" aria-label="Previous photo">‹</button><button type="button" class="lm-pa lm-nx" aria-label="Next photo">›</button><span class="lm-cnt">1 / ${ps.length}</span>` : ""}</div>` : ""}<div class="lm-in">
         <small>${l.tab === "rent" ? "For rent" : "For sale"} · ${esc(l.loc)}</small><h4>${esc(l.title)}</h4><b>${esc(l.price)} <em>${esc(l.per || "")}</em></b>${specs ? `<p>${specs}</p>` : ""}
         <div class="lm-act"><a href="/property?id=${encodeURIComponent(l.id || "")}">View property →</a><a href="#contact" class="lm-enq" data-goal="Buy a property" data-msg="I'm interested in ${esc(l.title)} (${esc(l.loc)}).">Enquire</a></div></div></div>`,
         { maxWidth: 280, minWidth: 240, className: "lm-pop", autoPanPadding: [20, 80] });
@@ -84,7 +90,10 @@
      shrinks into the empty space between the logo and the language picker. A click on it opens the big map. ---- */
   const right = document.querySelector("#nav .nav-right"), lang = document.getElementById("lang");
   if (right && lang) {
-    const slot = document.createElement("span"); slot.className = "lm-slot"; slot.setAttribute("aria-hidden", "true"); right.insertBefore(slot, lang);
+    const slot = document.createElement("span"); slot.className = "lm-slot"; slot.setAttribute("aria-hidden", "true");
+    // computers: the small map sits on the left of the top bar (balancing the language picker and button on the right);
+    // phones: next to the language picker
+    if (innerWidth > 700) { const w = document.querySelector("#nav .wrap"); w.insertBefore(slot, w.firstChild); } else right.insertBefore(slot, lang);
     const dock = document.createElement("button"); dock.type = "button"; dock.className = "lm-dock big"; dock.setAttribute("aria-label", "Open the map of our properties");
     dock.innerHTML = `<div class="lm-dmap"></div><span class="lm-dcap">Our properties <b>· tap to open</b></span>`;
     document.body.appendChild(dock);
@@ -96,7 +105,7 @@
       let x, y, s;
       const lg = document.querySelector("#nav .logo");
       if (big) { s = 1; if (innerWidth < 700) { x = Math.max(0, nav.left) + (lg ? lg.offsetLeft : 16); y = Math.max(0, nav.top) + 12; }   // phones: top left, where the logo normally sits
-        else { x = Math.max(12, lr.right - BW); y = nav.bottom + 6; } }
+        else { x = (innerWidth - BW) / 2; y = Math.max(0, nav.top) + 14; } }   // computers: centred at the top while the logo sits in the middle
       else { s = Math.min(sr.width / BW, sr.height / BH); x = sr.left + (sr.width - BW * s) / 2; y = sr.top + (sr.height - BH * s) / 2; }
       dock.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`; dock.classList.toggle("big", big);
       // phones: on the opening screen the logo sits large in the middle; the first scroll sends it to its place top left

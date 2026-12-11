@@ -6,7 +6,7 @@
 <title>LASE Properties — Dubai Real Estate & Development</title>
 <meta name="description" content="LASE Properties LLC: real estate brokerage and development in Dubai. Buy, sell, rent and invest in off-plan projects, serving clients locally and globally.">
 <meta name="theme-color" content="#05070c">
-<link rel="preload" as="image" href="hero/1.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="film/marina1-w.jpg" fetchpriority="high" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="film/burj-t.jpg" fetchpriority="high" media="(max-aspect-ratio:1/1)">
 <link rel="preload" as="script" href="/vendor/leaflet/leaflet.js">
 <link rel="preload" as="style" href="/vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://unsplash.com">
@@ -82,11 +82,12 @@ body.vid .hero-bg::after{background:linear-gradient(180deg,rgba(5,7,12,.55),rgba
   body.vid .hero{overflow:clip;z-index:0}   /* the page is horizontal now: the clip no longer runs on below the first screen */
   body.vid .hero::after{background:radial-gradient(ellipse at 70% 30%,rgba(31,184,255,.12),transparent 55%)}
   body.vid .hero~section{z-index:1}
-  body.vid .hero-bg{bottom:auto;top:-34vw;height:150vw;transform-origin:50% 0}   /* the full-width clip starts a third of the way down: some sky, mostly city */
+  /* the widescreen Dubai film fills the whole first screen */
+  body.vid .hero-bg{inset:0}
   body.vid .hero-bg .slide{inset:0}
   body.vid .hero-bg .slide.vready{background-image:none!important}
-  body.vid .hero-bg .slide video{height:auto;bottom:auto;-webkit-mask-image:linear-gradient(#000 60%,transparent 97%);mask-image:linear-gradient(#000 60%,transparent 97%)}
-  body.vid .hero-bg::after{background:linear-gradient(180deg,rgba(5,7,12,.55),rgba(5,7,12,.18) 16%,rgba(5,7,12,.3) 40%,rgba(5,7,12,.55) 70%)}
+  body.vid .hero-bg .slide video{inset:0;width:100%;height:100%;object-fit:cover}
+  body.vid .hero-bg::after{background:linear-gradient(180deg,rgba(5,7,12,.45),rgba(5,7,12,.12) 22%,rgba(5,7,12,.18) 60%,rgba(5,7,12,.45)),radial-gradient(ellipse 60% 45% at 50% 52%,rgba(5,7,12,.32),transparent 75%)}
 }
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,12,.92) 0%,rgba(5,7,12,.6) 45%,rgba(5,7,12,.25) 100%),linear-gradient(180deg,rgba(5,7,12,.3),transparent 30%)}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(31,184,255,.12),transparent 55%),linear-gradient(180deg,transparent 60%,var(--bg));pointer-events:none}
@@ -334,7 +335,7 @@ body.intro{overflow:hidden}
 /* stop at every section: native snap, handled by the browser (fast, trackpad-safe) */
 /* horizontal page: each section is a full-screen panel, side by side */
 html,body{height:100%;overflow:hidden}
-.hs{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.hs{position:fixed;inset:0;display:flex;overflow-x:hidden;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 body.intro .hs{overflow:hidden}
 .hs::-webkit-scrollbar,.pnl::-webkit-scrollbar{display:none}
 .pnl{position:relative;flex:0 0 100vw;width:100vw;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:none;overscroll-behavior-y:contain}
@@ -844,7 +845,7 @@ body.intro .lm-dock{z-index:56}
 
 /* the LASE heartbeat logo closes the site, small, under the "How can we help you?" box */
 .about{grid-template-columns:1fr!important;max-width:820px}
-.end-logo{display:flex;justify-content:flex-end;margin-top:26px;mix-blend-mode:screen}
+.end-logo{display:none!important;justify-content:flex-end;margin-top:26px;mix-blend-mode:screen}
 .end-logo .portrait{width:min(240px,55vw)}
 @media(max-width:900px){.end-logo{justify-content:center;margin-top:30px}}
 
@@ -1216,7 +1217,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
   .bn-txt i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bn-go{width:44px;height:44px}
   #projects .sec-head{margin-bottom:clamp(14px,2.5vh,30px)}
-  .pfull .pimg img{max-height:calc(100dvh - 430px);object-fit:cover}
+  .pfull .pimg img{max-height:calc(100dvh - 460px);object-fit:cover}
 }
 
 @media(max-width:700px){
@@ -1330,13 +1331,101 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 .gbg+#about{position:relative;z-index:1;background:none!important}
 #about .eyebrow{color:#d4af6a!important}#about .eyebrow::before{background:#d4af6a!important}
 
-/* Contact (last page): Dubai film shots behind it (Atlantis at sunset, an abra on the lake, the Dubai Frame), darkened */
+/* Contact (last page): the Dubai film behind it, darkened */
 .gbg.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
 .gbg.film::before{background:linear-gradient(100deg,rgba(5,7,12,.88) 0%,rgba(5,7,12,.7) 45%,rgba(5,7,12,.5) 100%),linear-gradient(180deg,rgba(5,7,12,.55),transparent 30%,transparent 70%,rgba(5,7,12,.75))!important}
 .gbg.film::after{opacity:.08}
 .gbg+#contact{position:relative;z-index:1;background:none!important}
 .pnl:has(>.gbg.film)>footer,.pnl:has(>.gbg.film)>*:not(.gbg){position:relative;z-index:1}
+
+/* top bar, minimalist: the menu is just three lines, the back link just an arrow and the page name, no circles or pills */
+.burger{width:36px!important;height:36px!important;border:0!important;background:none!important;backdrop-filter:none!important;border-radius:0!important;gap:6px!important}
+.burger i{width:24px!important;height:1.6px!important;background:#f3dca4!important}
+.burger i:nth-child(2){width:16px!important;justify-self:end}
+.burger:hover i{background:#fff!important}
+.burger.x i:nth-child(1){transform:translateY(7.6px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+.pgback{border:0!important;background:none!important;backdrop-filter:none!important;padding:0 6px 0 0!important;height:42px;gap:6px!important;color:#e9dcc0!important;font-weight:500!important;letter-spacing:.06em!important}
+.pgback svg{width:16px!important;height:16px!important}
+.pgback:hover{color:#fff!important}
+.pgback span{position:relative}.pgback span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.pgback:hover span::after{transform:scaleX(1)}
+#lang>button{border:0!important;background:none!important;backdrop-filter:none!important}
+
+/* computers: the main pages always visible as a menu row under the top bar */
+@media(min-width:701px){
+  .mnav{display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(14px,2.1vw,34px);padding:0 24px 12px;transition:opacity .45s .75s,visibility 0s .75s}
+  body.intro .mnav{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+  .mnav a{position:relative;padding:5px 0;color:rgba(232,236,243,.7);font:500 clamp(10.5px,.82vw,12.5px) "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:color .25s}
+  .mnav a:hover{color:#fff}
+  .mnav a.on{color:#f3dca4}
+  .mnav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#d4af6a;transform:scaleX(0);transition:transform .3s}
+  .mnav a.on::after,.mnav a:hover::after{transform:scaleX(1)}
+  .mnav a[href="#building"],.mnav a:nth-child(11),.mnav a[href="#services"],.mnav a[href="#process"],.mnav a[href="#markets"],.mnav a[href="#invest"],.mnav a[href="/blog"]{display:none}
+}
+@media(max-width:700px){
+  .mnav{gap:16px!important;padding:0 18px 10px!important}
+  .mnav a{padding:6px 0!important;border:0!important;border-radius:0!important;background:none!important;color:rgba(232,236,243,.62)!important;font-weight:500!important;position:relative}
+  .mnav a.on{color:#f3dca4!important}
+  .mnav a.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:#d4af6a;border-radius:2px}
+}
+
+/* the opening film fills the screen on every device: no dark band; a soft shadow keeps the words readable over the sky */
+body.vid .hero::after{background:radial-gradient(ellipse at 70% 30%,rgba(31,184,255,.08),transparent 55%)!important}
+body.vid .hero h1,body.vid .hero .lead,body.vid .hero .stat b,body.vid .hero .stat span{text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35)}
+body.vid .hero .btn-ghost{background:rgba(5,7,12,.35);backdrop-filter:blur(6px)}
+@media(max-width:700px){body.vid .hero-bg::after{background:linear-gradient(180deg,rgba(5,7,12,.5),rgba(5,7,12,.15) 25%,rgba(5,7,12,.25) 60%,rgba(5,7,12,.4))!important}
+  #p-top{background:transparent!important}#p-top .hero{min-height:100%!important}}
+
+body.vid .hero .gilt-text,body.vid .hero .gold,body.vid .hero .stat b .gold{text-shadow:none!important;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
+body.vid .hero .stat b:has(.gold){text-shadow:none!important}
+
+/* computers: on the opening the LASE logo sits large in the middle of the video; the first scroll sends it up into the top bar */
+@media(min-width:701px){
+  #nav .logo{transition:transform .9s cubic-bezier(.2,.8,.2,1),letter-spacing .9s ease}
+  body.intro #nav .logo{transform:translate(-50%,calc(-50% + 50vh - 36px)) scale(2.1);text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  body.intro .pgback{opacity:0!important}
+}
+
+/* computers: the back link sits just right of the small map on the left of the top bar */
+@media(min-width:701px) and (hover:hover){
+  #nav .wrap>.lm-slot{margin-right:auto}
+  .pgback{left:24px!important}   /* the back link at the left edge of the screen, the map after it */
+}
+
+.life-pics figure{pointer-events:auto;transition:transform .4s,box-shadow .4s}
+.life-pics figure:hover{transform:translateY(-4px);box-shadow:0 50px 90px -30px rgba(0,10,40,.85)}
+.life-pics{pointer-events:none}
+.life-in{pointer-events:none}.life-in a,.life-in button,.life-in p,.life-in h2{pointer-events:auto}
+.life-pics{z-index:3}
+#dubai .tile .lbl b::after{content:" →";opacity:0;transition:opacity .3s}
+#dubai .tile:hover .lbl b::after{opacity:1}
+
+/* map: arrows on a property's photo */
+.lm-ph{position:relative}
+.lm-pa{position:absolute;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,7,12,.55);backdrop-filter:blur(6px);color:#fff;font:400 20px/1 sans-serif;cursor:pointer;padding:0}
+.lm-pa:hover{border-color:#d4af6a}.lm-pv{left:10px}.lm-nx{right:10px}
+.lm-cnt{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(5,7,12,.65);color:#fff;font:600 11px "Space Grotesk",sans-serif}
+
+/* Track Record: every project as tall as Empire Lake View (same shape), framed on its building */
+#track .pcard.tall>img{aspect-ratio:409/1140!important;width:100%;height:auto;object-fit:cover}
+#track .pcard.tall>img[src*="samana"]{object-position:80% 50%!important}
+#track .pcard.tall>img[src*="sobha"]{object-position:76% 60%!important}
+#track .pcard.tall>img[src*="manama"]{object-position:78% 60%!important}
+
+/* Track Record: Samana, Sobha One and the GCC towers whole and large, taller than the screen, sliding past as you scroll */
+@media(min-width:701px){
+  #track .pcard.big{grid-template-columns:minmax(0,600px) 1fr!important}
+  #track .pcard.big:nth-child(even){grid-template-columns:1fr minmax(0,600px)!important}
+}
+#track .pcard.big>img{aspect-ratio:auto!important;width:100%;height:auto;object-fit:contain}
 </style>
+<!-- visitor analytics (Vercel Web Analytics): pages, countries, devices, sources, and the key clicks below -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a,button");if(!a)return;const h=a.getAttribute("href")||"";
+let n=null;if(/wa\.me|whatsapp/i.test(h))n="WhatsApp click";else if(h.startsWith("tel:"))n="Phone click";else if(h.startsWith("mailto:"))n="Email click";else if(a.classList.contains("nav-cta"))n="Talk to Us click";else if(/instagram\.com/.test(h))n="Instagram click";
+if(n)window.va("event",{name:n,data:{page:location.pathname}});},true);
+document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:{form:(e.target.id||e.target.className||"form").toString().slice(0,40),page:location.pathname}});},true);</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="intro nophoto">
 <div id="cursor"></div>
@@ -1495,20 +1584,20 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
           <a href="#contact" class="btn btn-gilt" data-goal="Channel partnership" data-msg="I'd like to discuss a joint venture / project like Empire Lake View.">Discuss a Joint Venture →</a>
         </div>
       </article>
-      <article class="pcard tall reveal">
-        <img src="past/samana-barari-views.jpg" alt="Samana Barari Views II by Samana Developers, Majan, Dubai" loading="lazy">
+      <article class="pcard big reveal">
+        <img src="past/samana-tower.jpg" alt="Samana Barari Views II by Samana Developers, Majan, Dubai" loading="lazy">
         <div class="body"><small>Majan · Dubai</small><h3>Samana Barari Views II</h3><p>By Samana Developers. Exceptional amenities and one of the longest payment plans in the market.</p>
           <div class="chips2"><span>642 units</span><span>8-year plan</span><span>From AED 670K</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Off-plan investment" data-msg="I'm interested in projects like Samana Barari Views II (Majan).">Ask about similar →</a></div>
       </article>
-      <article class="pcard tall reveal">
-        <img src="past/sobha-one-golf-ridges.jpg" alt="Sobha One Villas, Golf Ridges edition" loading="lazy">
+      <article class="pcard big reveal">
+        <img src="past/sobha-tower.jpg" alt="Sobha One Villas, Golf Ridges edition" loading="lazy">
         <div class="body"><small>Golf Ridges · Sobha One</small><h3>Sobha One Villas</h3><p>Only 49 villas overlooking the golf course, with internal lifts and two parking spaces each.</p>
           <div class="chips2"><span>4–5 beds</span><span>Mid-2027</span><span>From AED 6.7M</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Off-plan investment" data-msg="I'm interested in villas like Sobha One Golf Ridges.">Ask about similar →</a></div>
       </article>
-      <article class="pcard reveal">
-        <img src="manama-waterfront.jpg" alt="GCC waterfront development opportunity, Manama waterfront, Bahrain" loading="lazy">
+      <article class="pcard big reveal">
+        <img src="past/bahrain-wtc.jpg" alt="GCC waterfront development opportunity, Manama waterfront, Bahrain" loading="lazy">
         <div class="body"><small>Manama Waterfront · Bahrain</small><h3>GCC Waterfront Opportunity</h3><p>Prime waterfront plots for joint-venture partners across the UAE, Bahrain, Qatar, KSA and Oman.</p>
           <div class="chips2"><span>JV plots</span><span>Asset swap</span><span>Flexible payment</span></div>
           <a href="#contact" class="btn btn-ghost" data-goal="Channel partnership" data-msg="I'd like to discuss GCC waterfront development / JV opportunities.">Discuss a partnership →</a></div>
@@ -1744,7 +1833,7 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 
 </div>
 <div class="pnl">
-<div class="gbg film" aria-hidden="true"><video muted loop playsinline preload="none" poster="/film/contact.jpg" data-src="/film/contact.mp4"></video></div>
+<div class="gbg film" aria-hidden="true"><video muted loop playsinline preload="none" poster="/film/dubai.jpg" data-src="/film/dubai.mp4"></video></div>
 <section id="contact" class="bg-alt photo-band">
   <div class="bandimg" data-img="9n7rZJLWY7o"></div>
   <div class="wrap contact">
@@ -1868,14 +1957,20 @@ window.LASE_JUMP = (target, opts = {}) => {
   const cur = Math.round(hs.scrollLeft / hs.clientWidth);
   const within = () => { if (opts.keep) return; if (el === p || el.parentElement === p) p.scrollTop = 0; else p.scrollTop = Math.max(0, el.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - 90); };
   if (Math.abs(i - cur) <= 1 || matchMedia("(prefers-reduced-motion:reduce)").matches && false) { within(); hs.scrollTo({left: i * hs.clientWidth, behavior: "smooth"}); return; }
-  let v = document.getElementById("jumpVeil");
-  if (!v) { v = document.createElement("div"); v.id = "jumpVeil"; v.style.cssText = "position:fixed;inset:0;z-index:99;background:#05070c;opacity:0;pointer-events:none;transition:opacity .14s ease"; document.body.appendChild(v); }
-  v.style.opacity = "1";
-  setTimeout(() => {
-    const snap = hs.style.scrollSnapType; hs.style.scrollBehavior = "auto"; hs.style.scrollSnapType = "none";
-    hs.scrollLeft = i * hs.clientWidth; within();
-    requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; v.style.transition = "opacity .26s ease"; v.style.opacity = "0"; setTimeout(() => { v.style.transition = "opacity .14s ease"; }, 300); });
-  }, 150);
+  // a far page slides in right next to the current one (no page in between is ever seen), then everything returns
+  // to its normal place without any visible change
+  if (window.__jumpDone) window.__jumpDone();
+  const W = hs.clientWidth, C = pnls[cur], T = p, down = i > cur || (cur === pnls.length - 1 && i === 0);
+  const seq = pnls.filter(x => x !== T); seq.splice(seq.indexOf(C) + (down ? 1 : 0), 0, T);
+  seq.forEach((x, k) => x.style.order = k);
+  const snap = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.style.scrollBehavior = "auto";
+  hs.scrollLeft = seq.indexOf(C) * W; within();
+  const done = () => { window.__jumpDone = null; clearInterval(chk); pnls.forEach(x => x.style.order = ""); hs.style.scrollBehavior = "auto"; hs.scrollLeft = i * W;
+    requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; }); };
+  window.__jumpDone = done;
+  const goal = seq.indexOf(T) * W, t0 = performance.now();
+  requestAnimationFrame(() => hs.scrollTo({left: goal, behavior: "smooth"}));
+  const chk = setInterval(() => { if (Math.abs(hs.scrollLeft - goal) < 1 || performance.now() - t0 > 1400) done(); }, 40);
 };
 // every link to a part of the page (menu, buttons like "Get a Free Valuation", the lists) goes there this way
 document.addEventListener("click", e => {
@@ -1948,11 +2043,14 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
 (() => {
   const SPEED = 1.5;   // opening videos play 1.5x faster; a slide changes when its clip ends (~3.3s)
   const bg = document.getElementById("heroBg"), ids = ["j-nRfGUHswQ", "2fqptw4fKWI", "lRCWtOEPwiY"];   // Burj skyline always first, then coastline, then Downtown at night
-  // computers also get the widescreen Dubai film shots (downtown, the Palm, Bluewaters, the Marina) between them;
-  // phones keep the tall clips (the film is widescreen and too soft cropped to a phone's shape)
-  const wide = innerWidth > 700;
-  const list = wide ? [["hero/1", ids[0]], ["film/h1"], ["hero/2", ids[1]], ["film/h2"], ["hero/3", ids[2]], ["film/h3"], ["film/h4"]] : [["hero/1", ids[0]], ["hero/2", ids[1]], ["hero/3", ids[2]]];
-  const slides = list.map(([file, id], n) => { const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
+  // the opening plays one Dubai film (the Marina from the water, downtown from above, the Address towers and the lake) at normal speed
+  // the opening: the Burj Khalifa at dusk first, then the Marina from the water and the city from above; computers get the wide cuts,
+  // phones the tall ones. All licensed; they play at normal speed and loop.
+  const wide = innerWidth > innerHeight;
+  const cut = n => `film/${n}-${wide ? "w" : "t"}`;
+  // the tall Burj Khalifa clip opens on phones only; computers start with the Marina
+  const list = [...(wide ? [] : [[cut("burj"), ids[0], 1]]), [cut("marina1"), wide ? ids[0] : null, 1], [cut("aerial1"), null, 1], [cut("marina2"), null, 1], [cut("aerial2"), null, 1]];
+  const slides = list.map(([file, id, rate], n) => { const SPD = rate || SPEED; const s = document.createElement("div"); s.className = "slide"; bg.appendChild(s);
     const own = new Image();   // self-hosted copy loads reliably on phones; Unsplash is only the backup
     own.onload = () => { s.style.backgroundImage = `url("${own.src}")`; s.classList.add("loaded"); };
     own.onerror = () => { if (id) setBg(s, id, n ? 1920 : 1400); };
@@ -1964,8 +2062,8 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
       v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = !!reduce;
       ["muted", "playsinline", "webkit-playsinline"].forEach(a => v.setAttribute(a, ""));
       v.preload = n ? "metadata" : "auto";
-      v.defaultPlaybackRate = v.playbackRate = SPEED;   // the clips play faster than real time
-      v.addEventListener("loadedmetadata", () => { v.playbackRate = SPEED; });
+      v.defaultPlaybackRate = v.playbackRate = SPD;   // the short clips play faster than real time; the film plays at normal speed
+      v.addEventListener("loadedmetadata", () => { v.playbackRate = SPD; }); v.spd = SPD;
       v.src = `${file}.mp4`;
       v.addEventListener("playing", () => { v.classList.add("ready"); s.classList.add("vready"); document.body.classList.add("vid"); });
       v.addEventListener("error", () => v.remove());
@@ -1982,12 +2080,14 @@ document.querySelectorAll("[data-img]").forEach(el => setBg(el, el.dataset.img, 
     for (let n = 0; n < slides.length; n++) { const s = slides[k++ % slides.length]; if (s.classList.contains("loaded")) {
       slides.forEach(x => { if (x !== s && x.classList.contains("on") && x.video) setTimeout(() => x.video && x.video.pause(), 2000); x.classList.remove("on"); });
       s.classList.add("on");
-      if (s.video) { try { s.video.currentTime = 0; } catch (_) {} s.video.playbackRate = SPEED; playV(s.video); }
+      if (s.video) { try { s.video.currentTime = 0; } catch (_) {} s.video.playbackRate = s.video.spd || SPEED; playV(s.video); }
       setTimeout(() => document.body.classList.remove("nophoto"), 900); return; } }
   };
-  // a slide with a playing video moves on when its 5s clip ends (about 3.3s at 1.5x); a photo-only slide stays 4.5s
-  const tick = () => { const cur = slides.find(x => x.classList.contains("on")), v = cur && cur.video;
-    setTimeout(() => { next(); tick(); }, v && v.isConnected && !v.error ? Math.round(5000 / SPEED) : 4500); };
+  // a slide with a video moves on when its clip ends (the 5s clips take about 3.3s at 1.5x; the film its full 26s); a photo-only slide stays 4.5s
+  const tick = () => { const cur = slides.find(x => x.classList.contains("on")), v = cur && cur.video, live = v && v.isConnected && !v.error;
+    if (live && !(isFinite(v.duration) && v.duration)) { setTimeout(tick, 300); return; }   // its length isn't known yet: wait for it
+    const len = live ? Math.round((v.duration - (v.currentTime || 0)) * 1000 / (v.spd || SPEED)) - 150 : 4500;   // what is left of the clip
+    setTimeout(() => { next(); tick(); }, Math.max(2500, len)); };
   // start on the Burj photo; if it's slow (phones), don't wait more than 2.5s: show whichever photo is ready
   const t0 = performance.now();
   const first = setInterval(() => {
@@ -2379,7 +2479,8 @@ const PROJECTS = [
   requestAnimationFrame(frame);
   const push = d => { if (!d) return; dir = d > 0 ? 1 : -1; boost = Math.max(-1400, Math.min(1400, boost + d * 9)); };
   // wheel / trackpad over the logos (up/down or sideways) pushes them; the page stays put meanwhile
-  belt.addEventListener("wheel", e => { if (e.ctrlKey) return; e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; push(-d * (e.deltaMode === 1 ? 30 : 1) / 8); }, {passive: false});
+  // only a sideways swipe moves the belt; scrolling up/down goes on to the page (it never gets stuck on the logos)
+  belt.addEventListener("wheel", e => { if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); push(-e.deltaX * (e.deltaMode === 1 ? 30 : 1) / 8); }, {passive: false});
   // drag with a finger or the mouse: the rows follow, then fly on in that direction
   let px = 0, pt = 0, vel = 0;
   belt.addEventListener("pointerdown", e => { dragging = e.pointerId; px = e.clientX; pt = e.timeStamp; vel = 0; moved = 0; boost = 0; });
@@ -2495,33 +2596,120 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const hs = document.getElementById("hs"), pnls = [...hs.querySelectorAll(":scope > .pnl")], B = document.body;
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
-  const go = (i, fromTop = true) => { i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
-  dots.innerHTML = pnls.map(() => "<i></i>").join("");
-  dots.querySelectorAll("i").forEach((d, i) => d.onclick = () => go(i));
-  const mark = () => { const i = idx(); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === i)); prev.disabled = i === 0; nextB.disabled = i === pnls.length - 1; document.getElementById("hpFirst").hidden = i === 0; };
+  // the main pages that scrolling and swiping move between; every other page is opened from the menu
+  const MAIN = ["top", "properties", "life", "dubai", "projects", "track", "land", "brands", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
+  // two flows: plain scrolling (flow A) moves between the main pages; once a page is opened from the menu, scrolling
+  // shows every page in order (flow B) for the rest of the visit
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".fmenu a[href^='#'],.mnav a[href^='#']")) window.__seqAll = true; }, true);
+  const nextMain = (cur, down) => { if (window.__seqAll) return down ? (cur + 1) % pnls.length : Math.max(0, cur - 1);
+    if (down) { const m = MAIN.find(i => i > cur); return m == null ? MAIN[0] : m; } const m = [...MAIN].reverse().find(i => i < cur); return m == null ? cur : m; };
+  window.LASE_MAIN = MAIN; window.LASE_NEXT_MAIN = nextMain;
+  // The Dubai life <-> Where We Work: the next page rises from below (vertical), the photos drift upward as it comes in
+  const VIDS = ["life", "dubai"].map(id => pnls.findIndex(p => p.querySelector("#" + id)));
+  let vBusy = false;
+  const vslide = (cur, i) => {
+    if (vBusy) return; vBusy = true; B.classList.remove("intro");
+    const C = pnls[cur], T = pnls[i], W = hs.clientWidth, H = hs.clientHeight, fwd = i > cur, dx = (cur - i) * W;
+    const settle = "cubic-bezier(.16,.84,.24,1)", lift = "cubic-bezier(.5,0,.75,.2)";
+    const pics = el => [...el.querySelectorAll(".lp-big,.lp-small,.tile")];
+    const restore = [];   // [element, cssText] to put back at the end
+    const keep = el => { if (!restore.some(r => r[0] === el)) restore.push([el, el.style.cssText]); return el; };
+    T.scrollTop = 0;
+    [C, T].forEach(x => { keep(x); x.style.position = "relative"; x.style.transition = "none"; });
+    T.style.transform = `translate(${dx}px,0)`;
+    const gone = pics(C), come = pics(T).sort((p, q) => fwd ? (q.offsetLeft + q.offsetWidth) - (p.offsetLeft + p.offsetWidth) || p.offsetTop - q.offsetTop : 0);
+    let blue = null, late = [], mosaic = null;
+    if (fwd) {
+      // the couple pictures fly up off the blue page; Where We Work's squares arrive over that same blue (its own background is held back), then the blue melts into its own background
+      T.style.zIndex = 6; C.style.zIndex = 5; T.style.setProperty("background", "transparent", "important");
+      const sec = T.querySelector("#dubai"); if (sec) { keep(sec); sec.style.setProperty("background", "transparent", "important"); }
+      late = [...T.querySelectorAll("#dubai .sec-head, #dubai .marquee, :scope>.marquee, :scope>.dbg")].map(x => { keep(x); x.style.transition = "none"; x.style.opacity = "0"; return x; });
+      const txt = C.querySelector(".life-in"); if (txt) { keep(txt); txt.style.transition = "opacity .35s ease"; }
+      if (matchMedia("(max-width:700px)").matches) {
+        // phones show this page as one photo with labels, so the squares are drawn just for the move: they rise over the blue, then melt into the photo
+        const tl = [...T.querySelectorAll("#dubai .tile")], area = ["1/1/3/2", "1/2/2/3", "1/3/2/4", "2/2/3/4"];
+        mosaic = document.createElement("div");
+        mosaic.style.cssText = `position:fixed;left:20px;right:20px;top:${Math.round(H * .2)}px;height:${Math.round(H * .56)}px;z-index:3;pointer-events:none;display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px`;
+        const sq = tl.slice(0, 4).map((t, k) => { const im = t.querySelector(".img"), bg = im ? (im.style.backgroundImage || getComputedStyle(im).backgroundImage) : "";
+          const d = document.createElement("div"); d.style.cssText = `grid-area:${area[k]};position:relative;overflow:hidden;border-radius:14px;background:#0b1a3a center/cover no-repeat;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)`;
+          if (bg && bg !== "none") d.style.backgroundImage = bg;
+          const b = document.createElement("span"); b.textContent = (t.querySelector(".lbl b") || {}).textContent || "";
+          b.style.cssText = "position:absolute;left:10px;right:8px;bottom:8px;font:600 12px/1.2 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.85)";
+          d.appendChild(b); mosaic.appendChild(d); return d; });
+        T.appendChild(mosaic);
+        late.push(...[...T.querySelectorAll("#dubai .gallery")].map(x => { keep(x); x.style.transition = "none"; x.style.opacity = "0"; return x; }));
+        come.splice(0, come.length, ...[2, 3, 1, 0].map(k => sq[k]).filter(Boolean));   // far right first, the big one last
+      }
+      come.forEach((x, k) => { keep(x); x.style.transition = "none"; x.style.translate = `0 ${H + 60 + k * 70}px`; });
+      T.offsetHeight;
+      if (txt) txt.style.opacity = "0";
+      gone.forEach((x, k) => { keep(x); const d = .7 + k * .28; x.style.transition = `translate ${d}s ${lift}`; x.style.translate = `0 ${-(H + 160 + k * 140)}px`; });
+      come.forEach((x, k) => { const d = .78 + k * .08, w = .1 + k * .1; x.style.transition = `translate ${d}s ${settle} ${w}s`; x.style.translate = "0 0"; });
+      blue = () => {   // at the switch: the same blue, now inside the new page, fading away to show its own background
+        const mk = (host, h) => { const d = document.createElement("div"); d.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${h}px;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0a3a92,#0b3f9c 40%,#1556b8);transition:opacity 1s ease`; host.prepend(d); return d; };
+        const L = [mk(T, Math.max(H, T.scrollHeight))];
+        if (sec) { const w = sec.querySelector(".wrap"); sec.style.position = "relative"; sec.style.zIndex = 1; if (w) { keep(w).style.position = "relative"; w.style.zIndex = 1; } L.push(mk(sec, sec.offsetHeight)); }
+        return L;
+      };
+    } else {
+      // back up: the squares drop away and the blue page with its pictures comes down into place
+      T.style.zIndex = 6; C.style.zIndex = 5; T.style.opacity = "0";
+      come.forEach((x, k) => { keep(x); x.style.transition = "none"; x.style.translate = `0 ${-(H * .7 + k * 90)}px`; });
+      T.offsetHeight;
+      T.style.transition = "opacity .45s ease"; T.style.opacity = "1";
+      gone.forEach((x, k) => { keep(x); const d = .6 + k * .12; x.style.transition = `translate ${d}s ${lift}`; x.style.translate = `0 ${H + 100 + k * 80}px`; });
+      come.forEach((x, k) => { const d = .85 + k * .15, w = .08 + k * .12; x.style.transition = `translate ${d}s ${settle} ${w}s`; x.style.translate = "0 0"; });
+    }
+    const total = fwd ? 1450 : 1250;
+    setTimeout(() => {
+      const snap = hs.style.scrollSnapType; hs.style.scrollSnapType = "none"; hs.style.scrollBehavior = "auto"; hs.scrollLeft = i * W;
+      // put every touched element back as it was, except the fading blue and the heading, which finish on their own
+      restore.forEach(([el, css]) => { if (!late.includes(el) && el !== T.querySelector("#dubai")) el.style.cssText = css; });
+      requestAnimationFrame(() => { hs.style.scrollSnapType = snap; hs.style.scrollBehavior = ""; vBusy = false; });
+      if (blue) {
+        const sec = T.querySelector("#dubai");
+        restore.forEach(([el, css]) => { if (el === sec) { el.style.cssText = css; el.style.position = "relative"; el.style.zIndex = 1; } });
+        const L = blue(); T.offsetHeight;
+        L.forEach(d => d.style.opacity = "0");
+        if (mosaic) { mosaic.style.transition = "opacity 1s ease"; mosaic.style.opacity = "0"; setTimeout(() => mosaic.remove(), 1100); }
+        late.forEach(x => { x.style.transition = "opacity .8s ease .2s"; x.style.opacity = "1"; });
+        setTimeout(() => { L.forEach(d => d.remove()); restore.forEach(([el, css]) => { if (late.includes(el) || el === sec || el.parentElement === sec) el.style.cssText = css; }); }, 1100);
+      }
+    }, total);
+  };
+  const go = (i, fromTop = true) => { if (VIDS[0] >= 0 && VIDS[1] >= 0 && ((idx() === VIDS[0] && i === VIDS[1]) || (idx() === VIDS[1] && i === VIDS[0]))) { vslide(idx(), i); return; } i = Math.max(0, Math.min(pnls.length - 1, i)); B.classList.remove("intro"); if (fromTop && i !== idx()) pnls[i].scrollTop = 0; if (Math.abs(i - idx()) > 1) { window.LASE_JUMP(i, {keep: !fromTop}); return; } hs.scrollTo({left: i * hs.clientWidth, behavior: reduce ? "auto" : "smooth"}); };
+  dots.innerHTML = MAIN.map(() => "<i></i>").join("");   // one dot per main page
+  dots.querySelectorAll("i").forEach((d, k) => d.onclick = () => go(MAIN[k]));
+  let dotsAll = false;
+  const setDots = () => { const all = !!window.__seqAll; if (all === dotsAll && dots.children.length) return; dotsAll = all; const list = all ? pnls.map((_, k) => k) : MAIN;
+    dots.innerHTML = list.map(() => "<i></i>").join(""); dots.querySelectorAll("i").forEach((d, k) => d.onclick = () => go(list[k])); };
+  const mark = () => { setDots(); const i = idx(), on = dotsAll ? i : MAIN.reduce((a, m, k) => m <= i ? k : a, 0); dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === on)); prev.disabled = i === 0; nextB.disabled = false; document.getElementById("hpFirst").hidden = i === 0; };
   hs.addEventListener("scroll", mark, {passive: true}); mark();
   document.getElementById("hpFirst").onclick = () => { pnls[0].scrollTop = 0; go(0); };
-  prev.onclick = () => go(idx() - 1); nextB.onclick = () => go(idx() + 1);
+  prev.onclick = () => go(nextMain(idx(), false)); nextB.onclick = () => go(nextMain(idx(), true));
   // wheel / trackpad: one flick = one page once the panel can't scroll further. Momentum after a move (or after the
   // flick that revealed the title) is absorbed, but a new flick is recognised straight away, so it never feels stuck.
-  let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1, roomAt = -1e9;
+  let lastMove = -1e9, lastMag = 0, lastT = 0, absorbing = false, target = -1, roomAt = -1e9, rise = 0;
   addEventListener("wheel", e => {
     const side = Math.abs(e.deltaX) > Math.abs(e.deltaY), dd = (side ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1), now = e.timeStamp || performance.now(), mag = Math.abs(dd);
     // a new flick: after a pause, or a sharp rise in speed (momentum tails only fade, with small wobbles)
-    const fresh = (now - lastT > 240 && mag > 8) || (mag > 24 && mag > lastMag * 1.8 + 12); lastMag = mag; lastT = now;
+    // (quicker to spot than before: a short pause, a clear jump, or speed rising two events in a row)
+    rise = mag > lastMag + 3 ? rise + 1 : 0;
+    const fresh = (now - lastT > 160 && mag > 6) || (mag > 18 && mag > lastMag * 1.45 + 6) || (rise >= 2 && mag > 12); lastMag = mag; lastT = now;
     if (B.classList.contains("intro")) { absorbing = true; lastMove = now; return; }        // the title reveal handles this flick
     if (e.defaultPrevented || e.ctrlKey || B.classList.contains("lsearch-on")) return;
     if (e.target.closest && e.target.closest("textarea,select,.brand-pop,.lmap,.mnav")) return;
     if (side) e.preventDefault();                                                            // sideways trackpad swipes page the same way (never native, which could skip)
     const moving = now - lastMove < 750, cur = moving && target >= 0 ? target : idx(), p = pnls[cur], down = dd > 0;
-    if (absorbing && fresh && now - lastMove >= 600) absorbing = false;
+    // the glide after a move is ignored only briefly: a new swipe counts after 0.4s, and after 1s any real swipe does
+    if (absorbing && ((fresh && now - lastMove >= 400) || (now - lastMove >= 1000 && mag >= 10))) absorbing = false;
     const room = !side && (down ? p.scrollHeight - p.clientHeight - p.scrollTop > 2 : p.scrollTop > 2);
     if (room && !absorbing) { roomAt = now; return; }                                       // let the panel scroll first
-    if (!fresh && now - roomAt < 400) { e.preventDefault(); return; }                        // the tail of a flick that reached the panel end
+    if (!fresh && now - roomAt < 250) { e.preventDefault(); return; }                        // the tail of a flick that reached the panel end
     if (!down && cur === 0) return;                                                          // top of the first panel: the title reveal handles it
     e.preventDefault();
     if (absorbing) return;
-    const next = down && cur === pnls.length - 1 ? 0 : Math.max(0, Math.min(pnls.length - 1, cur + (down ? 1 : -1))); if (next === cur) return;   // the last page loops to the first
+    const next = nextMain(cur, down); if (next === cur) return;   // main pages only; after Contact it loops to Home
     lastMove = now; target = next; absorbing = true; go(next, down);
   }, {passive: false});
   // phones: swiping up at the end of a page moves to the next page (down at its top: back); a slide stopped halfway settles
@@ -2530,16 +2718,17 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
       if (B.classList.contains("intro") || (e.target.closest && e.target.closest("input,textarea,select,.lmap,.brand-pop"))) return;
       tY = e.touches[0].clientY; tX = e.touches[0].clientX; tTop = pnls[i].scrollTop; }, {passive: true});
     hs.addEventListener("touchend", e => { if (tY == null || window.__lstUsed || B.classList.contains("lsearch-on")) { tY = null; return; } const i = idx(), p = pnls[i], t = e.changedTouches[0], dy = t.clientY - tY, dx = t.clientX - tX; tY = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) { if (dx < 0 || i > 0) go(nextMain(i, dx < 0)); return; }   // a sideways swipe moves between the main pages too
       if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
       const down = dy < 0, atEdge = down ? tTop >= p.scrollHeight - p.clientHeight - 48 : tTop <= 2;   // a sliver left below counts as the end
-      if (atEdge && (down || i > 0)) go(down && i === pnls.length - 1 ? 0 : i + (down ? 1 : -1), down); }, {passive: true});
+      if (atEdge && (down || i > 0)) go(nextMain(i, down), down); }, {passive: true});
     const settle = () => { clearTimeout(st); st = setTimeout(() => { if (touching) return; const W = hs.clientWidth, x = hs.scrollLeft, n = Math.round(x / W); if (Math.abs(x - n * W) > 2) hs.scrollTo({left: n * W, behavior: reduce ? "auto" : "smooth"}); }, 240); };
     addEventListener("touchend", () => { touching = false; settle(); }, {passive: true}); addEventListener("touchcancel", () => { touching = false; settle(); }, {passive: true});
     hs.addEventListener("scroll", settle, {passive: true}); }
   addEventListener("keydown", e => {
     if (e.defaultPrevented || B.classList.contains("intro") || (e.target.closest && e.target.closest("input,textarea,select"))) return;
-    if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(idx() + 1); }
-    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(idx() - 1); }
+    if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(nextMain(idx(), true)); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(nextMain(idx(), false)); }
   });
   addEventListener("resize", () => { hs.scrollLeft = idx() * hs.clientWidth; });
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)), i = t ? pnls.findIndex(p => p.contains(t)) : -1; if (i > 0) requestAnimationFrame(() => { B.classList.remove("intro"); hs.scrollLeft = i * hs.clientWidth; mark(); }); }
@@ -2557,7 +2746,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
 })();
 </script>
 <script>
-/* listings carousel: scrolling up/down (wheel or swipe) moves it sideways; once it reaches the end, the next scroll moves the page */
+/* listings carousel: a sideways swipe moves it (trackpad, finger, drag, arrows); scrolling up/down moves the page */
 (() => {
   const box = document.getElementById("listings"); if (!box) return;
   const panel = box.closest(".pnl"), max = () => box.scrollWidth - box.clientWidth;
@@ -2566,7 +2755,9 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   panel.addEventListener("wheel", e => {
     if (e.ctrlKey || box.hidden || !box.children.length) return;
     const r = box.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) return;
-    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1);
+    // only a sideways trackpad swipe moves the homes; scrolling down always moves on to the next page
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) { held = false; return; }
+    const d = e.deltaX * (e.deltaMode === 1 ? 30 : 1);
     const now = e.timeStamp, mag = Math.abs(d), fresh = (now - lastT > 220 && mag > 12) || mag > lastMag * 1.4 + 4; lastT = now; lastMag = mag;
     if (canGo(d)) { e.preventDefault(); box.classList.add("drag"); box.scrollLeft += d * .7; held = true; clearTimeout(box._t); box._t = setTimeout(() => box.classList.remove("drag"), 160); return; }
     if (held && !fresh) { e.preventDefault(); return; }   // the rest of the flick that reached the end
@@ -2578,7 +2769,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   box.addEventListener("touchmove", e => {
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
     if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dy) > Math.abs(dx) ? "y" : "x";
-    if (axis === "y" && (dy < 0 ? sl < max() - 2 : sl > 2)) { e.preventDefault(); box.classList.add("drag"); box.scrollLeft = sl - dy * 1.5; window.__lstUsed = true; }
+    if (axis === "x") window.__lstUsed = true;   // a sideways swipe moves the homes; an up/down swipe moves the page
   }, {passive: false});
   box.addEventListener("touchend", () => { if (!box.classList.contains("drag")) return; box.classList.remove("drag");
     const cards = [...box.children], x = box.scrollLeft, dir = Math.sign(box.scrollLeft - sl);
@@ -2713,7 +2904,11 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const name = p => { const e = p && p.querySelector(".eyebrow"); return e ? e.textContent.trim().replace(/\s+/g, " ") : "Home"; };
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
   const mark = () => { const i = idx(); b.classList.toggle("on", i > 0);
-    if (i > 0) { const t = i === 1 ? "Home" : name(pnls[i - 1]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); } };
+    if (i > 0) { const pm = window.LASE_NEXT_MAIN ? window.LASE_NEXT_MAIN(i, false) : i - 1, t = pm === 0 ? "Home" : name(pnls[pm]); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>${t.length > 22 ? "Back" : t}</span>`; b.setAttribute("aria-label", "Back to " + t); }
+    // the small map always sits after the back link (on narrower screens it steps right to make room)
+    const slot = document.querySelector("#nav .wrap>.lm-slot");
+    if (slot) { const prev = slot.style.marginLeft; slot.style.marginLeft = "0px"; const need = i > 0 ? Math.max(0, b.getBoundingClientRect().right + 18 - slot.getBoundingClientRect().left) : 0;
+      slot.style.marginLeft = need + "px"; if (prev !== slot.style.marginLeft) dispatchEvent(new Event("resize")); } };
   b.onclick = () => { const p = document.getElementById("hpPrev"); if (p) p.click(); else hs.scrollTo({left: (idx() - 1) * hs.clientWidth, behavior: "smooth"}); };
   hs.addEventListener("scroll", () => requestAnimationFrame(mark), {passive: true}); mark();
 })();
@@ -2756,11 +2951,11 @@ window.LASE_PROJECTS = [
    desc: "Six-bedroom beachfront villa with a 22-metre pool. 1,850 m² plot, 1,240 m² built.", url: "https://villa-noor-dubai-shake1.vercel.app/"},
   {name: "Empire Lake View", where: "Dubai · Empire Developments", kind: "Joint venture · Latest launch", meta: "Landmark lakeside tower", img: "past/empire-lake-view.jpg",
    desc: "LASE's CEO, Azeem Akhtar, assisted the joint-venture deal behind this landmark lakeside tower by Empire Developments.", goal: "Off-plan investment"},
-  {name: "Samana Barari Views II", where: "Majan · Dubai", kind: "Apartments · Samana Developers", meta: "642 units · 8-year plan · From AED 670K", img: "past/samana-barari-views.jpg",
+  {name: "Samana Barari Views II", where: "Majan · Dubai", kind: "Apartments · Samana Developers", meta: "642 units · 8-year plan · From AED 670K", img: "past/samana-tower.jpg",
    desc: "Exceptional amenities and one of the longest payment plans in the market.", goal: "Off-plan investment"},
-  {name: "Sobha One Villas", where: "Golf Ridges · Dubai", kind: "Villas · Sobha", meta: "4–5 beds · Mid-2027 · From AED 6.7M", img: "past/sobha-one-golf-ridges.jpg",
+  {name: "Sobha One Villas", where: "Golf Ridges · Dubai", kind: "Villas · Sobha", meta: "4–5 beds · Mid-2027 · From AED 6.7M", img: "past/sobha-tower.jpg",
    desc: "Only 49 villas overlooking the golf course, with internal lifts and two parking spaces each.", goal: "Off-plan investment"},
-  {name: "GCC Waterfront Opportunity", where: "Manama Waterfront · Bahrain", kind: "JV plots · UAE, Bahrain, Qatar, KSA, Oman", meta: "JV plots · Asset swap · Flexible payment", img: "manama-waterfront.jpg",
+  {name: "GCC Waterfront Opportunity", where: "Manama Waterfront · Bahrain", kind: "JV plots · UAE, Bahrain, Qatar, KSA, Oman", meta: "JV plots · Asset swap · Flexible payment", img: "past/bahrain-wtc.jpg",
    desc: "Prime waterfront plots for joint-venture partners across the UAE, Bahrain, Qatar, KSA and Oman.", goal: "Channel partnership"},
 ];
 (() => {
@@ -2823,14 +3018,23 @@ window.LASE_PROJECTS = [
 })();
 </script>
 <script>
-/* first page: the headline shows by itself once the opening has played, so one scroll moves on to Properties */
-(() => { const B = document.body, hs = document.getElementById("hs");
-  setTimeout(() => { if (B.classList.contains("intro") && hs && hs.scrollLeft < 5) B.classList.remove("intro"); }, 2600); })();
-</script>
-<script>
 /* the Contact page's film starts when its page comes into view and pauses when it leaves */
 (() => { const v = document.querySelector(".gbg.film video"); if (!v) return;
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), {threshold: .2}).observe(v.parentElement); })();
+</script>
+<script>
+/* phones: every new touch starts clean, so a sideways swipe on the homes or the calculator never blocks the next page swipe */
+addEventListener("touchstart", () => { window.__lstUsed = false; }, {passive: true, capture: true});
+</script>
+<script>
+/* pictures that lead somewhere: The Dubai life photos open the homes (Properties); Where We Work's places open what the site has on them */
+(() => {
+  const J = t => window.LASE_JUMP && window.LASE_JUMP(document.getElementById(t));
+  document.querySelectorAll(".life-pics figure").forEach(f => { f.style.cursor = "pointer"; f.title = "See our homes"; f.onclick = () => J("properties"); });
+  const tiles = document.querySelectorAll("#dubai .tile");
+  const act = [() => J("properties"), () => J("land"), () => window.LASE_ALLP && window.LASE_ALLP.open(4), () => J("properties")];
+  tiles.forEach((t, k) => { if (!act[k]) return; t.style.cursor = "pointer"; t.setAttribute("role", "link"); t.tabIndex = 0; t.onclick = act[k]; t.onkeydown = e => { if (e.key === "Enter") act[k](); }; });
+})();
 </script>
 <script src="/map.js" defer></script>
 <script src="/game.js" defer></script>
