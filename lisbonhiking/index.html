@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisbon Hiking &amp; Meditation Group: Explore · Connect · Mindful</title>
+<meta name="description" content="Weekly hikes around Lisbon, Sintra, Cascais and Arrábida, followed by guided meditation in nature. Everyone is welcome.">
+<meta name="theme-color" content="#2b2b2b">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Lisbon Hiking & Meditation Group">
+<meta property="og:description" content="Explore · Connect · Mindful. Weekly hikes and meditation around Lisbon.">
+<meta property="og:image" content="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2b2b; --ink2:#1f1f1f; --ink3:#3a3a3a; --sun:#f5b324; --sun2:#ffcb52;
+  --paper:#f7f4ee; --line:#e6e0d4; --muted:#6c675f; --white:#fff;
+  --r:18px; --head:'Barlow Semi Condensed',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.05;letter-spacing:.01em}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.eyebrow{font-family:var(--head);font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--sun);font-size:.9rem;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before,.eyebrow::after{content:"";width:22px;height:3px;background:var(--sun);border-radius:2px}
+.eyebrow.left::after{display:none}
+section{padding:110px 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:54px}
+.sec-head h2{font-size:clamp(2.4rem,5vw,3.8rem);text-transform:uppercase;margin:.6rem 0 1rem}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+.dark{background:var(--ink);color:#f1eee8}
+.dark .sec-head p{color:#b9b3a8}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.6rem;border-radius:999px;background:var(--sun);color:var(--ink2);text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(245,179,36,.8);background:var(--sun2)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.sm{padding:.6rem 1.1rem;font-size:.88rem}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
+nav.solid{background:rgba(43,43,43,.94);backdrop-filter:blur(10px);box-shadow:0 6px 30px -12px rgba(0,0,0,.5);padding:10px 0}
+nav .wrap{display:flex;align-items:center;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
+.brand img{width:46px;height:46px;transition:transform .6s}
+.brand:hover img{transform:rotate(-12deg)}
+.brand b{font-family:var(--head);font-weight:800;font-size:1.35rem;letter-spacing:.06em;line-height:1}
+.brand small{display:block;font-family:var(--head);font-size:.72rem;letter-spacing:.2em;color:var(--sun);font-weight:700}
+.links{margin-left:auto;display:flex;gap:1.6rem;align-items:center}
+.links a{color:#e9e5dd;text-decoration:none;font-family:var(--head);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.92rem;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--sun);transition:width .25s}
+.links a:hover::after,.links a.on::after{width:100%}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang button{color:#ddd;font-family:var(--head);font-weight:700;font-size:.8rem;padding:.3rem .65rem;letter-spacing:.1em}
+.lang button.on{background:var(--sun);color:var(--ink2)}
+.burger{display:none;margin-left:auto;width:42px;height:42px;color:#fff}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto;transition:.3s}
+@media(max-width:900px){
+  .burger{display:block}
+  .links{position:fixed;inset:0 0 0 auto;width:min(320px,82vw);background:var(--ink2);flex-direction:column;align-items:flex-start;padding:100px 34px;gap:1.6rem;transform:translateX(100%);transition:transform .35s}
+  .links.open{transform:none}
+  .links a{font-size:1.2rem}
+  nav .lang{order:3}
+}
+
+/* HERO */
+.hero{min-height:100svh;background:radial-gradient(1200px 600px at 70% 0%,#3b3832 0%,var(--ink) 55%,var(--ink2) 100%);color:#fff;padding:140px 0 0;overflow:hidden;display:flex;flex-direction:column}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.25fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3rem,8.4vw,6.8rem);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.hero h1 .amp{color:var(--sun)}
+.hero h1 small{display:block;font-size:.38em;letter-spacing:.12em;margin-top:.4rem;font-weight:700}
+.rotator{font-family:var(--head);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;margin:1.3rem 0 1.6rem;color:#d8d3ca}
+.rotator b{color:var(--sun);display:inline-block;min-width:8ch;border-right:3px solid var(--sun);padding-right:4px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero p.lead{max-width:540px;color:#c9c4ba;font-size:1.1rem;margin-bottom:2rem}
+.hero .cta{display:flex;gap:1rem;flex-wrap:wrap}
+.live{margin-top:2.2rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:.45rem .9rem;border-radius:999px;font-size:.88rem;color:#e7e2d8;backdrop-filter:blur(4px)}
+.chip i{font-style:normal;color:var(--sun)}
+.dot{width:8px;height:8px;border-radius:50%;background:#5bd16b;box-shadow:0 0 0 0 rgba(91,209,107,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(91,209,107,0)}100%{box-shadow:0 0 0 0 rgba(91,209,107,0)}}
+.logo-orb{position:relative;justify-self:center;width:min(420px,80vw);aspect-ratio:1}
+.logo-orb img{width:100%;height:100%;border-radius:50%;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 10px rgba(255,255,255,.04);animation:float 7s ease-in-out infinite;position:relative;z-index:2}
+.logo-orb::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(245,179,36,.35),transparent 62%);animation:glow 5s ease-in-out infinite}
+.logo-orb .ring{position:absolute;inset:-6%;border:1.5px dashed rgba(245,179,36,.45);border-radius:50%;animation:spin 40s linear infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes glow{50%{opacity:.55;transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skyline{position:relative;margin-top:auto;height:clamp(180px,26vw,300px);z-index:1}
+.skyline svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.skyline .draw path,.skyline .draw rect,.skyline .draw line,.skyline .draw circle,.skyline .draw polyline{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);animation:draw 3.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#sun{transition:transform .1s linear}
+.birds{animation:birds 18s linear infinite}
+@keyframes birds{from{transform:translateX(-8%)}to{transform:translateX(108%)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:left}.logo-orb{width:min(260px,60vw);order:-1;justify-self:start}}
+
+/* STATS */
+.stats{background:var(--sun);padding:38px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stats b{display:block;font-family:var(--head);font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;color:var(--ink2);line-height:1}
+.stats span{font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#4a3a10}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:1.6rem}}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2.2rem 2rem;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.pillar:hover{transform:translateY(-6px);box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+.pillar::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--sun);opacity:.12;transition:transform .5s}
+.pillar:hover::after{transform:scale(1.6)}
+.pillar svg{width:64px;height:64px;margin-bottom:1.2rem}
+.pillar h3{font-size:1.9rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.pillar p{color:var(--muted)}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* NEXT EVENT */
+.next{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.count{display:flex;gap:1rem;margin:1.6rem 0 2rem}
+.count div{background:var(--ink3);border-radius:14px;padding:1rem .6rem;min-width:84px;text-align:center}
+.count b{display:block;font-family:var(--head);font-size:2.6rem;font-weight:800;color:var(--sun);line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#b9b3a8}
+.next-card{background:linear-gradient(160deg,#3a3833,#2a2926);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:2rem;position:relative;overflow:hidden}
+.next-card .tag{display:inline-block;background:var(--sun);color:var(--ink2);font-family:var(--head);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;padding:.3rem .8rem;border-radius:999px}
+.next-card h3{font-size:2.3rem;margin:1rem 0 .4rem;text-transform:uppercase}
+.next-card ul{list-style:none;margin:1rem 0 1.6rem;display:grid;gap:.45rem;color:#d4cfc5}
+.next-card li{display:flex;gap:.6rem;align-items:center}
+.next-card li i{font-style:normal;width:22px;text-align:center}
+.spots{height:8px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;margin:.4rem 0 1.4rem}
+.spots div{height:100%;background:var(--sun);border-radius:9px;transition:width 1s}
+@media(max-width:900px){.next{grid-template-columns:1fr}.count div{min-width:0;flex:1}}
+
+/* EVENTS */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.filters button{border:1.5px solid var(--line);background:#fff;padding:.55rem 1.15rem;border-radius:999px;font-family:var(--head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.events{display:grid;gap:1rem}
+.ev{display:grid;grid-template-columns:96px 1fr auto;gap:1.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem;transition:transform .25s,box-shadow .25s,opacity .3s}
+.ev:hover{transform:translateX(6px);box-shadow:0 14px 30px -20px rgba(0,0,0,.35)}
+.ev .date{background:var(--ink);color:#fff;border-radius:14px;text-align:center;padding:.6rem 0;font-family:var(--head)}
+.ev .date b{display:block;font-size:2.2rem;line-height:1;font-weight:800}
+.ev .date span{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);font-weight:700}
+.ev h4{font-size:1.45rem;text-transform:uppercase;letter-spacing:.03em}
+.ev .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;color:var(--muted);font-size:.92rem;margin-top:.25rem}
+.ev .kind{display:inline-block;font-size:.7rem;font-family:var(--head);font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.15rem .55rem;border-radius:6px;margin-bottom:.35rem}
+.kind.hike{background:#fff1cf;color:#7a5300}.kind.med{background:#e9e6f7;color:#4b3f8a}.kind.both{background:#dcf2e3;color:#1f6a3a}
+.ev .act{display:flex;flex-direction:column;align-items:flex-end;gap:.45rem}
+.ev .left{font-size:.8rem;color:var(--muted)}
+.ev .left.low{color:#c0392b;font-weight:600}
+.btn.going{background:var(--ink);color:#fff}
+.ics{font-size:.8rem;color:var(--muted);text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.ev{grid-template-columns:70px 1fr;gap:1rem}.ev .act{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}.ev .date b{font-size:1.7rem}}
+
+/* TRAILS */
+.trails{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.trail{background:var(--ink3);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .35s,box-shadow .35s;border:1px solid rgba(255,255,255,.06);text-align:left;color:#f1eee8}
+.trail:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 50px -30px #000}
+.trail .art{height:170px;position:relative;background:linear-gradient(180deg,var(--c1),var(--c2))}
+.art .sun{position:absolute;right:18%;top:16%;width:22%;max-width:64px;aspect-ratio:1;border-radius:50%;background:var(--sun);opacity:.92}
+.trail .art svg{position:absolute;inset:0;width:100%;height:100%}
+.trail .body{padding:1.3rem 1.4rem 1.5rem}
+.trail h3{font-size:1.6rem;text-transform:uppercase}
+.trail p{color:#b9b3a8;font-size:.93rem;margin:.4rem 0 1rem}
+.trail .facts{display:flex;gap:1rem;font-size:.85rem;color:#ddd8cf}
+.trail .facts b{color:var(--sun);font-family:var(--head);font-size:1.15rem;display:block}
+.diff{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-family:var(--head);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px;display:flex;gap:4px;align-items:center}
+.diff i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+.diff i.f{background:var(--sun)}
+.dark .filters button{background:transparent;color:#ddd;border-color:rgba(255,255,255,.2)}
+.dark .filters button.on,.dark .filters button:hover{background:var(--sun);color:var(--ink2);border-color:var(--sun)}
+@media(max-width:900px){.trails{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.trails{grid-template-columns:1fr}}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(15,15,15,.7);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;padding:4vw}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .box{background:var(--paper);color:var(--ink);border-radius:24px;max-width:720px;width:100%;max-height:90vh;overflow:auto;transform:translateY(30px) scale(.97);transition:transform .35s}
+.modal.open .box{transform:none}
+.modal .art{height:200px;position:relative;background:linear-gradient(180deg,var(--c1),var(--c2))}
+.modal .art svg{position:absolute;inset:0;width:100%;height:100%}
+.modal .in{padding:2rem}
+.modal h3{font-size:2.4rem;text-transform:uppercase}
+.modal .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:1.3rem;z-index:2}
+.profile{margin:1.4rem 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem}
+.profile svg{width:100%;height:140px}
+.profile path.l{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.8s ease}
+.modal.open .profile path.l{stroke-dashoffset:0}
+.modal .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0}
+.modal .grid4 div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem;text-align:center}
+.modal .grid4 b{display:block;font-family:var(--head);font-size:1.5rem}
+.modal .grid4 span{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+@media(max-width:600px){.modal .grid4{grid-template-columns:1fr 1fr}}
+
+/* BREATHE */
+.breathe{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.orb-wrap{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:auto;display:grid;place-items:center}
+.orb-wrap svg.track{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.orb{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--sun2),var(--sun) 55%,#d48f06);box-shadow:0 0 80px rgba(245,179,36,.45);display:grid;place-items:center;transition:transform 4s cubic-bezier(.45,0,.55,1);z-index:2}
+.orb span{font-family:var(--head);font-weight:800;font-size:1.25rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink2);text-align:center;line-height:1.1}
+.orb span small{display:block;font-size:2rem}
+.modes{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0}
+.modes button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:.6rem .9rem;text-align:left;font-size:.85rem;transition:.2s}
+.modes button b{display:block;font-family:var(--head);font-size:1.05rem;letter-spacing:.04em}
+.modes button.on{border-color:var(--sun);background:#fff6df}
+.cycles{color:var(--muted);font-size:.9rem;margin-top:.8rem}
+@media(max-width:900px){.breathe{grid-template-columns:1fr}}
+
+/* VOICES */
+.voices{position:relative;max-width:820px;margin:auto;text-align:center}
+.quote{font-family:var(--head);font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:600;line-height:1.25;min-height:7.5em;display:grid;place-items:center;transition:opacity .5s,transform .5s}
+.quote.fade{opacity:0;transform:translateY(12px)}
+.who{color:var(--sun);font-family:var(--head);font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:1rem}
+.qdots{display:flex;gap:.5rem;justify-content:center;margin-top:1.6rem}
+.qdots button{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}
+.qdots button.on{background:var(--sun);width:28px;border-radius:6px}
+.bigq{font-size:8rem;line-height:.6;color:var(--sun);font-family:Georgia,serif;height:60px}
+
+/* FAQ + JOIN */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{list-style:none;cursor:pointer;font-family:var(--head);font-weight:700;font-size:1.3rem;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--sun);font-size:1.6rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:.6rem;animation:open .35s}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+form.join{background:var(--ink);color:#fff;border-radius:24px;padding:2.2rem;display:grid;gap:1rem;position:relative;overflow:hidden}
+form.join h3{font-size:2.2rem;text-transform:uppercase}
+form.join p{color:#b9b3a8;font-size:.95rem}
+form.join label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#c9c4ba;font-weight:600;display:grid;gap:.35rem}
+form.join input,form.join select{font:inherit;padding:.85rem 1rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;outline:none;transition:border .2s}
+form.join input:focus,form.join select:focus{border-color:var(--sun)}
+form.join select option{color:#000}
+.checks{display:flex;gap:.5rem;flex-wrap:wrap}
+.checks label{flex-direction:row;display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);padding:.5rem .8rem;border-radius:999px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.9rem}
+.checks input{accent-color:var(--sun)}
+.ok{display:none;text-align:center;padding:2rem 0}
+.ok.show{display:block;animation:open .5s}
+.ok .big{font-size:3.4rem}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--ink2);color:#a7a196;padding:70px 0 40px}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center}
+footer img{width:110px}
+footer .tag{font-family:var(--head);font-weight:800;letter-spacing:.3em;color:#fff;font-size:1.1rem}
+footer .tag span{color:var(--sun)}
+footer .soc{display:flex;gap:.7rem}
+footer .soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);transition:.25s}
+footer .soc a:hover{background:var(--sun);color:var(--ink2)}
+footer .soc svg{width:20px;height:20px}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding-top:1.4rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+
+/* REVEAL + TOAST */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:.85rem 1.3rem;border-radius:999px;z-index:200;transition:transform .4s;box-shadow:0 14px 40px -10px rgba(0,0,0,.5);font-size:.95rem;border:1px solid rgba(245,179,36,.5)}
+.toast.show{transform:translate(-50%,0)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--sun);z-index:60;width:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon.png" alt=""><span><b>LISBON</b><small>HIKING &amp; MEDITATION</small></span></a>
+    <div class="links" id="links">
+      <a href="#about" data-i="nav.about">About</a>
+      <a href="#events" data-i="nav.events">Events</a>
+      <a href="#trails" data-i="nav.trails">Trails</a>
+      <a href="#breathe" data-i="nav.breathe">Breathe</a>
+      <a href="#join" data-i="nav.join">Join</a>
+      <div class="lang"><button data-l="en" class="on">EN</button><button data-l="pt">PT</button></div>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow left" data-i="hero.eye">Est. in Lisbon · Free community</div>
+      <h1 style="margin-top:1rem">Lisbon<small>Hiking <span class="amp">&amp;</span> Meditation</small></h1>
+      <div class="rotator"><span data-i="hero.we">We</span> <b id="rot">explore</b></div>
+      <p class="lead" data-i="hero.lead">Every week we walk the hills, coasts and forests around Lisbon, then sit together in silence. Good trails, good people, quiet minds.</p>
+      <div class="cta">
+        <a class="btn" href="#events" data-i="hero.cta1">See upcoming walks →</a>
+        <a class="btn ghost" href="#breathe" data-i="hero.cta2">Try a 1-minute breath</a>
+      </div>
+      <div class="live">
+        <span class="chip"><span class="dot"></span><span data-i="hero.time">Lisbon now</span> <i id="clock">--:--</i></span>
+        <span class="chip" id="wx">☀️ <span data-i="hero.wx">Weather</span> <i>…</i></span>
+        <span class="chip">🌇 <span data-i="hero.sunset">Sunset</span> <i id="sunset">--:--</i></span>
+      </div>
+    </div>
+    <div class="logo-orb"><div class="ring"></div><img src="img/logo.png" alt="Lisbon Hiking & Meditation Group logo"></div>
+  </div>
+
+  <div class="skyline" aria-hidden="true">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+      <circle id="sun" cx="980" cy="150" r="88" fill="#f5b324" opacity=".95"/>
+      <g class="birds" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+        <path d="M80 60q10-10 20 0q10-10 20 0"/><path d="M118 82q7-7 14 0q7-7 14 0"/>
+      </g>
+      <g class="draw" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- bridge -->
+        <path d="M430 250 L430 110 L462 110 L462 250"/><path d="M430 140h32M430 175h32M430 210h32M432 112 l28 26 M460 112 l-28 26 M432 178l28 30M460 178l-28 30"/>
+        <path d="M250 205 Q340 205 430 115"/><path d="M462 115 Q560 205 690 205"/>
+        <path d="M240 205 H700"/><path d="M240 214 H700"/>
+        <path d="M270 205v-8M300 205v-14M330 205v-22M360 205v-34M390 205v-52M500 205v-54M530 205v-36M560 205v-24M590 205v-15M620 205v-9"/>
+        <!-- towers -->
+        <path d="M760 240 V150 h40 V240"/><path d="M770 150 v-22 h20 v22"/><path d="M780 128 v-14"/><circle cx="780" cy="110" r="4"/><path d="M772 180h16M772 205h16"/>
+        <path d="M840 240 V130 h46 V240"/><path d="M850 130 q13-34 26 0"/><path d="M863 96 v-18"/><path d="M852 165h22M852 195h22"/>
+        <!-- dome -->
+        <path d="M920 240 V150 h110 V240"/><path d="M930 150 q45-90 90 0"/><path d="M975 80 v-24"/><circle cx="975" cy="52" r="5"/><path d="M945 200 v-25 a8 8 0 0 1 16 0 v25 M967 200 v-25 a8 8 0 0 1 16 0 v25 M989 200 v-25 a8 8 0 0 1 16 0 v25"/>
+        <!-- castle -->
+        <path d="M1090 240 V170 h20 v-12 h12 v12 h14 v-12 h12 v12 h14 v-12 h12 v12 h20 V240"/>
+        <!-- hiker -->
+        <circle cx="140" cy="125" r="11"/><path d="M140 137 L134 185 L118 228 M134 185 L152 228 M138 150 L160 172 L170 165 M170 140 L170 240"/><path d="M128 140 q-18 4 -16 30 l14 4"/>
+        <!-- hills -->
+        <path d="M0 260 Q180 200 380 240 T760 245 T1100 230 T1440 250"/>
+        <path d="M0 290 Q260 250 560 280 T1120 270 T1440 285"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div><b data-count="1240">0</b><span data-i="st.1">Members</span></div>
+    <div><b data-count="312">0</b><span data-i="st.2">Walks led</span></div>
+    <div><b data-count="3870" data-suffix=" km">0</b><span data-i="st.3">Walked together</span></div>
+    <div><b data-count="18">0</b><span data-i="st.4">Nationalities</span></div>
+  </div>
+</div>
+
+<!-- ABOUT / PILLARS -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow left" data-i="ab.eye">Who we are</div>
+      <h2 data-i="ab.h">Walk far. Sit still.</h2>
+      <p data-i="ab.p">We are locals, expats and travellers who found that the best way to meet Lisbon, and each other, is on foot. Every gathering mixes a hike with a short guided meditation at the best viewpoint on the route.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 54 L22 22 L32 38 L40 28 L60 54 Z"/><circle cx="46" cy="12" r="5" stroke="#f5b324"/></svg>
+        <h3 data-i="p1.h">Explore</h3>
+        <p data-i="p1.p">From the cliffs of Cascais to the forests of Sintra and the turquoise bays of Arrábida. Routes for every level, always with a guide.</p>
+      </div>
+      <div class="pillar rv">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14 q16-12 32 0" stroke="#f5b324"/><circle cx="32" cy="28" r="6"/><circle cx="14" cy="32" r="5"/><circle cx="50" cy="32" r="5"/><path d="M20 54 q0-14 12-14 q12 0 12 14 M4 54 q0-12 10-12 q6 0 8 4 M60 54 q0-12-10-12 q-6 0-8 4"/></svg>
+        <h3 data-i="p2.h">Connect</h3>
+        <p data-i="p2.p">Arrive alone, leave with friends. Picnics, a coffee after the trail, and a group chat where plans happen.</p>
+      </div>
+      <div class="pillar rv">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="8" r="3" fill="#f5b324" stroke="#f5b324"/><path d="M32 50 q-10-12 0-30 q10 18 0 30Z"/><path d="M30 50 q-18-2-20-20 q12 2 16 10 M34 50 q18-2 20-20 q-12 2-16 10"/><path d="M28 51 q-20 4-24-8 M36 51 q20 4 24-8"/></svg>
+        <h3 data-i="p3.h">Mindful</h3>
+        <p data-i="p3.p">Ten to twenty minutes of guided meditation and breathwork in nature. No experience needed, just a willingness to pause.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="dark" id="next">
+  <div class="wrap next">
+    <div class="rv">
+      <div class="eyebrow left" data-i="nx.eye">Next gathering</div>
+      <h2 style="font-size:clamp(2.4rem,5vw,3.8rem);text-transform:uppercase;margin:.6rem 0" data-i="nx.h">We leave in</h2>
+      <div class="count">
+        <div><b id="cd-d">0</b><span data-i="cd.d">days</span></div>
+        <div><b id="cd-h">00</b><span data-i="cd.h">hours</span></div>
+        <div><b id="cd-m">00</b><span data-i="cd.m">min</span></div>
+        <div><b id="cd-s">00</b><span data-i="cd.s">sec</span></div>
+      </div>
+      <p style="color:#b9b3a8;max-width:460px" data-i="nx.p">Bring water, comfy shoes and a light layer. We provide the route, the guide and the silence.</p>
+    </div>
+    <div class="next-card rv" id="nextCard"></div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow left" data-i="ev.eye">Calendar</div>
+      <h2 data-i="ev.h">Upcoming walks &amp; sits</h2>
+      <p data-i="ev.p">Tap "I'm going" to save your spot. Free, small groups, limited places.</p>
+    </div>
+    <div class="filters" id="evFilters">
+      <button class="on" data-f="all" data-i="f.all">All</button>
+      <button data-f="hike" data-i="f.hike">Hikes</button>
+      <button data-f="med" data-i="f.med">Meditation</button>
+      <button data-f="both" data-i="f.both">Hike + Sit</button>
+      <button data-f="mine" data-i="f.mine">My spots</button>
+    </div>
+    <div class="events" id="events-list"></div>
+  </div>
+</section>
+
+<!-- TRAILS -->
+<section class="dark" id="trails">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow left" data-i="tr.eye">Our trails</div>
+      <h2 data-i="tr.h">Favourite routes</h2>
+      <p data-i="tr.p">A rotating set of routes within an hour of the city. Tap a trail for the elevation profile and details.</p>
+    </div>
+    <div class="filters" id="trFilters">
+      <button class="on" data-f="all" data-i="f.all">All</button>
+      <button data-f="1" data-i="d.1">Easy</button>
+      <button data-f="2" data-i="d.2">Moderate</button>
+      <button data-f="3" data-i="d.3">Challenging</button>
+    </div>
+    <div class="trails" id="trails-list"></div>
+  </div>
+</section>
+
+<!-- BREATHE -->
+<section id="breathe">
+  <div class="wrap breathe">
+    <div class="rv">
+      <div class="eyebrow left" data-i="br.eye">Try it now</div>
+      <h2 style="font-size:clamp(2.4rem,5vw,3.8rem);text-transform:uppercase;margin:.6rem 0 1rem" data-i="br.h">A minute of stillness</h2>
+      <p style="color:var(--muted)" data-i="br.p">This is how we end every hike. Pick a pattern, press start and follow the sun.</p>
+      <div class="modes" id="modes">
+        <button class="on" data-m="4,4,4,4"><b data-i="m.box">Box</b>4 · 4 · 4 · 4</button>
+        <button data-m="4,7,8,0"><b data-i="m.calm">Calm</b>4 · 7 · 8</button>
+        <button data-m="5,0,5,0"><b data-i="m.coh">Coherent</b>5 · 5</button>
+      </div>
+      <button class="btn" id="brBtn" data-i="br.start">Start</button>
+      <div class="cycles" id="cycles"></div>
+    </div>
+    <div class="orb-wrap rv">
+      <svg class="track" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e6e0d4" stroke-width="1.5"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="#f5b324" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
+      <div class="orb" id="orb"><span id="orbTxt"><span data-i="br.ready">Ready</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="dark">
+  <div class="wrap voices rv">
+    <div class="bigq">“</div>
+    <div class="quote" id="quote"></div>
+    <div class="who" id="who"></div>
+    <div class="qdots" id="qdots"></div>
+  </div>
+</section>
+
+<!-- FAQ + JOIN -->
+<section id="join">
+  <div class="wrap two">
+    <div class="faq rv">
+      <div class="eyebrow left" data-i="fq.eye">Good to know</div>
+      <h2 style="font-size:clamp(2.2rem,4.4vw,3.2rem);text-transform:uppercase;margin:.6rem 0 1.2rem" data-i="fq.h">Questions</h2>
+      <div id="faq"></div>
+    </div>
+    <form class="join rv" id="joinForm">
+      <div id="formBody" style="display:grid;gap:1rem">
+        <h3 data-i="jn.h">Join the group</h3>
+        <p data-i="jn.p">Get the weekly plan and the meeting point before each walk.</p>
+        <label><span data-i="jn.name">Name</span><input name="name" required autocomplete="name"></label>
+        <label><span data-i="jn.contact">Email or WhatsApp</span><input name="contact" required></label>
+        <label><span data-i="jn.level">Hiking level</span>
+          <select name="level"><option value="1" data-i="d.1">Easy</option><option value="2" selected data-i="d.2">Moderate</option><option value="3" data-i="d.3">Challenging</option></select></label>
+        <div class="checks">
+          <label><input type="checkbox" name="i" value="hike" checked> <span data-i="f.hike">Hikes</span></label>
+          <label><input type="checkbox" name="i" value="med" checked> <span data-i="f.med">Meditation</span></label>
+          <label><input type="checkbox" name="i" value="sun"> <span data-i="jn.sun">Sunset sits</span></label>
+        </div>
+        <button class="btn" type="submit" style="justify-content:center" data-i="jn.btn">Count me in</button>
+      </div>
+      <div class="ok" id="ok"><div class="big">🌄</div><h3 id="okH"></h3><p data-i="jn.ok">We'll send you the next meeting point. See you on the trail.</p></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="">
+    <div>
+      <div class="tag">EXPLORE <span>|</span> CONNECT <span>|</span> MINDFUL</div>
+      <p style="margin-top:.6rem;max-width:520px" data-i="ft.p">A free, volunteer-run community. Walks start from Lisbon and nearby towns, reachable by train or shared car.</p>
+    </div>
+    <div class="soc">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6Z"/><path d="M9 9.5c.3 2 2.3 4.2 5 5l1.2-1.3 2 1-.6 1.6c-3.6.4-8.2-3.6-8.6-7.4L9.6 7l1 2Z" stroke-width="1.4"/></svg></a>
+      <a href="#" aria-label="Meetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M7 15l2-6 3 5 3-5 2 6"/></svg></a>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Lisbon Hiking &amp; Meditation Group</span><span data-i="ft.made">Made with fresh air in Lisboa ☀︎</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal"><div class="box" style="position:relative"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- i18n ---------- */
+const T={
+en:{},
+pt:{"nav.about":"Sobre","nav.events":"Eventos","nav.trails":"Trilhos","nav.breathe":"Respirar","nav.join":"Juntar",
+"hero.eye":"Lisboa · Comunidade gratuita","hero.we":"Nós","hero.lead":"Todas as semanas caminhamos pelas colinas, costas e florestas à volta de Lisboa, e depois sentamo-nos juntos em silêncio. Bons trilhos, boas pessoas, mentes tranquilas.",
+"hero.cta1":"Ver próximas caminhadas →","hero.cta2":"Respira 1 minuto","hero.time":"Lisboa agora","hero.wx":"Tempo","hero.sunset":"Pôr do sol",
+"st.1":"Membros","st.2":"Caminhadas","st.3":"Caminhados juntos","st.4":"Nacionalidades",
+"ab.eye":"Quem somos","ab.h":"Caminhar longe. Ficar quieto.","ab.p":"Somos locais, expatriados e viajantes que descobriram que a melhor forma de conhecer Lisboa, e uns aos outros, é a pé. Cada encontro junta uma caminhada com uma meditação guiada no melhor miradouro do percurso.",
+"p1.h":"Explorar","p1.p":"Das falésias de Cascais às florestas de Sintra e às baías turquesa da Arrábida. Percursos para todos os níveis, sempre com guia.",
+"p2.h":"Conectar","p2.p":"Chega sozinho, sai com amigos. Piqueniques, um café depois do trilho e um grupo onde os planos acontecem.",
+"p3.h":"Mindful","p3.p":"Dez a vinte minutos de meditação guiada e respiração na natureza. Não é preciso experiência, só vontade de parar.",
+"nx.eye":"Próximo encontro","nx.h":"Partimos em","cd.d":"dias","cd.h":"horas","cd.m":"min","cd.s":"seg","nx.p":"Traz água, sapatos confortáveis e um agasalho leve. Nós levamos o percurso, o guia e o silêncio.",
+"ev.eye":"Calendário","ev.h":"Próximas caminhadas e meditações","ev.p":"Toca em \"Vou\" para guardar o teu lugar. Gratuito, grupos pequenos, lugares limitados.",
+"f.all":"Tudo","f.hike":"Caminhadas","f.med":"Meditação","f.both":"Caminhada + Meditação","f.mine":"Os meus lugares",
+"tr.eye":"Os nossos trilhos","tr.h":"Percursos favoritos","tr.p":"Um conjunto rotativo de percursos a menos de uma hora da cidade. Toca num trilho para ver o perfil de elevação.",
+"d.1":"Fácil","d.2":"Moderado","d.3":"Exigente",
+"br.eye":"Experimenta agora","br.h":"Um minuto de calma","br.p":"É assim que terminamos cada caminhada. Escolhe um ritmo, carrega em começar e segue o sol.",
+"m.box":"Quadrada","m.calm":"Calma","m.coh":"Coerente","br.start":"Começar","br.stop":"Parar","br.ready":"Pronto",
+"fq.eye":"Bom saber","fq.h":"Perguntas","jn.h":"Junta-te ao grupo","jn.p":"Recebe o plano semanal e o ponto de encontro antes de cada caminhada.","jn.name":"Nome","jn.contact":"Email ou WhatsApp","jn.level":"Nível de caminhada","jn.sun":"Pôr do sol","jn.btn":"Conta comigo","jn.ok":"Vamos enviar-te o próximo ponto de encontro. Até ao trilho.",
+"ft.p":"Uma comunidade gratuita e voluntária. As caminhadas partem de Lisboa e arredores, acessíveis de comboio ou boleia.","ft.made":"Feito com ar fresco em Lisboa ☀︎"}
+};
+const S={ /* strings used from JS */
+en:{rot:["explore","connect","breathe","slow down","be mindful"],going:"I'm going",goingOn:"✓ Going",left:n=>`${n} spots left`,full:"Full",ics:"Add to calendar",
+  saved:"Spot saved. See you there!",removed:"Spot released.",none:"Nothing here yet. Tap \"I'm going\" on an event.",meet:"Meet",km:"km",up:"m up",dur:"h",
+  inhale:"Breathe in",hold:"Hold",exhale:"Breathe out",cycles:n=>`${n} cycle${n==1?"":"s"} done · nice.`,
+  details:"Details",dist:"Distance",gain:"Elevation",time:"Time",lvl:"Level",how:"Getting there",view:"Best sit spot",tag:"Next up",
+  welcome:n=>`Welcome, ${n}!`,thanks:"Thank you!",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},
+pt:{rot:["exploramos","conectamos","respiramos","abrandamos","estamos presentes"],going:"Vou",goingOn:"✓ Vou",left:n=>`${n} lugares livres`,full:"Cheio",ics:"Adicionar ao calendário",
+  saved:"Lugar guardado. Até lá!",removed:"Lugar libertado.",none:"Ainda nada aqui. Toca em \"Vou\" num evento.",meet:"Encontro",km:"km",up:"m subida",dur:"h",
+  inhale:"Inspira",hold:"Segura",exhale:"Expira",cycles:n=>`${n} ciclo${n==1?"":"s"} feito${n==1?"":"s"} · boa.`,
+  details:"Detalhes",dist:"Distância",gain:"Desnível",time:"Tempo",lvl:"Nível",how:"Como chegar",view:"Melhor sítio para meditar",tag:"A seguir",
+  welcome:n=>`Bem-vindo, ${n}!`,thanks:"Obrigado!",days:["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],months:["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"]}
+};
+let lang=localStorage.getItem('lhm.lang')||((navigator.language||'').startsWith('pt')?'pt':'en');
+const s=k=>S[lang][k];
+document.querySelectorAll('[data-i]').forEach(el=>T.en[el.dataset.i]=T.en[el.dataset.i]||el.innerHTML);
+
+/* ---------- data ---------- */
+const TRAILS=[
+ {id:"sintra",name:"Sintra Forest & Peninha",d:2,km:11.5,gain:520,h:4,c1:"#5d7a4a",c2:"#2f3f2a",
+  en:"Mossy forest paths past Moorish ruins to the windswept Peninha sanctuary above the Atlantic.",pt:"Trilhos de floresta com musgo, ruínas mouras e o santuário da Peninha sobre o Atlântico.",
+  how:{en:"Train from Rossio to Sintra (40 min)",pt:"Comboio do Rossio para Sintra (40 min)"},sit:{en:"Peninha chapel terrace",pt:"Terraço da capela da Peninha"},prof:[220,260,330,380,350,420,470,520,480,440,400,360]},
+ {id:"cascais",name:"Cascais Coastal Cliffs",d:1,km:8,gain:120,h:2.5,c1:"#5aa7c7",c2:"#1f4b63",
+  en:"Boca do Inferno to Guincho along wild cliffs, dunes and lighthouses. Flat, windy and stunning.",pt:"Da Boca do Inferno ao Guincho por falésias, dunas e faróis. Plano, ventoso e deslumbrante.",
+  how:{en:"Train from Cais do Sodré to Cascais (35 min)",pt:"Comboio do Cais do Sodré para Cascais (35 min)"},sit:{en:"Cabo Raso lighthouse rocks",pt:"Rochas do farol do Cabo Raso"},prof:[10,20,30,25,40,35,50,30,20,30,15,10]},
+ {id:"arrabida",name:"Arrábida Ridge",d:3,km:14,gain:780,h:5.5,c1:"#7fb7a6",c2:"#2e5a51",
+  en:"Limestone ridge with turquoise bays below. Steep climbs, huge views, and a swim at the end in summer.",pt:"Crista calcária com baías turquesa. Subidas íngremes, vistas enormes e banho no fim no verão.",
+  how:{en:"Shared cars from Sete Rios (45 min)",pt:"Boleias partilhadas de Sete Rios (45 min)"},sit:{en:"Formosinho summit",pt:"Cume do Formosinho"},prof:[30,120,260,380,450,500,480,420,300,200,90,10]},
+ {id:"monsanto",name:"Monsanto Urban Forest",d:1,km:7,gain:180,h:2,c1:"#8a9c55",c2:"#3a4526",
+  en:"Lisbon's green lung. Pine and eucalyptus trails ending at a viewpoint over the Tagus and the bridge.",pt:"O pulmão verde de Lisboa. Pinheiros e eucaliptos até um miradouro sobre o Tejo e a ponte.",
+  how:{en:"Bus 711 or 15 min ride from Marquês",pt:"Autocarro 711 ou 15 min do Marquês"},sit:{en:"Miradouro de Monsanto",pt:"Miradouro de Monsanto"},prof:[60,90,140,180,200,170,190,220,200,150,110,80]},
+ {id:"azenhas",name:"Azenhas do Mar to Magoito",d:2,km:9,gain:350,h:3.5,c1:"#e3a35a",c2:"#7a4a25",
+  en:"Whitewashed cliff village, hidden coves and fossil-rich sandstone along the north coast.",pt:"Aldeia branca na falésia, enseadas escondidas e arenito com fósseis na costa norte.",
+  how:{en:"Shared cars from Sintra station",pt:"Boleias da estação de Sintra"},sit:{en:"Magoito cliff top",pt:"Topo da falésia do Magoito"},prof:[40,80,30,110,150,90,60,140,180,120,70,40]},
+ {id:"espichel",name:"Cabo Espichel & Dinosaur Tracks",d:3,km:16,gain:640,h:6,c1:"#d98a4e",c2:"#5b3220",
+  en:"A long wild coast walk to the end of the world, with real dinosaur footprints on the cliffs.",pt:"Uma longa caminhada pela costa selvagem até ao fim do mundo, com pegadas de dinossauro reais.",
+  how:{en:"Shared cars from Sete Rios (1 h)",pt:"Boleias partilhadas de Sete Rios (1 h)"},sit:{en:"Ermida da Memória",pt:"Ermida da Memória"},prof:[50,150,120,220,180,260,200,150,230,170,120,90]}
+];
+const SITS=[
+ {name:{en:"Sunset Sit at Miradouro",pt:"Pôr do Sol no Miradouro"},place:"Miradouro de Santa Catarina",kind:"med",dur:1.5},
+ {name:{en:"Morning Beach Meditation",pt:"Meditação Matinal na Praia"},place:"Praia de Carcavelos",kind:"med",dur:1.5},
+];
+const QUOTES=[
+ {q:{en:"I moved to Lisbon knowing nobody. Three hikes later I had a group of friends and a reason to wake up early on Saturdays.",pt:"Mudei-me para Lisboa sem conhecer ninguém. Três caminhadas depois tinha amigos e uma razão para acordar cedo ao sábado."},w:"Marta · Berlin → Lisboa"},
+ {q:{en:"The ten minutes of silence on the cliffs at Cabo Raso did more for my head than a month of apps.",pt:"Os dez minutos de silêncio nas falésias do Cabo Raso fizeram mais pela minha cabeça do que um mês de apps."},w:"João · Almada"},
+ {q:{en:"Perfect pace, kind guides, and the sunset sits are pure magic. My favourite part of the week.",pt:"Ritmo perfeito, guias simpáticos e os pores do sol são magia pura. A melhor parte da minha semana."},w:"Priya · São Paulo → Lisboa"},
+ {q:{en:"I'd never meditated before. Nobody made me feel like a beginner. Now I'm a regular.",pt:"Nunca tinha meditado. Ninguém me fez sentir principiante. Agora sou habitual."},w:"Tom · Dublin"}
+];
+const FAQ={
+ en:[["Is it really free?","Yes. We're volunteer-run. You only pay your own train ticket or share fuel in cars."],["Do I need meditation experience?","Not at all. Sessions are guided, short and beginner-friendly. You can also just sit and enjoy the view."],["How fit do I need to be?","Every trail has a level. Easy walks suit anyone who can walk 2 hours; challenging ones have steep climbs."],["What if it rains?","We walk in light rain and postpone in storms. You'll get a message the night before."],["Can I bring my dog or kids?","Dogs on a leash are welcome on most routes. Kids 10+ with a parent are welcome on easy walks."]],
+ pt:[["É mesmo gratuito?","Sim. Somos voluntários. Só pagas o teu bilhete de comboio ou partilhas combustível."],["Preciso de experiência em meditação?","De todo. As sessões são guiadas, curtas e para principiantes. Também podes só apreciar a vista."],["Que forma física preciso?","Cada trilho tem um nível. Os fáceis servem a quem caminha 2 horas; os exigentes têm subidas íngremes."],["E se chover?","Caminhamos com chuva fraca e adiamos com tempestade. Recebes mensagem na noite anterior."],["Posso levar o cão ou crianças?","Cães com trela são bem-vindos na maioria dos trilhos. Crianças a partir dos 10 com um adulto nos trilhos fáceis."]]
+};
+
+/* events generated from the recurring weekly rhythm: Sat hike+sit, Sun morning beach sit, Wed sunset sit */
+function hash(str){let h=0;for(const c of str)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+function buildEvents(){
+  const out=[],now=new Date(),start=new Date(now);start.setHours(0,0,0,0);
+  for(let i=0;i<35;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);const wd=d.getDay();
+    const wk=Math.floor(d.getTime()/6048e5);
+    if(wd===6){const t=TRAILS[wk%TRAILS.length];const at=new Date(d);at.setHours(9,0);
+      out.push({id:'h'+d.toISOString().slice(0,10),title:{en:t.name,pt:t.name},place:t.how,kind:t.d>=3?"hike":"both",at,dur:t.h+1,trail:t,cap:t.d>=3?16:24});}
+    if(wd===0){const e=SITS[1],at=new Date(d);at.setHours(8,30);out.push({id:'b'+d.toISOString().slice(0,10),title:e.name,place:{en:e.place,pt:e.place},kind:e.kind,at,dur:e.dur,cap:30});}
+    if(wd===3){const e=SITS[0],at=new Date(d);at.setHours(Math.max(17,Math.min(20,sunsetHour-1)),sunsetHour>=20?0:15);
+      out.push({id:'s'+d.toISOString().slice(0,10),title:e.name,place:{en:e.place,pt:e.place},kind:e.kind,at,dur:e.dur,cap:30});}
+  }
+  return out.filter(e=>e.at>now).map(e=>({...e,taken:Math.min(e.cap-1,4+hash(e.id)%(e.cap-3))}));
+}
+let sunsetHour=new Date().getMonth()>=3&&new Date().getMonth()<=8?20:17;
+let EVENTS=[];
+const mine=new Set(JSON.parse(localStorage.getItem('lhm.rsvp')||'[]'));
+const saveMine=()=>localStorage.setItem('lhm.rsvp',JSON.stringify([...mine]));
+
+/* ---------- helpers ---------- */
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const L=o=>typeof o==='string'?o:(o[lang]||o.en);
+const pad=n=>String(n).padStart(2,'0');
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+const dots=n=>[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('');
+const dName=n=>T[lang]['d.'+n]||T.en['d.'+n];
+
+/* ---------- render ---------- */
+let evFilter='all',trFilter='all';
+function renderEvents(){
+  const list=$('#events-list');
+  let ev=EVENTS.filter(e=>evFilter==='all'||(evFilter==='mine'?mine.has(e.id):e.kind===evFilter));
+  if(!ev.length){list.innerHTML=`<p style="color:var(--muted);padding:1rem 0">${s('none')}</p>`;return}
+  list.innerHTML=ev.slice(0,10).map(e=>{
+    const going=mine.has(e.id),left=e.cap-e.taken-(going?1:0);
+    const kindLbl={hike:T[lang]['f.hike']||T.en['f.hike'],med:T[lang]['f.med']||T.en['f.med'],both:T[lang]['f.both']||T.en['f.both']}[e.kind];
+    return `<div class="ev rv in" data-id="${e.id}">
+      <div class="date"><span>${s('days')[e.at.getDay()]}</span><b>${e.at.getDate()}</b><span>${s('months')[e.at.getMonth()]}</span></div>
+      <div><span class="kind ${e.kind}">${kindLbl}</span><h4>${L(e.title)}</h4>
+        <div class="meta"><span>🕘 ${hm(e.at)}</span><span>📍 ${L(e.place)}</span>${e.trail?`<span>🥾 ${e.trail.km} ${s('km')} · ${dName(e.trail.d)}</span>`:''}</div></div>
+      <div class="act"><button class="btn sm ${going?'going':''}" data-rsvp="${e.id}">${going?s('goingOn'):s('going')}</button>
+        <span class="left ${left<=5?'low':''}">${left>0?s('left')(left):s('full')}</span>
+        <a class="ics" data-ics="${e.id}">${s('ics')}</a></div></div>`}).join('');
+}
+function renderNext(){
+  const e=EVENTS.find(x=>x.kind!=='med')||EVENTS[0];if(!e)return;
+  const going=mine.has(e.id),taken=e.taken+(going?1:0);
+  $('#nextCard').innerHTML=`<span class="tag">${s('tag')}</span><h3>${L(e.title)}</h3>
+   <div style="color:var(--sun);font-family:var(--head);font-weight:700;letter-spacing:.08em">${s('days')[e.at.getDay()]} ${e.at.getDate()} ${s('months')[e.at.getMonth()]} · ${hm(e.at)}</div>
+   <ul><li><i>📍</i>${L(e.place)}</li>${e.trail?`<li><i>🥾</i>${e.trail.km} ${s('km')} · ${e.trail.gain} ${s('up')} · ${dName(e.trail.d)}</li><li><i>🧘</i>${L(e.trail.sit)}</li>`:''}</ul>
+   <div style="display:flex;justify-content:space-between;font-size:.85rem;color:#b9b3a8"><span>${taken}/${e.cap}</span><span>${s('left')(e.cap-taken)}</span></div>
+   <div class="spots"><div style="width:${taken/e.cap*100}%"></div></div>
+   <div style="display:flex;gap:.8rem;flex-wrap:wrap"><button class="btn ${going?'going':''}" data-rsvp="${e.id}">${going?s('goingOn'):s('going')}</button>${e.trail?`<button class="btn ghost" data-trail="${e.trail.id}">${s('details')}</button>`:''}</div>`;
+  nextAt=e.at;
+}
+function landscape(t,h=170){
+  const p=t.prof,max=Math.max(...p),w=400,pts=p.map((v,i)=>[i*(w/(p.length-1)),h-20-(v/max)*(h*.55)]);
+  const d='M0 '+h+' L'+pts.map(q=>q.join(' ')).join(' L')+' L'+w+' '+h+'Z';
+  const back=pts.map(([x,y],i)=>[x,y-18+Math.sin(i*1.7)*14]);
+  return `<span class="sun"></span><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+   <path d="M0 ${h} L${back.map(q=>q.join(' ')).join(' L')} L${w} ${h}Z" fill="rgba(255,255,255,.18)"/>
+   <path d="${d}" fill="rgba(0,0,0,.35)"/><path d="M${pts.map(q=>q.join(' ')).join(' L')}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/></svg>`;
+}
+function renderTrails(){
+  $('#trails-list').innerHTML=TRAILS.filter(t=>trFilter==='all'||String(t.d)===trFilter).map(t=>`
+   <button class="trail rv in" data-trail="${t.id}" style="--c1:${t.c1};--c2:${t.c2}">
+     <div class="art">${landscape(t)}<span class="diff">${dots(t.d)} ${dName(t.d)}</span></div>
+     <div class="body"><h3>${t.name}</h3><p>${t[lang]}</p>
+     <div class="facts"><div><b>${t.km}</b>${s('km')}</div><div><b>${t.gain}</b>${s('up')}</div><div><b>${t.h}</b>${s('dur')}</div></div></div></button>`).join('');
+}
+function openTrail(id){
+  const t=TRAILS.find(x=>x.id===id);const p=t.prof,max=Math.max(...p)*1.15,w=600,h=140;
+  const pts=p.map((v,i)=>[i*(w/(p.length-1)),h-(v/max)*h]);const line='M'+pts.map(q=>q.join(' ')).join(' L');
+  const nextEv=EVENTS.find(e=>e.trail&&e.trail.id===id);
+  $('#mbody').innerHTML=`<div class="art" style="--c1:${t.c1};--c2:${t.c2}">${landscape(t,200)}</div><div class="in">
+   <span class="diff" style="position:static;display:inline-flex;background:var(--ink)">${dots(t.d)} ${dName(t.d)}</span>
+   <h3 style="margin-top:.6rem">${t.name}</h3><p style="color:var(--muted)">${t[lang]}</p>
+   <div class="grid4"><div><b>${t.km}</b><span>${s('dist')} (${s('km')})</span></div><div><b>${t.gain}</b><span>${s('gain')} (m)</span></div><div><b>${t.h} ${s('dur')}</b><span>${s('time')}</span></div><div><b>${'●'.repeat(t.d)}</b><span>${s('lvl')}</span></div></div>
+   <div class="profile"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5b324" stop-opacity=".45"/><stop offset="1" stop-color="#f5b324" stop-opacity="0"/></linearGradient></defs>
+     <path d="${line} L${w} ${h} L0 ${h}Z" fill="url(#pg)"/><path class="l" d="${line}" fill="none" stroke="#2b2b2b" stroke-width="2.5"/></svg></div>
+   <p><b>🚆 ${s('how')}:</b> ${L(t.how)}</p><p><b>🧘 ${s('view')}:</b> ${L(t.sit)}</p>
+   ${nextEv?`<div style="margin-top:1.4rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn ${mine.has(nextEv.id)?'going':''}" data-rsvp="${nextEv.id}">${mine.has(nextEv.id)?s('goingOn'):s('going')}</button><span style="color:var(--muted)">${s('days')[nextEv.at.getDay()]} ${nextEv.at.getDate()} ${s('months')[nextEv.at.getMonth()]} · ${hm(nextEv.at)}</span></div>`:''}
+  </div>`;
+  $('#modal').classList.remove('open');void $('#modal').offsetWidth;$('#modal').classList.add('open');
+}
+function renderFaq(){$('#faq').innerHTML=FAQ[lang].map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}
+
+/* ---------- quotes ---------- */
+let qi=0,qTimer;
+function showQuote(i){qi=(i+QUOTES.length)%QUOTES.length;const q=$('#quote');q.classList.add('fade');
+  setTimeout(()=>{q.textContent=L(QUOTES[qi].q);$('#who').textContent=QUOTES[qi].w;q.classList.remove('fade')},350);
+  $$('#qdots button').forEach((b,j)=>b.classList.toggle('on',j===qi));clearInterval(qTimer);qTimer=setInterval(()=>showQuote(qi+1),6500)}
+$('#qdots').innerHTML=QUOTES.map((_,i)=>`<button aria-label="${i+1}"></button>`).join('');
+$$('#qdots button').forEach((b,i)=>b.onclick=()=>showQuote(i));
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;localStorage.setItem('lhm.lang',lang);
+  $$('[data-i]').forEach(el=>{const v=(T[lang]&&T[lang][el.dataset.i])||T.en[el.dataset.i];if(v!=null)el.innerHTML=v});
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  renderEvents();renderNext();renderTrails();renderFaq();showQuote(qi);setBreathLabel();
+}
+$$('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;applyLang()});
+
+/* ---------- interactions ---------- */
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-rsvp]');
+  if(r){const id=r.dataset.rsvp;if(mine.has(id)){mine.delete(id);toast(s('removed'))}else{mine.add(id);toast(s('saved'));burst(r)}saveMine();renderEvents();renderNext();
+    if($('#modal').classList.contains('open')){const tr=EVENTS.find(x=>x.id===id);if(tr&&tr.trail)openTrail(tr.trail.id)}return}
+  const tr=e.target.closest('[data-trail]');if(tr){openTrail(tr.dataset.trail);return}
+  const ic=e.target.closest('[data-ics]');if(ic){downloadIcs(EVENTS.find(x=>x.id===ic.dataset.ics));return}
+});
+$('#mx').onclick=()=>$('#modal').classList.remove('open');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
+$$('#evFilters button').forEach(b=>b.onclick=()=>{evFilter=b.dataset.f;$$('#evFilters button').forEach(x=>x.classList.toggle('on',x===b));renderEvents()});
+$$('#trFilters button').forEach(b=>b.onclick=()=>{trFilter=b.dataset.f;$$('#trFilters button').forEach(x=>x.classList.toggle('on',x===b));renderTrails()});
+
+function downloadIcs(e){
+  const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const end=new Date(e.at.getTime()+e.dur*36e5);
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//LHM//EN","BEGIN:VEVENT","UID:"+e.id+"@lisbonhiking","DTSTAMP:"+f(new Date()),"DTSTART:"+f(e.at),"DTEND:"+f(end),
+    "SUMMARY:"+L(e.title)+" · Lisbon Hiking & Meditation","LOCATION:"+L(e.place),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=e.id+'.ics';a.click();
+}
+function burst(el){
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<14;i++){const p=document.createElement('span');const a=Math.random()*Math.PI*2,d=40+Math.random()*50;
+    p.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:8px;height:8px;border-radius:50%;background:${i%2?'#f5b324':'#2b2b2b'};z-index:300;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s`;
+    document.body.appendChild(p);requestAnimationFrame(()=>{p.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.3)`;p.style.opacity=0});setTimeout(()=>p.remove(),850)}
+}
+
+/* ---------- countdown + clock ---------- */
+let nextAt=null;
+function tick(){
+  const now=new Date();
+  $('#clock').textContent=now.toLocaleTimeString('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit'});
+  if(nextAt){let ms=Math.max(0,nextAt-now);const d=Math.floor(ms/864e5);ms%=864e5;
+    $('#cd-d').textContent=d;$('#cd-h').textContent=pad(Math.floor(ms/36e5));$('#cd-m').textContent=pad(Math.floor(ms%36e5/6e4));$('#cd-s').textContent=pad(Math.floor(ms%6e4/1e3));
+    if(nextAt<=now){EVENTS=buildEvents();renderEvents();renderNext()}}
+}
+setInterval(tick,1000);
+
+/* ---------- live weather + sunset (Open-Meteo, no key) ---------- */
+const WX={0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️"};
+fetch('https://api.open-meteo.com/v1/forecast?latitude=38.72&longitude=-9.14&current=temperature_2m,weather_code,wind_speed_10m&daily=sunset&timezone=Europe%2FLisbon&forecast_days=1')
+ .then(r=>r.json()).then(d=>{
+   const c=d.current;$('#wx').innerHTML=`${WX[c.weather_code]||'🌤️'} <span data-i="hero.wx">${T[lang]['hero.wx']||T.en['hero.wx']}</span> <i>${Math.round(c.temperature_2m)}°C · ${Math.round(c.wind_speed_10m)} km/h</i>`;
+   const ss=d.daily.sunset[0].slice(11,16);$('#sunset').textContent=ss;sunsetHour=+ss.slice(0,2);EVENTS=buildEvents();renderEvents();
+ }).catch(()=>{$('#wx').style.display='none'});
+
+/* ---------- hero: rotating words + sun on scroll ---------- */
+let ri=0;function rotate(){const w=s('rot');const el=$('#rot');let word=w[ri%w.length],i=0;el.textContent='';
+  const typer=setInterval(()=>{el.textContent=word.slice(0,++i);if(i>=word.length){clearInterval(typer);setTimeout(()=>{ri++;rotate()},1900)}},75)}
+rotate();
+$$('.skyline .draw *').forEach(p=>{try{p.style.setProperty('--len',Math.ceil(p.getTotalLength()))}catch(e){}});
+const nav=$('#nav'),prog=$('#progress'),sun=$('#sun');
+function onScroll(){const y=scrollY;nav.classList.toggle('solid',y>40);
+  prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+  sun.style.transform=`translateY(${Math.min(y*.25,160)}px)`;
+  let cur='';$$('section[id]').forEach(sec=>{if(sec.offsetTop-120<=y)cur=sec.id});$$('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$$('.links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');
+  if(el.dataset.count){const to=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
+    (function step(t){const k=Math.min(1,(t-t0)/1800),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(lang==='pt'?'pt-PT':'en-GB')+suf;if(k<1)requestAnimationFrame(step)})(t0)}
+  io.unobserve(el)}),{threshold:.15});
+$$('.rv,[data-count]').forEach(el=>io.observe(el));
+
+/* ---------- breathing ---------- */
+let pattern=[4,4,4,4],bRun=false,bTimer=null,cycles=0;
+function setBreathLabel(){$('#brBtn').textContent=bRun?(T[lang]['br.stop']||'Stop'):(T[lang]['br.start']||T.en['br.start']);
+  if(!bRun)$('#orbTxt').innerHTML=T[lang]['br.ready']||T.en['br.ready'];}
+$$('#modes button').forEach(b=>b.onclick=()=>{$$('#modes button').forEach(x=>x.classList.toggle('on',x===b));pattern=b.dataset.m.split(',').map(Number);if(bRun)stopBreath()});
+function stopBreath(){bRun=false;clearTimeout(bTimer);clearInterval(window._bc);$('#orb').style.transition='transform 1s';$('#orb').style.transform='scale(1)';
+  $('#arc').style.transition='stroke-dashoffset .6s';$('#arc').style.strokeDashoffset=289;setBreathLabel()}
+function runBreath(){
+  const steps=[['inhale',pattern[0],1.9],['hold',pattern[1],1.9],['exhale',pattern[2],1],['hold',pattern[3],1]].filter(x=>x[1]>0);
+  const total=steps.reduce((a,x)=>a+x[1],0);let i=0,elapsed=0;
+  const arc=$('#arc');arc.style.transition='none';arc.style.strokeDashoffset=289;
+  (function step(){if(!bRun)return;const [k,sec,sc]=steps[i];
+    $('#orb').style.transition=`transform ${sec}s cubic-bezier(.45,0,.55,1)`;$('#orb').style.transform=`scale(${sc})`;
+    let left=sec;$('#orbTxt').innerHTML=`${s(k)}<small>${left}</small>`;clearInterval(window._bc);
+    window._bc=setInterval(()=>{left--;if(left>0)$('#orbTxt').innerHTML=`${s(k)}<small>${left}</small>`},1000);
+    requestAnimationFrame(()=>{arc.style.transition=`stroke-dashoffset ${sec}s linear`;elapsed+=sec;arc.style.strokeDashoffset=289-289*elapsed/total});
+    bTimer=setTimeout(()=>{i++;if(i>=steps.length){i=0;elapsed=0;cycles++;$('#cycles').textContent=s('cycles')(cycles);arc.style.transition='none';arc.style.strokeDashoffset=289}step()},sec*1000)})();
+}
+$('#brBtn').onclick=()=>{if(bRun){stopBreath()}else{bRun=true;setBreathLabel();runBreath()}};
+
+/* ---------- join form ---------- */
+$('#joinForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const m={name:fd.get('name'),contact:fd.get('contact'),level:fd.get('level'),interests:fd.getAll('i'),at:new Date().toISOString()};
+  const all=JSON.parse(localStorage.getItem('lhm.members')||'[]');all.push(m);localStorage.setItem('lhm.members',JSON.stringify(all));
+  $('#formBody').style.display='none';$('#okH').textContent=s('welcome')(m.name.split(' ')[0]);$('#ok').classList.add('show');burst($('#ok'))};
+
+$('#yr').textContent=new Date().getFullYear();
+EVENTS=buildEvents();applyLang();tick();
+</script>
+</body>
+</html>
