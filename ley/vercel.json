@@ -59,7 +59,11 @@
     }
   ],
   "redirects": [
-    { "source": "/es", "destination": "/", "permanent": true }
+    {
+      "source": "/es",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {
@@ -81,6 +85,26 @@
         }
       ],
       "destination": "/en/privacy"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "lei.hollyai.app"
+        }
+      ],
+      "destination": "/br"
+    },
+    {
+      "source": "/privacidade",
+      "has": [
+        {
+          "type": "host",
+          "value": "lei.hollyai.app"
+        }
+      ],
+      "destination": "/br/privacidade"
     },
     {
       "source": "/privacy",
