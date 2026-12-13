@@ -1351,6 +1351,75 @@ html.allp-open #nav,html.allp-open .pgback,html.allp-open .lm-dock{visibility:hi
 .pgback:hover span::after{transform:scaleX(1)}
 #lang>button{border:0!important;background:none!important;backdrop-filter:none!important}
 
+/* first page: hotel brands in one quiet rolling line under the numbers */
+.hbrands{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(18px,2.5vw,34px);margin-top:clamp(18px,3vh,34px);transition:opacity 1.1s .6s}
+body.intro .hbrands{opacity:0;pointer-events:none;transition:opacity .4s}
+.hb-lbl{flex:none;font:400 12px/1.5 "Space Grotesk",sans-serif;color:rgba(232,236,243,.55);letter-spacing:.02em;padding-right:clamp(18px,2.5vw,34px);border-right:1px solid rgba(255,255,255,.18)}
+.hb-belt{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hb-track{display:flex;align-items:center;gap:clamp(34px,4vw,56px);width:max-content;animation:hbroll 60s linear infinite}
+.hb-track img{height:22px;width:auto;max-width:110px;object-fit:contain;filter:brightness(0) invert(1);opacity:.5}
+.hb-track a{display:block;flex:none;line-height:0;padding:6px 0}
+.hb-track img[src*="accor"],.hb-track img[src*="four-seasons"],.hb-track img[src*="hilton"],.hb-track img[src*="mandarin-oriental"],.hb-track img[src*="raffles"],.hb-track img[src*="six-senses"]{height:32px}
+@media(max-width:700px){.hb-track img[src*="accor"],.hb-track img[src*="four-seasons"],.hb-track img[src*="hilton"],.hb-track img[src*="mandarin-oriental"],.hb-track img[src*="raffles"],.hb-track img[src*="six-senses"]{height:25px}}
+.hb-track img{transition:filter .3s,opacity .3s}
+.hb-track a:hover img,.hb-track a:focus-visible img{opacity:1;filter:brightness(0) saturate(100%) invert(77%) sepia(35%) saturate(640%) hue-rotate(2deg) brightness(96%) drop-shadow(0 0 10px rgba(212,175,106,.35))}
+@media(prefers-reduced-motion:reduce){.hb-track{animation:hbroll 60s linear infinite!important}}
+@keyframes hbroll{to{transform:translateX(calc(-50% - clamp(34px,4vw,56px) / 2))}}
+
+@media(max-width:700px){.hbrands{flex-direction:column;align-items:stretch;gap:10px;margin-top:16px}
+  .hb-lbl{border:0;padding:0;font-size:10.5px;text-align:center}.hb-lbl br{display:none}
+  .hb-track{gap:30px;animation-duration:45s!important}.hb-track img{height:17px}}
+/* Land: the whole page fits one screen, no scrolling inside it */
+.pnl:has(>#land){overflow-y:hidden!important}
+.pnl>#land{box-sizing:border-box;height:100%;min-height:0!important;display:flex;align-items:center;padding:clamp(104px,13.5vh,124px) 0 clamp(14px,3vh,30px)!important}
+#land .land{width:100%;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:clamp(28px,4vw,60px)}
+#land h2{font-size:clamp(26px,min(3.4vw,5.6vh),52px);line-height:1.08;margin:clamp(8px,1.4vh,16px) 0}
+#land .land p{font-size:clamp(13.5px,1.75vh,16px);margin-bottom:clamp(6px,1.2vh,14px)}
+#land .land .land-q{font-size:clamp(14px,2vh,18px);margin:clamp(8px,1.6vh,20px) 0}
+#land .land .land-grid{grid-template-columns:repeat(4,1fr);gap:10px;margin:clamp(6px,1.4vh,16px) 0 clamp(12px,2.4vh,26px)}
+#land .land-grid div{padding:clamp(10px,1.6vh,18px) 14px}
+#land .land-grid svg{width:22px;height:22px;margin-bottom:clamp(4px,1vh,10px)}
+#land .land-grid b{font-size:clamp(13px,1.7vh,15.5px);line-height:1.2}
+#land .land-grid span{font-size:12px;line-height:1.35;display:block}
+#land .plot-card{height:min(calc(100dvh - 170px),620px);width:auto;max-width:100%;aspect-ratio:308/400}
+@media(max-width:1000px) and (min-width:701px){#land .land .land-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  .pnl>#land{align-items:flex-start;padding:calc(122px + env(safe-area-inset-top)) 0 calc(60px + env(safe-area-inset-bottom))!important;
+    background:linear-gradient(180deg,rgba(4,18,14,.9),rgba(4,22,16,.82) 45%,rgba(4,14,11,.95)),url(/land-plot.jpg) center/cover!important}
+  #land .land{grid-template-columns:1fr;gap:0}
+  #land .plot-card{display:none}
+  #land h2{font-size:clamp(23px,3.6vh,30px);margin:8px 0 10px}
+  #land .land p{font-size:13.5px;line-height:1.45;margin-bottom:8px}
+  #land .land .land-q{font-size:14px;margin:10px 0}
+  #land .land .land-grid{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
+  #land .land-grid div{padding:10px 11px;border-radius:14px}
+  #land .land-grid svg{width:18px;height:18px;margin-bottom:4px}
+  #land .land-grid b{font-size:13px;margin-bottom:3px}
+  #land .land-grid span{font-size:11.5px}
+  #land .btn{padding:11px 18px;font-size:14px}
+  .pnl>#land{padding-bottom:14px!important}
+}
+@media(max-width:700px) and (max-height:760px){
+  #land .eyebrow{display:none}
+  #land h2{font-size:21px;margin:0 0 8px}
+  #land .land p{font-size:12.5px;line-height:1.4;margin-bottom:6px}
+  #land .land .land-q{font-size:13px;margin:8px 0}
+  #land .land .land-grid{margin:6px 0 10px}
+  #land .land-grid div{padding:8px 10px}
+  #land .land-grid svg{display:none}
+  #land .land-grid span{font-size:11px}
+  #land .btn{padding:9px 16px;font-size:13px}
+}
+/* the map button: white and minimal like the logo, with the blue and gold property dots */
+.lm-dock{background:#f7f8fa!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 10px 28px -8px rgba(0,0,0,.45)!important}
+.lm-dock:not(.big){border-width:2px!important}
+.lm-dock:hover{border-color:#f3dca4!important}
+.lm-dmap .leaflet-tile-pane{filter:grayscale(1) brightness(1.12) contrast(.5)!important;opacity:.85}
+.lm-dmap .leaflet-container{background:#f7f8fa!important}
+.lm-dcap{background:linear-gradient(180deg,transparent,rgba(255,255,255,.95) 55%)!important;color:#11151d!important;padding:14px 10px 6px!important}
+.lm-dcap b{color:#a8823e!important}
+.lm-dock .lm-pin.mini i{width:10px;height:10px;box-shadow:0 0 0 3px rgba(212,175,106,.28),0 1px 3px rgba(0,0,0,.25)}
+.lm-dock .lm-pin.mini.rent i{box-shadow:0 0 0 3px rgba(31,184,255,.25),0 1px 3px rgba(0,0,0,.25)}
 /* computers: the main pages always visible as a menu row under the top bar */
 @media(min-width:701px){
   .mnav{display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(14px,2.1vw,34px);padding:0 24px 12px;transition:opacity .45s .75s,visibility 0s .75s}
@@ -1444,7 +1513,7 @@ document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:
       <a href="#contact" class="btn btn-gilt nav-cta">Talk to Us</a>
     </div>
   </div>
-  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#properties">Properties</a><a href="#life">The Dubai life</a><a href="#dubai">Where we work</a><a href="#projects">Projects</a><a href="#building">Building now</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#brands">Brands</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
+  <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#properties">Properties</a><a href="#life">The Dubai life</a><a href="#dubai">Where we work</a><a href="#projects">Projects</a><a href="#building">Building now</a><a href="#track">Track Record</a><a href="#land">Land</a><a href="#leadership">Leadership</a><a href="#leadership">Consultation</a><a href="#services">Services</a><a href="#process">Process</a><a href="#markets">Markets</a><a href="#invest">Invest</a><a href="/blog">Blog</a><a href="#contact">Contact</a></div>
 </nav>
 
 <main class="hs" id="hs">
@@ -1470,6 +1539,10 @@ document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:
       <div class="stat"><b><span data-count="50" data-suffix="+">0</span></b><span>Team members</span></div>
       <div class="stat"><b><span data-count="7">0</span></b><span>Markets: UAE · GCC · China</span></div>
     </div>
+  </div>
+  <div class="wrap hbrands" aria-label="World-class hotel brands">
+    <span class="hb-lbl">World-class hotel brands <br>we align projects with</span>
+    <div class="hb-belt"><div class="hb-track"><a href="https://www.marriott.com" target="_blank" rel="noopener" title="Marriott" aria-label="Marriott website"><img src="brands/marriott.png" alt="Marriott" loading="lazy"></a><a href="https://www.hilton.com" target="_blank" rel="noopener" title="Hilton" aria-label="Hilton website"><img src="brands/hilton.png" alt="Hilton" loading="lazy"></a><a href="https://www.ihg.com" target="_blank" rel="noopener" title="IHG" aria-label="IHG website"><img src="brands/ihg.png" alt="IHG" loading="lazy"></a><a href="https://all.accor.com" target="_blank" rel="noopener" title="Accor" aria-label="Accor website"><img src="brands/accor.png" alt="Accor" loading="lazy"></a><a href="https://www.hyatt.com" target="_blank" rel="noopener" title="Hyatt" aria-label="Hyatt website"><img src="brands/hyatt.png" alt="Hyatt" loading="lazy"></a><a href="https://www.fourseasons.com" target="_blank" rel="noopener" title="Four Seasons" aria-label="Four Seasons website"><img src="brands/four-seasons.png" alt="Four Seasons" loading="lazy"></a><a href="https://www.aman.com" target="_blank" rel="noopener" title="Aman" aria-label="Aman website"><img src="brands/aman.png" alt="Aman" loading="lazy"></a><a href="https://www.mandarinoriental.com" target="_blank" rel="noopener" title="Mandarin Oriental" aria-label="Mandarin Oriental website"><img src="brands/mandarin-oriental.png" alt="Mandarin Oriental" loading="lazy"></a><a href="https://www.rosewoodhotels.com" target="_blank" rel="noopener" title="Rosewood" aria-label="Rosewood website"><img src="brands/rosewood.png" alt="Rosewood" loading="lazy"></a><a href="https://www.raffles.com" target="_blank" rel="noopener" title="Raffles" aria-label="Raffles website"><img src="brands/raffles.png" alt="Raffles" loading="lazy"></a><a href="https://www.jumeirah.com" target="_blank" rel="noopener" title="Jumeirah" aria-label="Jumeirah website"><img src="brands/jumeirah.png" alt="Jumeirah" loading="lazy"></a><a href="https://www.addresshotels.com" target="_blank" rel="noopener" title="Address" aria-label="Address website"><img src="brands/address.png" alt="Address" loading="lazy"></a><a href="https://www.oneandonlyresorts.com" target="_blank" rel="noopener" title="One&amp;Only" aria-label="One&amp;Only website"><img src="brands/one-and-only.png" alt="One&amp;Only" loading="lazy"></a><a href="https://www.sixsenses.com" target="_blank" rel="noopener" title="Six Senses" aria-label="Six Senses website"><img src="brands/six-senses.png" alt="Six Senses" loading="lazy"></a><a href="https://www.anantara.com" target="_blank" rel="noopener" title="Anantara" aria-label="Anantara website"><img src="brands/anantara.png" alt="Anantara" loading="lazy"></a><a href="https://www.marriott.com" target="_blank" rel="noopener" title="Marriott" aria-label="Marriott website"><img src="brands/marriott.png" alt="Marriott" loading="lazy"></a><a href="https://www.hilton.com" target="_blank" rel="noopener" title="Hilton" aria-label="Hilton website"><img src="brands/hilton.png" alt="Hilton" loading="lazy"></a><a href="https://www.ihg.com" target="_blank" rel="noopener" title="IHG" aria-label="IHG website"><img src="brands/ihg.png" alt="IHG" loading="lazy"></a><a href="https://all.accor.com" target="_blank" rel="noopener" title="Accor" aria-label="Accor website"><img src="brands/accor.png" alt="Accor" loading="lazy"></a><a href="https://www.hyatt.com" target="_blank" rel="noopener" title="Hyatt" aria-label="Hyatt website"><img src="brands/hyatt.png" alt="Hyatt" loading="lazy"></a><a href="https://www.fourseasons.com" target="_blank" rel="noopener" title="Four Seasons" aria-label="Four Seasons website"><img src="brands/four-seasons.png" alt="Four Seasons" loading="lazy"></a><a href="https://www.aman.com" target="_blank" rel="noopener" title="Aman" aria-label="Aman website"><img src="brands/aman.png" alt="Aman" loading="lazy"></a><a href="https://www.mandarinoriental.com" target="_blank" rel="noopener" title="Mandarin Oriental" aria-label="Mandarin Oriental website"><img src="brands/mandarin-oriental.png" alt="Mandarin Oriental" loading="lazy"></a><a href="https://www.rosewoodhotels.com" target="_blank" rel="noopener" title="Rosewood" aria-label="Rosewood website"><img src="brands/rosewood.png" alt="Rosewood" loading="lazy"></a><a href="https://www.raffles.com" target="_blank" rel="noopener" title="Raffles" aria-label="Raffles website"><img src="brands/raffles.png" alt="Raffles" loading="lazy"></a><a href="https://www.jumeirah.com" target="_blank" rel="noopener" title="Jumeirah" aria-label="Jumeirah website"><img src="brands/jumeirah.png" alt="Jumeirah" loading="lazy"></a><a href="https://www.addresshotels.com" target="_blank" rel="noopener" title="Address" aria-label="Address website"><img src="brands/address.png" alt="Address" loading="lazy"></a><a href="https://www.oneandonlyresorts.com" target="_blank" rel="noopener" title="One&amp;Only" aria-label="One&amp;Only website"><img src="brands/one-and-only.png" alt="One&amp;Only" loading="lazy"></a><a href="https://www.sixsenses.com" target="_blank" rel="noopener" title="Six Senses" aria-label="Six Senses website"><img src="brands/six-senses.png" alt="Six Senses" loading="lazy"></a><a href="https://www.anantara.com" target="_blank" rel="noopener" title="Anantara" aria-label="Anantara website"><img src="brands/anantara.png" alt="Anantara" loading="lazy"></a></div></div>
   </div>
 </header>
 </div>
@@ -1626,31 +1699,6 @@ document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:
       <div class="ph" style="background-image:url(land-plot.jpg)"></div>
       <div class="corner c1"></div><div class="corner c2"></div>
       <span class="live"><i class="dot"></i> Prime plots · Dubai</span>
-    </div>
-  </div>
-</section>
-</div>
-<div class="pnl">
-<section id="brands" class="bg-alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Hospitality</span>
-      <h2>Partner with <span class="gilt-text">global brands.</span></h2>
-      <p>Create iconic destinations and deliver exceptional returns. We help owners and developers align their projects with world-class hotel brands.</p>
-    </div>
-    <div class="trio reveal"><span>Trusted brands</span><span>Proven performance</span><span>Global reach</span></div>
-  </div>
-  <div class="brand-belt reveal" aria-label="World-class hotel brands">
-    <div class="brand-track" id="brandA"></div>
-    <div class="brand-track rev" id="brandB"></div>
-  </div>
-  <div class="wrap">
-    <div class="perks reveal">
-      <div><b>Enhanced asset value</b></div><div><b>Stronger brand equity</b></div><div><b>Higher occupancy &amp; revenue</b></div><div><b>Long-term partnership</b></div><div><b>Global loyalty networks</b></div>
-    </div>
-    <div class="brand-cta reveal">
-      <p>Let's build something <span class="gilt-text">extraordinary</span> together.</p>
-      <a href="#contact" class="btn btn-gilt" data-goal="Channel partnership" data-msg="I'd like to align my project with a global hotel brand.">Connect With Us Today →</a>
     </div>
   </div>
 </section>
@@ -2441,6 +2489,7 @@ const PROJECTS = [
   const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const face = (n, t) => LOGO[n] ? `<img src="brands/${LOGO[n]}.png" alt="${esc(n)}" loading="lazy">` : `<div><b>${esc(n)}</b>${t ? `<small>${esc(t)}</small>` : ""}</div>`;
   const html = l => { const h = l.map(([n, t]) => `<button type="button" class="brand${LOGO[n] ? " logo" : ""}" data-brand="${esc(n)}" aria-label="${esc(n)}">${face(n, t)}</button>`).join(""); return h + h; };
+  if (!document.getElementById("brandA")) return;
   document.getElementById("brandA").innerHTML = html(A);
   document.getElementById("brandB").innerHTML = html(Bb);
   const pop = document.getElementById("brandPop");
@@ -2597,7 +2646,7 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const dots = document.getElementById("hpDots"), prev = document.getElementById("hpPrev"), nextB = document.getElementById("hpNext");
   const idx = () => Math.round(hs.scrollLeft / hs.clientWidth);
   // the main pages that scrolling and swiping move between; every other page is opened from the menu
-  const MAIN = ["top", "properties", "life", "dubai", "projects", "track", "land", "brands", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
+  const MAIN = ["top", "properties", "life", "dubai", "projects", "track", "land", "leadership", "contact"].map(id => pnls.findIndex(p => p.querySelector("#" + id) || p.id === "p-top" && id === "top")).filter(i => i >= 0);
   // two flows: plain scrolling (flow A) moves between the main pages; once a page is opened from the menu, scrolling
   // shows every page in order (flow B) for the rest of the visit
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".fmenu a[href^='#'],.mnav a[href^='#']")) window.__seqAll = true; }, true);
