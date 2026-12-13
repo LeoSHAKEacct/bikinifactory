@@ -1,4 +1,5 @@
-// Stripe billing for /app ("Activar"). Needs STRIPE_SECRET_KEY in Vercel (sk_live_… or sk_test_…).
+// Stripe billing for /app ("Activar"). Needs STRIPE_SECRET_KEY in Vercel (sk_live_… or sk_test_…); without it
+// the plan tab falls back to WhatsApp sales. The billing portal must be saved once in Stripe (Settings → Billing).
 // No webhook needed:
 //   checkout(user, plan, lang, origin)  -> Checkout URL for a monthly subscription in the firm's currency.
 //                                          Days left in the free trial are not charged (trial_end).
