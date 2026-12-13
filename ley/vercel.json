@@ -109,6 +109,30 @@
     {
       "source": "/privacy",
       "destination": "/en/privacy"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "law.hollyai.app"
+        }
+      ],
+      "destination": "/en/terms"
+    },
+    {
+      "source": "/termos",
+      "has": [
+        {
+          "type": "host",
+          "value": "lei.hollyai.app"
+        }
+      ],
+      "destination": "/br/termos"
+    },
+    {
+      "source": "/terms",
+      "destination": "/en/terms"
     }
   ]
 }

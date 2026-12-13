@@ -26,7 +26,7 @@
     authSteps: ['Añade a tu equipo y sus áreas', 'Define quién recibe cada tipo de caso', 'Elige qué es un caso prioritario', 'Activa las tareas rutinarias que quieras delegar'],
     tabReg: 'Crear cuenta', tabLogin: 'Entrar', name: 'Tu nombre', firm: 'Firma o empresa', email: 'Email', phone: 'WhatsApp', pass: 'Contraseña',
     passHint: 'mínimo 8 caracteres', reg: 'Crear cuenta', login: 'Entrar', forgot: '¿Olvidaste tu contraseña?', forgotH: 'Crea una contraseña nueva', forgotP: 'Escribe el email de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.', forgotBtn: 'Enviar enlace', forgotWa: 'Escribir por WhatsApp', forgotWaMsg: 'Hola, olvidé la contraseña de mi cuenta HollyAI ({e}).', back: 'Volver a entrar', resetH: 'Elige tu contraseña nueva', resetBtn: 'Guardar y entrar', newPass: 'Contraseña nueva',
-    terms: 'Al crear la cuenta aceptas que tratemos estos datos para darte el servicio.',
+    terms: 'Al crear la cuenta aceptas los {t} y la {p}.', termsL: ['Términos del servicio', 'https://ley.hollyai.app/terminos'], privL: ['Política de privacidad', 'https://ley.hollyai.app/privacidad'],
     logout: 'Salir', save: 'Guardar cambios', saved: 'Todo guardado', saving: 'Guardando…', dirty: 'Tienes cambios sin guardar', leave: 'Tienes cambios sin guardar.',
     profile: 'Mi perfil', profileH: 'Mi <i>perfil</i>', meH: 'Tus datos', firmH: 'Tu firma', passH: 'Cambiar contraseña', curPass: 'Contraseña actual', saveProfile: 'Guardar', profileOk: 'Guardado', passOk: 'Contraseña cambiada',
     roleOwner: 'Titular de la cuenta', roleMember: 'Miembro del equipo', ownerL: 'Titular', loginsH: 'Personas con acceso al panel', loginsP: 'Invita a tu equipo desde «Equipo»: cada persona necesita su email en su ficha. No ven pagos ni pueden cambiar la configuración.',
@@ -96,7 +96,7 @@
     authSteps: ['Add your team and their practice areas', 'Choose who receives each type of case', 'Define what a hot case is', 'Turn on the routine tasks you want to hand off'],
     tabReg: 'Create account', tabLogin: 'Log in', name: 'Your name', firm: 'Firm or company', email: 'Email', phone: 'WhatsApp', pass: 'Password',
     passHint: 'at least 8 characters', reg: 'Create account', login: 'Log in', forgot: 'Forgot your password?', forgotH: 'Set a new password', forgotP: 'Enter your account email and we will send you a link to set a new password.', forgotBtn: 'Send link', forgotWa: 'Message us on WhatsApp', forgotWaMsg: 'Hi, I forgot the password for my HollyAI account ({e}).', back: 'Back to log in', resetH: 'Choose your new password', resetBtn: 'Save and log in', newPass: 'New password',
-    terms: 'By creating an account you agree that we process this data to provide the service.',
+    terms: 'By creating an account you agree to the {t} and the {p}.', termsL: ['Terms of service', 'https://law.hollyai.app/terms'], privL: ['Privacy policy', 'https://law.hollyai.app/privacy'],
     logout: 'Log out', save: 'Save changes', saved: 'All saved', saving: 'Saving…', dirty: 'You have unsaved changes', leave: 'You have unsaved changes.',
     profile: 'My profile', profileH: 'My <i>profile</i>', meH: 'Your details', firmH: 'Your firm', passH: 'Change password', curPass: 'Current password', saveProfile: 'Save', profileOk: 'Saved', passOk: 'Password changed',
     roleOwner: 'Account owner', roleMember: 'Team member', ownerL: 'Owner', loginsH: 'People with dashboard access', loginsP: 'Invite your team from “Team”: each person needs their email on their card. They don’t see billing and can’t change the settings.',
@@ -166,7 +166,7 @@
     authSteps: ['Adicione a equipa e as suas áreas', 'Defina quem recebe cada tipo de caso', 'Escolha o que é um caso prioritário', 'Ative as tarefas de rotina que quer delegar'],
     tabReg: 'Criar conta', tabLogin: 'Entrar', name: 'O seu nome', firm: 'Escritório ou empresa', email: 'Email', phone: 'WhatsApp', pass: 'Palavra-passe',
     passHint: 'mínimo 8 caracteres', reg: 'Criar conta', login: 'Entrar', forgot: 'Esqueceu a palavra-passe?', forgotH: 'Crie uma nova palavra-passe', forgotP: 'Escreva o email da sua conta e enviamos um link para criar uma nova palavra-passe.', forgotBtn: 'Enviar link', forgotWa: 'Escrever por WhatsApp', forgotWaMsg: 'Olá, esqueci a palavra-passe da minha conta HollyAI ({e}).', back: 'Voltar a entrar', resetH: 'Escolha a nova palavra-passe', resetBtn: 'Guardar e entrar', newPass: 'Nova palavra-passe',
-    terms: 'Ao criar a conta aceita que tratemos estes dados para lhe prestar o serviço.',
+    terms: 'Ao criar a conta aceita os {t} e a {p}.', termsL: ['Termos do serviço', 'https://lei.hollyai.app/pt/termos'], privL: ['Política de privacidade', 'https://lei.hollyai.app/pt/privacidade'],
     logout: 'Sair', save: 'Guardar alterações', saved: 'Tudo guardado', saving: 'A guardar…', dirty: 'Tem alterações por guardar', leave: 'Tem alterações por guardar.',
     profile: 'O meu perfil', profileH: 'O meu <i>perfil</i>', meH: 'Os seus dados', firmH: 'O seu escritório', passH: 'Mudar palavra-passe', curPass: 'Palavra-passe atual', saveProfile: 'Guardar', profileOk: 'Guardado', passOk: 'Palavra-passe alterada',
     roleOwner: 'Titular da conta', roleMember: 'Membro da equipa', ownerL: 'Titular', loginsH: 'Pessoas com acesso ao painel', loginsP: 'Convide a equipa em «Equipa»: cada pessoa precisa do email na sua ficha. Não veem pagamentos nem podem alterar a configuração.',
@@ -234,7 +234,7 @@
     authP: 'Crie sua conta e decida, sem ligar para ninguém, quais casos chegam para quem e o que a Holly faz pela sua equipe.',
     authSteps: ['Adicione sua equipe e as áreas de cada um', 'Defina quem recebe cada tipo de caso', 'Escolha o que é um caso prioritário', 'Ative as tarefas de rotina que quer delegar'],
     authH: 'Configure a Holly <i>para o seu escritório.</i>', name: 'Seu nome', pass: 'Senha', forgot: 'Esqueceu a senha?', forgotH: 'Crie uma senha nova', forgotP: 'Digite o email da sua conta e enviamos um link para criar uma senha nova.', forgotBtn: 'Enviar link', forgotWa: 'Falar no WhatsApp', forgotWaMsg: 'Oi, esqueci a senha da minha conta HollyAI ({e}).', back: 'Voltar para entrar', resetH: 'Escolha sua senha nova', resetBtn: 'Salvar e entrar', newPass: 'Senha nova',
-    terms: 'Ao criar a conta você concorda que tratemos esses dados para prestar o serviço.',
+    terms: 'Ao criar a conta você concorda com os {t} e a {p}.', termsL: ['Termos de uso', 'https://lei.hollyai.app/termos'], privL: ['Política de privacidade', 'https://lei.hollyai.app/privacidade'],
     save: 'Salvar alterações', saved: 'Tudo salvo', saving: 'Salvando…', dirty: 'Você tem alterações não salvas', leave: 'Você tem alterações não salvas.',
     profile: 'Meu perfil', profileH: 'Meu <i>perfil</i>', meH: 'Seus dados', firmH: 'Seu escritório', passH: 'Trocar senha', curPass: 'Senha atual', saveProfile: 'Salvar', profileOk: 'Salvo', passOk: 'Senha alterada',
     roleOwner: 'Titular da conta', roleMember: 'Membro da equipe', ownerL: 'Titular', loginsH: 'Pessoas com acesso ao painel', loginsP: 'Convide sua equipe em “Equipe”: cada pessoa precisa do email na ficha. Elas não veem pagamentos nem podem mudar a configuração.',
@@ -355,7 +355,7 @@
           <p class="err" role="alert">${esc(err)}</p>
           <p class="ok" role="status" hidden></p>
           <button class="btn" type="submit">${esc(reg ? T.reg : login ? T.login : forgot ? T.forgotBtn : invite ? T.inviteBtn : T.resetBtn)}</button>
-          ${reg ? `<p class="fine">${esc(T.terms)}</p>` : login ? `<p class="fine"><button type="button" class="linkbtn" data-mode="forgot">${esc(T.forgot)}</button></p>`
+          ${reg ? `<p class="fine">${fmt(esc(T.terms), { t: `<a href="${T.termsL[1]}" target="_blank" rel="noopener">${esc(T.termsL[0])}</a>`, p: `<a href="${T.privL[1]}" target="_blank" rel="noopener">${esc(T.privL[0])}</a>` })}</p>` : login ? `<p class="fine"><button type="button" class="linkbtn" data-mode="forgot">${esc(T.forgot)}</button></p>`
             : `<p class="fine"><button type="button" class="linkbtn" data-mode="login">${esc(T.back)}</button></p>`}
         </form>
       </section>`;
