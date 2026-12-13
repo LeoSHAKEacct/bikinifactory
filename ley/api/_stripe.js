@@ -10,7 +10,7 @@
 //   portal(user, origin)                -> Stripe billing portal (card, invoices, cancel).
 const db = require('./_db');
 
-const KEY = () => process.env.STRIPE_SECRET_KEY || '';
+const KEY = () => (process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET || process.env.STRIPE_API_KEY || process.env.STRIPE_KEY || '').trim();
 const on = () => !!KEY();
 
 // Monthly price per plan, in each site language's currency (whole units). Keep in sync with the prices
