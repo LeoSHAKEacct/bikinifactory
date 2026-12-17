@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CEO Community Centre · Fund & asset management, investment, immigration, trade</title>
+<meta name="description" content="CEO Community Centre: fund and asset management, end-to-end investment solutions, immigration services across 209 countries, and import and export. A partner of LASE Properties, Dubai.">
+<meta property="og:title" content="CEO Community Centre">
+<meta property="og:description" content="Fund and asset management, end-to-end investment, immigration across 209 countries, import and export. Partner of LASE Properties, Dubai.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070c;--bg2:#0a0f1a;--line:rgba(255,255,255,.1);--text:#eef1f6;--muted:#9aa3b2;--gold:#d4af6a;--gold2:#f3dca4;--blue:#1fb8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.08;letter-spacing:-.01em}
+.gilt{background:linear-gradient(100deg,var(--gold2),var(--gold) 55%,#b8893f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 12px "Space Grotesk";letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font:600 15px "Space Grotesk";transition:transform .25s,box-shadow .25s,background .25s;border:1px solid transparent;cursor:pointer}
+.btn-gold{background:linear-gradient(140deg,var(--gold2),var(--gold));color:#1a1205;box-shadow:0 10px 30px -10px rgba(212,175,106,.6)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.25);color:#fff}
+.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+
+/* top bar */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(5,7,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:74px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px}
+.brand span{display:flex;flex-direction:column;line-height:1.05;font:700 15px "Space Grotesk";letter-spacing:.16em}
+.brand small{font:500 9.5px "Space Grotesk";letter-spacing:.34em;color:var(--gold2)}
+.links{display:flex;gap:26px;margin-left:auto;font:500 12px "Space Grotesk";letter-spacing:.18em;text-transform:uppercase;color:rgba(238,241,246,.72)}
+.links a:hover{color:var(--gold2)}
+nav .btn{padding:10px 18px;font-size:13px}
+@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* opening */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(31,184,255,.14),transparent 70%),radial-gradient(ellipse 60% 60% at 20% 80%,rgba(212,175,106,.12),transparent 70%)}
+.globe{position:absolute;right:-12vw;top:50%;width:min(78vw,860px);aspect-ratio:1;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.globe svg{width:100%;height:100%;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;max-width:720px}
+.hero-mark{display:block;width:84px;height:84px;margin-bottom:26px;animation:rise 1.2s both}
+.hero h1{font-size:clamp(40px,6.4vw,84px);margin:18px 0 22px;animation:rise 1.2s .15s both}
+.hero p{font-size:clamp(16px,1.5vw,19px);color:#c3c9d6;max-width:600px;animation:rise 1.2s .3s both}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;animation:rise 1.2s .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.pillars{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:46px;font:500 12px "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:rgba(238,241,246,.6);animation:rise 1.2s .6s both}
+.pillars span::before{content:"✦";color:var(--gold);margin-right:10px}
+
+section{padding:clamp(80px,12vh,130px) 0;position:relative}
+.head{max-width:720px;margin-bottom:48px}
+.head h2{font-size:clamp(32px,4.4vw,54px);margin:16px 0 14px}
+.head p{color:var(--muted);font-size:17px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{position:relative;padding:34px 30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));overflow:hidden;transition:border-color .3s,transform .3s}
+.card::before{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card:hover{border-color:rgba(212,175,106,.45);transform:translateY(-4px)}
+.card svg{width:40px;height:40px;stroke:var(--gold2);fill:none;stroke-width:1.4;margin-bottom:22px}
+.card h3{font-size:23px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:#c3c9d6}
+.card .num{position:absolute;right:26px;top:24px;font:600 12px "Space Grotesk";letter-spacing:.2em;color:rgba(238,241,246,.3)}
+@media(max-width:800px){.svc{grid-template-columns:1fr}}
+
+/* end-to-end */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.flow div{padding:24px 20px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);counter-increment:s}
+.flow div::before{content:"0" counter(s);display:block;font:700 28px "Space Grotesk";color:var(--gold);margin-bottom:10px}
+.flow b{display:block;font:600 16px "Space Grotesk";margin-bottom:6px}
+.flow span{font-size:13.5px;color:var(--muted)}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+
+/* world band */
+.world{background:linear-gradient(180deg,var(--bg),#071423 50%,var(--bg))}
+.world .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.big{font:700 clamp(90px,14vw,190px)/.9 "Space Grotesk";letter-spacing:-.04em}
+.big small{display:block;font:500 15px "Space Grotesk";letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.world p{color:#c3c9d6;margin:16px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(31,184,255,.08);border:1px solid rgba(31,184,255,.25);color:#cfe9ff}
+@media(max-width:860px){.world .wrap{grid-template-columns:1fr;gap:30px}}
+
+/* LASE link */
+.lase{border:1px solid rgba(212,175,106,.35);border-radius:26px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;background:radial-gradient(ellipse 80% 90% at 0% 0%,rgba(212,175,106,.12),transparent 60%),var(--bg2)}
+.lase h2{font-size:clamp(28px,3.4vw,42px);margin:14px 0 12px}
+.lase p{color:var(--muted)}
+.lase .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(max-width:800px){.lase{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(34px,5vw,62px);margin:16px 0}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 30px}
+.contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a:hover{color:var(--gold2)}
+.note{font-size:12px;color:rgba(154,163,178,.75);max-width:760px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="/logo.svg" alt=""><span>CEO COMMUNITY<small>CENTRE</small></span></a>
+    <div class="links"><a href="#services">Services</a><a href="#how">How we work</a><a href="#world">Immigration</a><a href="#lase">LASE Properties</a><a href="#contact">Contact</a></div>
+    <a href="#contact" class="btn btn-gold">Talk to us</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="globe" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" stroke-width=".8">
+      <circle cx="200" cy="200" r="180" stroke="rgba(212,175,106,.45)"/>
+      <ellipse cx="200" cy="200" rx="60" ry="180" stroke="rgba(255,255,255,.14)"/>
+      <ellipse cx="200" cy="200" rx="120" ry="180" stroke="rgba(255,255,255,.12)"/>
+      <ellipse cx="200" cy="200" rx="180" ry="60" stroke="rgba(255,255,255,.12)"/>
+      <ellipse cx="200" cy="200" rx="180" ry="120" stroke="rgba(255,255,255,.1)"/>
+      <path d="M20 200h360M200 20v360" stroke="rgba(255,255,255,.1)"/>
+      <path d="M95 120 Q200 40 300 140" stroke="rgba(31,184,255,.7)" stroke-dasharray="4 6"/>
+      <path d="M80 250 Q190 330 320 230" stroke="rgba(212,175,106,.8)" stroke-dasharray="4 6"/>
+      <path d="M130 90 Q260 170 250 330" stroke="rgba(31,184,255,.5)" stroke-dasharray="4 6"/>
+      <g fill="#f3dca4"><circle cx="95" cy="120" r="3.5"/><circle cx="300" cy="140" r="3.5"/><circle cx="80" cy="250" r="3.5"/><circle cx="320" cy="230" r="3.5"/><circle cx="250" cy="330" r="3.5"/><circle cx="130" cy="90" r="3.5"/></g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-in">
+      <img class="hero-mark" src="/logo.svg" alt="CEO Community Centre logo">
+      <span class="eyebrow">CEO Community Centre</span>
+      <h1>One centre for your <span class="gilt">capital, business and future.</span></h1>
+      <p>Fund and asset management, end-to-end investment, immigration across 209 countries, and import and export. One team that takes you from the first idea to the finished result.</p>
+      <div class="ctas"><a href="#contact" class="btn btn-gold">Book a call →</a><a href="#services" class="btn btn-ghost">Our services</a></div>
+      <div class="pillars"><span>Fund management</span><span>Asset management</span><span>Investment</span><span>Immigration</span><span>Import · Export</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Services</span><h2>Everything an investor <span class="gilt">needs, in one place.</span></h2><p>Bring us your goal. We bring the people, the structure and the follow-through.</p></div>
+    <div class="svc">
+      <div class="card rv"><span class="num">01</span>
+        <svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10M10 20V6M15 20v-8M20 20V4"/></svg>
+        <h3>Fund management</h3><p>Pooled capital, managed with a clear strategy and regular reporting, so your money works while you run your business.</p>
+        <ul><li>Strategy</li><li>Portfolio building</li><li>Reporting</li></ul></div>
+      <div class="card rv"><span class="num">02</span>
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
+        <h3>Asset management</h3><p>Property, land and business assets looked after for the long term: income, upkeep, tenants and the right time to sell.</p>
+        <ul><li>Real estate</li><li>Land</li><li>Business assets</li></ul></div>
+      <div class="card rv"><span class="num">03</span>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <h3>End-to-end investment</h3><p>From finding the opportunity to due diligence, structuring, closing and the exit. One team, start to finish.</p>
+        <ul><li>Sourcing</li><li>Due diligence</li><li>Structuring</li><li>Exit</li></ul></div>
+      <div class="card rv"><span class="num">04</span>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        <h3>Immigration services</h3><p>Residency, visas and relocation in 209 countries, for you, your family and your team.</p>
+        <ul><li>Golden Visa</li><li>Residency</li><li>Business visas</li><li>Relocation</li></ul></div>
+      <div class="card rv" style="grid-column:1/-1"><span class="num">05</span>
+        <svg viewBox="0 0 24 24"><path d="M3 7h13l5 5-5 5H3"/><path d="M7 3L3 7l4 4"/></svg>
+        <h3>Import &amp; export</h3><p>Trade routes, suppliers, logistics and customs between the UAE, the GCC and the rest of the world, handled for you.</p>
+        <ul><li>Sourcing suppliers</li><li>Logistics</li><li>Customs</li><li>Trade finance contacts</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">How we work</span><h2>One road, <span class="gilt">end to end.</span></h2></div>
+    <div class="flow rv">
+      <div><b>Listen</b><span>Your goals, budget, timeline and family plans.</span></div>
+      <div><b>Plan</b><span>A clear route: where to invest, where to live, how to trade.</span></div>
+      <div><b>Set up</b><span>Companies, accounts, visas and paperwork.</span></div>
+      <div><b>Invest</b><span>Deals sourced, checked and closed.</span></div>
+      <div><b>Manage</b><span>Assets looked after, reports, and the exit when it's time.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="world">
+  <div class="wrap">
+    <div class="rv"><div class="big gilt">209<small>countries covered</small></div></div>
+    <div class="rv">
+      <span class="eyebrow">Immigration</span>
+      <h2 style="font-size:clamp(30px,3.6vw,46px);margin-top:14px">Live, work and invest <span class="gilt">wherever you choose.</span></h2>
+      <p>Residency and visa routes in 209 countries, with the UAE Golden Visa at the heart of it. We prepare the documents, follow every step and help your family settle in.</p>
+      <div class="tags"><span>UAE Golden Visa</span><span>Investor residency</span><span>Business visas</span><span>Family relocation</span><span>Second residency</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="lase">
+  <div class="wrap">
+    <div class="lase rv">
+      <div><span class="eyebrow">Our partner</span><h2>Property and land in Dubai with <span class="gilt">LASE Properties.</span></h2><p>For real estate and land in Dubai, we work with LASE Properties: prime plots, off-plan launches and homes, with investors across the GCC and beyond.</p></div>
+      <div class="btns"><a href="https://laseproperties.vercel.app" target="_blank" rel="noopener" class="btn btn-gold">Visit LASE Properties ↗</a><a href="https://laseproperties.vercel.app/#land" target="_blank" rel="noopener" class="btn btn-ghost">Dubai land opportunities ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap rv">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's build your <span class="gilt">next move.</span></h2>
+    <p>Tell us what you want to achieve. A member of the team will reply on WhatsApp or by email.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://wa.me/971555902523?text=Hello%2C%20I%27m%20interested%20in%20CEO%20Community%20Centre%20services." target="_blank" rel="noopener">WhatsApp us →</a>
+      <a class="btn btn-ghost" href="mailto:gm@laseproperties.com?subject=CEO%20Community%20Centre">gm@laseproperties.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="/logo.svg" alt=""><span>CEO COMMUNITY<small>CENTRE</small></span></a>
+    <span>Partner of <a href="https://laseproperties.vercel.app" target="_blank" rel="noopener">LASE Properties</a>, Dubai · © <span id="yr"></span></span>
+  </div>
+  <div class="wrap" style="margin-top:18px"><p class="note">Information on this site is general and is not financial, legal or immigration advice. Investments can lose value. Services are provided with licensed partners where the law requires it.</p></div>
+</footer>
+
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+const nav = document.getElementById("nav"), solid = () => nav.classList.toggle("solid", scrollY > 30); addEventListener("scroll", solid, {passive: true}); solid();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
