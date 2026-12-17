@@ -9,7 +9,7 @@ const crypto = require('crypto');
 const { ready } = require('./_store');
 const db = require('./_db');
 const billing = require('./_stripe');
-const { waReady, digits, send, text, buttons, listMsg } = require('./_wa');
+const { waReady, digits, send, text, buttons, listMsg, upload } = require('./_wa');
 const intake = require('./_intake');
 const { sendMail } = require('./_mail');
 let waitUntil = p => p; try { ({ waitUntil } = require('@vercel/functions')); } catch (_) {}
@@ -88,6 +88,12 @@ const R = {
     unknown: 'Hola 👋 Soy Holly, de HollyAI Ley.\n\n¿Eres cliente de una firma? Escríbeles desde el enlace de WhatsApp de su web para que tu mensaje llegue a la firma correcta.\n\n¿Eres abogado? Crea tu cuenta en https://ley.hollyai.app/app, añade tu WhatsApp en «Equipo» y escríbeme «prueba».',
     mailSubj: (c, a) => `Caso nuevo de ${c.client} · ${a}`,
     mailIntro: n => `Hola ${n},\n\nHolly recibió un caso nuevo para ti. No pudimos enviártelo por WhatsApp (WhatsApp solo deja escribirte si le has escrito a Holly en las últimas 24 h; escríbele «hola» para recibir los próximos ahí).\n\n`,
+    viaMail: '✉️ Llegó por email', email: 'Email',
+    takenMail: c => `Listo ✅ El caso de ${c.client} es tuyo. Le escribí por email que lo contactarás.${c.details.client_email ? ` Su email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
+    clientSubj: f => `Tu consulta a ${f}`,
+    clientMail: (n, f) => `Hola,\n\nGracias por escribir a ${f}. ${n} llevará tu caso y te contactará pronto. Si quieres añadir algo, responde a este correo y le llegará directamente.\n\n${f}`,
+    gmailSubj: 'Confirma el reenvío de Gmail a Holly',
+    gmailText: (code, link) => `Hola,\n\nGmail pide confirmar que quieres reenviar tus correos a Holly.\n\n${code ? `Código de confirmación: ${code}\n(Gmail → Configuración → Reenvío y correo POP/IMAP → «Verificar»)\n\n` : ''}${link ? `O abre este enlace y confirma:\n${link}\n\n` : ''}Después, en esa misma pantalla, elige «Reenviar una copia del correo entrante a» tu dirección de casos y guarda.\n\nHollyAI`,
   },
   en: {
     hot: a => `🔥 Hot case · ${a}`, fresh: a => `📥 New case · ${a}`,
@@ -107,6 +113,12 @@ const R = {
     unknown: 'Hi 👋 I’m Holly from HollyAI Law.\n\nAre you a law firm’s client? Write to them from the WhatsApp link on their website so your message reaches the right firm.\n\nAre you an attorney? Create your account at https://law.hollyai.app/app, add your WhatsApp under “Team” and text me “test”.',
     mailSubj: (c, a) => `New case from ${c.client} · ${a}`,
     mailIntro: n => `Hi ${n},\n\nHolly received a new case for you. We couldn’t send it on WhatsApp (WhatsApp only allows it if you texted Holly in the last 24 hours; text her “hi” to get the next ones there).\n\n`,
+    viaMail: '✉️ Came in by email', email: 'Email',
+    takenMail: c => `Done ✅ ${c.client}’s case is yours. I emailed them that you’ll reach out.${c.details.client_email ? ` Their email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
+    clientSubj: f => `Your inquiry to ${f}`,
+    clientMail: (n, f) => `Hello,\n\nThank you for writing to ${f}. ${n} will handle your matter and will contact you soon. To add anything, just reply to this email and it will go straight to them.\n\n${f}`,
+    gmailSubj: 'Confirm Gmail forwarding to Holly',
+    gmailText: (code, link) => `Hi,\n\nGmail is asking you to confirm forwarding your email to Holly.\n\n${code ? `Confirmation code: ${code}\n(Gmail → Settings → Forwarding and POP/IMAP → “Verify”)\n\n` : ''}${link ? `Or open this link and confirm:\n${link}\n\n` : ''}Then, on the same screen, choose “Forward a copy of incoming mail to” your case address and save.\n\nHollyAI`,
   },
   pt: {
     hot: a => `🔥 Caso prioritário · ${a}`, fresh: a => `📥 Caso novo · ${a}`,
@@ -126,6 +138,12 @@ const R = {
     unknown: 'Olá 👋 Sou a Holly, da HollyAI Lei.\n\nÉ cliente de um escritório? Escreva-lhe pelo link de WhatsApp do site dele para a mensagem chegar ao escritório certo.\n\nÉ advogado? Crie a sua conta em https://lei.hollyai.app/app?lang=pt, adicione o seu WhatsApp em «Equipa» e escreva-me «teste».',
     mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
     mailIntro: n => `Olá ${n},\n\nA Holly recebeu um caso novo para si. Não foi possível enviá-lo por WhatsApp (o WhatsApp só o permite se escreveu à Holly nas últimas 24 h; envie-lhe «olá» para receber os próximos lá).\n\n`,
+    viaMail: '✉️ Chegou por email', email: 'Email',
+    takenMail: c => `Feito ✅ O caso de ${c.client} é seu. Escrevi-lhe por email a avisar que vai entrar em contacto.${c.details.client_email ? ` Email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
+    clientSubj: f => `O seu pedido à ${f}`,
+    clientMail: (n, f) => `Olá,\n\nObrigado por escrever à ${f}. ${n} vai tratar do seu caso e entrará em contacto em breve. Para acrescentar algo, basta responder a este email.\n\n${f}`,
+    gmailSubj: 'Confirme o reencaminhamento do Gmail para a Holly',
+    gmailText: (code, link) => `Olá,\n\nO Gmail pede para confirmar o reencaminhamento dos seus emails para a Holly.\n\n${code ? `Código de confirmação: ${code}\n(Gmail → Definições → Encaminhamento e POP/IMAP → «Verificar»)\n\n` : ''}${link ? `Ou abra este link e confirme:\n${link}\n\n` : ''}Depois, no mesmo ecrã, escolha «Encaminhar uma cópia do correio recebido para» o seu endereço de casos e guarde.\n\nHollyAI`,
   },
 };
 R.br = Object.assign({}, R.pt, {
@@ -142,6 +160,9 @@ R.br = Object.assign({}, R.pt, {
   exit: 'Pronto, você saiu do modo cliente. Mande “teste” para receber um caso de exemplo ou “cliente” para testar como cliente de novo.',
   unknown: 'Oi 👋 Sou a Holly, da HollyAI Lei.\n\nVocê é cliente de um escritório? Mande mensagem pelo link de WhatsApp do site dele para chegar ao escritório certo.\n\nVocê é advogado? Crie sua conta em https://lei.hollyai.app/app?lang=br, adicione seu WhatsApp em “Equipe” e me mande “teste”.',
   mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
+  takenMail: c => `Pronto ✅ O caso de ${c.client} é seu. Mandei um email avisando que você vai entrar em contato.${c.details.client_email ? ` Email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
+  clientSubj: f => `Sua consulta ao ${f}`,
+  clientMail: (n, f) => `Olá,\n\nObrigado por escrever para ${f}. ${n} vai cuidar do seu caso e vai entrar em contato em breve. Se quiser acrescentar algo, é só responder este email.\n\n${f}`,
   mailIntro: n => `Oi ${n},\n\nA Holly recebeu um caso novo para você. Não deu para enviar por WhatsApp (o WhatsApp só deixa se você mandou mensagem para a Holly nas últimas 24 h; mande “oi” para receber os próximos lá).\n\n`,
 });
 const AREA = {
@@ -201,6 +222,7 @@ function alertText(c, lang, by) {
   if (d.docs && d.docs.length) extra.push(T.docs(d.docs.length));
   if (extra.length) lines.push(extra.join(' · '));
   if (d.availability) lines.push(T.avail + d.availability);
+  if (d.source === 'email') lines.push(T.viaMail + (d.client_email ? ` · ${d.client_email}` : ''));
   if (by) lines.push('', T.by(by));
   return lines.join('\n');
 }
@@ -210,7 +232,8 @@ function summaryText(c, lang) {
   add('area', c.area); add('facts', d.facts); add('wants', d.wants); add('other', d.other_party); add('dates', d.key_dates); add('amount', d.amount);
   add('docs', (d.documents || []).join(', ')); add('missing', (d.missing || []).join(', ')); add('avail', d.availability);
   add('urgency', (T.urg[d.urgency] || d.urgency || '') + (d.reasons && d.reasons.length ? ' · ' + d.reasons.map(k => reasonText(k, lang)).join(', ') : ''));
-  add('phone', '+' + c.phone);
+  if (c.phone) add('phone', '+' + c.phone);
+  if (d.client_email) rows.push(`${T.email}: ${d.client_email}`);
   rows.push('', T.foot);
   return rows.join('\n');
 }
@@ -288,27 +311,34 @@ async function clientTurn(from, chat, msg, profileName) {
 }
 
 async function finishCase(from, chat, cfg, k, msgs, profileName) {
-  const lang = langOfCfg(cfg), firmId = chat.firmId;
+  const said = msgs.filter(m => m.role === 'user').map(m => m.text).join('\n');
+  const docs = msgs.filter(m => m.media && m.media.id).map(m => m.media);
+  await deliver(chat.firmId, cfg, k, { said, docs, phone: digits(from), name: profileName || '+' + digits(from),
+    saved: c => db.saveChat(Object.assign({}, chat, { status: 'done', caseId: c.id })) });
+}
+
+// Saves a finished case (from a WhatsApp chat or an email), routes it with the firm's rules and alerts the lawyers.
+async function deliver(firmId, cfg, k, { said, docs, phone, name, id, extra, saved }) {
+  const lang = langOfCfg(cfg);
   const areaKey = intake.AREAS.includes(k.area) ? k.area : 'otro';
   const rt = intake.route(cfg, areaKey, await db.recentCases(firmId).catch(() => []));
-  const said = msgs.filter(m => m.role === 'user').map(m => m.text).join('\n');
   const reasons = rt.declined ? [] : intake.hotReasons(cfg, k, said);
-  const docs = msgs.filter(m => m.media && m.media.id).map(m => m.media);
   const c = {
-    id: crypto.randomBytes(5).toString('hex'), client: (k.client_name || profileName || '+' + digits(from)).slice(0, 80),
+    id: id || crypto.randomBytes(5).toString('hex'), client: (k.client_name || name || '?').slice(0, 80),
     area: AREA[lang][areaKey] || R[lang].other, status: rt.declined ? 'declinado' : 'nuevo', to: rt.to ? rt.to.id : null,
-    created: Date.now(), phone: digits(from), hot: reasons.length > 0,
-    details: Object.assign({}, k, { areaKey, reasons, docs, lang }),
+    created: Date.now(), phone: phone || '', hot: reasons.length > 0,
+    details: Object.assign({}, k, { areaKey, reasons, docs: docs || [], lang }, extra || {}),
   };
   await db.saveCase(firmId, c);
-  await db.saveChat(Object.assign({}, chat, { status: 'done', caseId: c.id }));
-  if (rt.declined || !rt.to) return;
+  if (saved) await saved(c);
+  if (rt.declined || !rt.to) return c;
   const who = new Map([[rt.to.id, rt.to]]);
   if (rt.cc) who.set(rt.cc.id, rt.cc);
   const notify = (cfg.hot || {}).notify;
   if (c.hot && notify === 'socios') cfg.members.filter(m => m.role === 'socio' && m.active).forEach(m => who.set(m.id, m));
   if (c.hot && notify === 'todos') rt.pool.forEach(m => who.set(m.id, m));
   for (const m of who.values()) await alertMember(m, c, lang, firmId);
+  return c;
 }
 
 async function startChat(from, firmId, profileName, prior) {
@@ -323,6 +353,54 @@ async function addDoc(from, chat, c, media) {
   await text(from, R[lang].docOk);
   const m = cfg.members.find(x => x.id === c.to);
   if (m && m.phone) { try { await text(m.phone, R[lang].docNew(c)); await sendDocs(m.phone, [media]); } catch (e) { console.error('doc to lawyer', e.message); } }
+}
+
+// ---------- cases that arrive by email (see mail-in.js) ----------
+// m: { firmId, messageId, from, fromName, subject, text, files:[{name,type,data(base64)}] }
+async function emailCase(m) {
+  const firmId = m.firmId;
+  const id = crypto.createHash('sha256').update(firmId + '|' + (m.messageId || m.from + m.subject + m.text)).digest('hex').slice(0, 10);
+  if (await db.getCase(firmId, id).catch(() => null)) return { skip: 'duplicate' };
+  const cfg = await db.getConfig(firmId);
+  if (!cfg) return { skip: 'no firm' };
+  const lang = langOfCfg(cfg), firm = cfg.firm.name || 'la firma';
+  const owner = await db.firmOwner(firmId).catch(() => null);
+  if (owner) await billing.fresh(owner);
+  if (owner && !db.access(owner).active) return { skip: 'inactive' };
+
+  // Gmail asks to confirm forwarding before it starts: send the code/link to the firm's owner.
+  if (/forwarding-noreply@google\.com/i.test(m.from)) {
+    const code = ((m.subject + ' ' + m.text).match(/\b(\d{8,10})\b/) || [])[1] || '';
+    const link = (m.text.match(/https:\/\/mail(?:-settings)?\.google\.com\/mail\/[^\s>"]+/) || [])[0] || '';
+    if (owner && owner.email) await sendMail({ to: owner.email, subject: R[lang].gmailSubj, text: R[lang].gmailText(code, link) });
+    return { skip: 'gmail confirmation' };
+  }
+
+  const routing = cfg.routing || {};
+  const areas = intake.AREAS.filter(a => !routing[a] || routing[a].mode !== 'no').map(a => AREA[lang][a]);
+  const declined = intake.AREAS.filter(a => routing[a] && routing[a].mode === 'no').map(a => AREA[lang][a]);
+  let r = null;
+  try { r = await intake.fromEmail({ firm, lang, areas, declined, from: m.fromName ? `${m.fromName} <${m.from}>` : m.from, subject: m.subject, text: m.text, files: m.files }); }
+  catch (e) { console.error('email intake', e.status || '', e.message); }
+  if (!r) {
+    if (intake.ready()) return { skip: 'intake failed' };
+    // No Claude key: pass the email on as it is.
+    r = { kind: 'new_case', client_email: m.from, client_phone: '', case: { client_name: m.fromName || m.from, area: 'otro', title: m.subject.slice(0, 70), facts: m.text.slice(0, 3000), wants: '', other_party: '',
+      key_dates: '', amount: '', amount_value: 0, documents: [], missing: [], availability: '', urgency: 'media', deadline_days: -1, in_custody: false, urgent_measure: false, existing_client: false } };
+  }
+  if (r.kind === 'not_case') return { skip: 'not a case', reason: r.reason };
+  const k = Object.assign({}, r.case, r.kind === 'existing_client' ? { existing_client: true } : {});
+  // Documents: uploaded to WhatsApp so the lawyer gets them with the summary, like a client's documents.
+  const docs = [];
+  if (waReady()) for (const f of (m.files || []).slice(0, 8)) {
+    const type = /^image\/(jpeg|png)$/.test(f.type) ? 'image' : 'document';
+    try { docs.push({ type, id: await upload(Buffer.from(f.data, 'base64'), f.type || 'application/octet-stream', f.name), filename: f.name, mime: f.type }); }
+    catch (e) { console.error('mail doc upload', f.name, e.message); }
+  }
+  const email = /@/.test(r.client_email || '') ? r.client_email.trim().toLowerCase() : m.from;
+  const c = await deliver(firmId, cfg, k, { id, said: m.subject + '\n' + m.text, docs, phone: digits(r.client_phone), name: m.fromName || email,
+    extra: { source: 'email', client_email: email, subject: m.subject.slice(0, 200) } });
+  return { case: c.id, status: c.status, to: c.to, hot: c.hot };
 }
 
 const CLIENT_WORD = /^\s*(cliente|client|soy cliente|sou cliente)\s*[.!]?\s*$/i;
@@ -378,13 +456,22 @@ async function handle(msg, profileName) {
   if (!/^[a-f0-9]{10}$/.test(caseId || '')) return newAlert(me, firmId, lang);
   const c = await db.getCase(firmId, caseId);
   if (!c) return text(from, T.gone);
-  const real = !!(c.details && c.phone);
+  const real = !!c.details, byMail = real && c.details.source === 'email';
   const nameOf = mid => (cfg.members.find(m => m.id === mid) || {}).name || '';
 
   if (kind === 'take') {
     if (real && c.status === 'asignado' && c.to && c.to !== member.id) return text(from, R[lang].already(nameOf(c.to)));
     c.status = 'asignado'; c.to = member.id; await db.saveCase(firmId, c);
     if (!real) return text(from, T.taken(c));
+    if (byMail) {
+      // The client wrote by email: tell them by email; their reply goes to the lawyer.
+      await text(from, R[lang].takenMail(c));
+      if (c.details.client_email) {
+        const replyTo = member.email || ((await db.firmOwner(firmId).catch(() => null)) || {}).email;
+        await sendMail({ to: c.details.client_email, replyTo, subject: R[lang].clientSubj(cfg.firm.name), text: R[lang].clientMail(member.name, cfg.firm.name) }).catch(e => console.error('client mail', e.message));
+      }
+      return;
+    }
     await text(from, R[lang].taken(c));
     try { await text(c.phone, R[lang].toClient(member.name, cfg.firm.name)); } catch (e) { console.error('client notify', e.message); }
     return;
@@ -440,3 +527,4 @@ module.exports = async (req, res) => {
   waitUntil(work);
   return res.status(200).json({ ok: true });
 };
+module.exports.emailCase = emailCase;

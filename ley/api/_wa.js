@@ -25,4 +25,15 @@ const buttons = (to, body, btns) => send(to, { type: 'interactive', interactive:
 const listMsg = (to, body, button, rows) => send(to, { type: 'interactive', interactive: { type: 'list', body: { text: body.slice(0, 1024) },
   action: { button: button.slice(0, 20), sections: [{ title: button.slice(0, 24), rows: rows.slice(0, 10).map(([id, title, description]) => ({ id, title: title.slice(0, 24), description: (description || '').slice(0, 72) })) }] } } });
 
-module.exports = { waReady, digits, send, text, buttons, listMsg };
+// Uploads a file (Buffer) to WhatsApp and returns its media id, so it can be forwarded like a client's document.
+async function upload(buf, mime, filename) {
+  const fd = new FormData();
+  fd.append('messaging_product', 'whatsapp'); fd.append('type', mime);
+  fd.append('file', new Blob([buf], { type: mime }), filename || 'file');
+  const r = await fetch(`${GRAPH}/${process.env.WA_PHONE_ID}/media`, { method: 'POST', headers: { Authorization: `Bearer ${(process.env.WA_TOKEN || '').trim()}` }, body: fd });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.id) throw new Error((j.error && j.error.message) || 'WhatsApp upload failed');
+  return j.id;
+}
+
+module.exports = { waReady, digits, send, text, buttons, listMsg, upload };

@@ -282,10 +282,10 @@
   const T = { es: ES, en: EN, pt: PT, br: BR }[LANG];
   // Client link + real cases (Holly's client chats).
   Object.assign(T, {
-    es: { linkH: 'Tu enlace de WhatsApp para clientes', linkP: 'Ponlo en tu web, Instagram y perfil de Google. Quien lo abra habla con Holly: le hace unas preguntas, recoge sus documentos y te pasa el caso con el resumen al WhatsApp de la persona que corresponda.', copy: 'Copiar enlace', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Pruébalo tú como cliente: escribe «cliente» a Holly desde tu WhatsApp (y «salir» para terminar).', casesH: 'Últimos casos', casesEmpty: 'Aún no hay casos de clientes. Comparte tu enlace o pruébalo como cliente.', cst: { nuevo: 'Nuevo', asignado: 'Asignado', reasignado: 'Reasignado', declinado: 'Área no atendida' }, unassigned: 'Sin asignar' },
-    en: { linkH: 'Your WhatsApp link for clients', linkP: 'Put it on your website, Instagram and Google profile. Whoever opens it talks to Holly: she asks a few questions, collects their documents and sends the case with a summary to the right person’s WhatsApp.', copy: 'Copy link', copied: 'Copied ✓', open: 'Open', tryClient: 'Try it yourself as a client: text “client” to Holly from your WhatsApp (and “exit” to finish).', casesH: 'Latest cases', casesEmpty: 'No client cases yet. Share your link or try it as a client.', cst: { nuevo: 'New', asignado: 'Assigned', reasignado: 'Reassigned', declinado: 'Area not handled' }, unassigned: 'Unassigned' },
-    pt: { linkH: 'O seu link de WhatsApp para clientes', linkP: 'Coloque-o no site, no Instagram e no perfil do Google. Quem o abrir fala com a Holly: ela faz algumas perguntas, recolhe os documentos e envia o caso com o resumo para o WhatsApp da pessoa certa.', copy: 'Copiar link', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Teste como cliente: escreva «cliente» à Holly pelo seu WhatsApp (e «sair» para terminar).', casesH: 'Últimos casos', casesEmpty: 'Ainda não há casos de clientes. Partilhe o link ou teste como cliente.', cst: { nuevo: 'Novo', asignado: 'Atribuído', reasignado: 'Reatribuído', declinado: 'Área não atendida' }, unassigned: 'Por atribuir' },
-    br: { linkH: 'Seu link de WhatsApp para clientes', linkP: 'Coloque no site, no Instagram e no perfil do Google. Quem abrir conversa com a Holly: ela faz algumas perguntas, recebe os documentos e manda o caso com o resumo para o WhatsApp da pessoa certa.', copy: 'Copiar link', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Teste como cliente: mande “cliente” para a Holly pelo seu WhatsApp (e “sair” para terminar).', casesH: 'Últimos casos', casesEmpty: 'Ainda não há casos de clientes. Compartilhe seu link ou teste como cliente.', cst: { nuevo: 'Novo', asignado: 'Atribuído', reasignado: 'Reatribuído', declinado: 'Área não atendida' }, unassigned: 'Sem responsável' },
+    es: { mailH: 'Tu correo de casos', mailP: 'Reenvía aquí el correo de contacto de tu firma. Holly lee cada email (y sus adjuntos), ignora lo que no es una consulta legal y te pasa el caso al WhatsApp de la persona que corresponda, igual que los de WhatsApp.', mailHow: '¿Cómo lo configuro?', mailSteps: ['<b>Gmail / Google Workspace:</b> Configuración → Ver todos los ajustes → Reenvío y correo POP/IMAP → «Añadir una dirección de reenvío» → pega esta dirección. Te enviaremos por email el código de confirmación de Gmail. Luego elige «Reenviar una copia del correo entrante» y guarda.', '<b>Outlook / Microsoft 365:</b> Configuración → Correo → Reenvío → «Habilitar reenvío» → pega esta dirección y marca «Conservar una copia». Si tu empresa bloquea el reenvío externo, pídelo a quien administra el correo (o crea una regla solo para el buzón de contacto).', '<b>Otro proveedor:</b> crea una regla que reenvíe los correos del buzón de contacto a esta dirección.'], viaMail: 'Email', linkH: 'Tu enlace de WhatsApp para clientes', linkP: 'Ponlo en tu web, Instagram y perfil de Google. Quien lo abra habla con Holly: le hace unas preguntas, recoge sus documentos y te pasa el caso con el resumen al WhatsApp de la persona que corresponda.', copy: 'Copiar enlace', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Pruébalo tú como cliente: escribe «cliente» a Holly desde tu WhatsApp (y «salir» para terminar).', casesH: 'Últimos casos', casesEmpty: 'Aún no hay casos de clientes. Comparte tu enlace o pruébalo como cliente.', cst: { nuevo: 'Nuevo', asignado: 'Asignado', reasignado: 'Reasignado', declinado: 'Área no atendida' }, unassigned: 'Sin asignar' },
+    en: { mailH: 'Your case email address', mailP: 'Forward your firm’s contact inbox here. Holly reads every email (and its attachments), ignores anything that isn’t a legal inquiry and sends the case to the right person’s WhatsApp, just like WhatsApp cases.', mailHow: 'How do I set it up?', mailSteps: ['<b>Gmail / Google Workspace:</b> Settings → See all settings → Forwarding and POP/IMAP → “Add a forwarding address” → paste this address. We’ll email you Gmail’s confirmation code. Then choose “Forward a copy of incoming mail” and save.', '<b>Outlook / Microsoft 365:</b> Settings → Mail → Forwarding → “Enable forwarding” → paste this address and tick “Keep a copy”. If your company blocks external forwarding, ask your email admin (or create a rule for the contact mailbox only).', '<b>Other providers:</b> create a rule that forwards the contact mailbox’s email to this address.'], viaMail: 'Email', linkH: 'Your WhatsApp link for clients', linkP: 'Put it on your website, Instagram and Google profile. Whoever opens it talks to Holly: she asks a few questions, collects their documents and sends the case with a summary to the right person’s WhatsApp.', copy: 'Copy link', copied: 'Copied ✓', open: 'Open', tryClient: 'Try it yourself as a client: text “client” to Holly from your WhatsApp (and “exit” to finish).', casesH: 'Latest cases', casesEmpty: 'No client cases yet. Share your link or try it as a client.', cst: { nuevo: 'New', asignado: 'Assigned', reasignado: 'Reassigned', declinado: 'Area not handled' }, unassigned: 'Unassigned' },
+    pt: { mailH: 'O seu email de casos', mailP: 'Reencaminhe para aqui o email de contacto do escritório. A Holly lê cada email (e os anexos), ignora o que não é um pedido jurídico e envia o caso para o WhatsApp da pessoa certa, tal como os do WhatsApp.', mailHow: 'Como configuro?', mailSteps: ['<b>Gmail / Google Workspace:</b> Definições → Ver todas as definições → Encaminhamento e POP/IMAP → «Adicionar um endereço de encaminhamento» → cole este endereço. Enviamos-lhe por email o código de confirmação do Gmail. Depois escolha «Encaminhar uma cópia do correio recebido» e guarde.', '<b>Outlook / Microsoft 365:</b> Definições → Correio → Reencaminhamento → «Ativar reencaminhamento» → cole este endereço e marque «Manter uma cópia». Se a empresa bloquear o reencaminhamento externo, peça ao administrador do email.', '<b>Outro fornecedor:</b> crie uma regra que reencaminhe os emails da caixa de contacto para este endereço.'], viaMail: 'Email', linkH: 'O seu link de WhatsApp para clientes', linkP: 'Coloque-o no site, no Instagram e no perfil do Google. Quem o abrir fala com a Holly: ela faz algumas perguntas, recolhe os documentos e envia o caso com o resumo para o WhatsApp da pessoa certa.', copy: 'Copiar link', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Teste como cliente: escreva «cliente» à Holly pelo seu WhatsApp (e «sair» para terminar).', casesH: 'Últimos casos', casesEmpty: 'Ainda não há casos de clientes. Partilhe o link ou teste como cliente.', cst: { nuevo: 'Novo', asignado: 'Atribuído', reasignado: 'Reatribuído', declinado: 'Área não atendida' }, unassigned: 'Por atribuir' },
+    br: { mailH: 'Seu email de casos', mailP: 'Encaminhe para cá o email de contato do escritório. A Holly lê cada email (e os anexos), ignora o que não é consulta jurídica e manda o caso para o WhatsApp da pessoa certa, igual aos do WhatsApp.', mailHow: 'Como configuro?', mailSteps: ['<b>Gmail / Google Workspace:</b> Configurações → Ver todas as configurações → Encaminhamento e POP/IMAP → “Adicionar um endereço de encaminhamento” → cole este endereço. Mandamos para você por email o código de confirmação do Gmail. Depois escolha “Encaminhar uma cópia dos e-mails recebidos” e salve.', '<b>Outlook / Microsoft 365:</b> Configurações → Email → Encaminhamento → “Habilitar encaminhamento” → cole este endereço e marque “Manter uma cópia”. Se a empresa bloquear encaminhamento externo, peça ao administrador do email.', '<b>Outro provedor:</b> crie uma regra que encaminhe os emails da caixa de contato para este endereço.'], viaMail: 'Email', linkH: 'Seu link de WhatsApp para clientes', linkP: 'Coloque no site, no Instagram e no perfil do Google. Quem abrir conversa com a Holly: ela faz algumas perguntas, recebe os documentos e manda o caso com o resumo para o WhatsApp da pessoa certa.', copy: 'Copiar link', copied: 'Copiado ✓', open: 'Abrir', tryClient: 'Teste como cliente: mande “cliente” para a Holly pelo seu WhatsApp (e “sair” para terminar).', casesH: 'Últimos casos', casesEmpty: 'Ainda não há casos de clientes. Compartilhe seu link ou teste como cliente.', cst: { nuevo: 'Novo', asignado: 'Atribuído', reasignado: 'Reatribuído', declinado: 'Área não atendida' }, unassigned: 'Sem responsável' },
   }[LANG]);
   const AREAS = Object.keys(ES.areas);
   const HOT = ['plazo', 'detencion', 'medidas', 'monto', 'cliente', 'palabras'];
@@ -318,7 +318,7 @@
     else dirty = false;
   });
 
-  let me = null, clientLink = '', cases = [], wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, payMsg = '', logins = [], cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
+  let me = null, clientLink = '', caseEmail = '', cases = [], wa = { number: '', live: false }, acc = { active: true, trial: true, daysLeft: 15 }, pay = {}, payMsg = '', logins = [], cfg = null, dirty = false, tab = store.get('hl_tab') || 'home', sim = null;
   if (!T.tabs[tab] && tab !== 'profile') tab = 'home';
   const isOwner = () => !me || me.role !== 'member';
   const navTabs = () => Object.keys(T.tabs).filter(k => isOwner() || k !== 'plan');
@@ -391,7 +391,7 @@
 
   // ---------- dashboard ----------
   function start(j) {
-    me = j.me; cfg = j.config; clientLink = j.clientLink || ''; cases = j.cases || []; if (j.wa) wa = j.wa; if (j.access) acc = j.access; pay = j.pay || {}; logins = j.logins || [];
+    me = j.me; cfg = j.config; clientLink = j.clientLink || ''; caseEmail = j.caseEmail || ''; cases = j.cases || []; if (j.wa) wa = j.wa; if (j.access) acc = j.access; pay = j.pay || {}; logins = j.logins || [];
     if (!navTabs().includes(tab) && tab !== 'profile') tab = 'home';
     if (!acc.active) tab = isOwner() ? 'plan' : 'home';
     dirty = false; store.set('hl_had', '1');
@@ -449,14 +449,22 @@
       <div class="linkrow"><input id="cLink" readonly value="${esc(decodeURIComponent(clientLink))}" aria-label="${esc(T.linkH)}"><button type="button" class="btn sm" id="cCopy">${esc(T.copy)}</button><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(clientLink)}">${esc(T.open)}</a></div>
       <p class="fine">${esc(T.tryClient)}</p></div>`;
   }
+  function mailBox() {
+    if (!caseEmail) return '';
+    return `<div class="linkbox"><h3>✉️ ${esc(T.mailH)}</h3><p class="fine">${esc(T.mailP)}</p>
+      <div class="linkrow"><input id="mLink" readonly value="${esc(caseEmail)}" aria-label="${esc(T.mailH)}"><button type="button" class="btn sm" id="mCopy">${esc(T.copy)}</button></div>
+      <details class="mailhow"><summary>${esc(T.mailHow)}</summary><ul>${T.mailSteps.map(x => `<li>${x}</li>`).join('')}</ul></details></div>`;
+  }
   function casesBox() {
     const when = t => new Date(t).toLocaleString(T.htmlLang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     return `<h3>${esc(T.casesH)}</h3>${cases.length ? `<ul class="caselist">${cases.map(c => `<li>
-      <div><b>${c.hot ? '🔥 ' : ''}${esc(c.client)}</b> <span class="muted">· ${esc(c.area)}</span><small>${esc(c.title || '')}</small></div>
-      <div class="cmeta"><span class="pill${c.status === 'declinado' ? ' off' : ''}">${esc(T.cst[c.status] || c.status)}</span><small>${esc(c.toName || T.unassigned)} · ${esc(when(c.created))}</small>${c.phone ? `<a class="linkbtn" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}">+${esc(c.phone)}</a>` : ''}</div>
+      <div><b>${c.hot ? '🔥 ' : ''}${c.mail ? '✉️ ' : ''}${esc(c.client)}</b> <span class="muted">· ${esc(c.area)}</span><small>${esc(c.title || '')}</small></div>
+      <div class="cmeta"><span class="pill${c.status === 'declinado' ? ' off' : ''}">${esc(T.cst[c.status] || c.status)}</span><small>${esc(c.toName || T.unassigned)} · ${esc(when(c.created))}</small>${c.phone ? `<a class="linkbtn" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}">+${esc(c.phone)}</a>` : ''}${c.email ? `<a class="linkbtn" href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}</div>
     </li>`).join('')}</ul>` : `<p class="empty">${esc(T.casesEmpty)}</p>`}`;
   }
   function wireLink(p) {
+    const mb = p.querySelector('#mCopy');
+    if (mb) mb.onclick = async () => { try { await navigator.clipboard.writeText(caseEmail); } catch (_) { const i = p.querySelector('#mLink'); i.select(); document.execCommand('copy'); } mb.textContent = T.copied; setTimeout(() => { mb.textContent = T.copy; }, 1800); };
     const b = p.querySelector('#cCopy'); if (!b) return;
     b.onclick = async () => { try { await navigator.clipboard.writeText(clientLink); } catch (_) { const i = p.querySelector('#cLink'); i.value = clientLink; i.select(); document.execCommand('copy'); } b.textContent = T.copied; setTimeout(() => { b.textContent = T.copy; }, 1800); };
   }
@@ -493,7 +501,7 @@
         <div><b>${covered}/${AREAS.length}</b><span>${esc(T.sumAreas)}</span></div>
         ${acc.trial ? `<div><b>${acc.daysLeft}</b><span>${esc(T.sumTrial)}</span></div>` : `<div><b>${esc((T.plans[acc.plan] || [''])[0] || '✓')}</b><span>${esc(T.sumPlan)}</span></div>`}
       </div>
-      ${linkBox()}${casesBox()}`;
+      ${linkBox()}${mailBox()}${casesBox()}`;
     p.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go)); wireLink(p);
   }
   function go(k) {
@@ -841,7 +849,7 @@
     btn.disabled = true; msg.className = ''; msg.textContent = T.saving;
     try {
       const j = await api('save', { config: cfg });
-      cfg = j.config; if (j.clientLink) clientLink = j.clientLink; if (j.cases) cases = j.cases; if (j.wa) wa = j.wa; if (j.access) acc = j.access; if (j.logins) logins = j.logins; setDirty(false); renderWho();
+      cfg = j.config; if (j.clientLink) clientLink = j.clientLink; if (j.caseEmail) caseEmail = j.caseEmail; if (j.cases) cases = j.cases; if (j.wa) wa = j.wa; if (j.access) acc = j.access; if (j.logins) logins = j.logins; setDirty(false); renderWho();
       if (tab !== 'test') renderPanel();
     } catch (x) {
       if (x.status === 401) { dirty = false; return renderAuth('login', x.message); }

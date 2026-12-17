@@ -139,10 +139,11 @@ async function payload(user, config) {
   // The link the firm puts on its website: opens Holly's WhatsApp with the firm's code, so the chat reaches this firm.
   const n = waInfo().number, fl = (config && config.firm.lang) || 'es';
   if (n && db.usingSupabase()) out.clientLink = `https://wa.me/${n}?text=${encodeURIComponent(`${HELLO[fl] || HELLO.es} ${config.firm.name} (ref ${db.firmCode(user.firmId)})`)}`;
+  if (db.usingSupabase()) out.caseEmail = db.caseEmail(user.firmId);
   if (db.usingSupabase()) {
     const names = {}; ((config && config.members) || []).forEach(m => { names[m.id] = m.name; });
     out.cases = (await db.listCases(user.firmId, 30).catch(() => [])).map(c => ({ id: c.id, client: c.client, area: c.area, status: c.status, hot: c.hot,
-      created: c.created, toName: names[c.to] || '', title: (c.details && c.details.title) || '', phone: c.phone, urgency: c.details && c.details.urgency }));
+      created: c.created, toName: names[c.to] || '', title: (c.details && c.details.title) || '', phone: c.phone, email: (c.details && c.details.client_email) || '', mail: !!(c.details && c.details.source === 'email'), urgency: c.details && c.details.urgency }));
   }
   return out;
 }

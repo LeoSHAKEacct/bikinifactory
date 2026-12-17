@@ -192,7 +192,8 @@ async function ownerByFirm(firmId, cfg) {
 async function rememberOwner(firmId, email) { if (!SB()) await writeJSON(`firms/${firmId}/owner.json`, { email }); }
 
 // ---------- cases ----------
-// A case from a real client carries details (Holly's summary), the client's WhatsApp and any documents sent.
+// A case from a real client carries details (Holly's summary), the client's WhatsApp and/or email and any documents sent.
+// Sample cases ("prueba") have no details.
 const fromCase = r => r && { id: r.id, client: r.client, area: r.area, status: r.status, to: r.assigned_to, created: Date.parse(r.created_at),
   phone: r.phone || '', hot: !!r.hot, details: r.details || null };
 async function getCase(firmId, id) {
@@ -209,16 +210,18 @@ async function saveCase(firmId, c) {
 async function recentCases(firmId) {
   if (!SB()) return [];
   const since = new Date(Date.now() - 864e5).toISOString();
-  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&created_at=gte.${enc(since)}&phone=neq.&select=*`)).map(fromCase);
+  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&created_at=gte.${enc(since)}&details=not.is.null&select=*`)).map(fromCase);
 }
 async function listCases(firmId, limit = 50) {
   if (!SB()) return [];
-  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&phone=neq.&select=*&order=created_at.desc&limit=${limit}`)).map(fromCase);
+  return (await sb(`ley_cases?firm_id=eq.${enc(firmId)}&details=not.is.null&select=*&order=created_at.desc&limit=${limit}`)).map(fromCase);
 }
 
 // ---------- client chats (Supabase only) ----------
 // One chat per client WhatsApp number; messages are insert-only rows so quick bursts never overwrite each other.
 const firmCode = firmId => String(firmId || '').slice(0, 6).toUpperCase();
+// The firm's case email address (it forwards its contact inbox there). MAIL_IN_DOMAIN is the Postmark inbound domain, e.g. in.hollyai.app.
+const caseEmail = firmId => process.env.MAIL_IN_DOMAIN ? `casos-${firmCode(firmId).toLowerCase()}@${process.env.MAIL_IN_DOMAIN.trim().toLowerCase()}` : '';
 async function firmByCode(code) {
   if (!SB() || !/^[A-Z0-9]{6}$/i.test(code)) return null;
   const f = one(await sb(`ley_firms?id=like.${enc(code.toLowerCase())}*&select=id&limit=1`));
@@ -245,4 +248,4 @@ async function chatMsgs(phone, since) {
 }
 
 module.exports = { TRIAL_DAYS, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
-  firmCode, firmByCode, getChat, saveChat, addChatMsg, chatMsgs };
+  firmCode, caseEmail, firmByCode, getChat, saveChat, addChatMsg, chatMsgs };

@@ -85,6 +85,50 @@ async function turn({ firm, lang, areas, declined, prior, history }) {
   try { return JSON.parse(t); } catch (_) { console.error('intake json', t.slice(0, 200)); return null; }
 }
 
+// ---------- email intake ----------
+// An email that reached the firm's case address (forwarded from its contact inbox). One shot: decide whether it
+// is a new legal inquiry and, if so, fill the same case as the WhatsApp interview. PDFs and images go to Claude too.
+const EMAIL_SCHEMA = {
+  type: 'object', additionalProperties: false,
+  required: ['kind', 'reason', 'client_email', 'client_phone', 'case'],
+  properties: {
+    kind: { type: 'string', enum: ['new_case', 'existing_client', 'not_case'],
+      description: 'new_case: someone asking the firm for legal help. existing_client: a current client writing about their ongoing matter. not_case: newsletters, ads, invoices, notifications, spam, courts/colleagues/internal mail.' },
+    reason: { type: 'string', description: 'One short line explaining the decision, in English.' },
+    client_email: { type: 'string', description: 'The email address of the person who needs help (look inside forwarded messages), or "".' },
+    client_phone: { type: 'string', description: 'Phone or WhatsApp the person gave, with country code if known, or "".' },
+    case: SCHEMA.properties.case,
+  },
+};
+function emailSystem({ firm, lang, areas, declined }) {
+  return `You read emails that arrive at the law firm "${firm}" in ${COUNTRY[lang] || COUNTRY.es} and prepare new inquiries for its lawyers.
+The email may have been forwarded by someone at the firm: then the person who needs help is the original sender inside the forwarded message.
+Decide "kind". Only "new_case" and "existing_client" reach a lawyer; when in doubt between not_case and new_case, choose new_case.
+For new_case and existing_client fill "case" with everything the email and attachments say. Write every field of "case" in ${LANG[lang] || LANG.es}, whatever language the email uses. Never invent facts: use "" / [] / 0 / -1 / false when unknown.
+urgency "alta" means arrest, a deadline or hearing within 10 days, or imminent harm. Areas this firm handles: ${areas.join(', ') || 'all'}.${declined.length ? ` It does NOT handle: ${declined.join(', ')}.` : ''}
+For not_case, "case" can be empty values.`;
+}
+async function fromEmail({ firm, lang, areas, declined, from, subject, text, files }) {
+  if (!process.env.ANTHROPIC_API_KEY) return null;
+  if (!client) { const Anthropic = require('@anthropic-ai/sdk'); client = new (Anthropic.default || Anthropic)(); }
+  const content = [];
+  for (const f of (files || []).slice(0, 4)) {
+    if (f.type === 'application/pdf') content.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: f.data }, title: f.name });
+    else if (/^image\/(jpeg|png|gif|webp)$/.test(f.type)) content.push({ type: 'image', source: { type: 'base64', media_type: f.type, data: f.data } });
+  }
+  content.push({ type: 'text', text: `From: ${from}\nSubject: ${subject}\n\n${String(text || '').slice(0, 15000)}` });
+  const r = await client.beta.messages.create({
+    model: MODEL, max_tokens: 4000,
+    betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: EMAIL_SCHEMA } },
+    system: emailSystem({ firm, lang, areas, declined }),
+    messages: [{ role: 'user', content }],
+  });
+  if (r.stop_reason === 'refusal' || r.stop_reason === 'max_tokens') { console.error('email intake stop', r.stop_reason); return null; }
+  const t = (r.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  try { return JSON.parse(t); } catch (_) { console.error('email intake json', t.slice(0, 200)); return null; }
+}
+
 // Which lawyer gets the case: the firm's routing rules for the area (same logic as the /app simulator).
 function route(cfg, area, today) {
   const byId = id => cfg.members.find(m => m.id === id);
@@ -121,4 +165,4 @@ function hotReasons(cfg, k, transcript) {
   return out;
 }
 
-module.exports = { AREAS, turn, route, hotReasons, ready: () => !!process.env.ANTHROPIC_API_KEY };
+module.exports = { AREAS, turn, fromEmail, route, hotReasons, ready: () => !!process.env.ANTHROPIC_API_KEY };

@@ -4,6 +4,9 @@
   "functions": {
     "api/wa.js": {
       "maxDuration": 60
+    },
+    "api/mail-in.js": {
+      "maxDuration": 60
     }
   },
   "trailingSlash": false,
