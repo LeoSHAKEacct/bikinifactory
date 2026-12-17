@@ -3,7 +3,9 @@
 // Holly (Claude) reads it with its attachments, skips anything that isn't a legal inquiry and alerts the right lawyer
 // on WhatsApp, exactly like a WhatsApp case (wa.js → emailCase).
 // Setup: Postmark → Server → Inbound stream: inbound domain = MAIL_IN_DOMAIN (MX record of that domain → inbound.postmarkapp.com),
-//   webhook URL = https://ley.hollyai.app/api/mail-in?key=<MAIL_IN_KEY>. Env vars in Vercel: MAIL_IN_DOMAIN, MAIL_IN_KEY (any long random string).
+//   webhook URL = https://ley.hollyai.app/api/mail-in. MAIL_IN_DOMAIN defaults to in.hollyai.app.
+// Authenticity: each message is looked up in Postmark with the server token (POSTMARK_TOKEN), so only mail that
+// really reached our Postmark server gets in. Optionally MAIL_IN_KEY (then the URL must carry ?key=<MAIL_IN_KEY>).
 // Vercel caps request bodies at 4.5 MB, so very large attachments don't get through.
 const crypto = require('crypto');
 const db = require('./_db');
@@ -39,14 +41,27 @@ function automatic(m, from) {
   return '';
 }
 
+// Did Postmark really receive this message? (its inbound MessageID, checked with our server token)
+async function real(m) {
+  if (!/^[\w-]{10,64}$/.test(String(m.MessageID || ''))) return false;
+  try {
+    const r = await fetch(`https://api.postmarkapp.com/messages/inbound/${m.MessageID}/details`, {
+      headers: { Accept: 'application/json', 'X-Postmark-Server-Token': process.env.POSTMARK_TOKEN.trim() } });
+    if (!r.ok) { console.error('mail-in verify', r.status); return false; }
+    const d = await r.json();
+    return String(d.Subject || '') === String(m.Subject || '') && String(d.From || '').toLowerCase() === String(m.From || '').toLowerCase();
+  } catch (e) { console.error('mail-in verify', e.message); return false; }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).send('method not allowed');
   const key = (process.env.MAIL_IN_KEY || '').trim();
-  if (!key || !db.usingSupabase()) return res.status(503).json({ ok: false, reason: 'not configured' });
-  if (!same(String((req.query || {}).key || ''), key)) return res.status(403).send('forbidden');
+  if ((!key && !process.env.POSTMARK_TOKEN) || !db.usingSupabase()) return res.status(503).json({ ok: false, reason: 'not configured' });
+  if (key && !same(String((req.query || {}).key || ''), key)) return res.status(403).send('forbidden');
   let m = req.body;
   if (typeof m === 'string') { try { m = JSON.parse(m); } catch (_) { m = null; } }
   if (!m || typeof m !== 'object') return res.status(400).send('bad json');
+  if (!key && !(await real(m))) return res.status(403).send('unknown message');
 
   const from = String((m.FromFull && m.FromFull.Email) || m.From || '').trim().toLowerCase();
   const code = codeOf(m);

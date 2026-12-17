@@ -222,8 +222,9 @@ async function listCases(firmId, limit = 50) {
 // ---------- client chats (Supabase only) ----------
 // One chat per client WhatsApp number; messages are insert-only rows so quick bursts never overwrite each other.
 const firmCode = firmId => String(firmId || '').slice(0, 6).toUpperCase();
-// The firm's case email address (it forwards its contact inbox there). MAIL_IN_DOMAIN is the Postmark inbound domain, e.g. in.hollyai.app.
-const caseEmail = firmId => process.env.MAIL_IN_DOMAIN ? `casos-${firmCode(firmId).toLowerCase()}@${process.env.MAIL_IN_DOMAIN.trim().toLowerCase()}` : '';
+// The firm's case email address (it forwards its contact inbox there). MAIL_IN_DOMAIN is the Postmark inbound domain (default in.hollyai.app).
+const MAIL_IN = () => (process.env.MAIL_IN_DOMAIN || 'in.hollyai.app').trim().toLowerCase();
+const caseEmail = firmId => (process.env.POSTMARK_TOKEN || process.env.MAIL_IN_KEY) ? `casos-${firmCode(firmId).toLowerCase()}@${MAIL_IN()}` : '';
 async function firmByCode(code) {
   if (!SB() || !/^[A-Z0-9]{6}$/i.test(code)) return null;
   const f = one(await sb(`ley_firms?id=like.${enc(code.toLowerCase())}*&select=id&limit=1`));
