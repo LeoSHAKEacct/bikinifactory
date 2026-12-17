@@ -7,11 +7,22 @@
       "name": "Spa Secret",
       "category": "",
       "description": "Relaxamento e prazer em uma massagem. Apartamento discreto com estacionamento.",
-      "photo": "/spa-secret-massage/foto-mx0jdgz7.jpg",
-      "phone": "351931067014",
+      "photo": "/spa-secret-massage/foto-mxrc6hy9.jpg",
+      "phone": "351919191919",
       "places": [],
       "owner": "",
-      "updatedAt": "2026-11-28T15:11:47.139Z"
+      "updatedAt": "2026-12-17T09:09:21.601Z"
+    },
+    {
+      "slug": "luna",
+      "name": "Lunna Masoterapia",
+      "category": "",
+      "description": "Lunna Masoterapia — relajación y placer en un masaje. Apartamento discreto con parqueadero y servicio a domicilio en poblado y laureles ",
+      "photo": "/luna/foto-mwz7cg51.jpg",
+      "phone": "573011968199",
+      "places": [],
+      "owner": "Sitio LUNA",
+      "updatedAt": "2026-12-15T22:08:21.540Z"
     },
     {
       "slug": "patricia-spa",
@@ -23,17 +34,6 @@
       "places": [],
       "owner": "Sitio PATRICIA-SPA",
       "updatedAt": "2026-11-28T10:46:45.345Z"
-    },
-    {
-      "slug": "luna",
-      "name": "Lunna Masoterapia",
-      "category": "",
-      "description": "Lunna Masoterapia — relajación y placer en un masaje. Apartamento discreto con parqueadero y servicio a domicilio en poblado y laureles ",
-      "photo": "/luna/foto-mwz74gzj.jpg",
-      "phone": "573011968199",
-      "places": [],
-      "owner": "Sitio LUNA",
-      "updatedAt": "2026-11-27T16:32:49.836Z"
     },
     {
       "slug": "dany",
