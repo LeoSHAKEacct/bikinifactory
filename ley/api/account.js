@@ -23,7 +23,7 @@
 const crypto = require('crypto');
 const { ready, saveLead } = require('./_store');
 const db = require('./_db');
-const billing = require('./_stripe');
+const billing = require('./_pay');
 
 const COOKIE = 'hl_session', DAYS = 30;
 const AREAS = ['laboral', 'familia', 'penal', 'civil', 'comercial', 'fiscal', 'inmobiliario', 'administrativo', 'migratorio', 'consumo'];
@@ -135,7 +135,7 @@ async function payload(user, config) {
   const owner = await billing.fresh(user.role === 'member' ? (await db.firmOwner(user.firmId)) || user : user);
   const out = { ok: true, me: { email: user.email, name: user.name, role: user.role || 'owner', firm: config && config.firm.name, owner: owner.name },
     config, wa: waInfo(), access: db.access(owner) };
-  if (out.me.role === 'owner') { out.pay = Object.assign(payLinks(), { stripe: billing.on(), portal: !!owner.stripeCustomer }); out.logins = await db.firmLogins(user.firmId); }
+  if (out.me.role === 'owner') { out.pay = Object.assign(payLinks(), { stripe: billing.on('en'), mp: billing.provider('es') === 'mp', portal: billing.hasPortal(owner) }); out.logins = await db.firmLogins(user.firmId); }
   // The link the firm puts on its website: opens Holly's WhatsApp with the firm's code, so the chat reaches this firm.
   const n = waInfo().number, fl = (config && config.firm.lang) || 'es';
   if (n && db.usingSupabase()) out.clientLink = `https://wa.me/${n}?text=${encodeURIComponent(`${HELLO[fl] || HELLO.es} ${config.firm.name} (ref ${db.firmCode(user.firmId)})`)}`;
@@ -289,10 +289,10 @@ module.exports = async (req, res) => {
     }
     if (['checkout', 'paid', 'portal'].includes(b.action)) {
       if (!isOwner) return res.status(403).json({ error: M.owner });
-      if (!billing.on()) return res.status(503).json({ error: M.off });
+      const l = LANGS.includes(b.lang) ? b.lang : lang;
+      if (b.action !== 'paid' && !billing.on(l)) return res.status(503).json({ error: M.off });
       if (tooMany('b:' + t.f, 30, 10 * 60 * 1000)) return res.status(429).json({ error: M.many });
       const origin = 'https://' + String(req.headers['x-forwarded-host'] || req.headers.host || 'ley.hollyai.app').split(',')[0].trim();
-      const l = LANGS.includes(b.lang) ? b.lang : lang;
       if (b.action === 'checkout') return res.json({ url: await billing.checkout(user, String(b.plan || ''), l, origin) });
       if (b.action === 'portal') return res.json({ url: await billing.portal(user, l, origin) });
       const done = await billing.confirm(user, String(b.session || ''));

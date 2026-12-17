@@ -26,7 +26,7 @@
   };
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const short = p => { const n = parseFloat(String(p || "").replace(/[^0-9.]/g, "")); if (!n) return p || ""; return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n); };
-  const all = () => (typeof LISTINGS !== "undefined" ? LISTINGS : []).filter(l => !l.hidden && (l.tab === "buy" || l.tab === "rent"));
+  const all = () => (typeof LISTINGS !== "undefined" ? LISTINGS : []).filter(l => !l.hidden && (l.tab === "buy" || l.tab === "rent" || l.tab === "land"));
   const photo = l => (Array.isArray(l.imgs) && l.imgs[0]) || l.img || "";
   const TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 
@@ -36,7 +36,7 @@
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/vendor/leaflet/leaflet.css"; document.head.appendChild(css);
     const s = document.createElement("script"); s.src = "/vendor/leaflet/leaflet.js"; s.onload = () => ok(window.L); s.onerror = no; document.head.appendChild(s);
   }));
-  const pin = (L, l, mini) => L.marker(where(l).slice(0, 2), { keyboard: !mini, icon: L.divIcon({ className: "lm-pin" + (l.tab === "rent" ? " rent" : "") + (mini ? " mini" : ""),
+  const pin = (L, l, mini) => L.marker(where(l).slice(0, 2), { keyboard: !mini, icon: L.divIcon({ className: "lm-pin" + (l.tab === "rent" ? " rent" : l.tab === "land" ? " land" : "") + (mini ? " mini" : ""),
     html: mini ? "<i></i>" : `<span>${esc(short(l.price))}</span>`, iconSize: null, iconAnchor: mini ? [6, 6] : [0, 0] }) });
 
   /* ---- full-screen map ---- */
@@ -44,7 +44,7 @@
   function build(L) {
     ov = document.createElement("div"); ov.className = "lmap"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Properties on the map"); ov.tabIndex = -1;
     ov.innerHTML = `<div class="lm-bar"><div><span class="eyebrow">Properties</span><b>On the map</b></div>
-      <div class="lm-tabs"><button data-f="all" class="on">All</button><button data-f="buy">Buy</button><button data-f="rent">Rent</button></div>
+      <div class="lm-tabs"><button data-f="all" class="on">All</button><button data-f="buy">Buy</button><button data-f="rent">Rent</button><button data-f="land">Land</button></div>
       <button class="lm-x" type="button" aria-label="Close map">×</button></div><div class="lm-map"></div>
       <p class="lm-note">Approximate locations by area. Ask us for the exact address.</p>`;
     document.body.appendChild(ov);
@@ -69,7 +69,7 @@
       const specs = [l.beds, l.baths, l.size].filter(Boolean).map(esc).join(" · ");
       const ps = (Array.isArray(l.imgs) && l.imgs.length ? l.imgs : [l.img]).filter(Boolean);
       m.bindPopup(`<div class="lm-card">${ps.length ? `<div class="lm-ph" data-ps="${esc(JSON.stringify(ps))}" data-i="0" style="background-image:url('${esc(ps[0])}')">${ps.length > 1 ? `<button type="button" class="lm-pa lm-pv" aria-label="Previous photo">‹</button><button type="button" class="lm-pa lm-nx" aria-label="Next photo">›</button><span class="lm-cnt">1 / ${ps.length}</span>` : ""}</div>` : ""}<div class="lm-in">
-        <small>${l.tab === "rent" ? "For rent" : "For sale"} · ${esc(l.loc)}</small><h4>${esc(l.title)}</h4><b>${esc(l.price)} <em>${esc(l.per || "")}</em></b>${specs ? `<p>${specs}</p>` : ""}
+        <small>${l.tab === "rent" ? "For rent" : l.tab === "land" ? "Land plot for sale" : "For sale"} · ${esc(l.loc)}</small><h4>${esc(l.title)}</h4><b>${esc(l.price)} <em>${esc(l.per || "")}</em></b>${specs ? `<p>${specs}</p>` : ""}
         <div class="lm-act"><a href="/property?id=${encodeURIComponent(l.id || "")}">View property →</a><a href="#contact" class="lm-enq" data-goal="Buy a property" data-msg="I'm interested in ${esc(l.title)} (${esc(l.loc)}).">Enquire</a></div></div></div>`,
         { maxWidth: 280, minWidth: 240, className: "lm-pop", autoPanPadding: [20, 80] });
     });

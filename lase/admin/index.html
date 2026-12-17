@@ -81,7 +81,7 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-s
     <div class="card" id="editor">
       <h3 id="etitle">Select or create a listing</h3>
       <form id="ef" hidden>
-        <div class="row2"><div><label>Type</label><select name="tab"><option value="buy">For sale</option><option value="rent">For rent</option></select></div>
+        <div class="row2"><div><label>Type</label><select name="tab"><option value="buy">For sale</option><option value="rent">For rent</option><option value="land">Land plot for sale</option></select></div>
           <div><label>Visible on site</label><select name="hidden"><option value="">Yes, show it</option><option value="1">No, hide it</option></select></div></div>
         <label>Title *</label><input name="title" required maxlength="120" placeholder="e.g. Sea-View 2BR Apartment">
         <label>Location *</label><input name="loc" required maxlength="120" placeholder="e.g. Dubai Marina">
@@ -146,7 +146,7 @@ function renderPhotos() {
 function setDirty(v) { dirty = v; $("dirty").textContent = v ? "You have unpublished changes." : "All changes are published."; $("dirty").style.color = v ? "#f3dca4" : ""; }
 function render() {
   $("count").textContent = `(${data.length})`;
-  $("list").innerHTML = data.map((l, i) => `<div class="item ${i === sel ? "on" : ""} ${l.hidden ? "off" : ""}" data-i="${i}">${l.img ? `<img src="${esc(imgUrl(l))}"${fb(l.img)} alt="">` : `<div class="noimg"></div>`}<div><b>${esc(l.title)}</b><small>${esc(l.loc)} · ${esc(l.price)}${l.per ? " " + esc(l.per) : ""}</small></div><span class="tag">${l.tab === "rent" ? "RENT" : "SALE"}</span></div>`).join("") || `<p style="color:var(--muted)">No listings yet. Click “New listing”.</p>`;
+  $("list").innerHTML = data.map((l, i) => `<div class="item ${i === sel ? "on" : ""} ${l.hidden ? "off" : ""}" data-i="${i}">${l.img ? `<img src="${esc(imgUrl(l))}"${fb(l.img)} alt="">` : `<div class="noimg"></div>`}<div><b>${esc(l.title)}</b><small>${esc(l.loc)} · ${esc(l.price)}${l.per ? " " + esc(l.per) : ""}</small></div><span class="tag">${l.tab === "rent" ? "RENT" : l.tab === "land" ? "LAND" : "SALE"}</span></div>`).join("") || `<p style="color:var(--muted)">No listings yet. Click “New listing”.</p>`;
   document.querySelectorAll(".item").forEach(el => el.onclick = () => edit(+el.dataset.i));
 }
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

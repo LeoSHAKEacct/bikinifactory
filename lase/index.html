@@ -651,6 +651,8 @@ body.intro .lm-dock{z-index:56}
 .lm-pin.rent span{background:linear-gradient(140deg,#8fe0ff,#1fb8ff)}.lm-pin.rent span::after{border-top-color:#1fb8ff}
 .lm-pin.mini i{display:block;width:12px;height:12px;border-radius:50%;background:#d4af6a;box-shadow:0 0 0 4px rgba(212,175,106,.3)}
 .lm-pin.mini.rent i{background:#1fb8ff;box-shadow:0 0 0 4px rgba(31,184,255,.3)}
+.lm-pin.land span{background:linear-gradient(140deg,#7fe3bd,#2bb38a);color:#04140e}.lm-pin.land span::after{border-top-color:#2bb38a}
+.lm-pin.mini.land i{background:#2bb38a;box-shadow:0 0 0 4px rgba(43,179,138,.3)}
 .lmap{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#05070c;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .lmap.on{opacity:1;visibility:visible;transition:opacity .35s}
 .lmap:focus{outline:none}
@@ -1441,6 +1443,19 @@ body.intro .intro-line{opacity:1;animation:ilin 1.6s .4s both}
 body.intro #nav .logo{animation:lgin 1.4s both}
 @keyframes lgin{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
 @media(max-width:700px){.intro-line{font-size:10px;letter-spacing:.3em;top:calc(50% + 34px)}}
+/* first page: the game, top left */
+.hero-game{position:absolute;z-index:4;left:clamp(16px,2vw,28px);top:clamp(124px,15vh,150px);display:flex;align-items:center;gap:12px;padding:9px 14px 9px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(5,7,12,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;text-align:left;transition:border-color .3s,background .3s,opacity .6s .5s,transform .3s}
+.hero-game svg{width:40px;height:28px;fill:none;stroke:#f3dca4;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:140;animation:hgdraw 4s ease-in-out infinite alternate}
+@keyframes hgdraw{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+.hero-game span{display:flex;flex-direction:column;line-height:1.2}
+.hero-game small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,236,243,.6)}
+.hero-game b{font:600 13.5px "Space Grotesk",sans-serif}
+.hero-game i{font-style:normal;font-size:12px;color:#f3dca4;margin-left:4px}
+.hero-game:hover{border-color:#f3dca4;background:rgba(5,7,12,.55);transform:translateY(-2px)}
+body.intro .hero-game{opacity:0;pointer-events:none;transition:opacity .3s}
+@media(max-width:700px){.hero-game{top:calc(112px + env(safe-area-inset-top));padding:7px 11px 7px 8px;gap:9px}.hero-game svg{width:30px;height:21px}.hero-game b{font-size:12px}.hero-game small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.hero-game svg{animation:none;stroke-dasharray:none}}
+#land .land-map{margin-left:8px}
 /* computers: the main pages always visible as a menu row under the top bar */
 @media(min-width:701px){
   .mnav{display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(14px,2.1vw,34px);padding:0 24px 12px;transition:opacity .45s .75s,visibility 0s .75s}
@@ -1544,6 +1559,10 @@ document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:
   <div class="hero-bg" id="heroBg"></div>
   <canvas id="sky"></canvas>
   <div class="grid-floor"></div>
+  <button type="button" class="hero-game" onclick="var t=document.getElementById('sketch');if(t)t.click()" aria-label="Play the LASE game: sketch the skyline">
+    <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 26h36M5 26V14h5v12M12 26V6h7v20M21 26V11h6v15M29 26V17h6v9"/><path d="M15 10h1M15 14h1M15 18h1M24 15h1M24 19h1"/></svg>
+    <span><small>LASE game</small><b>Sketch the skyline</b></span><i>Play ›</i>
+  </button>
   <div class="wrap hero-inner">
     <div>
     <h1>$1M in Dubai land.<br><span class="gilt-text">$3M target in 3 years.</span></h1>
@@ -1722,6 +1741,7 @@ document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:
         <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><b>Global Demand</b><span>Investors from every continent want in.</span></div>
       </div>
       <a href="#contact" class="btn btn-gilt" data-goal="Buy a property" data-msg="I'm interested in buying land / plots in Dubai.">Explore Land Opportunities →</a>
+      <button type="button" class="btn btn-ghost land-map" hidden onclick="window.LASE_MAP&&LASE_MAP.open('land')">Plots on the map</button>
     </div>
     <div class="plot-card reveal">
       <div class="ph" style="background-image:url(land-plot.jpg)"></div>
@@ -3117,5 +3137,11 @@ addEventListener("touchstart", () => { window.__lstUsed = false; }, {passive: tr
 </script>
 <script src="/map.js" defer></script>
 <script src="/game.js" defer></script>
+<script>
+/* Land page: "Plots on the map" appears once there are land plots in the listings */
+(() => { const b = document.querySelector("#land .land-map"); if (!b) return;
+  const chk = () => { const has = typeof LISTINGS !== "undefined" && LISTINGS.some(l => l.tab === "land" && !l.hidden); b.hidden = !has; };
+  chk(); setTimeout(chk, 1500); setTimeout(chk, 4000); })();
+</script>
 </body>
 </html>

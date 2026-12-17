@@ -8,7 +8,7 @@
 const crypto = require('crypto');
 const { ready } = require('./_store');
 const db = require('./_db');
-const billing = require('./_stripe');
+const billing = require('./_pay');
 const { waReady, digits, send, text, buttons, listMsg, upload } = require('./_wa');
 const intake = require('./_intake');
 const { sendMail } = require('./_mail');

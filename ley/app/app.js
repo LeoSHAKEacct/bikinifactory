@@ -18,7 +18,7 @@
     planPaid: 'Tu plan está activo hasta el {d}. Para renovarlo o cambiarlo, elige un plan.', planKeep: 'Tu configuración está guardada y vuelve a funcionar en cuanto pagues.',
     plans: { esencial: ['Esencial', 'COP 200.000', 'Recepción por WhatsApp, clasificación, citas y recordatorios.'], inicial: ['Inicial', 'COP 300.000', 'Todo lo Esencial + casos prioritarios y reparto a tu equipo.'], redes: ['Redes Sociales', 'COP 1.000.000', 'Todo lo Inicial + gestión de redes y captación de clientes.'] },
     per: '/ mes', payBtn: 'Pagar', salesBtn: 'Activar', salesMsg: 'Hola, quiero activar el plan {p} para {f}.', locale: 'es-CO',
-    manage: 'Gestionar suscripción', opening: 'Abriendo el pago…', activated: '¡Pago recibido! Tu plan está activo.', payPending: 'Aún no vemos el pago. Si ya pagaste, recarga en un minuto.', payFree: 'Pago seguro con Stripe. Los días de prueba que te quedan no se cobran; puedes cancelar cuando quieras.',
+    manage: 'Gestionar suscripción', opening: 'Abriendo el pago…', activated: '¡Pago recibido! Tu plan está activo.', payPending: 'Aún no vemos el pago. Si ya pagaste, recarga en un minuto.', payFree: 'Pago seguro con Stripe. Los días de prueba que te quedan no se cobran; puedes cancelar cuando quieras.', payFreeMp: 'Pago seguro con Mercado Pago (tarjeta débito o crédito). Los días de prueba que te quedan no se cobran; puedes cancelar cuando quieras desde tu cuenta de Mercado Pago.',
     phoneHint: 'con código de país', waH: 'Pruébalo en tu WhatsApp', waSteps: ['Añade tu WhatsApp (con código de país) en «Equipo» y guarda.', 'Escribe «prueba» al número de Holly.', 'Recibirás un caso prioritario con botones: tómalo o pásalo a un colega de tu equipo.'], waBtn: 'Abrir WhatsApp', waTry: 'prueba', waOff: 'El número de Holly se está conectando. Te avisaremos cuando puedas probarlo.', waMate: 'Para pasar casos a un colega, esa persona debe haber escrito antes a Holly (regla de WhatsApp de 24 h).',
     htmlLang: 'es', brand: 'Ley', site: '/', title: 'HollyAI · Panel de tu firma',
     authH: 'Configura a Holly <i>para tu firma.</i>',
@@ -629,6 +629,7 @@
     }
     if (tab === 'test') renderSim();
     if (tab === 'plan') {
+      const viaMp = LANG === 'es' && !!pay.mp, online = viaMp || !!pay.stripe;
       const sales = p => pay.sales ? `https://wa.me/${pay.sales}?text=${encodeURIComponent(fmt(T.salesMsg, { p: T.plans[p][0], f: cfg.firm.name || me.name }))}` : (T.site.startsWith('http') ? T.site : '/' + T.site.replace(/^\//, '')) + '#empezar';
       p.innerHTML = `
         <h2>${T.planH}</h2>
@@ -636,9 +637,9 @@
         <p class="lead">${esc(!acc.active ? T.planExpired : acc.trial ? fmt(T.planTrial, { n: acc.daysLeft }) : fmt(T.planPaid, { d: day(acc.until) }))}</p>
         <div class="paycards">${Object.keys(T.plans).map(k => `<div class="paycard${k === 'inicial' ? ' feat' : ''}${acc.plan === k ? ' current' : ''}">
           <h3>${esc(T.plans[k][0])}</h3><p class="price">${esc(T.plans[k][1])} <span>${esc(T.per)}</span></p><p>${esc(T.plans[k][2])}</p>
-          ${pay.stripe ? `<button type="button" class="btn${k === 'inicial' ? '' : ' ghost'}" data-buy="${k}">${esc(T.salesBtn)}</button>` : pay[k] ? `<a class="btn" href="${esc(pay[k])}" target="_blank" rel="noopener">${esc(T.payBtn)}</a>` : `<a class="btn${k === 'inicial' ? '' : ' ghost'}" href="${esc(sales(k))}" target="_blank" rel="noopener">${esc(T.salesBtn)}</a>`}
+          ${online ? `<button type="button" class="btn${k === 'inicial' ? '' : ' ghost'}" data-buy="${k}">${esc(T.salesBtn)}</button>` : pay[k] ? `<a class="btn" href="${esc(pay[k])}" target="_blank" rel="noopener">${esc(T.payBtn)}</a>` : `<a class="btn${k === 'inicial' ? '' : ' ghost'}" href="${esc(sales(k))}" target="_blank" rel="noopener">${esc(T.salesBtn)}</a>`}
         </div>`).join('')}</div>
-        ${pay.stripe ? `<p class="note">${esc(T.payFree)}</p>` : ''}
+        ${online ? `<p class="note">${esc(viaMp ? T.payFreeMp : T.payFree)}</p>` : ''}
         ${pay.portal ? `<p><button type="button" class="btn ghost" id="portalBtn">${esc(T.manage)}</button></p>` : ''}
         ${!acc.active ? `<p class="note">${esc(T.planKeep)}</p>` : ''}`;
       const go = async (btn, action, data) => {
@@ -879,9 +880,9 @@
   // ---------- boot ----------
   // First visit opens "Create account"; anyone who has logged in on this browser before gets "Log in".
   if (resetToken()) renderAuth('reset');
-  else if (/^cs_\w+$/.test(new URLSearchParams(location.search).get('paid') || '')) {
-    // back from Stripe Checkout: confirm the payment, then show the plan tab
-    const sid = new URLSearchParams(location.search).get('paid');
+  else if (/^cs_\w+$/.test(new URLSearchParams(location.search).get('paid') || '') || /^[\w-]{8,64}$/.test(new URLSearchParams(location.search).get('preapproval_id') || '')) {
+    // back from Stripe Checkout (?paid=cs_…) or Mercado Pago (?preapproval_id=…): confirm the payment, then show the plan tab
+    const q = new URLSearchParams(location.search), sid = q.get('paid') || q.get('preapproval_id');
     history.replaceState(null, '', location.pathname + '?lang=' + LANG);
     api('paid', { session: sid }).then(j => { payMsg = j.activated ? T.activated : T.payPending; tab = 'plan'; start(j); })
       .catch(x => renderAuth(store.get('hl_had') ? 'login' : 'reg', x.status === 401 ? '' : x.message));
