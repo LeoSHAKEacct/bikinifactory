@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="CEO Community Centre">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dca4"/><stop offset="1" stop-color="#b8893f"/></linearGradient></defs>
+  <!-- three open rings: CEO, Community, Centre, turning around one centre -->
+  <g fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round">
+    <path d="M68.0 14.7 A46 46 0 0 1 105.0 69.6"/>
+    <path d="M95.2 89.6 A46 46 0 0 1 29.2 94.2"/>
+    <path d="M16.8 75.7 A46 46 0 0 1 45.8 16.3"/>
+  </g>
+  <g fill="none" stroke="#1fb8ff" stroke-width="4.5" stroke-linecap="round">
+    <path d="M87.3 50.1 A29 29 0 0 1 70.9 86.9"/>
+    <path d="M55.0 88.6 A29 29 0 0 1 31.3 56.0"/>
+    <path d="M37.8 41.4 A29 29 0 0 1 77.9 37.1"/>
+  </g>
+  <circle cx="60" cy="60" r="9" fill="url(#g)"/>
+</svg>
