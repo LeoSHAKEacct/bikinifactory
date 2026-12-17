@@ -1,6 +1,6 @@
 {
   "name": "Spa Secret",
-  "phone": "+351931067014",
+  "phone": "+351919191919",
   "waMessage": "Olá Patricia, quero reservar uma massagem.",
   "seo": {
     "title": " Massagens",
@@ -16,7 +16,7 @@
   "sections": [
     {
       "type": "hero",
-      "photo": "foto-mx0jdgz7.jpg",
+      "photo": "foto-mxrc6hy9.jpg",
       "eyebrow": "Massagens . Faro",
       "title": "Relaxamento e prazer",
       "titleAccent": "em uma massagem. ",
@@ -73,19 +73,19 @@
       ],
       "gallery": [
         {
-          "photo": "",
+          "photo": "foto-mxrc762n.jpg",
           "caption": "",
           "placeholder": "Sala de masajes",
           "fit": "contain"
         },
         {
-          "photo": "",
+          "photo": "foto-mxrc7m50.jpg",
           "caption": "",
           "placeholder": "Ambiente",
           "fit": "contain"
         },
         {
-          "photo": "",
+          "photo": "foto-mxrc7z2w.jpg",
           "caption": "",
           "placeholder": "Amenidades",
           "fit": "",
