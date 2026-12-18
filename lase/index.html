@@ -1456,6 +1456,7 @@ body.intro .hero-game{opacity:0;pointer-events:none;transition:opacity .3s}
 @media(max-width:700px){.hero-game{top:calc(112px + env(safe-area-inset-top));padding:7px 11px 7px 8px;gap:9px}.hero-game svg{width:30px;height:21px}.hero-game b{font-size:12px}.hero-game small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.hero-game svg{animation:none;stroke-dasharray:none}}
 #land .land-map{margin-left:8px}
+.ft-ceo{color:#f3dca4}.ft-ceo:hover{text-decoration:underline}
 /* computers: the main pages always visible as a menu row under the top bar */
 @media(min-width:701px){
   .mnav{display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(14px,2.1vw,34px);padding:0 24px 12px;transition:opacity .45s .75s,visibility 0s .75s}
@@ -2025,6 +2026,7 @@ document.addEventListener("submit",e=>{window.va("event",{name:"Form sent",data:
   <div class="wrap">
     <span>© <span id="yr"></span> LASE Properties LLC · Dubai, UAE</span>
     <span>Land · Value · Future</span>
+    <a href="/ceo" class="ft-ceo">Partner: CEO Community Centre ↗</a>
   </div>
 </footer>
 </div>
@@ -3094,7 +3096,7 @@ window.LASE_PROJECTS = [
   const seen = new Set(), links = [...src.querySelectorAll("a")].filter(a => { const k = a.textContent.trim(); if (seen.has(k)) return false; seen.add(k); return true; });
   const m = document.createElement("div"); m.className = "fmenu"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "Menu");
   m.innerHTML = `<div class="fm-in"><div class="fm-links">${links.map((a, i) => `<a href="${a.getAttribute("href")}"><small>${String(i + 1).padStart(2, "0")}</small>${a.textContent.trim()}</a>`).join("")}</div>
-    <div class="fm-side"><span class="eyebrow">Talk to us</span><a href="https://wa.me/971555902523" target="_blank" rel="noopener">WhatsApp · +971 55 590 2523</a><a href="mailto:gm@laseproperties.com">gm@laseproperties.com</a><a href="#contact" class="btn btn-gilt">Book a consultation →</a></div></div>`;
+    <div class="fm-side"><span class="eyebrow">Talk to us</span><a href="/ceo">CEO Community Centre · fund, investment, immigration, trade ↗</a><a href="https://wa.me/971555902523" target="_blank" rel="noopener">WhatsApp · +971 55 590 2523</a><a href="mailto:gm@laseproperties.com">gm@laseproperties.com</a><a href="#contact" class="btn btn-gilt">Book a consultation →</a></div></div>`;
   document.body.appendChild(m);
   const set = on => { m.classList.toggle("on", on); b.classList.toggle("x", on); b.setAttribute("aria-expanded", on); document.documentElement.classList.toggle("fmenu-open", on); };
   b.onclick = () => set(!m.classList.contains("on"));
