@@ -1,6 +1,6 @@
 <svg role="img" aria-label="CEO Community Centre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f1e6"/><stop offset=".55" stop-color="#cfc3a6"/><stop offset="1" stop-color="#8f8468"/></linearGradient></defs>
 <path d="M96.25 88.32 A46 46 0 1 1 96.25 31.68" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
-<g transform="translate(60 60) scale(1.28) translate(-60 -60)"><g stroke="#34b385" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M60 60 L51.50 45.28"/><path d="M60 60 L51.50 74.72"/><path d="M60 60 L88.00 60.00"/></g>
-<g fill="#34b385"><circle cx="51.50" cy="45.28" r="5.2"/><circle cx="51.50" cy="74.72" r="5.2"/><circle cx="89.00" cy="60.00" r="6"/></g>
+<g transform="translate(60 60) scale(1.28) translate(-60 -60)"><g stroke="#34b385" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M60 60 L47.10 37.66"/><path d="M60 60 L47.10 82.34"/><path d="M60 60 L85.80 60.00"/></g>
+<g fill="#34b385"><circle cx="47.10" cy="37.66" r="5.2"/><circle cx="47.10" cy="82.34" r="5.2"/><circle cx="85.80" cy="60.00" r="6"/></g>
 <circle cx="60" cy="60" r="8.5" fill="url(#g)"/></g>
 </svg>
