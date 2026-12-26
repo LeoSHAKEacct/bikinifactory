@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hometowns: a map and video of every city you’ve lived in</title>
+<meta name="description" content="Add the cities you’ve lived in, see your life on a map, and save it as a video for Instagram. Free, no account.">
+<meta name="theme-color" content="#f6b3aa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-title" content="Hometowns">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <main id="story">
+    <header class="bar">
+      <a class="mark" href="./" aria-label="Hometowns, home">Hometowns</a>
+    </header>
+    <div class="map"><canvas id="map" role="img" aria-label="World map"></canvas></div>
+
+    <section class="intro" id="intro">
+      <h1>Every city you’ve lived in, on one map</h1>
+      <p>Add them in order and get a video to share on Instagram.</p>
+    </section>
+
+    <section class="named" id="named" hidden>
+      <h1 class="sr" id="shared-title"></h1>
+      <label id="title-field"><span>Title</span>
+        <input id="title" maxlength="60" placeholder="Everywhere I’ve lived" autocomplete="off" enterkeyhint="done"></label>
+    </section>
+
+    <ol id="cities" class="cities"></ol>
+
+    <section class="add" id="add">
+      <label for="q" id="ask">Where does your story start?</label>
+      <div class="combo">
+        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Search for a city or town" enterkeyhint="search">
+        <ul id="hits" role="listbox" aria-label="Matching places" hidden></ul>
+      </div>
+      <p id="q-help" class="help" role="status"></p>
+    </section>
+
+    <section class="visitor" id="visitor" hidden>
+      <p>Someone shared their story with you. Where have you lived?</p>
+      <button class="btn" id="own">Make my own map</button>
+    </section>
+
+    <footer>
+      <p>Your cities, notes and photos stay on this device. Nothing is uploaded.</p>
+      <p>City data © <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map from Natural Earth.</p>
+    </footer>
+  </main>
+
+  <aside id="player" aria-label="Recap video">
+    <div class="phone">
+      <canvas id="screen" role="img" aria-label="Recap preview"></canvas>
+      <p id="example" class="example">Example</p>
+      <button id="tap" class="tap" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <button id="close" class="close" aria-label="Close recap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="deck">
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in video">
+      <fieldset class="looks" id="looks"><legend class="sr">Colours</legend></fieldset>
+      <label class="check"><input type="checkbox" id="music" checked><span>Music</span></label>
+      <div class="progress" id="progress" hidden>
+        <p id="pct">Making your video</p><progress id="meter" max="1" value="0"></progress>
+        <button class="btn quiet" id="cancel">Cancel</button>
+      </div>
+      <div class="go">
+        <button class="btn" id="make" hidden>Make the video</button>
+        <div class="done" id="done" hidden>
+          <button class="btn" id="share">Share</button>
+          <a class="btn quiet" id="save" download="hometowns.mp4">Save video</a>
+        </div>
+        <button class="btn quiet" id="link" hidden>Copy link</button>
+      </div>
+      <p id="say" class="help" role="status"></p>
+    </div>
+  </aside>
+</div>
+<div class="dock" id="dock"><button class="btn" id="watch">Watch an example</button></div>
+<noscript>Hometowns needs JavaScript to draw your map.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
