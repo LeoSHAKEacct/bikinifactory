@@ -5,12 +5,11 @@ This repo holds several separate websites. Each folder is deployed by its own Ve
 | Folder     | Vercel project                         | Live URL                           |
 |------------|----------------------------------------|------------------------------------|
 | `pranav/`  | `pranav`                               | https://pranav-sepia.vercel.app (Pranav's own page only) |
-| `lase/`    | `lase-properties` (was `bikinifactory-5h36`) | LASE Properties site         |
+| `lase/`    | `lase-properties` (was `bikinifactory-5h36`) | LASE Properties site. `/ceo` (`lase/ceo/`) is the CEO Community Centre partner page (fund & asset management, investment, immigration, import/export), kept inside the LASE project on purpose; its own domain will be a host rewrite in `lase/vercel.json` |
 | `sitios/`  | `sitios` (to be created)               | Admin, student feed and student sites (`/admin`, `/editor`, `/feed`, `/<slug>`) |
 | `hospital/` | `hospital` (to be created)            | Hospital patient app: booking, self-triage, AI assistant |
 | `davidmelul/` | `davidmelul` (to be created)     | davidmelul.com: David Melul real estate (eXp Realty). `/nobe-parc` immersive walkthrough of NoBe Parc Residences (ES/EN); `/` redirects there until the main site is built |
 | `lisbonhiking/` | `lisbonhiking` (to be created)     | Lisbon Hiking & Meditation Group: events calendar with RSVP, trails, breathing exercise, EN/PT |
-| `ceocentre/` | `ceocentre`                          | CEO Community Centre: fund & asset management, end-to-end investment, immigration (209 countries), import/export; partner site linked with LASE |
 | `ley/`     | `ley`                                  | https://ley.hollyai.app — HollyAI for law firms in ES (`/`, COP); EN at law.hollyai.app (`/en`, USD); PT-BR at lei.hollyai.app (`/br`, BRL) and PT-PT at lei.hollyai.app/pt (EUR) (host rewrites in `ley/vercel.json`); "Empezar" signup, `/app` firm portal (team, routing, 15-day trial, forgot-password links, Supabase), `/api/wa` WhatsApp webhook (client intake with Claude: needs `ANTHROPIC_API_KEY`; lawyer alerts), `/api/mail-in` email intake (Postmark inbound webhook on server "Ley.Holly.AI", MX in.hollyai.app; messages verified with `POSTMARK_TOKEN`; each firm forwards its inbox to `casos-<code>@MAIL_IN_DOMAIN`), Stripe for "Activar" (needs `STRIPE_SECRET_KEY`; SHAKEapp Inc.) and Mercado Pago for Colombian firms (needs `MP_ACCESS_TOKEN`; Mamacitacacao S.A.S.; `ley/api/_pay.js` picks one), `/admin` signups and accounts |
 
 - **Own domains for student sites** are managed by the teacher in the admin ("Dominio propio" box).

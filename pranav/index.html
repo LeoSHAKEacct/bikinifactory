@@ -109,7 +109,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .stat b{display:block;font:700 clamp(30px,4vw,46px) "Space Grotesk"}
 .stat>span{font-size:13px;color:var(--muted);letter-spacing:.04em}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.9s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-/* opening screen: the pencil drawing first; the first scroll brings in the Dubai photos behind it */
+/* opening screen: the pencil drawing first; the Dubai photos fade in behind it by themselves after a few seconds */
 .hero-bg{transition:opacity 1.8s ease}
 .hero[data-hstage="0"] .hero-bg{opacity:0}
 #heroSketch{position:absolute;right:0;top:9%;width:37%;height:86%;z-index:1;pointer-events:none}
@@ -619,6 +619,7 @@ html.fmenu-open #nav{z-index:120}
       <a href="#contact" class="btn btn-gold">Start Your Project →</a>
       <a href="https://www.instagram.com/exclusivewithpranav/" target="_blank" rel="noopener" class="btn btn-ghost">Watch on Instagram</a>
     </div>
+    <button type="button" class="kr-open" data-keyrush><img src="/avatar.jpg" alt=""> Play <b>Key Rush</b> with Pranav 🔑</button>
     </div>
   </div>
   <div class="ticker" id="ticker" hidden></div>
@@ -1013,6 +1014,7 @@ html.fmenu-open #nav{z-index:120}
 </script>
 <script src="/areamap.js" defer></script>
 <script src="/game.js" defer></script>
+<script src="/keyrush.js" defer></script>
 <script type="module" src="/city3d.js"></script>
 <script>
 /* language picker: English is the original; other languages are machine-translated live by Google Translate */
@@ -1279,6 +1281,8 @@ tilt.addEventListener("pointerleave", () => tilt.style.transform = "");
   const heroEl = document.getElementById("top"), gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (_) { return false; } })();
   let hstage = gl && !reduce ? 0 : 1; if (heroEl) heroEl.dataset.hstage = hstage;
   const setHero = n => { hstage = n; if (heroEl) heroEl.dataset.hstage = n; };
+  // the Dubai photos come in by themselves once the pencil drawing has had a moment, no scrolling needed
+  setTimeout(() => { if (hstage === 0) setHero(1); }, 3500);
   pnls[0].addEventListener("scroll", () => { if (pnls[0].scrollTop > 8 && hstage === 0) setHero(1); }, {passive: true});   // phones scroll down
   // returns true when the step was used inside the panel instead of moving to another panel
   const stepIn = (i, dir) => { if (i === 0 && (dir > 0 ? hstage < 1 : hstage > 0)) { setHero(hstage + dir); return true; } if (i !== SP || !(dir > 0 ? stage < 2 : stage > 0)) return false; setStage(stage + dir); return true; };
