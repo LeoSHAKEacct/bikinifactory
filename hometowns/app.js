@@ -94,7 +94,7 @@ function renderList(focus) {
       label ? el('span', { className: 'yrs', textContent: label }) : visiting || isOpen ? null : el('span', { className: 'yrs none', textContent: 'Add years' }),
     ];
     if (visiting) { li.append(el('div', { className: 'row' }, ...inner)); if (c.note) li.append(el('p', { className: 'memory', textContent: c.note })); return li; }
-    const row = el('button', { className: 'row', type: 'button', onclick: () => { open = isOpen ? null : c.id; renderList('row' + c.id); if (open) show(i); } }, ...inner);
+    const row = el('button', { className: 'row', type: 'button', onclick: () => { open = isOpen ? null : c.id; renderList('row' + c.id); open ? show(i) : autoplay(); } }, ...inner);
     row.id = 'row' + c.id; row.setAttribute('aria-expanded', isOpen);
     li.append(row);
     if (isOpen) li.append(editor(c, i));
@@ -166,7 +166,7 @@ let changeTimer;
 function changed(c) {
   dropVideo(); save();
   clearTimeout(changeTimer);
-  changeTimer = setTimeout(() => { rebuild(); if (c) show(story.cities.indexOf(c)); }, 120);
+  changeTimer = setTimeout(() => { rebuild(); if (c) show(story.cities.indexOf(c)); autoplay(); }, 120);
 }
 
 /* ---------- search ---------- */
@@ -251,6 +251,8 @@ function drawOverview() {
 /* ---------- player ---------- */
 const ctx2 = $('screen').getContext('2d', { alpha: false });
 let at = 0, playing = false, last = 0, ac = null, node = null, tune = null;
+let held = false; // the person pressed pause, so nothing starts by itself
+let muted = false; try { muted = localStorage.getItem('muted') === '1'; } catch {}
 function paint() {
   if (!recap) return;
   const cv = $('screen'), w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1));
@@ -265,42 +267,68 @@ function rebuild() {
   if (!ready) return;
   stopSound();
   recap = build(current()); tune = null; at = Math.min(at, recap.duration - .05);
+  if (playing) { clearTimeout(soundTimer); soundTimer = setTimeout(startSound, 400); }
   frame(); paint();
 }
 function show(i) { if (i < 0 || !recap) return; pause(); at = recap.holdAt(i); paint(); }
 function tick(t) {
   if (!playing) return;
   at += Math.min(.25, (t - last) / 1000); last = t;
-  if (at >= recap.duration) { at = recap.duration - .01; paint(); pause(); at = 0; return; }
+  if (at >= recap.duration) { at = 0; stopSound(); startSound(); }
   paint(); requestAnimationFrame(tick);
 }
-function play(sound) {
+// Plays by itself wherever the player is on screen, except while a city is being edited
+function autoplay() {
+  if (!held && !calm && !open && !busy && !document.hidden && (wide.matches || document.body.classList.contains('watching'))) play();
+}
+function play() {
   if (!recap || playing) return;
   playing = true; last = performance.now(); document.body.classList.add('playing'); $('tap').setAttribute('aria-label', 'Pause');
   requestAnimationFrame(tick);
-  if (sound && $('music').checked) startSound();
+  startSound();
 }
 function pause() { playing = false; stopSound(); document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', 'Play'); }
+let soundTimer;
+const audible = () => playing && !muted && $('music').checked;
 async function startSound() {
+  if (!audible()) return;
   try {
-    ac ||= new AudioContext(); ac.resume();
-    const mine = recap; tune ||= await score(recap);
-    if (!playing || mine !== recap || node || !$('music').checked) return;
+    if (!ac) { ac = new AudioContext(); ac.onstatechange = () => { speaker(); if (ac.state === 'running') startSound(); }; }
+    // Browsers keep a page silent until the first click or key; the music joins in then
+    if (ac.state !== 'running') { ac.resume(); speaker(); return; }
+    const mine = recap, music = tune || await score(recap);
+    if (mine !== recap) return;
+    tune = music;
+    if (!audible() || node) return;
     node = ac.createBufferSource(); node.buffer = tune; node.connect(ac.destination); node.start(0, at);
   } catch (e) { console.warn('sound', e); }
 }
-function stopSound() { try { node?.stop(); } catch {} node = null; }
-$('tap').onclick = () => playing ? pause() : play(true);
-$('scrub').oninput = e => { pause(); at = Math.min(e.target.value / 1000, .999) * recap.duration; paint(); };
-$('music').onchange = e => { dropVideo(); frame(); e.target.checked && playing ? startSound() : stopSound(); };
+const locked = () => !ac || ac.state !== 'running';
+function speaker() {
+  const on = !muted && !locked();
+  $('sound').hidden = !$('music').checked; $('sound').setAttribute('aria-pressed', on); $('sound').title = on ? 'Mute' : 'Turn sound on';
+}
+for (const type of ['pointerup', 'keydown']) addEventListener(type, e => { if (!muted && locked() && !e.target.closest?.('#sound')) startSound(); }, true);
+$('sound').onclick = () => {
+  if (!muted && locked()) { if (!playing) { held = false; play(); } startSound(); return; }
+  muted = !muted; try { localStorage.setItem('muted', muted ? '1' : '0'); } catch {}
+  muted ? stopSound() : startSound(); speaker();
+};
+document.addEventListener('visibilitychange', () => document.hidden ? pause() : autoplay());
+function stopSound() { clearTimeout(soundTimer); try { node?.stop(); } catch {} node = null; }
+$('tap').onclick = () => { held = playing; playing ? pause() : play(); };
+let scrubbing = false;
+$('scrub').onchange = () => { if (scrubbing) play(); scrubbing = false; };
+$('scrub').oninput = e => { scrubbing ||= playing; pause(); at = Math.min(e.target.value / 1000, .999) * recap.duration; paint(); };
+$('music').onchange = e => { dropVideo(); frame(); speaker(); e.target.checked ? startSound() : stopSound(); };
 
 function watch() {
-  document.body.classList.add('watching'); $('story').inert = true; at = 0; paint(); play(true); $('close').focus();
+  document.body.classList.add('watching'); $('story').inert = true; at = 0; held = false; paint(); play(); $('close').focus();
 }
 function unwatch() { if (!document.body.classList.contains('watching')) return; pause(); document.body.classList.remove('watching'); $('story').inert = false; $('watch').focus(); }
 $('watch').onclick = watch; $('close').onclick = unwatch;
 addEventListener('keydown', e => e.key === 'Escape' && unwatch());
-wide.onchange = () => { document.body.classList.remove('watching'); $('story').inert = false; drawOverview(); paint(); };
+wide.onchange = () => { document.body.classList.remove('watching'); $('story').inert = false; drawOverview(); paint(); wide.matches ? autoplay() : pause(); };
 
 /* ---------- making and sharing the video ---------- */
 let busy = false, video = null, stop = null;
@@ -359,6 +387,30 @@ $('unlock').onclick = async () => {
 };
 addEventListener('pageshow', () => { $('unlock').disabled = false; });
 
+function confetti() {
+  if (calm) return;
+  const cv = el('canvas', { className: 'confetti' }), dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight;
+  cv.width = w * dpr; cv.height = h * dpr; document.body.append(cv);
+  const c = cv.getContext('2d'), colors = ['#17348c', '#ffffff', '#f5c342', '#86cfc9', '#b9abe6', '#a5cc7f'], power = Math.sqrt(h) * 34;
+  // two cannons, one from each lower corner
+  const bits = Array.from({ length: w < 600 ? 140 : 240 }, (_, i) => {
+    const left = i % 2, a = (left ? -1 : -2.14) + (Math.random() - .5) * .75, v = power * (.45 + Math.random() * .65);
+    return { x: left ? -10 : w + 10, y: h * .92, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, spin: (Math.random() - .5) * 12, flip: 4 + Math.random() * 8, s: 8 + Math.random() * 9, wait: Math.random() * .35, color: colors[i % colors.length] };
+  });
+  let t0, before = 0;
+  requestAnimationFrame(function fall(now) {
+    t0 ??= now; const t = (now - t0) / 1000, dt = Math.min(.05, t - before); before = t;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); c.globalAlpha = Math.min(1, Math.max(0, (4.2 - t) / .8));
+    for (const b of bits) {
+      if (t < b.wait) continue;
+      b.vx *= 1 - 1.1 * dt; b.vy = b.vy * (1 - 1.1 * dt) + 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      c.save(); c.translate(b.x, b.y); c.rotate(b.r + b.spin * t); c.scale(1, Math.cos(b.flip * t));
+      c.fillStyle = b.color; c.beginPath(); c.roundRect(-b.s, -b.s * .55, b.s * 2, b.s * 1.1, 3); c.fill(); c.restore();
+    }
+    t < 4.2 ? requestAnimationFrame(fall) : cv.remove();
+  });
+}
+
 async function checkPacks() {
   const id = new URLSearchParams(location.search).get('paid');
   try { packs = Math.max(0, +await idb('readonly', s => s.get('packs')) || 0); } catch {}
@@ -372,7 +424,7 @@ async function checkPacks() {
     frame();
     if (id) {
       history.replaceState(null, '', location.pathname + location.hash);
-      if (packs) { $('q-help').textContent = `Thank you! You can now add up to ${limit()} cities.`; $('add').scrollIntoView({ block: 'center' }); }
+      if (packs) { confetti(); $('q-help').textContent = `Thank you! You can now add up to ${limit()} cities.`; $('add').scrollIntoView({ block: 'center' }); }
       else { $('more').hidden || ($('more-say').textContent = 'That payment didn’t go through, so nothing was unlocked.'); }
     }
   } catch (e) {
@@ -383,13 +435,13 @@ async function checkPacks() {
 
 /* ---------- looks, title, start ---------- */
 $('looks').append(...Object.entries(THEMES).map(([id, t]) => {
-  const input = el('input', { type: 'radio', name: 'look', value: id, onchange: () => { story.theme = id; dropVideo(); save(); const was = at; rebuild(); at = was; paint(); } });
+  const input = el('input', { type: 'radio', name: 'look', value: id, onchange: () => { story.theme = id; dropVideo(); save(); const was = at; rebuild(); at = was; paint(); autoplay(); } });
   input.setAttribute('aria-label', t.label);
   const i = el('i'); const [a, b, c] = [t.scenes[0][0], t.plate === '#ffffff' ? t.scenes[0][1] : t.plate, (t.scenes[1] || t.scenes[0])[0]];
   i.style.background = `linear-gradient(135deg, ${a} 0 38%, ${b} 38% 66%, ${c} 66%)`;
   return el('label', { title: t.label }, input, i);
 }));
-$('title').oninput = e => { story.title = e.target.value.trim(); changed(); };
+$('title').oninput = e => { story.title = e.target.value.trim(); at = .7; changed(); };
 $('own').onclick = () => { history.replaceState(null, '', location.pathname); start(); scrollTo(0, 0); };
 addEventListener('hashchange', () => start());
 let resizing; addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { drawOverview(); paint(); }); });
@@ -407,8 +459,9 @@ async function start() {
   }
   $('title').value = story.title;
   document.querySelector(`input[name=look][value=${story.theme}]`).checked = true;
-  renderList(); rebuild(); frame();
-  if (wide.matches && recap) { if (calm || (story.cities.length && !visiting)) { at = recap.duration - .5; paint(); at = 0; } else play(false); }
+  renderList(); rebuild(); frame(); speaker();
+  if (calm && wide.matches && recap) { at = recap.duration - .5; paint(); at = 0; }
+  autoplay();
 }
 
 try {

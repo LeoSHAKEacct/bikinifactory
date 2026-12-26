@@ -66,12 +66,13 @@
       <canvas id="screen" role="img" aria-label="Recap preview"></canvas>
       <p id="example" class="example">Example</p>
       <button id="tap" class="tap" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <button id="sound" class="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
       <button id="close" class="close" aria-label="Close recap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
     <div class="deck">
       <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in video">
       <fieldset class="looks" id="looks"><legend class="sr">Colours</legend></fieldset>
-      <label class="check"><input type="checkbox" id="music" checked><span>Music</span></label>
+      <label class="check"><input type="checkbox" id="music" checked><span>Music in video</span></label>
       <div class="progress" id="progress" hidden>
         <p id="pct">Making your video</p><progress id="meter" max="1" value="0"></progress>
         <button class="btn quiet" id="cancel">Cancel</button>

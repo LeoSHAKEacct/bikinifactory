@@ -164,8 +164,10 @@ export function drawPlaces(ctx, pts, P, th, u, bounds, reveal = () => 1, size = 
   for (const [p, x, y, a] of todo) {
     const o = { text: p.name, size: size * u, max: 380 * u, bg: th.plate, fg: th.onPlate, lines: 1 };
     const { w, h } = plate(ctx, { ...o, measure: true }), g = 22 * u;
+    // a name must sit closer to its own pin than to anyone else's
+    const gap = (q, cx, t) => Math.hypot(Math.max(0, Math.abs(q[1] - cx) - w / 2), Math.max(0, Math.abs(q[2] - t - h / 2) - h / 2));
     const spot = [[x, y - g - h], [x, y + g], [x + g + w / 2, y - h / 2], [x - g - w / 2, y - h / 2], [x + g + w / 2, y - g - h], [x - g - w / 2, y - g - h], [x + g + w / 2, y + g], [x - g - w / 2, y + g]]
-      .find(([cx, t]) => cx - w / 2 > bounds[0] && cx + w / 2 < bounds[2] && t > bounds[1] && t + h < bounds[3]
+      .find(([cx, t]) => !todo.some(q => q[0] !== p && gap(q, cx, t) < gap([p, x, y], cx, t)) && cx - w / 2 > bounds[0] && cx + w / 2 < bounds[2] && t > bounds[1] && t + h < bounds[3]
         && !taken.some(b => cx - w / 2 < b[2] && cx + w / 2 > b[0] && t < b[3] && t + h > b[1]));
     if (!spot) continue;
     taken.push([spot[0] - w / 2, spot[1], spot[0] + w / 2, spot[1] + h]);

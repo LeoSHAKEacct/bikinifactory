@@ -95,6 +95,11 @@ footer a{color:inherit}
 .tap:focus-visible{outline-offset:-6px}
 .tap svg{width:64px;height:64px;padding:17px 13px 17px 19px;border-radius:50%;background:#fff;fill:#17348c}
 .playing .tap svg{opacity:0}
+.sound{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.sound svg{width:28px;fill:none;stroke:#17348c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sound .f{fill:#17348c}
+.sound[aria-pressed=true] .off,.sound[aria-pressed=false] .on{display:none}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
 .close{position:absolute;right:10px;top:10px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;cursor:pointer;display:none;place-items:center}
 .close svg{width:22px;stroke:#17348c;stroke-width:3;stroke-linecap:round;fill:none}
 .deck{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
