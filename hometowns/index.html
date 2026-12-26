@@ -29,7 +29,10 @@
   <main id="story">
     <header class="bar">
       <a class="mark" href="./" aria-label="Hoptowns, home">Hoptowns</a>
-      <select id="lang" class="lang" aria-label="Language"></select>
+      <div class="tabs">
+        <button class="mini" id="account-open" type="button">Sign in</button>
+        <label class="lang"><span id="lang-now" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label>
+      </div>
     </header>
     <div class="map"><canvas id="map" role="img" aria-label="World map"></canvas></div>
 
@@ -54,12 +57,16 @@
         <ul id="hits" role="listbox" aria-label="Matching places" hidden></ul>
       </div>
       <p id="q-help" class="help" role="status"></p>
-      <button class="btn quiet" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Fill it in for me</button>
+      <div class="help-me" id="help-me">
+        <label class="btn" id="quick"><input type="file" id="quick-photos" accept="image/*" multiple>Find my cities in my photos</label>
+        <button class="btn quiet" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Other ways</button>
+        <p class="help">Pick lots of old photos at once. We read where and when they were taken, on your phone, and suggest your cities.</p>
+      </div>
     </section>
 
     <section class="fill" id="fill" aria-label="Fill it in for me" hidden>
       <div id="fill-ways">
-        <h2>Let your phone remember</h2>
+        <h2 class="with-phone"><span>Let your phone remember</span><img src="/icons/phone.png" width="100" height="160" alt=""></h2>
         <p>We’ll suggest cities and years, and you pick the right ones. Everything is read on this device.</p>
         <ul class="ways">
           <li><label class="way"><input type="file" id="fill-photos" accept="image/*" multiple><span><b>Old photos</b>Pick some from each place you’ve lived. Their saved dates and places do the rest.</span></label></li>
@@ -81,9 +88,9 @@
     </section>
 
     <section class="add" id="more" hidden>
-      <h2>More cities to add?</h2>
+      <h2 id="more-title"></h2>
       <p id="more-why"></p>
-      <button class="btn" id="unlock">Unlock 5 more for $1</button>
+      <button class="btn" id="unlock" type="button"></button>
       <p class="help">By paying you agree to the <a href="terms" target="_blank">terms</a>.</p>
       <p id="more-say" class="help" role="status"></p>
     </section>
@@ -103,7 +110,7 @@
       <button id="tap" class="tap" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
     </div>
     <div class="deck">
-      <button class="mini back" id="back" type="button">Edit my cities</button>
+      <div class="tools"><button class="mini back" id="back" type="button">Edit my cities</button><button class="mini" id="account-final" type="button">Sign in</button></div>
       <h2 id="ready" tabindex="-1">Your video</h2>
       <div class="route" id="route">
         <svg id="route-line" aria-hidden="true"></svg>
@@ -114,6 +121,7 @@
         <p id="pct">Making your video</p><progress id="meter" max="1" value="0"></progress>
         <button class="btn quiet" id="cancel">Cancel</button>
       </div>
+      <div id="lock"></div>
       <div class="go">
         <button class="btn" id="make" hidden>Make the video</button>
         <div class="done" id="done" hidden>
@@ -123,19 +131,45 @@
         </div>
         <button class="btn quiet" id="link" hidden>Copy link</button>
       </div>
+      <form class="name-link" id="name-form" hidden>
+        <label for="name">Pick your link</label>
+        <div class="addr"><span>hoptowns.com/</span><input id="name" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"></div>
+        <button class="mini solid">Get my link</button>
+      </form>
       <p id="say" class="help" role="status"></p>
+      <button class="mini" id="unshare" type="button" hidden>Turn off my link</button>
     </div>
   </aside>
 
   <footer>
-      <p>Your cities, notes and photos stay on this device. Nothing is uploaded.</p>
-      <p id="demo-credit" hidden>Example photos from Wikimedia Commons: <a href="demo/credits">names and licences</a>.</p>
-      <p>City data © <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map from Natural Earth.</p>
-      <p class="legal"><a href="terms">Terms</a> <a href="privacy">Privacy</a> <a href="mailto:contact@shakeapp.today">contact@shakeapp.today</a></p>
+      <p class="legal"><a href="/terms">Terms</a> <a href="/privacy">Privacy</a> <a href="mailto:contact@shakeapp.today">contact@shakeapp.today</a></p>
       <p>© 2026 SHAKEapp Inc. All rights reserved. Built by <a href="https://www.shakeapp.today/">SHAKEapp Inc.</a></p>
+      <div class="fine">
+        <p id="where">Your cities, notes and photos stay on this device. Nothing is uploaded.</p>
+        <p id="demo-credit" hidden>Example photos from Wikimedia Commons: <a href="/demo/credits">names and licences</a>.</p>
+        <p>City data © <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map from Natural Earth.</p>
+      </div>
   </footer>
 
 </div>
+<dialog id="account" class="account" aria-labelledby="account-title">
+  <button class="mini close" id="account-close" type="button">Close</button>
+  <h2 id="account-title">Your account</h2>
+  <div id="signed-out">
+    <p>Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device.</p>
+    <button class="btn google" id="google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+    <p class="help">By signing in you agree to the <a href="terms" target="_blank">terms</a>.</p>
+  </div>
+  <div id="signed-in" hidden>
+    <p id="who"></p>
+    <div class="tools"><button class="mini" id="sign-out" type="button">Sign out</button><button class="mini" id="erase" type="button">Delete saved copy</button></div>
+  </div>
+  <div id="two" hidden>
+    <p>You have two different maps. Which one do you want to keep? The other one will be replaced.</p>
+    <div class="tools"><button class="mini solid" id="use-saved" type="button"></button><button class="mini solid" id="use-here" type="button"></button></div>
+  </div>
+  <p id="account-say" class="help" role="status"></p>
+</dialog>
 <noscript>Hoptowns needs JavaScript to draw your map.</noscript>
 <script type="module" src="app.js"></script>
 </body>

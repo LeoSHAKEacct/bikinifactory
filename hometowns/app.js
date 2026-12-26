@@ -1,6 +1,7 @@
 import { loadWorld, loadTowns, search, nearest, country } from './geo.js';
 import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
 import { LANGS, lang, setLang, tr, place, translatePage } from './lang.js';
+import * as account from './account.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
@@ -24,7 +25,9 @@ const EXAMPLE = { title: '', cities: [
 let story = { title: '', cities: [] };
 const FREE = 5, PACK = 5;
 let packs = 0;
+const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
 const limit = () => Math.min(MAX_CITIES, FREE + PACK * packs);
+let saved = null; // how the account's copy looked when this device last saw it
 let visiting = false, finished = false, stage = '', open = null, recap = null, ready = false;
 
 /* ---------- saving (IndexedDB, so photos fit) ---------- */
@@ -47,13 +50,15 @@ function save() {
 function flush() {
   clearTimeout(saveTimer); saveTimer = null;
   const data = { ...story, finished, cities: story.cities.map(({ photo, url, id, ...c }) => c) };
-  idb('readwrite', s => s.put(data, 'story')).catch(() => { $('q-help').textContent = tr('This browser isn’t saving your story, so keep the page open until you’ve made the video.'); });
+  syncSoon();
+  return idb('readwrite', s => s.put(data, 'story')).catch(() => { $('q-help').textContent = tr('This browser isn’t saving your story, so keep the page open until you’ve made the video.'); });
 }
 addEventListener('pagehide', () => saveTimer && flush());
 
 /* ---------- a story inside a link (no photos) ---------- */
+const rows = s => s.cities.map(c => [c.name, c.cc, c.lat, c.lon, c.from || 0, c.now ? -1 : c.to || 0, c.note || '', c.region || '']);
 const pack = s => {
-  const json = JSON.stringify([s.title, '', s.cities.map(c => [c.name, c.cc, c.lat, c.lon, c.from || 0, c.now ? -1 : c.to || 0, c.note || ''])]);
+  const json = JSON.stringify([s.title, '', rows(s).map(c => c.slice(0, 7))]);
   let bin = ''; new TextEncoder().encode(json).forEach(b => { bin += String.fromCharCode(b); });
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
@@ -61,13 +66,17 @@ function unpack(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
     const [title, , list] = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
-    const yr = v => Number.isInteger(v) && v > 1800 && v < 2200 ? v : undefined;
-    const cities = list.slice(0, MAX_CITIES).map(([name, cc, lat, lon, from, to, note]) => ({
-      name: String(name).slice(0, 80), cc: /^[A-Z]{2}$/.test(cc) ? cc : 'XX', lat: +lat, lon: +lon,
-      from: yr(from), to: yr(to), now: to === -1, note: String(note || '').slice(0, 90),
-    })).filter(c => c.name && Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180);
-    return cities.length ? { title: String(title || '').slice(0, 60), cities } : null;
+    const s = fromRows(title, list);
+    return s.cities.length ? s : null;
   } catch { return null; }
+}
+function fromRows(title, list) {
+  const yr = v => Number.isInteger(v) && v > 1800 && v < 2200 ? v : undefined;
+  const cities = list.slice(0, MAX_CITIES).map(([name, cc, lat, lon, from, to, note, region]) => ({
+    name: String(name).slice(0, 80), cc: /^[A-Z]{2}$/.test(cc) ? cc : 'XX', lat: +lat, lon: +lon,
+    from: yr(from), to: yr(to), now: to === -1, note: String(note || '').slice(0, 90), ...(region && { region: String(region).slice(0, 80) }),
+  })).filter(c => c.name && Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180);
+  return { title: String(title || '').slice(0, 60), cities };
 }
 
 /* ---------- photos ---------- */
@@ -254,7 +263,7 @@ $('q').onkeydown = e => {
   else if (e.key === 'Escape') { hits = []; active = -1; noMatch = ''; drawHits(); }
 };
 function choose(h) {
-  if (story.cities.length >= limit()) return;
+  if (story.cities.length >= MAX_CITIES) return;
   const last = story.cities.at(-1);
   const c = { name: h.name, cc: h.cc, region: h.region, lat: h.lat, lon: h.lon };
   if (last?.now) { last.now = false; }
@@ -271,10 +280,15 @@ function frame() {
   $('intro').hidden = !!n; $('named').hidden = !n;
   const next = visiting ? 'visit' : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
   document.body.dataset.stage = stage = next; $('finish').disabled = !n;
-  $('fill-open').hidden = !$('fill').hidden; if (visiting || finished) $('fill').hidden = true;
-  $('add').hidden = visiting || n >= limit();
-  $('more').hidden = visiting || n < limit() || limit() >= MAX_CITIES;
-  $('more-why').textContent = (n > limit() ? tr('You have {0} cities and {1} are unlocked.', n, limit()) : tr('You’ve used all {0} of your cities.', limit())) + ' ' + tr('Another 5 cost $1, paid once. No subscription.');
+  $('help-me').hidden = !$('fill').hidden; if (visiting || finished) $('fill').hidden = true;
+  // Any number of cities can be added and previewed; past the free ones, publishing them is what's paid for
+  const over = !visiting && n > limit();
+  $('add').hidden = visiting || n >= MAX_CITIES;
+  $('more').hidden = !over;
+  $('more-title').textContent = tr('Unlock your {0} cities', n);
+  $('more-why').textContent = tr(packs ? 'You’ve unlocked {0}.' : 'The first {0} are free.', limit()) + ' ' + tr('To make or share your video with all of them, pay ${0} once. No subscription.', needed());
+  $('unlock').textContent = tr('Unlock them for ${0}', needed());
+  if (over) (stage === 'final' ? $('lock') : $('fill')).after($('more'));
   $('ask').textContent = n ? tr('Where did you move next?') : tr('Where does your story start?');
   $('visitor').hidden = !visiting;
   $('title-field').hidden = visiting;
@@ -282,8 +296,10 @@ function frame() {
   $('shared-title').textContent = story.title || tr('Everywhere I’ve lived');
   $('example').hidden = !!n;
   $('demo-credit').hidden = stage !== 'landing';
-  $('make').hidden = !n || visiting || busy || !!video;
-  $('link').hidden = !n || visiting || busy;
+  $('where').textContent = tr(account.user() ? 'Your cities and notes are saved in your account. Photos stay on this device.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
+  $('unshare').hidden = !saved?.slug || stage !== 'final';
+  $('make').hidden = !n || visiting || busy || !!video || over;
+  $('link').hidden = !n || visiting || busy || over;
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
 }
@@ -405,7 +421,7 @@ function dropVideo() {
   $('done').hidden = true; say('');
 }
 $('make').onclick = async () => {
-  if (story.cities.length > limit()) return say(tr('Your video can have {0} cities. Unlock 5 more under your list, or delete some.', limit()));
+  if (story.cities.length > limit()) return;
   pause(); say(''); busy = true; stop = new AbortController(); const mine = stop;
   $('make').hidden = $('link').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = tr('Making your video');
   let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
@@ -448,9 +464,14 @@ $('net-list').append(...NETS.map(([name, page, how]) => el('button', { className
   say(tr('The video is saved and a caption is copied. In {0}, {1}.', name, tr(how)));
 } })));
 $('link').onclick = async () => {
-  const url = location.href.split('#')[0] + '#s=' + pack(story);
-  const photos = story.cities.some(c => c.blob) ? ' ' + tr('Photos aren’t included.') : '';
-  try { await navigator.clipboard.writeText(url); say(tr('Link copied. Anyone with it can see your cities, years and notes.') + photos); }
+  if (account.user()) {
+    if (saved?.slug) return copyShort();
+    $('name-form').hidden = false; $('name').value ||= account.user().name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30);
+    return $('name').focus();
+  }
+  const url = location.origin + '/#s=' + pack(story);
+  const more = (story.cities.some(c => c.blob) ? ' ' + tr('Photos aren’t included.') : '') + (account.ready ? ' ' + tr('Sign in to get a short link.') : '');
+  try { await navigator.clipboard.writeText(url); say(tr('Link copied. Anyone with it can see your cities, years and notes.') + more); }
   catch { prompt(tr('Copy this link to your story:'), url); }
 };
 
@@ -459,7 +480,7 @@ $('unlock').onclick = async () => {
   const b = $('unlock'); b.disabled = true; $('more-say').textContent = tr('Opening the payment page');
   try {
     flush();
-    const r = await fetch('api/checkout', { method: 'POST' }), j = await r.json().catch(() => ({}));
+    const r = await fetch('/api/checkout?packs=' + needed(), { method: 'POST' }), j = await r.json().catch(() => ({}));
     if (j.url) return location.assign(j.url);
     $('more-say').textContent = r.status === 502 ? tr('The payment page didn’t open. You haven’t been charged. Try again in a minute.') : tr('Payments aren’t open yet. Your story is saved, so you can add more cities later.');
   } catch { $('more-say').textContent = tr('You seem to be offline. Connect and try again.'); }
@@ -511,15 +532,19 @@ async function checkPacks() {
   try { packs = Math.max(0, +await idb('readonly', s => s.get('packs')) || 0); } catch {}
   frame();
   try {
-    const r = await fetch('api/unlocks' + (id ? '?session=' + encodeURIComponent(id) : ''));
+    const token = account.user() && await account.token().catch(() => null);
+    const r = await fetch('/api/unlocks' + (id ? '?session=' + encodeURIComponent(id) : ''), token ? { headers: { Authorization: 'Bearer ' + token } } : {});
     if (!r.ok) throw new Error('unlocks ' + r.status);
-    const now = (await r.json()).packs;
+    const answer = await r.json(), now = answer.partial ? Math.max(packs, answer.packs) : answer.packs;
     if (!Number.isInteger(now)) throw new Error('unlocks');
     packs = now; idb('readwrite', s => s.put(packs, 'packs')).catch(() => {});
     frame(); foundButton();
     if (id) {
       history.replaceState(null, '', location.pathname + location.hash);
-      if (packs) { confetti(); $('q-help').textContent = tr('Thank you! You can now add up to {0} cities.', limit()); $('add').scrollIntoView({ block: 'center' }); }
+      if (packs) {
+        confetti(); const thanks = tr('Thank you! You can now publish up to {0} cities.', limit());
+        stage === 'final' ? say(thanks) : ($('q-help').textContent = thanks); $(stage === 'final' ? 'say' : 'add').scrollIntoView({ block: 'center' });
+      }
       else { $('more').hidden || ($('more-say').textContent = tr('That payment didn’t go through, so nothing was unlocked.')); }
     }
   } catch (e) {
@@ -531,7 +556,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-$('fill-open').onclick = () => { $('fill').hidden = false; $('fill-open').hidden = true; fillSay(''); drawFound(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+$('fill-open').onclick = () => { $('fill').hidden = false; $('help-me').hidden = true; fillSay(''); drawFound(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
@@ -554,12 +579,11 @@ function drawFound() {
   foundButton();
 }
 function foundButton() {
-  const n = found.filter(f => f.on).length, room = Math.max(0, limit() - story.cities.length), add = Math.min(n, room);
-  $('found-add').disabled = !add; $('found-add').textContent = !add ? tr('Add cities') : n > room ? (add === 1 ? tr('Add the first one') : tr('Add the first {0}', add)) : add === 1 ? tr('Add 1 city') : tr('Add {0} cities', add);
-  if (found.length) fillSay(n > room ? (room ? tr('You have room for {0} now. The rest will wait here while you unlock more.', room) : tr('Your cities are full. Unlock 5 more and these will be waiting here.')) : '');
+  const n = found.filter(f => f.on).length, room = Math.max(0, MAX_CITIES - story.cities.length), add = Math.min(n, room);
+  $('found-add').disabled = !add; $('found-add').textContent = !add ? tr('Add cities') : add === 1 ? tr('Add 1 city') : tr('Add {0} cities', add);
 }
 $('found-add').onclick = async () => {
-  const picked = found.filter(f => f.on).slice(0, limit() - story.cities.length);
+  const picked = found.filter(f => f.on).slice(0, MAX_CITIES - story.cities.length);
   if (!picked.length) return;
   $('found-add').disabled = true; fillSay(tr('Adding your cities'));
   if (picked.some(f => f.now)) story.cities.forEach(c => { if (c.now) c.now = false; });
@@ -577,8 +601,9 @@ $('found-add').onclick = async () => {
   $('named').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
 };
 $('found-no').onclick = () => { found = []; keepFound(); drawFound(); fillSay(''); };
-$('fill-photos').onchange = async e => {
+$('quick-photos').onchange = $('fill-photos').onchange = async e => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  if ($('fill').hidden) $('fill-open').onclick();
   fillSay(tr('Looking through your photos'));
   const { fromPhotos, suggest } = await import('./found.js');
   const points = await fromPhotos(files, (a, b) => fillSay(tr('Looking through your photos: {0} of {1}', a, b)));
@@ -608,11 +633,121 @@ $('fill-here').onclick = () => {
   }, e => fillSay(e.code === 1 ? tr('Your phone said no to sharing where you are. Search for your city instead.') : tr('Your place couldn’t be found just now. Search for your city instead.')), { timeout: 15000, maximumAge: 6e5 });
 };
 
+/* ---------- account: a saved copy of the story, and a short link to it ---------- */
+const SITE = location.hostname === 'localhost' ? location.origin : 'https://hoptowns.com';
+let syncing = false, again = false, syncTimer, welcome = false, choice = null;
+const accountSay = t => { $('account-say').textContent = t; };
+// What counts as "the same map": everything but the region names
+const body = s => JSON.stringify([s.title, rows(s).map(c => c.slice(0, 7))]);
+function remember(row, s) {
+  saved = { user: account.user().id, body: body(s), slug: row.slug };
+  idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
+}
+function drawAccount() {
+  const u = account.user();
+  $('account-open').textContent = $('account-final').textContent = tr(u ? 'Account' : 'Sign in');
+  $('account-open').hidden = $('account-final').hidden = !u && !account.ready;
+  $('signed-out').hidden = !!u; $('signed-in').hidden = !u || !!choice; $('two').hidden = !choice;
+  $('who').textContent = u ? tr('Signed in as {0}.', u.email) : '';
+  if (choice) {
+    const count = s => s.cities.length === 1 ? '1 ' + tr('city') : s.cities.length + ' ' + tr('cities');
+    $('use-saved').textContent = tr('From my account ({0})', count(choice.theirs)); $('use-here').textContent = tr('From this device ({0})', count(story));
+  }
+}
+function openAccount(t = '') { drawAccount(); accountSay(t); if (!$('account').open) $('account').showModal(); }
+$('account-open').onclick = $('account-final').onclick = () => { openAccount(account.insideApp && !account.user() ? tr('Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first.') : ''); if (account.user()) sync(); };
+$('account-close').onclick = () => $('account').close();
+$('account').onclick = e => { if (e.target === $('account')) $('account').close(); };
+$('google').onclick = async () => {
+  if (account.insideApp) return openAccount(tr('Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first.'));
+  if (!visiting) await flush();
+  try { await account.signIn(); } catch (e) { console.warn(e); accountSay(tr('Signing in didn’t work. Try again.')); }
+};
+function forgetAccount(t) {
+  saved = null; choice = null; clearTimeout(syncTimer); idb('readwrite', o => o.delete('saved')).catch(() => {});
+  $('name-form').hidden = true; drawAccount(); frame(); accountSay(t);
+}
+$('sign-out').onclick = async () => { await account.signOut(); forgetAccount(tr('You’re signed out. Your map is still on this device.')); };
+$('erase').onclick = async () => {
+  if (!confirm(tr('Delete the copy in your account and turn off your link? The map on this device stays.'))) return;
+  try { await account.erase(); await account.signOut(); forgetAccount(tr('The saved copy is deleted and you’re signed out.')); }
+  catch (e) { console.warn(e); accountSay(tr('That didn’t work. Try again in a minute.')); }
+};
+$('use-saved').onclick = async () => { const c = choice; choice = null; await take(c.row, c.theirs); settled(); };
+$('use-here').onclick = async () => { const c = choice; choice = null; saved = { user: account.user().id, body: body(c.theirs), slug: c.row.slug }; drawAccount(); await sync(); };
+
+function syncSoon() { if (account.user() && !visiting) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); } }
+function settled() { drawAccount(); frame(); accountSay(tr('Your cities and notes are saved in your account.')); if (welcome) { welcome = false; openAccount(tr('Your cities and notes are saved in your account.')); } }
+// The account's copy replaces the one here; photos on this device stay with their cities
+async function take(row, theirs) {
+  const old = story.cities.slice();
+  for (const c of theirs.cities) {
+    const i = old.findIndex(o => o.name === c.name && o.cc === c.cc && o.from === c.from), o = i < 0 ? null : old.splice(i, 1)[0];
+    if (o?.blob) Object.assign(c, { blob: o.blob, photo: o.photo, url: o.url });
+    if (o?.region) c.region ||= o.region;
+  }
+  old.forEach(o => o.url && URL.revokeObjectURL(o.url));
+  forget(); open = null; story = { ...theirs, finished }; $('title').value = story.title;
+  remember(row, story); dropVideo(); flush(); clearTimeout(syncTimer); renderList(); rebuild(); frame();
+}
+async function sync() {
+  if (!account.user() || visiting || choice) return;
+  if (syncing || busy) { again = true; if (busy) syncSoon(); return; }
+  syncing = true; again = false; clearTimeout(syncTimer);
+  try {
+    const row = await account.load(), known = saved?.user === account.user()?.id ? saved : null, here = body(story);
+    if (visiting || !account.user()) return;
+    if (!row) {
+      if (story.cities.length) { const sent = { title: story.title, cities: rows(story) }, copy = fromRows(sent.title, sent.cities); remember(await account.create(sent), copy); }
+      settled();
+    } else {
+      const theirs = fromRows(row.title, row.cities), there = body(theirs);
+      if (there === here) remember(row, story);
+      else if (known ? here === known.body : !story.cities.length) { if (body(story) === here) await take(row, theirs); else again = true; }
+      else if (known && there === known.body || !theirs.cities.length) {
+        const sent = { title: story.title, cities: rows(story) }, copy = fromRows(sent.title, sent.cities), done = await account.update(sent, row.updated_at);
+        if (done) remember(done, copy); else again = true; // another device saved at the same moment, so look again
+      } else { choice = { row, theirs }; welcome = false; openAccount(); return; }
+      settled();
+    }
+  } catch (e) {
+    console.warn(e);
+    if (!account.user()) { forgetAccount(''); openAccount(tr('You were signed out. Sign in again to keep saving.')); }
+    else { drawAccount(); accountSay(tr('Your map couldn’t be saved to your account just now. It’s still on this device, and we’ll try again when you change something.')); if (welcome) { welcome = false; openAccount($('account-say').textContent); } }
+  } finally { syncing = false; if (again) syncSoon(); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && open === null) sync(); });
+
+const shortLink = () => `${SITE}/${saved.slug}`, bare = u => u.replace(/^https?:\/\//, '');
+async function copyShort() {
+  try { await navigator.clipboard.writeText(shortLink()); say(tr('Copied: {0}', bare(shortLink())) + '. ' + tr('Anyone with it can see your cities, years and notes, and the changes you make later.')); }
+  catch { prompt(tr('Copy this link to your story:'), shortLink()); }
+}
+$('name-form').onsubmit = async e => {
+  e.preventDefault();
+  const slug = $('name').value.trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(slug)) return say(tr('Use 3 to 30 letters, numbers or hyphens.'));
+  say(tr('Saving'));
+  try {
+    await sync(); if (choice) return say('');
+    const row = await account.update({ slug });
+    if (!row) throw new Error('no saved story');
+    saved.slug = row.slug; idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
+    $('name-form').hidden = true; frame();
+    say(tr('Your link is ready: {0}', bare(shortLink())) + '. ' + tr('Anyone with it can see your cities, years and notes, and the changes you make later.'));
+    $('link').focus(); navigator.clipboard.writeText(shortLink()).catch(() => {});
+  } catch (err) { console.warn(err); say(tr(err.code === '23505' || err.code === '23514' ? 'That name is taken. Try another one.' : 'That didn’t work. Try again in a minute.')); }
+};
+$('unshare').onclick = async () => {
+  try { await account.update({ slug: null }); saved.slug = null; idb('readwrite', o => o.put(saved, 'saved')).catch(() => {}); frame(); say(tr('Your link is off.')); }
+  catch (e) { console.warn(e); say(tr('That didn’t work. Try again in a minute.')); }
+};
+
 /* ---------- language ---------- */
 $('lang').append(...LANGS.map(([value, textContent]) => el('option', { value, textContent, lang: value })));
-$('lang').value = lang; translatePage();
+$('lang').value = lang; $('lang-now').textContent = lang.toUpperCase(); translatePage(); drawAccount();
 $('lang').onchange = e => {
-  setLang(e.target.value); translatePage(); dropVideo();
+  setLang(e.target.value); $('lang-now').textContent = lang.toUpperCase(); translatePage(); drawAccount(); dropVideo();
   $('tap').setAttribute('aria-label', tr(playing ? 'Pause' : 'Play')); $('q-help').textContent = $('more-say').textContent = ''; fillSay('');
   renderList(); drawFound(); if (route) route.stop = null; rebuild(); frame();
 };
@@ -625,7 +760,7 @@ async function dressDemo() {
   await dressed; if (stage === 'landing') { at = 0; rebuild(); if (calm) { at = recap.duration - .5; paint(); at = 0; } }
 }
 $('title').oninput = e => { story.title = e.target.value.trim(); changed(); };
-$('own').onclick = () => { history.replaceState(null, '', location.pathname); start(); scrollTo(0, 0); };
+$('own').onclick = () => { history.replaceState(null, '', '/'); start().then(sync); scrollTo(0, 0); };
 addEventListener('hashchange', () => start());
 // The phone's own Back button goes from the video to the form
 addEventListener('popstate', () => { if (finished && stage === 'final') edit(); });
@@ -633,13 +768,19 @@ let resizing; addEventListener('resize', () => { cancelAnimationFrame(resizing);
 
 async function start() {
   pause(); dropVideo(); open = null; at = 0;
-  const shared = location.hash.startsWith('#s=') ? unpack(location.hash.slice(3)) : null;
+  let shared = location.hash.startsWith('#s=') ? unpack(location.hash.slice(3)) : null, lost = '';
+  const name = location.pathname.match(/^\/([a-z0-9-]{3,30})\/?$/i)?.[1];
+  if (name && !shared) {
+    try { const s = await account.shared(name); shared = s?.cities.length ? fromRows(s.title, s.cities) : null; lost = shared ? '' : tr('There’s no map at this link. Make your own here.'); }
+    catch (e) { console.warn(e); lost = tr('This map couldn’t be loaded. Check your connection and reload the page.'); }
+    if (lost.length && !shared) $('q-help').textContent = lost;
+  }
   visiting = !!shared;
   if (shared) story = shared;
   else {
     story = { title: '', cities: [] };
-    try { story = await idb('readonly', s => s.get('story')) || story; } catch {}
-    finished = !!story.finished && !new URLSearchParams(location.search).has('paid');
+    try { story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
+    finished = !!story.finished;
     await Promise.all(story.cities.map(hydrate));
   }
   $('title').value = story.title;
@@ -655,5 +796,7 @@ try {
 } catch (e) { console.error(e); $('q-help').textContent = tr('The map didn’t load. Check your connection and reload the page.'); }
 await start();
 restoreFound();
-checkPacks();
+try { if (await account.finishSignIn()) welcome = true; }
+catch (e) { console.warn(e); drawAccount(); openAccount(tr('Signing in didn’t work. Try again.')); }
+drawAccount(); frame(); checkPacks(); sync();
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

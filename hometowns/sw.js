@@ -1,6 +1,6 @@
 // Newest version when online, last seen version when offline.
-const CACHE = 'hometowns-12';
-const SHELL = ['./', 'style.css', 'app.js', 'geo.js', 'lang.js', 'recap.js', 'found.js', 'export.js', 'data/world.json', 'data/cities.tsv', 'vendor/mediabunny.js',
+const CACHE = 'hometowns-13';
+const SHELL = ['./', 'style.css', 'app.js', 'geo.js', 'lang.js', 'account.js', 'recap.js', 'found.js', 'export.js', 'data/world.json', 'data/cities.tsv', 'vendor/mediabunny.js',
   'fonts/sofia-sans-latin-wght-normal.woff2', 'fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
