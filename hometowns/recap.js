@@ -6,8 +6,8 @@ const COBALT = '#17348c', WHITE = '#ffffff';
 const SIGN = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 const TEXT = '"Sofia Sans Variable", system-ui, sans-serif';
 
-// Blue and white like azulejo tiles. Each scene is a [sea, land] pair, one per city in turn.
-export const THEME = { scenes: [['#eef3fb', '#2f5cc0'], ['#eef3fb', '#2449a5']],
+// Blue and dark green, like road signs. Each scene is a [sea, land] pair, one per city in turn.
+export const THEME = { scenes: [['#eef3fb', '#2f5cc0'], ['#eef3fb', '#17664c']],
   border: '#8fabe6', dot: '#cfdcf7', plate: '#ffffff', onPlate: COBALT, tag: '#f5c342', onTag: COBALT, trail: '#f5a51d' };
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -204,7 +204,7 @@ export function build(story) {
     let cam = start, colors = wall(0), cur = -1, go = 0;
     if (now >= outAt && n) {
       const k = ease(clamp((now - outAt) / 1.7));
-      cam = zoomOut(k); colors = blend(wall(n), wall(n + 1), k); cur = n;
+      cam = zoomOut(k); colors = blend(wall(n), wall(0), k); cur = n; // the last map is always blue
     } else if (now >= INTRO) {
       cur = scenes.findIndex(s => now < s.t2);
       const s = scenes[cur], k = ease(clamp((now - s.t0) / (s.t1 - s.t0)));

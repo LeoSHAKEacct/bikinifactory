@@ -247,7 +247,7 @@ function drawOverview() {
   const ctx = cv.getContext('2d'), th = THEME, vw = cv.width, vh = cv.height, pts = layout(story.cities);
   const pad = 70 * dpr;
   const cam = pts.length ? fit(pts, vw, vh, { x: pad, y: pad * 1.2, w: vw - pad * 2, h: vh - pad * 2.2 }, .12) : { x: .48, y: .385, w: Math.max(1, .6 * vw / vh) };
-  drawMap(ctx, cam, vw, vh, th.scenes[0], th, dpr * .55);
+  drawMap(ctx, cam, vw, vh, th.scenes[1], th, dpr * .55);
   const s = vw / cam.w, P = (x, y) => [vw / 2 + (x - cam.x) * s, vh / 2 + (y - cam.y) * s];
   drawTrails(ctx, pts, P, th, dpr * .7);
   drawPlaces(ctx, pts, P, th, dpr * .5, [4, 56 * dpr, vw - 4, vh - 20 * dpr]);
