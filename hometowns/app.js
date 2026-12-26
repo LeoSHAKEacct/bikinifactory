@@ -101,12 +101,64 @@ function renderList(focus) {
     if (visiting) { li.append(el('div', { className: 'row' }, ...inner)); if (c.note) li.append(el('p', { className: 'memory', textContent: c.note })); return li; }
     const row = el('button', { className: 'row', type: 'button', onclick: () => { open = isOpen ? null : c.id; renderList('row' + c.id); } }, ...inner);
     row.id = 'row' + c.id; row.setAttribute('aria-expanded', isOpen);
-    li.append(row);
-    if (isOpen) li.append(editor(c, i));
-    else if (c.note) li.append(el('p', { className: 'memory', textContent: c.note }));
+    const face = el('div', { className: 'face' }, row);
+    if (isOpen) face.append(editor(c, i));
+    else { if (c.note) face.append(el('p', { className: 'memory', textContent: c.note })); swipe(li, face, c); }
+    li.append(face);
     return li;
   }));
+  if (gone) $('cities').insertBefore(gone.bar, $('cities').children[gone.i] || null);
   if (focus) $(focus)?.focus({ preventScroll: focus.startsWith('row') });
+}
+
+// Swipe a card left to delete it. Up and down still scrolls the page.
+function swipe(li, face, c) {
+  let x0 = null, y0, t0, dx = 0, moved = false;
+  const rest = () => { x0 = null; dx = 0; face.style.transform = ''; li.classList.remove('sure'); };
+  face.onpointerdown = e => { if (e.pointerType === 'mouse' || !e.isPrimary) return; x0 = e.clientX; y0 = e.clientY; t0 = e.timeStamp; moved = false; };
+  face.onpointermove = e => {
+    if (x0 === null || !e.isPrimary) return;
+    const x = e.clientX - x0;
+    if (!moved) {
+      if (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.clientY - y0)) return;
+      moved = true; li.classList.add('swiping'); face.setPointerCapture(e.pointerId);
+    }
+    dx = Math.min(0, x); face.style.transform = `translateX(${dx}px)`;
+    li.classList.toggle('sure', -dx > li.clientWidth * .4);
+  };
+  face.onpointerup = e => {
+    if (x0 === null || !moved) return void (x0 = null);
+    const flick = -dx > 60 && -dx / (e.timeStamp - t0) > .6;
+    if (!flick && !li.classList.contains('sure')) return rest();
+    x0 = null; li.classList.add('sure'); face.style.transform = 'translateX(-105%)';
+    setTimeout(() => remove(c), calm ? 0 : 180);
+  };
+  face.onpointercancel = rest;
+  face.ontransitionend = () => { if (x0 === null && !face.style.transform) li.classList.remove('swiping'); };
+  face.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+}
+
+// The last deleted city keeps its place in the list for a few seconds, with an Undo button
+let gone = null;
+function forget() {
+  if (!gone) return;
+  clearTimeout(gone.timer); gone.bar.remove();
+  if (gone.c.url) URL.revokeObjectURL(gone.c.url);
+  gone = null;
+}
+function remove(c) {
+  const i = story.cities.indexOf(c);
+  if (i < 0) return;
+  forget();
+  const undo = el('button', { className: 'mini', type: 'button', textContent: 'Undo', onclick: () => {
+    clearTimeout(gone.timer); gone = null;
+    story.cities.splice(Math.min(i, story.cities.length), 0, c); sortByYear(); changed(); flush(); renderList('row' + c.id); frame();
+  } });
+  const bar = el('li', { className: 'gone' }, el('span', { textContent: `${c.name} deleted` }), undo);
+  bar.setAttribute('role', 'status');
+  gone = { c, i, bar, timer: setTimeout(forget, 8000) };
+  story.cities.splice(i, 1); if (open === c.id) open = null;
+  changed(); flush(); renderList(); frame(); undo.focus({ preventScroll: true });
 }
 
 function editor(c, i) {
@@ -161,10 +213,7 @@ function editor(c, i) {
     el('div', { className: 'tools' }, done,
       several ? mini('Move up', () => swap(i - 1), !canSwap(i, i - 1)) : null,
       several ? mini('Move down', () => swap(i + 1), !canSwap(i, i + 1)) : null,
-      mini('Remove', () => {
-        if (c.url) URL.revokeObjectURL(c.url);
-        story.cities.splice(story.cities.indexOf(c), 1); open = null; changed(); renderList(); frame(); $('q').focus();
-      })));
+      mini('Delete', () => remove(c))));
 }
 
 let changeTimer;
@@ -355,7 +404,7 @@ function dropVideo() {
   $('done').hidden = true; say('');
 }
 $('make').onclick = async () => {
-  if (story.cities.length > limit()) return say(`Your video can have ${limit()} cities. Unlock 5 more under your list, or remove some.`);
+  if (story.cities.length > limit()) return say(`Your video can have ${limit()} cities. Unlock 5 more under your list, or delete some.`);
   pause(); say(''); busy = true; stop = new AbortController(); const mine = stop;
   $('make').hidden = $('link').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = 'Making your video';
   let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}

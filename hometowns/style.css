@@ -36,6 +36,16 @@ ol,ul{list-style:none}
 .city{background:#fff;color:#17348c;border-radius:14px}
 .row{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 14px;border:0;background:none;text-align:left;border-radius:14px}
 button.row{cursor:pointer}
+.city{position:relative}
+.face{border-radius:14px;background:#fff;touch-action:pan-y;transition:transform .18s ease-out}
+.face:has(.edit){touch-action:auto}
+.swiping{overflow:hidden;background:#a3172c}
+.swiping::after{content:"Delete";position:absolute;right:20px;top:50%;transform:translateY(-50%);color:#fff;font-weight:700;font-size:18px;opacity:.75}
+.swiping.sure::after{opacity:1;font-size:21px}
+.swiping .face{z-index:1;position:relative;user-select:none;-webkit-user-select:none}
+.gone{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600;overflow-wrap:anywhere}
+.swipe-tip{display:none;margin-top:12px;font-size:15px;color:var(--soft)}
+@media (pointer:coarse){[data-stage=edit] .cities:has(.city)+.swipe-tip{display:block}}
 .row img{width:48px;height:48px;object-fit:cover;border-radius:8px;flex:none}
 .who{min-width:0;flex:1}
 .who b{display:block;font:800 31px/.95 var(--sign);text-transform:uppercase;overflow-wrap:anywhere}
