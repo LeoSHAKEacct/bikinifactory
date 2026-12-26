@@ -13,7 +13,7 @@
     $('.cita-only').hidden = k !== 'cita';
     if (k === 'cita' && !loaded) loadSlots();
   }
-  $$('[data-kind]').forEach(b => b.addEventListener('click', () => { setKind(b.dataset.kind); $('#reservar').scrollIntoView({ behavior: 'smooth' }); }));
+  $$('[data-kind]').forEach(b => b.addEventListener('click', () => { reset(); setKind(b.dataset.kind); $('#reservar').scrollIntoView({ behavior: 'smooth' }); }));
   $$('input[name=kind]').forEach(r => r.addEventListener('change', () => setKind(r.value)));
 
   async function loadSlots() {
@@ -52,6 +52,8 @@
     } catch (_) { btn.disabled = false; bad('No pudimos reservar. Revisa tu conexión.'); }
   });
 
+  // Back to the form (after a booking, the option buttons start a new one).
+  function reset() { if (form.hidden) { form.hidden = false; done.hidden = true; btn.disabled = false; msg.textContent = ''; slot = 0; loaded = false; if (kind() === 'cita') loadSlots(); history.replaceState(null, '', location.pathname); } }
   function show(html) { form.hidden = true; done.hidden = false; done.innerHTML = html; $('#reservar').scrollIntoView(); }
 
   // Back from Mercado Pago: ?q=ID&payment_id=…&status=…
