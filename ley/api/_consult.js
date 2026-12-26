@@ -66,6 +66,9 @@ async function book({ kind, name, email, phone, slot, mode }) {
       (c.slot ? `\n📅 ${when(c.slot)} · ${MODES[c.mode]}` : '') + `\n\nEscríbele para cobrarle (Nequi, transferencia…) y toca *Pagado* cuando recibas el pago.`,
       [['qpay:' + c.id, '✅ Pagado'], ['qcan:' + c.id, '✖️ Cancelar']], saved);
   }
+  if (!pay && email) await sendMail({ to: email, replyTo: LAWYER.email(), subject: `Recibimos tu solicitud: ${NAMES[kind]}`,
+    text: `Hola ${name},\n\nRecibimos tu solicitud de ${NAMES[kind].toLowerCase()} con ${LAWYER.name} (${cop(c.amount)})` + (c.slot ? ` para el ${when(c.slot)}, ${MODES[c.mode].toLowerCase()}` : '') +
+      `.\n\n${LAWYER.first} te escribirá por WhatsApp para el pago. En cuanto se confirme, ` + (kind === 'cita' ? 'te enviaremos la cita.' : `podrás contarle tu caso a Holly aquí:\n${waLink(saved)}`) + `\n\nHollyAI` }).catch(e => console.error('booking mail', e.message));
   return { id: c.id, pay, wa: waLink(saved), manual: !pay };
 }
 
