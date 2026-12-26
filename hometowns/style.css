@@ -81,7 +81,13 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#17348c;margin:0;flex:n
 .help{min-height:1.45em;margin-top:8px;font-size:16px}
 .visitor{margin-top:26px;display:grid;gap:12px;justify-items:start;font-size:19px}
 footer{margin-top:44px;font-size:14.5px;display:grid;gap:4px}
-footer a{color:inherit}
+footer a,.help a,.doc a:not(.mark){color:inherit}
+.legal{display:flex;gap:18px}
+.legal a{padding:8px 0}
+.doc{max-width:760px}
+.doc h1{font:800 clamp(46px,12.5vw,72px)/.9 var(--sign);text-transform:uppercase;margin:34px 0 10px}
+.doc h2{font:800 30px/1 var(--sign);text-transform:uppercase;margin:30px 0 8px}
+.doc main p+p{margin-top:10px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 24px;border:0;border-radius:11px;background:var(--plate);color:var(--on-plate);font-weight:700;font-size:18px;text-decoration:none;cursor:pointer}
 .btn:hover{filter:brightness(1.12)}
