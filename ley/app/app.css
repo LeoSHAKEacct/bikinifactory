@@ -251,3 +251,5 @@ body.app{--r:10px}
 .caselist .pill.off{opacity:.6}
 @media (max-width:640px){.caselist li{flex-direction:column;gap:6px}.caselist .cmeta{text-align:left}}
 .note.okbox{border-left:3px solid #3f6b4a;padding:10px 14px;background:var(--card);margin:0 0 22px;border-radius:14px}
+
+.firmbox .span2{grid-column:1/-1}.subh{margin:14px 0 2px;font-size:15px}.radios{display:grid;gap:8px;margin-top:8px}.radio{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.radio small{display:block;color:var(--muted,#666);font-size:13px;margin-top:2px}.radio input{margin-top:3px}.check{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}.qrow{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.qrow input{margin-left:6px}

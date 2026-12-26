@@ -96,6 +96,11 @@ function defaults({ firm, name, phone, email, lang }) {
 }
 
 // Accept only known fields, so a tampered request can't store anything else.
+const NOTIFY = ['wa', 'both', 'email'];
+const TZ_BY_LANG = { es: 'America/Bogota', en: 'America/New_York', pt: 'Europe/Lisbon', br: 'America/Sao_Paulo' };
+const okTz = z => { try { return !!z && !!new Intl.DateTimeFormat('en', { timeZone: z }); } catch (_) { return false; } };
+// A lawyer's own quiet hours (null = the firm's).
+const cleanQuiet = q => (q && typeof q === 'object' ? { on: !!q.on, from: hhmm(q.from, '22:00'), to: hhmm(q.to, '07:00'), urgent: !!q.urgent } : null);
 function sanitize(c, prev) {
   c = c && typeof c === 'object' ? c : {};
   const f = c.firm || {};
@@ -105,6 +110,7 @@ function sanitize(c, prev) {
     role: ROLES.includes(m && m.role) ? m.role : 'abogado',
     areas: (Array.isArray(m && m.areas) ? m.areas : []).filter(a => AREAS.includes(a)),
     max: int(m && m.max, 1, 99, 10), active: !(m && m.active === false),
+    notify: NOTIFY.includes(m && m.notify) ? m.notify : 'wa', quiet: cleanQuiet(m && m.quiet),
   })).filter(m => m.name);
   const ids = new Set(members.map(m => m.id));
   const routing = {};
@@ -119,6 +125,7 @@ function sanitize(c, prev) {
   AUTOS.forEach(k => { autos[k] = !!(c.autos && c.autos[k]); });
   return {
     firm: { name: clean(f.name, 120) || prev.firm.name, whatsapp: clean(f.whatsapp, 30), lang: LANGS.includes(f.lang) ? f.lang : prev.firm.lang,
+      tz: okTz(clean(f.tz, 60)) ? clean(f.tz, 60) : (prev.firm.tz || TZ_BY_LANG[prev.firm.lang] || 'America/Bogota'),
       mailCopy: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(f.mailCopy, 160)) ? clean(f.mailCopy, 160).toLowerCase() : '' },
     members, routing, fallback: ids.has(c.fallback) ? c.fallback : (members[0] ? members[0].id : ''),
     hot: { rules, days: int(h.days, 1, 60, 5), amount: int(h.amount, 0, 1e12, 0),
@@ -255,7 +262,12 @@ module.exports = async (req, res) => {
       if (name.length < 2 || (phone && !okPhone(phone))) return res.status(400).json({ error: M.bad });
       await db.updateUser(user.email, { name });
       const me = prev.members.find(m => m.email === user.email) || (isOwner && prev.members[0]);
-      if (me) { me.name = name; me.phone = phone; await db.saveConfig(user.firmId, prev); }
+      if (me) {
+        me.name = name; me.phone = phone;
+        if (NOTIFY.includes(b.notify)) me.notify = b.notify;
+        if ('qFrom' in b) me.quiet = cleanQuiet({ on: b.qOn === 'on' || b.qOn === true, from: b.qFrom, to: b.qTo, urgent: b.qUrgent === 'on' || b.qUrgent === true });
+        await db.saveConfig(user.firmId, prev);
+      }
       return res.json(await payload(Object.assign(user, { name }), prev));
     }
 

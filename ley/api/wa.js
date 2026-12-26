@@ -89,6 +89,7 @@ const R = {
     mailSubj: (c, a) => `Caso nuevo de ${c.client} · ${a}`,
     mailIntro: n => `Hola ${n},\n\nHolly recibió un caso nuevo para ti. No pudimos enviártelo por WhatsApp (WhatsApp solo deja escribirte si le has escrito a Holly en las últimas 24 h; escríbele «hola» para recibir los próximos ahí).\n\n`,
     missed: n => `📬 Mientras no estabas, WhatsApp no me dejó enviarte ${n === 1 ? '1 caso' : n + ' casos'} (también te ${n === 1 ? 'lo' : 'los'} mandé por email). Aquí ${n === 1 ? 'está' : 'están'}:`,
+    morning: (n, k) => `☀️ Buenos días${n ? ', ' + n : ''}. Mientras descansabas ${k === 1 ? 'llegó 1 caso' : 'llegaron ' + k + ' casos'}:`,
     viaMail: '✉️ Llegó por email', email: 'Email',
     takenMail: c => `Listo ✅ El caso de ${c.client} es tuyo. Le escribí por email que lo contactarás.${c.details.client_email ? ` Su email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
     clientSubj: f => `Tu consulta a ${f}`,
@@ -115,6 +116,7 @@ const R = {
     mailSubj: (c, a) => `New case from ${c.client} · ${a}`,
     mailIntro: n => `Hi ${n},\n\nHolly received a new case for you. We couldn’t send it on WhatsApp (WhatsApp only allows it if you texted Holly in the last 24 hours; text her “hi” to get the next ones there).\n\n`,
     missed: n => `📬 While you were away, WhatsApp didn’t let me send you ${n === 1 ? '1 case' : n + ' cases'} (I also emailed ${n === 1 ? 'it' : 'them'}). Here ${n === 1 ? 'it is' : 'they are'}:`,
+    morning: (n, k) => `☀️ Good morning${n ? ', ' + n : ''}. While you were off, ${k === 1 ? '1 case' : k + ' cases'} came in:`,
     viaMail: '✉️ Came in by email', email: 'Email',
     takenMail: c => `Done ✅ ${c.client}’s case is yours. I emailed them that you’ll reach out.${c.details.client_email ? ` Their email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
     clientSubj: f => `Your inquiry to ${f}`,
@@ -141,6 +143,7 @@ const R = {
     mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
     mailIntro: n => `Olá ${n},\n\nA Holly recebeu um caso novo para si. Não foi possível enviá-lo por WhatsApp (o WhatsApp só o permite se escreveu à Holly nas últimas 24 h; envie-lhe «olá» para receber os próximos lá).\n\n`,
     missed: n => `📬 Enquanto esteve fora, o WhatsApp não me deixou enviar-lhe ${n === 1 ? '1 caso' : n + ' casos'} (também ${n === 1 ? 'o' : 'os'} enviei por email). Aqui ${n === 1 ? 'está' : 'estão'}:`,
+    morning: (n, k) => `☀️ Bom dia${n ? ', ' + n : ''}. Enquanto descansava ${k === 1 ? 'chegou 1 caso' : 'chegaram ' + k + ' casos'}:`,
     viaMail: '✉️ Chegou por email', email: 'Email',
     takenMail: c => `Feito ✅ O caso de ${c.client} é seu. Escrevi-lhe por email a avisar que vai entrar em contacto.${c.details.client_email ? ` Email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
     clientSubj: f => `O seu pedido à ${f}`,
@@ -247,7 +250,35 @@ async function emailAlert(m, c, lang, firmId) {
   const T = R[lang];
   return sendMail({ to, subject: T.mailSubj(c, c.area), text: T.mailIntro(m.name) + alertText(c, lang) + '\n\n' + summaryText(c, lang) }).catch(() => false);
 }
-async function alertMember(m, c, lang, firmId, by) {
+// ---------- how and when each lawyer gets alerts ----------
+// m.notify: 'wa' (WhatsApp; email only if WhatsApp fails), 'both' (WhatsApp + email copy), 'email' (email only).
+// Quiet hours (the lawyer's own, else the firm's): WhatsApp alerts wait until they end and arrive together as a
+// morning summary (see morning()); hot cases still go right away if quiet.urgent. Email is never held.
+const TZ_BY_LANG = { es: 'America/Bogota', en: 'America/New_York', pt: 'Europe/Lisbon', br: 'America/Sao_Paulo' };
+const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+function localMins(tz, now) {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(now));
+  return Number(p.find(x => x.type === 'hour').value) * 60 + Number(p.find(x => x.type === 'minute').value);
+}
+// When the lawyer's quiet hours end (ms), or 0 if they aren't in quiet hours now.
+function quietUntil(m, cfg, now = Date.now()) {
+  const q = m.quiet || (cfg && cfg.hot && cfg.hot.quiet);
+  if (!q || !q.on || q.from === q.to) return 0;
+  let tz = cfg && cfg.firm && cfg.firm.tz;
+  try { new Intl.DateTimeFormat('en', { timeZone: tz }); } catch (_) { tz = ''; }
+  tz = tz || TZ_BY_LANG[cfg && cfg.firm && cfg.firm.lang] || 'America/Bogota';
+  const t = localMins(tz, now), a = mins(q.from), b = mins(q.to);
+  const inQ = a < b ? t >= a && t < b : t >= a || t < b;
+  return inQ ? now + (((b - t) + 1440) % 1440) * 60e3 : 0;
+}
+const quietPolicy = (m, cfg) => m.quiet || (cfg && cfg.hot && cfg.hot.quiet) || {};
+
+async function alertMember(m, c, lang, firmId, by, cfg, now) {
+  const mode = m.notify || 'wa';
+  if (mode === 'email') return emailAlert(m, c, lang, firmId);
+  if (mode === 'both') await emailAlert(m, c, lang, firmId);
+  const until = now || !cfg ? 0 : quietUntil(m, cfg);
+  if (until && !(c.hot && quietPolicy(m, cfg).urgent) && m.phone && (await db.holdAlert(firmId, c.id, m.id, until).catch(() => false))) return true;
   if (m.phone) {
     try {
       const j = await buttons(m.phone, alertText(c, lang, by), [['take:' + c.id, L[lang].take], ['pass:' + c.id, L[lang].pass], ['sum:' + c.id, L[lang].sum]]);
@@ -345,7 +376,7 @@ async function deliver(firmId, cfg, k, { said, docs, phone, name, id, extra, sav
   const notify = (cfg.hot || {}).notify;
   if (c.hot && notify === 'socios') cfg.members.filter(m => m.role === 'socio' && m.active).forEach(m => who.set(m.id, m));
   if (c.hot && notify === 'todos') rt.pool.forEach(m => who.set(m.id, m));
-  for (const m of who.values()) await alertMember(m, c, lang, firmId);
+  for (const m of who.values()) await alertMember(m, c, lang, firmId, '', cfg);
   return c;
 }
 
@@ -419,15 +450,55 @@ async function failed(st) {
   const cfg = await db.getConfig(a.firmId), c = await db.getCase(a.firmId, a.caseId).catch(() => null);
   const m = cfg && cfg.members.find(x => x.id === a.memberId);
   if (!m || !c || !c.details) return;
+  const lang = langOfCfg(cfg);
   console.log('alert undelivered', st.errors && st.errors[0] && st.errors[0].code, c.id);
-  await emailAlert(m, c, langOfCfg(cfg), a.firmId);
+  // With an approved template (WA_ALERT_TEMPLATE), WhatsApp delivers it even outside the 24-hour window.
+  // If the template itself failed, only email is left.
+  let tpl = false;
+  if (process.env.WA_ALERT_TEMPLATE && !a.tpl) {
+    try { const j = await templateAlert(a.phone, c, lang); tpl = true; await db.saveAlert(j && j.messages && j.messages[0] && j.messages[0].id, a.firmId, c.id, m.id, a.phone, true).catch(() => {}); }
+    catch (e) { console.error('template alert', e.message); }
+  }
+  if (!tpl && (m.notify || 'wa') === 'wa') await emailAlert(m, c, lang, a.firmId);
+}
+// Template "holly_caso_nuevo" (Utility), body: {{1}} area, {{2}} client, {{3}} summary; quick replies: take / pass / summary.
+const TPL_LANG = { es: 'es', en: 'en_US', pt: 'pt_PT', br: 'pt_BR' };
+function templateAlert(to, c, lang) {
+  const d = c.details || {};
+  return send(to, { type: 'template', template: { name: process.env.WA_ALERT_TEMPLATE.trim(), language: { code: TPL_LANG[lang] || 'es' }, components: [
+    { type: 'body', parameters: [(c.hot ? '🔥 ' : '') + c.area, c.client, (d.title || '').slice(0, 200) || '-'].map(t => ({ type: 'text', text: String(t) })) },
+    ...['take', 'pass', 'sum'].map((k, i) => ({ type: 'button', sub_type: 'quick_reply', index: String(i), parameters: [{ type: 'payload', payload: `${k}:${c.id}` }] })),
+  ] } });
+}
+
+// Called by /api/cron: alerts held during quiet hours go out as one summary per lawyer, then each case with its buttons.
+async function morning() {
+  const due = await db.dueHeld();
+  const groups = new Map();
+  for (const h of due) { const k = h.firmId + '|' + h.memberId; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(h); }
+  let sent = 0;
+  for (const list of groups.values()) {
+    const { firmId, memberId } = list[0];
+    const cfg = await db.getConfig(firmId).catch(() => null);
+    const m = cfg && cfg.members.find(x => x.id === memberId);
+    if (!m || !m.phone) continue;
+    const lang = langOfCfg(cfg), T = R[lang];
+    const cases = [];
+    for (const h of list) { const c = await db.getCase(firmId, h.caseId).catch(() => null); if (c && c.details && !['asignado', 'declinado'].includes(c.status)) cases.push(c); }
+    if (!cases.length) continue;
+    cases.sort((x, y) => (y.hot - x.hot) || (x.created - y.created));
+    const lines = cases.map(c => `${c.hot ? '🔥' : '•'} ${c.area} · ${c.client}${c.details.title ? ' — ' + c.details.title : ''}`);
+    try { await text(m.phone, T.morning((m.name || '').split(' ')[0], cases.length) + '\n\n' + lines.join('\n')); } catch (e) { console.error('morning', e.message); }
+    for (const c of cases.slice(0, 8)) { await alertMember(m, c, lang, firmId, '', cfg, true); sent++; }
+  }
+  return { held: due.length, sent };
 }
 async function resendMissed(from, who, missed) {
   const lang = langOfCfg(who.cfg);
   await text(from, R[lang].missed(missed.length));
   for (const a of missed) {
     const c = await db.getCase(a.firmId, a.caseId).catch(() => null);
-    if (c && c.details && !['asignado', 'declinado'].includes(c.status)) await alertMember(Object.assign({}, who.member, { phone: from }), c, lang, a.firmId);
+    if (c && c.details && !['asignado', 'declinado'].includes(c.status)) await alertMember(Object.assign({}, who.member, { phone: from }), c, lang, a.firmId, '', who.cfg, true);
   }
 }
 
@@ -523,7 +594,7 @@ async function handle(msg, profileName) {
     const mate = cfg.members.find(m => m.id === mateId);
     if (!mate) return text(from, T.gone);
     c.status = 'reasignado'; c.to = mate.id; await db.saveCase(firmId, c);
-    if (real) { const ok = await alertMember(mate, c, lang, firmId, member.name); return text(from, ok ? R[lang].passed(c, mate.name) : T.failMate(mate.name)); }
+    if (real) { const ok = await alertMember(mate, c, lang, firmId, member.name, cfg); return text(from, ok ? R[lang].passed(c, mate.name) : T.failMate(mate.name)); }
     try { await newAlert(mate, firmId, lang, member.name); }
     catch (e) { return text(from, T.failMate(mate.name)); }
     return text(from, T.passed(c, mate.name));
@@ -561,3 +632,5 @@ module.exports = async (req, res) => {
   return res.status(200).json({ ok: true });
 };
 module.exports.emailCase = emailCase;
+module.exports.morning = morning;
+module.exports.quietUntil = quietUntil;

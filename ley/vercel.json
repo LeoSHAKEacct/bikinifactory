@@ -7,6 +7,9 @@
     },
     "api/mail-in.js": {
       "maxDuration": 60
+    },
+    "api/cron.js": {
+      "maxDuration": 60
     }
   },
   "trailingSlash": false,

@@ -30,8 +30,9 @@ const fromRow = a => a && ({ email: a.email, name: a.name, firmId: a.firm_id, sa
   trialEnds: Date.parse(a.trial_ends_at), paidUntil: a.paid_until ? Date.parse(a.paid_until) : 0, plan: a.plan || '', role: a.role || 'owner',
   stripeCustomer: a.stripe_customer || '', stripeSub: a.stripe_sub || '', mpSub: a.mp_sub || '', mpPlan: a.mp_plan || '' });
 const memberRow = (firmId, m) => ({ firm_id: firmId, id: m.id, name: m.name, phone: m.phone, phone_digits: digits(m.phone), email: m.email || null,
-  role: m.role, areas: m.areas, max_per_day: m.max, active: m.active });
-const fromMember = r => ({ id: r.id, name: r.name, phone: r.phone, email: r.email || '', role: r.role, areas: r.areas || [], max: r.max_per_day, active: r.active });
+  role: m.role, areas: m.areas, max_per_day: m.max, active: m.active, notify: m.notify || 'wa', quiet: m.quiet || null });
+const fromMember = r => ({ id: r.id, name: r.name, phone: r.phone, email: r.email || '', role: r.role, areas: r.areas || [], max: r.max_per_day, active: r.active,
+  notify: ['wa', 'both', 'email'].includes(r.notify) ? r.notify : 'wa', quiet: r.quiet || null });
 
 // ---------- accounts ----------
 const userPath = email => `users/${require('crypto').createHash('sha256').update(email).digest('hex')}.json`;
@@ -253,15 +254,15 @@ async function chatMsgs(phone, since) {
 // ---------- lawyer alerts sent on WhatsApp (Supabase only) ----------
 // WhatsApp accepts an alert and reports later (status webhook) if it could not deliver it (24-hour rule).
 // We keep which case each alert was for, to email it instead and to resend it when the lawyer next writes.
-async function saveAlert(wamid, firmId, caseId, memberId, phone) {
+async function saveAlert(wamid, firmId, caseId, memberId, phone, tpl) {
   if (!SB() || !wamid) return;
   await sb('ley_wa_alerts?on_conflict=wamid', { method: 'POST', prefer: 'resolution=ignore-duplicates,return=minimal',
-    body: { wamid, firm_id: firmId, case_id: caseId, member_id: memberId, phone: digits(phone) } });
+    body: Object.assign({ wamid, firm_id: firmId, case_id: caseId, member_id: memberId, phone: digits(phone) }, tpl ? { tpl: true } : {}) });
 }
 async function failAlert(wamid) {
   if (!SB()) return null;
   const r = one(await sb(`ley_wa_alerts?wamid=eq.${enc(wamid)}&failed=eq.false`, { method: 'PATCH', body: { failed: true }, prefer: 'return=representation' }));
-  return r && { firmId: r.firm_id, caseId: r.case_id, memberId: r.member_id, phone: r.phone };
+  return r && { firmId: r.firm_id, caseId: r.case_id, memberId: r.member_id, phone: r.phone, tpl: !!r.tpl };
 }
 async function missedAlerts(phone) {
   if (!SB()) return [];
@@ -270,5 +271,18 @@ async function missedAlerts(phone) {
   return (rows || []).map(r => ({ firmId: r.firm_id, caseId: r.case_id, memberId: r.member_id }));
 }
 
-module.exports = { TRIAL_DAYS, saveAlert, failAlert, missedAlerts, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
+// ---------- alerts held during a lawyer's quiet hours (Supabase only); /api/cron sends them when quiet hours end ----------
+async function holdAlert(firmId, caseId, memberId, releaseAt) {
+  if (!SB()) return false;
+  await sb('ley_held?on_conflict=firm_id,case_id,member_id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+    body: { firm_id: firmId, case_id: caseId, member_id: memberId, release_at: new Date(releaseAt).toISOString(), sent: false } });
+  return true;
+}
+async function dueHeld() {
+  if (!SB()) return [];
+  const rows = await sb(`ley_held?sent=eq.false&release_at=lte.${enc(new Date().toISOString())}`, { method: 'PATCH', body: { sent: true }, prefer: 'return=representation' });
+  return (rows || []).map(r => ({ firmId: r.firm_id, caseId: r.case_id, memberId: r.member_id, created: Date.parse(r.created_at) }));
+}
+
+module.exports = { TRIAL_DAYS, saveAlert, failAlert, missedAlerts, holdAlert, dueHeld, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
   firmCode, caseEmail, firmByCode, getChat, saveChat, addChatMsg, chatMsgs };
