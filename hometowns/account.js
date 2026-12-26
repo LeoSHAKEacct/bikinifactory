@@ -1,7 +1,8 @@
 // Sign-in with Google and the saved copy of a story, through Supabase (project "Bikini", tables hoptowns_*).
 // The key below is the public one: the database only lets a signed-in person touch their own rows.
 const API = 'https://fjwofvidxiydycftjhvs.supabase.co', KEY = 'sb_publishable_CfSYcvQ4NNyaxE0XAXhxZQ_SJ7fb0Sq';
-// false until Supabase accepts this address as a place to come back to (see README); the sign-in buttons stay hidden
+// Public too. It must also be listed in Supabase, Sign In / Providers, Google, Client IDs, after the first one (which other apps use)
+const GOOGLE = '965475181598-nq41la9rbt2pptq3unf8t2ei7qo5s3ql.apps.googleusercontent.com';
 export const ready = true;
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const session = () => store.get('account');
@@ -32,21 +33,25 @@ export const token = () => alone(async () => {
 });
 
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+// Straight to Google with Hoptowns' own client, so its screen names Hoptowns and not the app that owns Supabase's default client.
+// Google hands back a signed token, which Supabase checks and turns into a session. The nonce ties the token to this browser.
 export async function signIn() {
-  const verifier = b64(crypto.getRandomValues(new Uint8Array(48)));
-  const challenge = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
-  store.set('signing-in', verifier);
-  location.assign(API + '/auth/v1/authorize?' + new URLSearchParams({ provider: 'google', redirect_to: location.origin + '/', code_challenge: challenge, code_challenge_method: 's256', prompt: 'select_account' }));
+  const nonce = b64(crypto.getRandomValues(new Uint8Array(32))), state = b64(crypto.getRandomValues(new Uint8Array(16)));
+  const nonceHash = await hex(nonce);
+  store.set('signing-in', { nonce, state });
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE, redirect_uri: location.origin + '/',
+    response_type: 'id_token', scope: 'openid email profile', nonce: nonceHash, state, prompt: 'select_account' }));
 }
 // Back from Google. true: signed in, false: nothing to do; throws if it went wrong
 export async function finishSignIn() {
-  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), code = q.get('code'), error = q.get('error') || h.get('error');
-  if (!code && !error) return false;
+  const h = new URLSearchParams(location.hash.slice(1)), idToken = h.get('id_token'), error = h.get('error');
+  if (!idToken && !error) return false;
   history.replaceState(null, '', location.pathname);
-  const verifier = store.get('signing-in'); store.set('signing-in', null);
+  const sent = store.get('signing-in'); store.set('signing-in', null);
   if (error === 'access_denied') return false; // they pressed Cancel
-  if (error || !verifier) throw new Error(error || 'no verifier');
-  keep(await call('/auth/v1/token?grant_type=pkce', { method: 'POST', body: { auth_code: code, code_verifier: verifier } }));
+  if (error || !sent?.nonce || h.get('state') !== sent.state) throw new Error(error || 'not the sign-in this browser started');
+  keep(await call('/auth/v1/token?grant_type=id_token', { method: 'POST', body: { provider: 'google', id_token: idToken, nonce: sent.nonce } }));
   return true;
 }
 export async function signOut() {

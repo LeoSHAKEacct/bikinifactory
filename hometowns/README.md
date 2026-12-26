@@ -12,8 +12,9 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
 - "Fill it in for me" (`found.js`) reads photo EXIF and Google Timeline exports in the browser; nothing is uploaded.
 - Example photos are in `demo/`, credited in `demo/credits.html`.
 - Prices and limits: `FREE` and `PACK` in `app.js`, `MAX_CITIES` in `recap.js`, the amount in `api/checkout.js`.
-- Accounts (`account.js`): Google sign-in through Supabase Auth in the project "Bikini", with the redirect (PKCE) flow. Each address needs an entry
-  in Supabase, Authentication, URL Configuration, Redirect URLs (`https://hoptowns.com/**`), or people land on another app after signing in.
+- Accounts (`account.js`): "Continue with Google" uses Hoptowns' own Google client (Google Cloud project `hoptowns`), and Supabase Auth in the
+  project "Bikini" turns Google's token into a session. A new site address must be added to that client's redirect addresses, and the client ID
+  must stay in Supabase's Google provider, after the first ID, which other apps use.
   Tables `hoptowns_stories` (one row per account, `slug` = public link) and `hoptowns_packs`; row-level security limits people to their own rows.
   Photos are never uploaded.
 - `/<slug>` is rewritten to the page in `vercel.json` and read through the `hoptowns_shared()` function. New page names must also be reserved in the
