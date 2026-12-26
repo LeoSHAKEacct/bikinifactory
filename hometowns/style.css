@@ -82,7 +82,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#17348c;margin:0;flex:n
 .visitor{margin-top:26px;display:grid;gap:12px;justify-items:start;font-size:19px}
 footer{margin-top:44px;font-size:14.5px;display:grid;gap:4px}
 footer a,.help a,.doc a:not(.mark){color:inherit}
-.legal{display:flex;gap:18px}
+.legal{display:flex;flex-wrap:wrap;gap:0 18px}
 .legal a{padding:8px 0}
 .doc{max-width:760px}
 .doc h1{font:800 clamp(46px,12.5vw,72px)/.9 var(--sign);text-transform:uppercase;margin:34px 0 10px}
