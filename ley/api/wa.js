@@ -88,6 +88,7 @@ const R = {
     unknown: 'Hola 👋 Soy Holly, de HollyAI Ley.\n\n¿Eres cliente de una firma? Escríbeles desde el enlace de WhatsApp de su web para que tu mensaje llegue a la firma correcta.\n\n¿Eres abogado? Crea tu cuenta en https://ley.hollyai.app/app, añade tu WhatsApp en «Equipo» y escríbeme «prueba».',
     mailSubj: (c, a) => `Caso nuevo de ${c.client} · ${a}`,
     mailIntro: n => `Hola ${n},\n\nHolly recibió un caso nuevo para ti. No pudimos enviártelo por WhatsApp (WhatsApp solo deja escribirte si le has escrito a Holly en las últimas 24 h; escríbele «hola» para recibir los próximos ahí).\n\n`,
+    missed: n => `📬 Mientras no estabas, WhatsApp no me dejó enviarte ${n === 1 ? '1 caso' : n + ' casos'} (también te ${n === 1 ? 'lo' : 'los'} mandé por email). Aquí ${n === 1 ? 'está' : 'están'}:`,
     viaMail: '✉️ Llegó por email', email: 'Email',
     takenMail: c => `Listo ✅ El caso de ${c.client} es tuyo. Le escribí por email que lo contactarás.${c.details.client_email ? ` Su email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
     clientSubj: f => `Tu consulta a ${f}`,
@@ -113,6 +114,7 @@ const R = {
     unknown: 'Hi 👋 I’m Holly from HollyAI Law.\n\nAre you a law firm’s client? Write to them from the WhatsApp link on their website so your message reaches the right firm.\n\nAre you an attorney? Create your account at https://law.hollyai.app/app, add your WhatsApp under “Team” and text me “test”.',
     mailSubj: (c, a) => `New case from ${c.client} · ${a}`,
     mailIntro: n => `Hi ${n},\n\nHolly received a new case for you. We couldn’t send it on WhatsApp (WhatsApp only allows it if you texted Holly in the last 24 hours; text her “hi” to get the next ones there).\n\n`,
+    missed: n => `📬 While you were away, WhatsApp didn’t let me send you ${n === 1 ? '1 case' : n + ' cases'} (I also emailed ${n === 1 ? 'it' : 'them'}). Here ${n === 1 ? 'it is' : 'they are'}:`,
     viaMail: '✉️ Came in by email', email: 'Email',
     takenMail: c => `Done ✅ ${c.client}’s case is yours. I emailed them that you’ll reach out.${c.details.client_email ? ` Their email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
     clientSubj: f => `Your inquiry to ${f}`,
@@ -138,6 +140,7 @@ const R = {
     unknown: 'Olá 👋 Sou a Holly, da HollyAI Lei.\n\nÉ cliente de um escritório? Escreva-lhe pelo link de WhatsApp do site dele para a mensagem chegar ao escritório certo.\n\nÉ advogado? Crie a sua conta em https://lei.hollyai.app/app?lang=pt, adicione o seu WhatsApp em «Equipa» e escreva-me «teste».',
     mailSubj: (c, a) => `Caso novo de ${c.client} · ${a}`,
     mailIntro: n => `Olá ${n},\n\nA Holly recebeu um caso novo para si. Não foi possível enviá-lo por WhatsApp (o WhatsApp só o permite se escreveu à Holly nas últimas 24 h; envie-lhe «olá» para receber os próximos lá).\n\n`,
+    missed: n => `📬 Enquanto esteve fora, o WhatsApp não me deixou enviar-lhe ${n === 1 ? '1 caso' : n + ' casos'} (também ${n === 1 ? 'o' : 'os'} enviei por email). Aqui ${n === 1 ? 'está' : 'estão'}:`,
     viaMail: '✉️ Chegou por email', email: 'Email',
     takenMail: c => `Feito ✅ O caso de ${c.client} é seu. Escrevi-lhe por email a avisar que vai entrar em contacto.${c.details.client_email ? ` Email: ${c.details.client_email}` : ''}${c.phone ? `\nWhatsApp: https://wa.me/${c.phone}` : ''}`,
     clientSubj: f => `O seu pedido à ${f}`,
@@ -246,7 +249,12 @@ async function emailAlert(m, c, lang, firmId) {
 }
 async function alertMember(m, c, lang, firmId, by) {
   if (m.phone) {
-    try { return await buttons(m.phone, alertText(c, lang, by), [['take:' + c.id, L[lang].take], ['pass:' + c.id, L[lang].pass], ['sum:' + c.id, L[lang].sum]]); }
+    try {
+      const j = await buttons(m.phone, alertText(c, lang, by), [['take:' + c.id, L[lang].take], ['pass:' + c.id, L[lang].pass], ['sum:' + c.id, L[lang].sum]]);
+      // WhatsApp may still drop it later (24-hour rule): the status webhook then emails it (see failed()).
+      await db.saveAlert(j && j.messages && j.messages[0] && j.messages[0].id, firmId, c.id, m.id, m.phone).catch(e => console.error('save alert', e.message));
+      return j;
+    }
     catch (e) { console.error('alert wa', e.code || '', e.message); }
   }
   return emailAlert(m, c, lang, firmId);
@@ -403,6 +411,26 @@ async function emailCase(m) {
   return { case: c.id, status: c.status, to: c.to, hot: c.hot };
 }
 
+// WhatsApp could not deliver an alert (usually: the lawyer hasn't written to Holly in 24 h): email it now;
+// it is sent again on WhatsApp the next time that lawyer writes (see handle()).
+async function failed(st) {
+  const a = await db.failAlert(st.id).catch(() => null);
+  if (!a) return;
+  const cfg = await db.getConfig(a.firmId), c = await db.getCase(a.firmId, a.caseId).catch(() => null);
+  const m = cfg && cfg.members.find(x => x.id === a.memberId);
+  if (!m || !c || !c.details) return;
+  console.log('alert undelivered', st.errors && st.errors[0] && st.errors[0].code, c.id);
+  await emailAlert(m, c, langOfCfg(cfg), a.firmId);
+}
+async function resendMissed(from, who, missed) {
+  const lang = langOfCfg(who.cfg);
+  await text(from, R[lang].missed(missed.length));
+  for (const a of missed) {
+    const c = await db.getCase(a.firmId, a.caseId).catch(() => null);
+    if (c && c.details && !['asignado', 'declinado'].includes(c.status)) await alertMember(Object.assign({}, who.member, { phone: from }), c, lang, a.firmId);
+  }
+}
+
 const CLIENT_WORD = /^\s*(cliente|client|soy cliente|sou cliente)\s*[.!]?\s*$/i;
 const DEMO_WORD = /^\s*(prueba|test|teste|demo)\s*[.!]?\s*$/i;
 const EXIT_WORD = /^\s*(salir|exit|sair|stop)\s*[.!]?\s*$/i;
@@ -412,6 +440,10 @@ async function handle(msg, profileName) {
   const from = msg.from;
   const isButton = msg.type === 'interactive' || msg.type === 'button';
   const who = await db.findByPhone(from);
+  if (who && !isButton && db.usingSupabase()) {
+    const missed = await db.missedAlerts(from).catch(() => []);
+    if (missed.length) return resendMissed(from, who, missed);
+  }
 
   if (!isButton && db.usingSupabase()) {
     const body = msg.type === 'text' ? msg.text.body || '' : '';
@@ -516,12 +548,13 @@ module.exports = async (req, res) => {
     const v = ch.value || {}, names = {};
     for (const c of v.contacts || []) names[c.wa_id] = c.profile && c.profile.name;
     for (const m of v.messages || []) msgs.push([m, names[m.from] || '']);
+    for (const st of v.statuses || []) if (st.status === 'failed') msgs.push([{ id: 'st:' + st.id, status: st }, '']);
   }
   // Answer Meta right away (it retries slow webhooks) and do the work after the response.
   const work = (async () => {
     for (const [m, name] of msgs) {
       if (dup(m.id)) continue;
-      try { await handle(m, name); } catch (e) { console.error('wa handle', e.code || '', e.message); }
+      try { await (m.status ? failed(m.status) : handle(m, name)); } catch (e) { console.error('wa handle', e.code || '', e.message); }
     }
   })();
   waitUntil(work);

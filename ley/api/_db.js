@@ -250,5 +250,25 @@ async function chatMsgs(phone, since) {
   return sb(`ley_chat_msgs?phone=eq.${enc(digits(phone))}&created_at=gte.${enc(new Date(since).toISOString())}&select=id,role,text,media,created_at&order=id.asc&limit=80`);
 }
 
-module.exports = { TRIAL_DAYS, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
+// ---------- lawyer alerts sent on WhatsApp (Supabase only) ----------
+// WhatsApp accepts an alert and reports later (status webhook) if it could not deliver it (24-hour rule).
+// We keep which case each alert was for, to email it instead and to resend it when the lawyer next writes.
+async function saveAlert(wamid, firmId, caseId, memberId, phone) {
+  if (!SB() || !wamid) return;
+  await sb('ley_wa_alerts?on_conflict=wamid', { method: 'POST', prefer: 'resolution=ignore-duplicates,return=minimal',
+    body: { wamid, firm_id: firmId, case_id: caseId, member_id: memberId, phone: digits(phone) } });
+}
+async function failAlert(wamid) {
+  if (!SB()) return null;
+  const r = one(await sb(`ley_wa_alerts?wamid=eq.${enc(wamid)}&failed=eq.false`, { method: 'PATCH', body: { failed: true }, prefer: 'return=representation' }));
+  return r && { firmId: r.firm_id, caseId: r.case_id, memberId: r.member_id, phone: r.phone };
+}
+async function missedAlerts(phone) {
+  if (!SB()) return [];
+  const since = new Date(Date.now() - 7 * 864e5).toISOString();
+  const rows = await sb(`ley_wa_alerts?phone=eq.${enc(digits(phone))}&failed=eq.true&resent=eq.false&created_at=gte.${enc(since)}`, { method: 'PATCH', body: { resent: true }, prefer: 'return=representation' });
+  return (rows || []).map(r => ({ firmId: r.firm_id, caseId: r.case_id, memberId: r.member_id }));
+}
+
+module.exports = { TRIAL_DAYS, saveAlert, failAlert, missedAlerts, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
   firmCode, caseEmail, firmByCode, getChat, saveChat, addChatMsg, chatMsgs };
