@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hometowns: a map and video of every city you’ve lived in</title>
-<meta name="description" content="Add the cities you’ve lived in, see your life on a map, and save it as a video for Instagram. Free, no account.">
+<meta name="description" content="Add the cities you’ve lived in, see your life on a map, and save it as a video for Instagram. No account, and the first 5 cities are free.">
 <meta name="theme-color" content="#f6b3aa">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/192.png">
@@ -23,7 +23,7 @@
 
     <section class="intro" id="intro">
       <h1>Every city you’ve lived in, on one map</h1>
-      <p>Add them in order and get a video to share on Instagram.</p>
+      <p>Add them in order and get a video to share on Instagram. Your first 5 cities are free.</p>
     </section>
 
     <section class="named" id="named" hidden>
@@ -41,6 +41,13 @@
         <ul id="hits" role="listbox" aria-label="Matching places" hidden></ul>
       </div>
       <p id="q-help" class="help" role="status"></p>
+    </section>
+
+    <section class="add" id="more" hidden>
+      <h2>More cities to add?</h2>
+      <p id="more-why"></p>
+      <button class="btn" id="unlock">Unlock 5 more for $1</button>
+      <p id="more-say" class="help" role="status"></p>
     </section>
 
     <section class="visitor" id="visitor" hidden>

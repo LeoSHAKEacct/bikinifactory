@@ -16,6 +16,9 @@ const EXAMPLE = { title: 'Everywhere I’ve lived', theme: 'facades', cities: [
 ] };
 
 let story = { title: '', theme: 'facades', cities: [] };
+const FREE = 5, PACK = 5;
+let packs = 0;
+const limit = () => Math.min(MAX_CITIES, FREE + PACK * packs);
 let visiting = false, open = null, recap = null, ready = false;
 
 /* ---------- saving (IndexedDB, so photos fit) ---------- */
@@ -140,8 +143,8 @@ function editor(c, i) {
   const mini = (t, fn, off) => el('button', { className: 'mini', type: 'button', textContent: t, onclick: fn, disabled: !!off });
   const done = mini('Done', () => {
     if (!read()) return;
-    open = null; sortByYear(); changed(c); renderList(wide.matches ? 'q' : 'row' + c.id);
-    $('add').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    open = null; sortByYear(); changed(c); renderList(wide.matches && !$('add').hidden ? 'q' : 'row' + c.id);
+    $($('add').hidden ? 'more' : 'add').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   });
   done.classList.add('solid');
   const several = story.cities.length > 1;
@@ -196,6 +199,7 @@ $('q').onkeydown = e => {
   else if (e.key === 'Escape') { hits = []; active = -1; noMatch = ''; drawHits(); }
 };
 function choose(h) {
+  if (story.cities.length >= limit()) return;
   const last = story.cities.at(-1);
   const c = { name: h.name, cc: h.cc, region: h.region, lat: h.lat, lon: h.lon };
   if (last?.now) { last.now = false; }
@@ -209,7 +213,9 @@ function choose(h) {
 function frame() {
   const n = story.cities.length, th = THEMES[current().theme], root = document.documentElement.style;
   $('intro').hidden = !!n; $('named').hidden = !n;
-  $('add').hidden = visiting || n >= MAX_CITIES;
+  $('add').hidden = visiting || n >= limit();
+  $('more').hidden = visiting || n < limit() || limit() >= MAX_CITIES;
+  $('more-why').textContent = `${n > limit() ? `You have ${n} cities and ${limit()} are unlocked.` : `You’ve used all ${limit()} of your cities.`} Another 5 cost $1, paid once. No subscription.`;
   $('ask').textContent = n ? 'Where did you move next?' : 'Where does your story start?';
   $('visitor').hidden = !visiting;
   $('title-field').hidden = visiting;
@@ -305,6 +311,7 @@ function dropVideo() {
   $('done').hidden = true; say('');
 }
 $('make').onclick = async () => {
+  if (story.cities.length > limit()) return say(`Your video can have ${limit()} cities. Unlock 5 more under your list, or remove some.`);
   pause(); say(''); busy = true; stop = new AbortController(); const mine = stop;
   $('make').hidden = $('link').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = 'Making your video';
   let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
@@ -338,6 +345,41 @@ $('link').onclick = async () => {
   try { await navigator.clipboard.writeText(url); say('Link copied. Anyone with it can see your cities, years and notes.' + photos); }
   catch { prompt('Copy this link to your story:', url); }
 };
+
+/* ---------- five more cities for $1 ---------- */
+$('unlock').onclick = async () => {
+  const b = $('unlock'); b.disabled = true; $('more-say').textContent = 'Opening the payment page';
+  try {
+    flush();
+    const r = await fetch('api/checkout', { method: 'POST' }), j = await r.json().catch(() => ({}));
+    if (j.url) return location.assign(j.url);
+    $('more-say').textContent = r.status === 502 ? 'The payment page didn’t open. You haven’t been charged. Try again in a minute.' : 'Payments aren’t open yet. Your story is saved, so you can add more cities later.';
+  } catch { $('more-say').textContent = 'You seem to be offline. Connect and try again.'; }
+  b.disabled = false;
+};
+addEventListener('pageshow', () => { $('unlock').disabled = false; });
+
+async function checkPacks() {
+  const id = new URLSearchParams(location.search).get('paid');
+  try { packs = Math.max(0, +await idb('readonly', s => s.get('packs')) || 0); } catch {}
+  frame();
+  try {
+    const r = await fetch('api/unlocks' + (id ? '?session=' + encodeURIComponent(id) : ''));
+    if (!r.ok) throw new Error('unlocks ' + r.status);
+    const now = (await r.json()).packs;
+    if (!Number.isInteger(now)) throw new Error('unlocks');
+    packs = now; idb('readwrite', s => s.put(packs, 'packs')).catch(() => {});
+    frame();
+    if (id) {
+      history.replaceState(null, '', location.pathname + location.hash);
+      if (packs) { $('q-help').textContent = `Thank you! You can now add up to ${limit()} cities.`; $('add').scrollIntoView({ block: 'center' }); }
+      else { $('more').hidden || ($('more-say').textContent = 'That payment didn’t go through, so nothing was unlocked.'); }
+    }
+  } catch (e) {
+    // the id stays in the address, so a reload tries again
+    if (id) $($('more').hidden ? 'q-help' : 'more-say').textContent = 'Your payment couldn’t be checked just now. Reload this page in a minute to get your cities.';
+  }
+}
 
 /* ---------- looks, title, start ---------- */
 $('looks').append(...Object.entries(THEMES).map(([id, t]) => {
@@ -374,4 +416,5 @@ try {
   ready = true;
 } catch (e) { console.error(e); $('q-help').textContent = 'The map didn’t load. Check your connection and reload the page.'; }
 await start();
+checkPacks();
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

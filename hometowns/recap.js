@@ -1,7 +1,7 @@
 // Draws the recap. Every frame is a pure function of time, so the preview and the exported video match.
 import { world, px, py, km, country } from './geo.js';
 
-export const W = 1080, H = 1920, FPS = 30, MAX_CITIES = 30;
+export const W = 1080, H = 1920, FPS = 30, MAX_CITIES = 100;
 const COBALT = '#17348c', WHITE = '#ffffff';
 const SIGN = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 const TEXT = '"Sofia Sans Variable", system-ui, sans-serif';
@@ -180,9 +180,9 @@ export function build(story) {
   const th = THEMES[story.theme] || THEMES.facades, pts = layout(story.cities.slice(0, MAX_CITIES)), n = pts.length;
   const title = story.title || 'Everywhere I’ve lived', st = stats(pts);
   const INTRO = 2, OUTRO = 4.6;
-  // Stories cut at 60 seconds, so long lives move faster
+  // Aim for a minute, so long lives move faster, but never too fast to read (100 cities is just under Instagram's 3)
   let flyT = 1.6, holds = pts.map(p => 1.8 + (p.photo ? .7 : 0) + (p.note ? Math.min(1.8, .4 + p.note.length / 45) : 0));
-  const total = holds.reduce((a, b) => a + b, 0) + n * flyT, room = 59 - INTRO - OUTRO;
+  const total = holds.reduce((a, b) => a + b, 0) + n * flyT, room = Math.max(59 - INTRO - OUTRO, n * 1.7);
   if (total > room) { const k = room / total; flyT *= k; holds = holds.map(h => h * k); }
 
   const cams = pts.map((p, i) => {
