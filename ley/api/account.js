@@ -118,7 +118,8 @@ function sanitize(c, prev) {
   const autos = {};
   AUTOS.forEach(k => { autos[k] = !!(c.autos && c.autos[k]); });
   return {
-    firm: { name: clean(f.name, 120) || prev.firm.name, whatsapp: clean(f.whatsapp, 30), lang: LANGS.includes(f.lang) ? f.lang : prev.firm.lang },
+    firm: { name: clean(f.name, 120) || prev.firm.name, whatsapp: clean(f.whatsapp, 30), lang: LANGS.includes(f.lang) ? f.lang : prev.firm.lang,
+      mailCopy: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(f.mailCopy, 160)) ? clean(f.mailCopy, 160).toLowerCase() : '' },
     members, routing, fallback: ids.has(c.fallback) ? c.fallback : (members[0] ? members[0].id : ''),
     hot: { rules, days: int(h.days, 1, 60, 5), amount: int(h.amount, 0, 1e12, 0),
       keywords: (Array.isArray(h.keywords) ? h.keywords : []).map(k => clean(k, 40)).filter(Boolean).slice(0, 30),

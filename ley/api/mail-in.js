@@ -10,6 +10,7 @@
 const crypto = require('crypto');
 const db = require('./_db');
 const { emailCase } = require('./wa');
+const { sendMail } = require('./_mail');
 let waitUntil = p => p; try { ({ waitUntil } = require('@vercel/functions')); } catch (_) {}
 
 const KEY_HASH = 'e70439a473445227437198cbf371170bfef183e26bc9b922aa384f56bbe770da';
@@ -54,6 +55,21 @@ async function real(m) {
   } catch (e) { console.error('mail-in verify', e.message); return false; }
 }
 
+// When the firm puts the case address on its website/form (instead of forwarding its inbox here), Holly sends a copy
+// of every email, case or not, to the firm's own inbox (config firm.mailCopy). Never for mail forwarded from an inbox
+// (the firm already has it) nor for Holly's own copies (no loops if that inbox also forwards here).
+async function copyToFirm(firmId, m, job) {
+  const cfg = await db.getConfig(firmId);
+  const to = cfg && cfg.firm && cfg.firm.mailCopy;
+  if (!to || job.from === to || hdr(m, 'x-hollyai-copy') || hdr(m, 'x-forwarded-for') || hdr(m, 'x-forwarded-to')) return;
+  const own = (String(process.env.MAIL_FROM || '').match(/[^<\s]+@[^>\s]+/) || [])[0];
+  if (own && job.from === own.toLowerCase()) return;
+  const who = job.fromName ? `${job.fromName} <${job.from}>` : job.from;
+  const atts = (m.Attachments || []).filter(a => a && a.Content).slice(0, 10).map(a => ({ Name: a.Name || 'file', Content: a.Content, ContentType: a.ContentType || 'application/octet-stream' }));
+  await sendMail({ to, replyTo: job.from, subject: job.subject || '(sin asunto)', attachments: atts, headers: { 'X-HollyAI-Copy': '1' },
+    text: `De / From: ${who}\nPara / To: ${m.OriginalRecipient || m.To || ''}\n\n${job.text}` });
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).send('method not allowed');
   if (!db.usingSupabase()) return res.status(503).json({ ok: false, reason: 'not configured' });
@@ -68,8 +84,8 @@ module.exports = async (req, res) => {
   const from = String((m.FromFull && m.FromFull.Email) || m.From || '').trim().toLowerCase();
   const code = codeOf(m);
   const google = /^forwarding-noreply@google\.com$/.test(from);
-  const skip = !code ? 'no firm code' : google ? '' : automatic(m, from);
-  if (skip) { console.log('mail-in skip', skip, code); return res.status(200).json({ ok: true, skipped: skip }); }
+  if (!code) { console.log('mail-in skip no firm code'); return res.status(200).json({ ok: true, skipped: 'no firm code' }); }
+  const skip = google ? '' : automatic(m, from);
 
   const files = (m.Attachments || [])
     .filter(a => a && a.Content && !(a.ContentID && /^image\//.test(a.ContentType))) // inline images are signatures and logos
@@ -83,8 +99,10 @@ module.exports = async (req, res) => {
     try {
       const firmId = await db.firmByCode(code);
       if (!firmId) return console.log('mail-in unknown firm', code);
+      if (!google) await copyToFirm(firmId, m, job).catch(e => console.error('mail-in copy', e.message));
+      if (skip) return console.log('mail-in skip', skip, code);
       console.log('mail-in', code, JSON.stringify(await emailCase(Object.assign({ firmId }, job))));
     } catch (e) { console.error('mail-in', e.message); }
   })());
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, skipped: skip || undefined });
 };

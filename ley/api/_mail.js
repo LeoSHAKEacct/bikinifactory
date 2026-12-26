@@ -6,13 +6,13 @@
 const mailReady = () => !!(process.env.POSTMARK_TOKEN || process.env.RESEND_API_KEY);
 const FROM = () => process.env.MAIL_FROM || 'HollyAI Ley <onboarding@resend.dev>';
 
-async function sendMail({ to, subject, text, replyTo }) {
+async function sendMail({ to, subject, text, replyTo, attachments, headers }) {
   subject = subject.slice(0, 200);
   if (process.env.POSTMARK_TOKEN) {
     const r = await fetch('https://api.postmarkapp.com/email', {
       method: 'POST',
       headers: { 'X-Postmark-Server-Token': process.env.POSTMARK_TOKEN, Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.assign({ From: FROM(), To: to, Subject: subject, TextBody: text, MessageStream: 'outbound', TrackLinks: 'None' }, replyTo ? { ReplyTo: replyTo } : {})),
+      body: JSON.stringify(Object.assign({ From: FROM(), To: to, Subject: subject, TextBody: text, MessageStream: 'outbound', TrackLinks: 'None' }, replyTo ? { ReplyTo: replyTo } : {}, attachments && attachments.length ? { Attachments: attachments } : {}, headers ? { Headers: Object.entries(headers).map(([Name, Value]) => ({ Name, Value })) } : {})),
     });
     if (!r.ok) console.error('postmark', r.status, (await r.text().catch(() => '')).slice(0, 300));
     return r.ok;
