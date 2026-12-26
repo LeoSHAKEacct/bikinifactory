@@ -1,5 +1,5 @@
 // Newest version when online, last seen version when offline.
-const CACHE = 'hometowns-6';
+const CACHE = 'hometowns-7';
 const SHELL = ['./', 'style.css', 'app.js', 'geo.js', 'recap.js', 'found.js', 'export.js', 'data/world.json', 'data/cities.tsv', 'vendor/mediabunny.js',
   'fonts/sofia-sans-latin-wght-normal.woff2', 'fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });

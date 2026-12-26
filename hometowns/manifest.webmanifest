@@ -1,6 +1,6 @@
 {
-  "name": "Hometowns",
-  "short_name": "Hometowns",
+  "name": "Hoptowns",
+  "short_name": "Hoptowns",
   "description": "Every city you’ve lived in, on one map and in one video.",
   "start_url": "./",
   "display": "standalone",

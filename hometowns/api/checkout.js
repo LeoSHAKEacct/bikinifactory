@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': '100',
-      'line_items[0][price_data][product_data][name]': 'Hometowns: 5 more cities',
+      'line_items[0][price_data][product_data][name]': 'Hoptowns: 5 more cities',
       'metadata[app]': 'hometowns',
       'payment_intent_data[metadata][app]': 'hometowns',
       success_url: `${origin}/?paid={CHECKOUT_SESSION_ID}`,

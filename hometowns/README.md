@@ -1,4 +1,6 @@
-# Hometowns
+# Hoptowns
+
+Formerly Hometowns; the folder, Vercel project, saved data and Stripe metadata keep the old id. hoptowns.com is its domain.
 
 Live at https://hometowns.vercel.app (Vercel project `hometowns`, root directory `hometowns`, production branch `main`).
 

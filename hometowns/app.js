@@ -367,13 +367,13 @@ $('make').onclick = async () => {
     // Phones hand the video straight to the apps; computers get each site's own upload page
     const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video] });
     $('share').hidden = !canShare; $('nets').hidden = canShare; $('save').classList.toggle('quiet', canShare);
-    say(!res.instagramReady ? 'Your video is ready, but this browser can’t make the format Instagram needs. Open Hometowns in Chrome or Safari to get one that works there.'
+    say(!res.instagramReady ? 'Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.'
       : canShare ? 'Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there.' : 'Your video is ready. Add a song when you post it.');
     (canShare ? $('share') : $('save')).focus();
   } catch (e) {
     if (e.name !== 'AbortError') {
       console.error(e);
-      say(e.message === 'unsupported' ? 'This browser can’t make videos. Open Hometowns in an up-to-date Chrome or Safari.' : 'The video stopped before it was finished. Close other tabs and try again.');
+      say(e.message === 'unsupported' ? 'This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari.' : 'The video stopped before it was finished. Close other tabs and try again.');
     }
   } finally { busy = false; lock?.release?.(); $('progress').hidden = true; frame(); }
 };
@@ -384,12 +384,12 @@ $('share').onclick = async () => {
 };
 // [name, page that opens, what to do there]
 const NETS = [
-  ['Instagram', () => 'https://www.instagram.com/', 'press Create, then choose hometowns.mp4'],
-  ['TikTok', () => 'https://www.tiktok.com/upload', 'choose hometowns.mp4'],
-  ['YouTube', () => 'https://www.youtube.com/upload', 'choose hometowns.mp4'],
-  ['Facebook', () => 'https://www.facebook.com/reels/create', 'choose hometowns.mp4'],
-  ['X', () => 'https://x.com/intent/post?text=' + encodeURIComponent(caption()), 'add hometowns.mp4 to the post'],
-  ['WhatsApp', () => 'https://web.whatsapp.com/', 'open a chat and attach hometowns.mp4'],
+  ['Instagram', () => 'https://www.instagram.com/', 'press Create, then choose hoptowns.mp4'],
+  ['TikTok', () => 'https://www.tiktok.com/upload', 'choose hoptowns.mp4'],
+  ['YouTube', () => 'https://www.youtube.com/upload', 'choose hoptowns.mp4'],
+  ['Facebook', () => 'https://www.facebook.com/reels/create', 'choose hoptowns.mp4'],
+  ['X', () => 'https://x.com/intent/post?text=' + encodeURIComponent(caption()), 'add hoptowns.mp4 to the post'],
+  ['WhatsApp', () => 'https://web.whatsapp.com/', 'open a chat and attach hoptowns.mp4'],
 ];
 const caption = () => [story.title || 'Everywhere I’ve lived', 'Make yours: ' + location.origin].join('\n');
 $('net-list').append(...NETS.map(([name, page, how]) => el('button', { className: 'mini', type: 'button', textContent: name, onclick: () => {

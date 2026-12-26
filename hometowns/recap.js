@@ -254,7 +254,7 @@ export function build(story) {
     let x = W / 2 - sum / 2;
     tags.forEach((g, i) => { plate(ctx, { ...g, cx: x + ws[i] / 2, top: 1310, scale: pop((a - .5 - i * .15) / .45) }); x += ws[i] + 26; });
     ctx.globalAlpha = clamp((a - 1.2) / .4);
-    plate(ctx, { cx: W / 2, top: 1548, text: 'made with Hometowns', size: 44, max: 600, bg: th.plate, fg: th.onPlate, weight: 700 });
+    plate(ctx, { cx: W / 2, top: 1548, text: 'made with Hoptowns', size: 44, max: 600, bg: th.plate, fg: th.onPlate, weight: 700 });
     ctx.globalAlpha = 1;
   }
 

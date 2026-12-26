@@ -27,5 +27,5 @@ export async function makeVideo(recap, onProgress, signal) {
     }
     await output.finalize();
   } catch (e) { await output.cancel().catch(() => {}); throw e; }
-  return { file: new File([output.target.buffer], 'hometowns.mp4', { type: 'video/mp4' }), instagramReady: codec === 'avc' };
+  return { file: new File([output.target.buffer], 'hoptowns.mp4', { type: 'video/mp4' }), instagramReady: codec === 'avc' };
 }
