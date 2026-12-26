@@ -93,7 +93,7 @@ const R = {
     clientSubj: f => `Tu consulta a ${f}`,
     clientMail: (n, f) => `Hola,\n\nGracias por escribir a ${f}. ${n} llevará tu caso y te contactará pronto. Si quieres añadir algo, responde a este correo y le llegará directamente.\n\n${f}`,
     gmailSubj: 'Confirma el reenvío de Gmail a Holly',
-    gmailText: (code, link) => `Hola,\n\nGmail pide confirmar que quieres reenviar tus correos a Holly.\n\n${code ? `Código de confirmación: ${code}\n(Gmail → Configuración → Reenvío y correo POP/IMAP → «Verificar»)\n\n` : ''}${link ? `O abre este enlace y confirma:\n${link}\n\n` : ''}Después, en esa misma pantalla, elige «Reenviar una copia del correo entrante a» tu dirección de casos y guarda.\n\nHollyAI`,
+    gmailText: (code, link) => `Hola,\n\nGmail pide confirmar que quieres reenviar tus correos a Holly.\n\n${code ? `Código de confirmación: ${code}\n(Gmail → Configuración → Reenvío y correo POP/IMAP → «Verificar»)\n\n` : ''}${link ? `${code ? 'O abre' : 'Abre'} este enlace y haz clic en «Confirmar»:\n${link}\n\n` : ''}Después, en esa misma pantalla, elige «Reenviar una copia del correo entrante a» tu dirección de casos y guarda.\n\nHollyAI`,
   },
   en: {
     hot: a => `🔥 Hot case · ${a}`, fresh: a => `📥 New case · ${a}`,
@@ -118,7 +118,7 @@ const R = {
     clientSubj: f => `Your inquiry to ${f}`,
     clientMail: (n, f) => `Hello,\n\nThank you for writing to ${f}. ${n} will handle your matter and will contact you soon. To add anything, just reply to this email and it will go straight to them.\n\n${f}`,
     gmailSubj: 'Confirm Gmail forwarding to Holly',
-    gmailText: (code, link) => `Hi,\n\nGmail is asking you to confirm forwarding your email to Holly.\n\n${code ? `Confirmation code: ${code}\n(Gmail → Settings → Forwarding and POP/IMAP → “Verify”)\n\n` : ''}${link ? `Or open this link and confirm:\n${link}\n\n` : ''}Then, on the same screen, choose “Forward a copy of incoming mail to” your case address and save.\n\nHollyAI`,
+    gmailText: (code, link) => `Hi,\n\nGmail is asking you to confirm forwarding your email to Holly.\n\n${code ? `Confirmation code: ${code}\n(Gmail → Settings → Forwarding and POP/IMAP → “Verify”)\n\n` : ''}${link ? `${code ? 'Or open' : 'Open'} this link and click “Confirm”:\n${link}\n\n` : ''}Then, on the same screen, choose “Forward a copy of incoming mail to” your case address and save.\n\nHollyAI`,
   },
   pt: {
     hot: a => `🔥 Caso prioritário · ${a}`, fresh: a => `📥 Caso novo · ${a}`,
@@ -143,7 +143,7 @@ const R = {
     clientSubj: f => `O seu pedido à ${f}`,
     clientMail: (n, f) => `Olá,\n\nObrigado por escrever à ${f}. ${n} vai tratar do seu caso e entrará em contacto em breve. Para acrescentar algo, basta responder a este email.\n\n${f}`,
     gmailSubj: 'Confirme o reencaminhamento do Gmail para a Holly',
-    gmailText: (code, link) => `Olá,\n\nO Gmail pede para confirmar o reencaminhamento dos seus emails para a Holly.\n\n${code ? `Código de confirmação: ${code}\n(Gmail → Definições → Encaminhamento e POP/IMAP → «Verificar»)\n\n` : ''}${link ? `Ou abra este link e confirme:\n${link}\n\n` : ''}Depois, no mesmo ecrã, escolha «Encaminhar uma cópia do correio recebido para» o seu endereço de casos e guarde.\n\nHollyAI`,
+    gmailText: (code, link) => `Olá,\n\nO Gmail pede para confirmar o reencaminhamento dos seus emails para a Holly.\n\n${code ? `Código de confirmação: ${code}\n(Gmail → Definições → Encaminhamento e POP/IMAP → «Verificar»)\n\n` : ''}${link ? `${code ? 'Ou abra' : 'Abra'} este link e clique em «Confirmar»:\n${link}\n\n` : ''}Depois, no mesmo ecrã, escolha «Encaminhar uma cópia do correio recebido para» o seu endereço de casos e guarde.\n\nHollyAI`,
   },
 };
 R.br = Object.assign({}, R.pt, {
