@@ -1,6 +1,6 @@
-import { loadWorld, loadTowns, search, country } from './geo.js';
+import { loadWorld, loadTowns, search, nearest, country } from './geo.js';
 import { W, H, MAX_CITIES, THEMES, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
-import { score } from './sound.js';
+import { SONGS, isSong, credit, soundtrack } from './music.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
@@ -9,17 +9,23 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 900px)');
 
 const EXAMPLE = { title: 'Everywhere I’ve lived', theme: 'facades', cities: [
-  { name: 'Medellín', cc: 'CO', region: 'Antioquia', lat: 6.251, lon: -75.564, from: 1994, to: 2012, note: 'Where I learned to dance' },
-  { name: 'Lisbon', cc: 'PT', region: 'Lisbon', lat: 38.717, lon: -9.133, from: 2012, to: 2016, note: 'Six floors up, no elevator' },
-  { name: 'Montréal', cc: 'CA', region: 'Quebec', lat: 45.509, lon: -73.588, from: 2016, to: 2021, note: 'First real winter' },
-  { name: 'Seoul', cc: 'KR', region: 'Seoul', lat: 37.566, lon: 126.978, from: 2021, now: true, note: 'Came for a year' },
+  { name: 'Medellín', cc: 'CO', lat: 6.251, lon: -75.564, from: 1992, to: 2010, note: 'Where I learned to dance', pic: 'medellin' },
+  { name: 'Buenos Aires', cc: 'AR', lat: -34.613, lon: -58.377, from: 2010, to: 2012, note: 'Film school and cheap wine', pic: 'buenosaires' },
+  { name: 'Barcelona', cc: 'ES', lat: 41.389, lon: 2.159, from: 2012, to: 2013, note: 'Nine flatmates, one bathroom', pic: 'barcelona' },
+  { name: 'Lisbon', cc: 'PT', lat: 38.717, lon: -9.133, from: 2013, to: 2015, note: 'Six floors up, no elevator', pic: 'lisbon' },
+  { name: 'Berlin', cc: 'DE', lat: 52.524, lon: 13.411, from: 2015, to: 2017, note: 'First real job, last techno phase', pic: 'berlin' },
+  { name: 'Marrakesh', cc: 'MA', lat: 31.634, lon: -7.999, from: 2017, note: 'Came for a week, stayed for a season', pic: 'marrakesh' },
+  { name: 'Montréal', cc: 'CA', lat: 45.509, lon: -73.588, from: 2017, to: 2019, note: 'First real winter', pic: 'montreal' },
+  { name: 'New York City', cc: 'US', lat: 40.714, lon: -74.006, from: 2019, to: 2022, note: 'The smallest kitchen of my life', pic: 'newyork' },
+  { name: 'Tokyo', cc: 'JP', lat: 35.69, lon: 139.692, from: 2022, to: 2024, note: 'Got lost every single day', pic: 'tokyo' },
+  { name: 'Seoul', cc: 'KR', lat: 37.566, lon: 126.978, from: 2024, now: true, note: 'Home, for now', pic: 'seoul' },
 ] };
 
 let story = { title: '', theme: 'facades', cities: [] };
 const FREE = 5, PACK = 5;
 let packs = 0;
 const limit = () => Math.min(MAX_CITIES, FREE + PACK * packs);
-let visiting = false, open = null, recap = null, ready = false;
+let visiting = false, finished = false, stage = '', open = null, recap = null, ready = false;
 
 /* ---------- saving (IndexedDB, so photos fit) ---------- */
 const db = new Promise((ok, no) => {
@@ -40,27 +46,27 @@ function save() {
 }
 function flush() {
   clearTimeout(saveTimer); saveTimer = null;
-  const data = { ...story, cities: story.cities.map(({ photo, url, id, ...c }) => c) };
+  const data = { ...story, finished, cities: story.cities.map(({ photo, url, id, ...c }) => c) };
   idb('readwrite', s => s.put(data, 'story')).catch(() => { $('q-help').textContent = 'This browser isn’t saving your story, so keep the page open until you’ve made the video.'; });
 }
 addEventListener('pagehide', () => saveTimer && flush());
 
 /* ---------- a story inside a link (no photos) ---------- */
 const pack = s => {
-  const json = JSON.stringify([s.title, s.theme, s.cities.map(c => [c.name, c.cc, c.lat, c.lon, c.from || 0, c.now ? -1 : c.to || 0, c.note || ''])]);
+  const json = JSON.stringify([s.title, s.theme, s.cities.map(c => [c.name, c.cc, c.lat, c.lon, c.from || 0, c.now ? -1 : c.to || 0, c.note || '']), isSong(s.music) || s.music === 'none' ? s.music : '']);
   let bin = ''; new TextEncoder().encode(json).forEach(b => { bin += String.fromCharCode(b); });
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
 function unpack(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
-    const [title, theme, list] = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    const [title, theme, list, music] = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
     const yr = v => Number.isInteger(v) && v > 1800 && v < 2200 ? v : undefined;
     const cities = list.slice(0, MAX_CITIES).map(([name, cc, lat, lon, from, to, note]) => ({
       name: String(name).slice(0, 80), cc: /^[A-Z]{2}$/.test(cc) ? cc : 'XX', lat: +lat, lon: +lon,
       from: yr(from), to: yr(to), now: to === -1, note: String(note || '').slice(0, 90),
     })).filter(c => c.name && Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180);
-    return cities.length ? { title: String(title || '').slice(0, 60), theme: Object.hasOwn(THEMES, theme) ? theme : 'facades', cities } : null;
+    return cities.length ? { title: String(title || '').slice(0, 60), theme: Object.hasOwn(THEMES, theme) ? theme : 'facades', music: isSong(music) || music === 'none' ? music : '', cities } : null;
   } catch { return null; }
 }
 
@@ -94,7 +100,7 @@ function renderList(focus) {
       label ? el('span', { className: 'yrs', textContent: label }) : visiting || isOpen ? null : el('span', { className: 'yrs none', textContent: 'Add years' }),
     ];
     if (visiting) { li.append(el('div', { className: 'row' }, ...inner)); if (c.note) li.append(el('p', { className: 'memory', textContent: c.note })); return li; }
-    const row = el('button', { className: 'row', type: 'button', onclick: () => { open = isOpen ? null : c.id; renderList('row' + c.id); open ? show(i) : autoplay(); } }, ...inner);
+    const row = el('button', { className: 'row', type: 'button', onclick: () => { open = isOpen ? null : c.id; renderList('row' + c.id); } }, ...inner);
     row.id = 'row' + c.id; row.setAttribute('aria-expanded', isOpen);
     li.append(row);
     if (isOpen) li.append(editor(c, i));
@@ -163,10 +169,10 @@ function editor(c, i) {
 }
 
 let changeTimer;
-function changed(c) {
+function changed() {
   dropVideo(); save();
   clearTimeout(changeTimer);
-  changeTimer = setTimeout(() => { rebuild(); if (c) show(story.cities.indexOf(c)); autoplay(); }, 120);
+  changeTimer = setTimeout(() => { rebuild(); }, 120);
 }
 
 /* ---------- search ---------- */
@@ -206,6 +212,7 @@ function choose(h) {
   if (last?.to) c.from = last.to;
   story.cities.push(c); open = uid(c);
   $('q').value = ''; hits = []; active = -1; noMatch = ''; drawHits();
+  if (!found.length) $('fill').hidden = true;
   changed(c); renderList((c.from ? 'to' : 'from') + c.id); frame();
 }
 
@@ -213,6 +220,9 @@ function choose(h) {
 function frame() {
   const n = story.cities.length, th = THEMES[current().theme], root = document.documentElement.style;
   $('intro').hidden = !!n; $('named').hidden = !n;
+  const next = visiting ? 'visit' : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
+  document.body.dataset.stage = stage = next; $('finish').disabled = !n;
+  $('fill-open').hidden = !$('fill').hidden; if (visiting || finished) $('fill').hidden = true;
   $('add').hidden = visiting || n >= limit();
   $('more').hidden = visiting || n < limit() || limit() >= MAX_CITIES;
   $('more-why').textContent = `${n > limit() ? `You have ${n} cities and ${limit()} are unlocked.` : `You’ve used all ${limit()} of your cities.`} Another 5 cost $1, paid once. No subscription.`;
@@ -221,8 +231,8 @@ function frame() {
   $('title-field').hidden = visiting;
   $('shared-title').className = visiting ? 'sr shown' : 'sr';
   $('shared-title').textContent = story.title || 'Everywhere I’ve lived';
-  $('watch').textContent = visiting ? 'Watch their story' : n ? 'Watch my recap' : 'Watch an example';
   $('example').hidden = !!n;
+  $('demo-credit').hidden = stage !== 'landing';
   $('make').hidden = !n || visiting || busy || !!video;
   $('link').hidden = !n || visiting || busy;
   root.setProperty('--sea', th.scenes[0][0]); root.setProperty('--ink', current().theme === 'night' ? '#ffffff' : '#17348c');
@@ -230,6 +240,7 @@ function frame() {
   root.setProperty('--plate', light ? '#17348c' : th.plate); root.setProperty('--on-plate', light ? '#fff' : th.onPlate);
   document.querySelector('meta[name=theme-color]').content = th.scenes[0][0];
   drawOverview();
+  if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
 }
 const current = () => story.cities.length ? story : { ...EXAMPLE, theme: story.theme };
 
@@ -266,20 +277,19 @@ function paint() {
 function rebuild() {
   if (!ready) return;
   stopSound();
-  recap = build(current()); tune = null; at = Math.min(at, recap.duration - .05);
+  recap = build(current(), stage === 'landing' ? '' : credit(story.music)); tune = null; at = Math.min(at, recap.duration - .05);
   if (playing) { clearTimeout(soundTimer); soundTimer = setTimeout(startSound, 400); }
   frame(); paint();
 }
-function show(i) { if (i < 0 || !recap) return; pause(); at = recap.holdAt(i); paint(); }
 function tick(t) {
   if (!playing) return;
   at += Math.min(.25, (t - last) / 1000); last = t;
   if (at >= recap.duration) { at = 0; stopSound(); startSound(); }
   paint(); requestAnimationFrame(tick);
 }
-// Plays by itself wherever the player is on screen, except while a city is being edited
+// Plays by itself on arrival and once the story is finished; there is no video while the form is being filled in
 function autoplay() {
-  if (!held && !calm && !open && !busy && !document.hidden && (wide.matches || document.body.classList.contains('watching'))) play();
+  if (stage && stage !== 'edit' && !held && !calm && !busy && !document.hidden) play();
 }
 function play() {
   if (!recap || playing) return;
@@ -289,14 +299,21 @@ function play() {
 }
 function pause() { playing = false; stopSound(); document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', 'Play'); }
 let soundTimer;
-const audible = () => playing && !muted && $('music').checked;
+const audible = () => playing && !muted && story.music !== 'none';
+let badSong = null; // didn't load, so the preview stops asking for it until it's picked again
+const getTune = async () => {
+  const id = story.music, slow = setTimeout(() => { if (story.music === id) $('song-say').textContent = 'Loading the song'; }, 300);
+  try { const t = await soundtrack(id, recap, ownSong); if (story.music === id) $('song-say').textContent = ''; return t; }
+  catch (e) { console.warn(e); if (story.music !== id) throw e; badSong = id; e.song = true; $('song-say').textContent = story.music === 'own' ? 'That song couldn’t be opened. Try an MP3 or M4A file.' : 'That song didn’t load. Pick another, or try it again in a minute.'; throw e; }
+  finally { clearTimeout(slow); }
+};
 async function startSound() {
-  if (!audible()) return;
+  if (!audible() || (badSong !== null && badSong === story.music)) return;
   try {
     if (!ac) { ac = new AudioContext(); ac.onstatechange = () => { speaker(); if (ac.state === 'running') startSound(); }; }
     // Browsers keep a page silent until the first click or key; the music joins in then
     if (ac.state !== 'running') { ac.resume(); speaker(); return; }
-    const mine = recap, music = tune || await score(recap);
+    const mine = recap, music = tune || await getTune();
     if (mine !== recap) return;
     tune = music;
     if (!audible() || node) return;
@@ -306,7 +323,7 @@ async function startSound() {
 const locked = () => !ac || ac.state !== 'running';
 function speaker() {
   const on = !muted && !locked();
-  $('sound').hidden = !$('music').checked; $('sound').setAttribute('aria-pressed', on); $('sound').title = on ? 'Mute' : 'Turn sound on';
+  $('sound').hidden = story.music === 'none'; $('sound').setAttribute('aria-pressed', on); $('sound').title = on ? 'Mute' : 'Turn sound on';
 }
 for (const type of ['pointerup', 'keydown']) addEventListener(type, e => { if (!muted && locked() && !e.target.closest?.('#sound')) startSound(); }, true);
 $('sound').onclick = () => {
@@ -320,15 +337,37 @@ $('tap').onclick = () => { held = playing; playing ? pause() : play(); };
 let scrubbing = false;
 $('scrub').onchange = () => { if (scrubbing) play(); scrubbing = false; };
 $('scrub').oninput = e => { scrubbing ||= playing; pause(); at = Math.min(e.target.value / 1000, .999) * recap.duration; paint(); };
-$('music').onchange = e => { dropVideo(); frame(); speaker(); e.target.checked ? startSound() : stopSound(); };
 
-function watch() {
-  document.body.classList.add('watching'); $('story').inert = true; at = 0; held = false; paint(); play(); $('close').focus();
+$('finish').onclick = () => {
+  open = null; sortByYear(); finished = true; save(); renderList(); rebuild();
+  history.pushState(null, ''); scrollTo(0, 0); $('ready').focus({ preventScroll: true });
+};
+function edit() { dropVideo(); finished = false; save(); renderList(); frame(); scrollTo(0, 0); }
+$('back').onclick = edit;
+
+/* ---------- music ---------- */
+let ownSong = null;
+function pickSong(id) {
+  story.music = id; badSong = null; $('song-say').textContent = ''; dropVideo(); save(); held = false;
+  rebuild(); speaker(); play();
 }
-function unwatch() { if (!document.body.classList.contains('watching')) return; pause(); document.body.classList.remove('watching'); $('story').inert = false; $('watch').focus(); }
-$('watch').onclick = watch; $('close').onclick = unwatch;
-addEventListener('keydown', e => e.key === 'Escape' && unwatch());
-wide.onchange = () => { document.body.classList.remove('watching'); $('story').inert = false; drawOverview(); paint(); wide.matches ? autoplay() : pause(); };
+function drawSongs() {
+  const row = (id, title) => {
+    const input = el('input', { type: 'radio', name: 'song', value: id, checked: (story.music || '') === id, onchange: () => pickSong(id) });
+    return el('label', { className: 'song' }, input, el('span', { textContent: title }));
+  };
+  const file = el('input', { type: 'file', accept: 'audio/*' });
+  file.onchange = () => {
+    if (!file.files[0]) return;
+    ownSong = file.files[0]; idb('readwrite', s => s.put(ownSong, 'song')).catch(() => {});
+    pickSong('own'); drawSongs();
+  };
+  const group = name => el('p', { className: 'group', textContent: name });
+  $('songs').replaceChildren(row('', 'Hometowns tune'), row('none', 'No music'),
+    ...(ownSong ? [row('own', ownSong.name || 'Your song')] : []),
+    el('label', { className: 'song upload' }, file, el('span', { textContent: ownSong ? 'Choose another song from this device' : 'Use a song from this device' })),
+    ...Object.entries(SONGS).flatMap(([name, list]) => [group(name), ...list.map(s => row(...s))]));
+}
 
 /* ---------- making and sharing the video ---------- */
 let busy = false, video = null, stop = null;
@@ -345,20 +384,21 @@ $('make').onclick = async () => {
   let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
   try {
     const { makeVideo } = await import('./export.js');
-    const audio = $('music').checked ? (tune ||= await score(recap)) : null;
+    const audio = tune ||= await getTune();
     const res = await makeVideo(recap, audio, p => { $('meter').value = p; $('pct').textContent = `Making your video: ${Math.round(p * 100)}%`; }, mine.signal);
     if (mine.signal.aborted) return;
     video = res.file; $('save').href = URL.createObjectURL(video); $('done').hidden = false;
-    const canShare = !!navigator.canShare?.({ files: [video] });
-    $('share').hidden = !canShare; $('save').classList.toggle('quiet', canShare);
+    // Phones hand the video straight to the apps; computers get each site's own upload page
+    const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video] });
+    $('share').hidden = !canShare; $('nets').hidden = canShare; $('save').classList.toggle('quiet', canShare);
     say(!res.instagramReady ? 'Your video is ready, but this browser can’t make the format Instagram needs. Open Hometowns in Chrome or Safari to get one that works there.'
       : (res.silent ? 'This browser couldn’t add the music, so the video is silent. ' : '')
-        + (canShare ? 'Tap Share and pick Instagram, or save it and post it as a Reel or Story.' : 'Save it, then post it on Instagram as a Reel or Story.'));
+        + (canShare ? 'Tap Share and pick Instagram, TikTok, WhatsApp or any other app.' : 'Your video is ready.'));
     (canShare ? $('share') : $('save')).focus();
   } catch (e) {
     if (e.name !== 'AbortError') {
       console.error(e);
-      say(e.message === 'unsupported' ? 'This browser can’t make videos. Open Hometowns in an up-to-date Chrome or Safari.' : 'The video stopped before it was finished. Close other tabs and try again.');
+      say(e.song ? 'The song didn’t load, so the video wasn’t made. Pick another song and try again.' : e.message === 'unsupported' ? 'This browser can’t make videos. Open Hometowns in an up-to-date Chrome or Safari.' : 'The video stopped before it was finished. Close other tabs and try again.');
     }
   } finally { busy = false; lock?.release?.(); $('progress').hidden = true; frame(); }
 };
@@ -367,6 +407,21 @@ $('share').onclick = async () => {
   try { await navigator.share({ files: [video] }); }
   catch (e) { if (e.name !== 'AbortError') say('Sharing didn’t open. Save the video and post it from Instagram.'); }
 };
+// [name, page that opens, what to do there]
+const NETS = [
+  ['Instagram', () => 'https://www.instagram.com/', 'press Create, then choose hometowns.mp4'],
+  ['TikTok', () => 'https://www.tiktok.com/upload', 'choose hometowns.mp4'],
+  ['YouTube', () => 'https://www.youtube.com/upload', 'choose hometowns.mp4'],
+  ['Facebook', () => 'https://www.facebook.com/reels/create', 'choose hometowns.mp4'],
+  ['X', () => 'https://x.com/intent/post?text=' + encodeURIComponent(caption()), 'add hometowns.mp4 to the post'],
+  ['WhatsApp', () => 'https://web.whatsapp.com/', 'open a chat and attach hometowns.mp4'],
+];
+const caption = () => [story.title || 'Everywhere I’ve lived', 'Make yours: ' + location.origin, credit(story.music)].filter(Boolean).join('\n');
+$('net-list').append(...NETS.map(([name, page, how]) => el('button', { className: 'mini', type: 'button', textContent: name, onclick: () => {
+  navigator.clipboard?.writeText(caption()).catch(() => {});
+  $('save').click(); window.open(page(), '_blank', 'noopener');
+  say(`The video is saved and a caption is copied. In ${name}, ${how}.`);
+} })));
 $('link').onclick = async () => {
   const url = location.href.split('#')[0] + '#s=' + pack(story);
   const photos = story.cities.some(c => c.blob) ? ' Photos aren’t included.' : '';
@@ -387,27 +442,42 @@ $('unlock').onclick = async () => {
 };
 addEventListener('pageshow', () => { $('unlock').disabled = false; });
 
+// Paper and foil pouring from the top edge. Each piece tumbles in 3D: its far side is darker, and it glints when it faces you.
 function confetti() {
   if (calm) return;
   const cv = el('canvas', { className: 'confetti' }), dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight;
   cv.width = w * dpr; cv.height = h * dpr; document.body.append(cv);
-  const c = cv.getContext('2d'), colors = ['#17348c', '#ffffff', '#f5c342', '#86cfc9', '#b9abe6', '#a5cc7f'], power = Math.sqrt(h) * 34;
-  // two cannons, one from each lower corner
-  const bits = Array.from({ length: w < 600 ? 140 : 240 }, (_, i) => {
-    const left = i % 2, a = (left ? -1 : -2.14) + (Math.random() - .5) * .75, v = power * (.45 + Math.random() * .65);
-    return { x: left ? -10 : w + 10, y: h * .92, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, spin: (Math.random() - .5) * 12, flip: 4 + Math.random() * 8, s: 8 + Math.random() * 9, wait: Math.random() * .35, color: colors[i % colors.length] };
-  });
-  let t0, before = 0;
-  requestAnimationFrame(function fall(now) {
-    t0 ??= now; const t = (now - t0) / 1000, dt = Math.min(.05, t - before); before = t;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); c.globalAlpha = Math.min(1, Math.max(0, (4.2 - t) / .8));
+  const c = cv.getContext('2d'), POUR = 3, END = 7.5;
+  const inks = [['#2447b8', '#122a72', '#7f9bf0'], ['#ffffff', '#ccd5ee', '#ffffff'], ['#f7c02f', '#b98208', '#fff0b0'], ['#ef5f7c', '#a92f4a', '#ffc0cc'], ['#3fbdb2', '#1c7a72', '#b9f3ec'], ['#9a83ea', '#5f48b3', '#dcd2ff']];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const bits = Array.from({ length: Math.round(Math.min(760, 170 + w * .42)) }, (_, i) => {
+    const near = Math.random() ** 1.6, size = 6 + near * 10; // nearer pieces are bigger and fall faster
+    return { near, x: rnd(-.04, 1.04) * w, born: Math.random() ** 1.25 * POUR, fall: (.30 + near * .26) * h + rnd(-30, 60), sway: rnd(12, 46), pace: rnd(1.4, 3.2), phase: rnd(0, 7),
+      turn: rnd(0, 7), spin: rnd(-1.6, 1.6), flip: rnd(4, 10), w: size, h: size * rnd(1.2, 1.9), kind: i % 9 === 0 ? 'ribbon' : i % 4 === 0 ? 'dot' : 'paper', ink: inks[i % inks.length] };
+  }).sort((a, b) => a.near - b.near);
+  let t0;
+  requestAnimationFrame(function pour(now) {
+    t0 ??= now; const t = (now - t0) / 1000;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    let left = 0;
     for (const b of bits) {
-      if (t < b.wait) continue;
-      b.vx *= 1 - 1.1 * dt; b.vy = b.vy * (1 - 1.1 * dt) + 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
-      c.save(); c.translate(b.x, b.y); c.rotate(b.r + b.spin * t); c.scale(1, Math.cos(b.flip * t));
-      c.fillStyle = b.color; c.beginPath(); c.roundRect(-b.s, -b.s * .55, b.s * 2, b.s * 1.1, 3); c.fill(); c.restore();
+      const a = t - b.born; if (a < 0) { left++; continue; }
+      const y = -40 + b.fall * (a - .25 * (1 - Math.exp(-a * 4))), x = b.x + b.sway * Math.sin(a * b.pace + b.phase);
+      if (y > h + 60) continue; left++;
+      const face = Math.cos(a * b.flip + b.phase), [front, back, glint] = b.ink;
+      c.save(); c.translate(x, y); c.rotate(b.turn + b.spin * a + .35 * Math.cos(a * b.pace + b.phase));
+      c.fillStyle = c.strokeStyle = face < 0 ? back : face > .93 ? glint : front;
+      if (b.kind === 'ribbon') {
+        c.lineWidth = b.w * .42; c.lineCap = 'round'; c.beginPath();
+        for (let k = 0; k <= 14; k++) { const s = k / 14, px = Math.sin(s * 9 + a * 7 + b.phase) * b.w * .8, py = (s - .5) * b.h * 3.4; k ? c.lineTo(px, py) : c.moveTo(px, py); }
+        c.stroke();
+      } else {
+        c.scale(1, Math.max(.06, Math.abs(face))); c.beginPath();
+        b.kind === 'dot' ? c.arc(0, 0, b.w * .62, 0, 7) : c.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 1.5); c.fill();
+      }
+      c.restore();
     }
-    t < 4.2 ? requestAnimationFrame(fall) : cv.remove();
+    left && t < END ? requestAnimationFrame(pour) : cv.remove();
   });
 }
 
@@ -421,7 +491,7 @@ async function checkPacks() {
     const now = (await r.json()).packs;
     if (!Number.isInteger(now)) throw new Error('unlocks');
     packs = now; idb('readwrite', s => s.put(packs, 'packs')).catch(() => {});
-    frame();
+    frame(); foundButton();
     if (id) {
       history.replaceState(null, '', location.pathname + location.hash);
       if (packs) { confetti(); $('q-help').textContent = `Thank you! You can now add up to ${limit()} cities.`; $('add').scrollIntoView({ block: 'center' }); }
@@ -433,17 +503,105 @@ async function checkPacks() {
   }
 }
 
+/* ---------- fill it in for me ---------- */
+let found = [];
+const fillSay = t => { $('fill-say').textContent = t; };
+$('fill-open').onclick = () => { $('fill').hidden = false; $('fill-open').hidden = true; fillSay(''); drawFound(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
+function setFound(list) {
+  found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
+  if (found.length && !found.some(f => f.on)) found.forEach(f => { f.on = true; });
+  keepFound(); drawFound();
+}
+// Kept without the photo files, so the list survives a trip to the payment page
+const keepFound = () => idb('readwrite', s => s.put(found.map(({ files, ...f }) => f), 'found')).catch(() => {});
+async function restoreFound() {
+  if (visiting) return;
+  try { found = await idb('readonly', s => s.get('found')) || []; } catch {}
+  if (found.length && stage === 'edit') { $('fill').hidden = false; drawFound(); frame(); }
+}
+function drawFound() {
+  $('fill-ways').hidden = !!found.length; $('fill-found').hidden = !found.length;
+  $('found').replaceChildren(...found.map(f => el('li', {}, el('label', {},
+    el('input', { type: 'checkbox', checked: f.on, onchange: e => { f.on = e.target.checked; keepFound(); foundButton(); } }),
+    el('span', { className: 'who' }, el('b', { textContent: f.name }), el('small', { textContent: country(f.cc) })),
+    el('span', { className: 'yrs', textContent: years(f) })))));
+  foundButton();
+}
+function foundButton() {
+  const n = found.filter(f => f.on).length, room = Math.max(0, limit() - story.cities.length), add = Math.min(n, room);
+  $('found-add').disabled = !add; $('found-add').textContent = !add ? 'Add cities' : n > room ? (add === 1 ? 'Add the first one' : `Add the first ${add}`) : `Add ${add} ${add === 1 ? 'city' : 'cities'}`;
+  if (found.length) fillSay(n > room ? (room ? `You have room for ${room} now. The rest will wait here while you unlock more.` : 'Your cities are full. Unlock 5 more and these will be waiting here.') : '');
+}
+$('found-add').onclick = async () => {
+  const picked = found.filter(f => f.on).slice(0, limit() - story.cities.length);
+  if (!picked.length) return;
+  $('found-add').disabled = true; fillSay('Adding your cities');
+  if (picked.some(f => f.now)) story.cities.forEach(c => { if (c.now) c.now = false; });
+  for (const { files, on, sure, ...f } of picked) {
+    const c = { ...f }; uid(c);
+    // one of the photos becomes the city's picture; some formats can't be opened, so try a few
+    const mid = files ? files.slice(files.length >> 1).concat(files) : [];
+    for (const file of mid.slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); break; } catch {} }
+    story.cities.push(c);
+  }
+  found = found.filter(f => f.on && !picked.includes(f)); keepFound();
+  sortByYear(); open = null; fillSay('');
+  if (!found.length) $('fill').hidden = true;
+  drawFound(); changed(); renderList(); frame(); foundButton();
+  $('named').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+};
+$('found-no').onclick = () => { found = []; keepFound(); drawFound(); fillSay(''); };
+$('fill-photos').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  fillSay('Looking through your photos');
+  const { fromPhotos, suggest } = await import('./found.js');
+  const points = await fromPhotos(files, (a, b) => fillSay(`Looking through your photos: ${a} of ${b}`));
+  if (!points.length) return fillSay(`${files.length === 1 ? 'That photo has' : 'Those photos have'} no place saved in ${files.length === 1 ? 'it' : 'them'}. Some phones take it out when you share photos with a website. On iPhone, tap Options while picking and turn Location on. On Android, pick them through the Files app.`);
+  fillSay(''); setFound(suggest(points));
+  if (!found.length) fillSay('Those places are already in your story, or they looked like trips.');
+};
+$('fill-timeline').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  fillSay('Reading your Timeline');
+  try {
+    const { fromTimeline, suggest } = await import('./found.js');
+    const points = fromTimeline(JSON.parse(await file.text()));
+    if (!points.length) return fillSay('There are no places in that file. Pick the Timeline file exported from your phone.');
+    fillSay(''); setFound(suggest(points));
+    if (!found.length) fillSay('Those places are already in your story, or they looked like trips.');
+  } catch (err) { console.warn(err); fillSay('That file couldn’t be read. Pick the Timeline file exported from your phone.'); }
+};
+$('fill-here').onclick = () => {
+  if (!navigator.geolocation) return fillSay('This browser can’t share where you are. Search for your city instead.');
+  fillSay('Finding your city');
+  navigator.geolocation.getCurrentPosition(p => {
+    const c = nearest(p.coords.latitude, p.coords.longitude);
+    if (!c) return fillSay('No city was found near you. Search for the nearest one instead.');
+    fillSay(''); setFound([{ name: c.name, cc: c.cc, region: c.region, lat: c.lat, lon: c.lon, now: true, sure: true }]);
+    if (!found.length) fillSay(`${c.name} is already in your story.`);
+  }, e => fillSay(e.code === 1 ? 'Your phone said no to sharing where you are. Search for your city instead.' : 'Your place couldn’t be found just now. Search for your city instead.'), { timeout: 15000, maximumAge: 6e5 });
+};
+
 /* ---------- looks, title, start ---------- */
+// The example gets its photos after the page is up
+let dressed;
+async function dressDemo() {
+  dressed ||= Promise.all(EXAMPLE.cities.map(async c => { try { c.photo = await createImageBitmap(await (await fetch(`demo/${c.pic}.jpg`)).blob()); } catch {} }));
+  await dressed; if (stage === 'landing') { at = 0; rebuild(); if (calm) { at = recap.duration - .5; paint(); at = 0; } }
+}
 $('looks').append(...Object.entries(THEMES).map(([id, t]) => {
-  const input = el('input', { type: 'radio', name: 'look', value: id, onchange: () => { story.theme = id; dropVideo(); save(); const was = at; rebuild(); at = was; paint(); autoplay(); } });
+  const input = el('input', { type: 'radio', name: 'look', value: id, onchange: () => { story.theme = id; dropVideo(); save(); rebuild(); } });
   input.setAttribute('aria-label', t.label);
   const i = el('i'); const [a, b, c] = [t.scenes[0][0], t.plate === '#ffffff' ? t.scenes[0][1] : t.plate, (t.scenes[1] || t.scenes[0])[0]];
   i.style.background = `linear-gradient(135deg, ${a} 0 38%, ${b} 38% 66%, ${c} 66%)`;
   return el('label', { title: t.label }, input, i);
 }));
-$('title').oninput = e => { story.title = e.target.value.trim(); at = .7; changed(); };
+$('title').oninput = e => { story.title = e.target.value.trim(); changed(); };
 $('own').onclick = () => { history.replaceState(null, '', location.pathname); start(); scrollTo(0, 0); };
 addEventListener('hashchange', () => start());
+// The phone's own Back button goes from the video to the form
+addEventListener('popstate', () => { if (finished && stage === 'final') edit(); });
 let resizing; addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { drawOverview(); paint(); }); });
 
 async function start() {
@@ -452,15 +610,18 @@ async function start() {
   visiting = !!shared;
   if (shared) story = shared;
   else {
-    story = { title: '', theme: 'facades', cities: [] };
-    try { story = await idb('readonly', s => s.get('story')) || story; } catch {}
+    story = { title: '', theme: 'facades', cities: [] }; ownSong = null;
+    try { story = await idb('readonly', s => s.get('story')) || story; ownSong = await idb('readonly', s => s.get('song')) || null; } catch {}
+    if (story.music === 'own' && !ownSong) story.music = '';
+    finished = !!story.finished && !new URLSearchParams(location.search).has('paid');
     if (!THEMES[story.theme]) story.theme = 'facades';
     await Promise.all(story.cities.map(hydrate));
   }
   $('title').value = story.title;
   document.querySelector(`input[name=look][value=${story.theme}]`).checked = true;
-  renderList(); rebuild(); frame(); speaker();
-  if (calm && wide.matches && recap) { at = recap.duration - .5; paint(); at = 0; }
+  stage = ''; renderList(); frame(); rebuild(); drawSongs(); speaker();
+  if (calm && recap) { at = recap.duration - .5; paint(); at = 0; }
+  if (stage === 'landing') dressDemo();
   autoplay();
 }
 
@@ -469,5 +630,6 @@ try {
   ready = true;
 } catch (e) { console.error(e); $('q-help').textContent = 'The map didn’t load. Check your connection and reload the page.'; }
 await start();
+restoreFound();
 checkPacks();
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

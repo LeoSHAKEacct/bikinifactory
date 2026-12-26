@@ -54,6 +54,22 @@ export const loadTowns = () => towns ||= get('data/towns.tsv', 'text')
   .then(t => { cities = cities.concat(parse(t)); })
   .catch(() => { towns = null; });
 
+// The city a spot belongs to. The list runs from biggest to smallest, and a bigger city reaches further.
+export function nearest(lat, lon) {
+  let best = null, score = Infinity;
+  const reach = i => 60 * (i + 10) ** -.35, near = [];
+  const wide = .45 / Math.max(.05, Math.cos(lat * Math.PI / 180));
+  for (let i = 0; i < cities.length; i++) {
+    const c = cities[i], dx = Math.abs(c.lon - lon);
+    if (Math.abs(c.lat - lat) > .45 || Math.min(dx, 360 - dx) > wide) continue;
+    const d = km(c, { lat, lon }), s = d / reach(i);
+    c.rank = i; near.push(c);
+    if (d < 45 && s < score) { score = s; best = c; }
+  }
+  // Brooklyn and Kreuzberg are in the list too; people say New York and Berlin
+  return best && near.find(c => c.rank * 6 < best.rank && c.cc === best.cc && c.region === best.region && km(c, best) < reach(c.rank) * .9) || best;
+}
+
 // Names people type that differ from the list's own spelling.
 const ALIAS = {
   'cologne': 'koln', 'nyc': 'new york city', 'new york': 'new york city', 'nueva york': 'new york city', 'nova york': 'new york city', 'nova iorque': 'new york city',

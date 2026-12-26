@@ -41,6 +41,30 @@
         <ul id="hits" role="listbox" aria-label="Matching places" hidden></ul>
       </div>
       <p id="q-help" class="help" role="status"></p>
+      <button class="btn quiet" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Fill it in for me</button>
+    </section>
+
+    <section class="fill" id="fill" aria-label="Fill it in for me" hidden>
+      <div id="fill-ways">
+        <h2>Let your phone remember</h2>
+        <p>We’ll suggest cities and years, and you pick the right ones. Everything is read on this device.</p>
+        <ul class="ways">
+          <li><label class="way"><input type="file" id="fill-photos" accept="image/*" multiple><span><b>Old photos</b>Pick some from each place you’ve lived. Their saved dates and places do the rest.</span></label></li>
+          <li><label class="way"><input type="file" id="fill-timeline" accept=".json,application/json"><span><b>Google Maps Timeline</b>Pick the Timeline file you exported from your phone.</span></label>
+            <details><summary>How to get that file</summary>
+              <p><b>Android:</b> Settings, Location, Location services, Timeline, Export Timeline data.</p>
+              <p><b>iPhone:</b> Google Maps, your picture, Your Timeline, the ••• menu, Location and privacy settings, Export Timeline data.</p>
+            </details></li>
+          <li><button type="button" class="way" id="fill-here"><span><b>Where I am now</b>Add the city you’re in today.</span></button></li>
+        </ul>
+      </div>
+      <div id="fill-found" hidden>
+        <h2>Did you live here?</h2>
+        <p>Untick the trips. You can fix the years afterwards.</p>
+        <ul id="found" class="found"></ul>
+        <div class="tools"><button class="mini solid" id="found-add" type="button"></button><button class="mini" id="found-no" type="button">Start over</button></div>
+      </div>
+      <p id="fill-say" class="help" role="status"></p>
     </section>
 
     <section class="add" id="more" hidden>
@@ -55,10 +79,7 @@
       <button class="btn" id="own">Make my own map</button>
     </section>
 
-    <footer>
-      <p>Your cities, notes and photos stay on this device. Nothing is uploaded.</p>
-      <p>City data © <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map from Natural Earth.</p>
-    </footer>
+    <div class="dock" id="dock"><button class="btn" id="finish">See my video</button></div>
   </main>
 
   <aside id="player" aria-label="Recap video">
@@ -67,12 +88,15 @@
       <p id="example" class="example">Example</p>
       <button id="tap" class="tap" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       <button id="sound" class="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
-      <button id="close" class="close" aria-label="Close recap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
     <div class="deck">
+      <button class="mini back" id="back" type="button">Edit my cities</button>
+      <h2 id="ready" tabindex="-1">Your video</h2>
       <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in video">
-      <fieldset class="looks" id="looks"><legend class="sr">Colours</legend></fieldset>
-      <label class="check"><input type="checkbox" id="music" checked><span>Music in video</span></label>
+      <fieldset class="looks"><legend>Colours</legend><div id="looks"></div></fieldset>
+      <fieldset class="songs"><legend>Music</legend><div id="songs"></div>
+        <p class="by">Songs by <a href="https://audionautix.com/">Jason Shaw</a>, <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0</a>, from Wikimedia Commons. If you use one, its name shows at the end of your video.</p>
+        <p id="song-say" class="help" role="status"></p></fieldset>
       <div class="progress" id="progress" hidden>
         <p id="pct">Making your video</p><progress id="meter" max="1" value="0"></progress>
         <button class="btn quiet" id="cancel">Cancel</button>
@@ -82,14 +106,21 @@
         <div class="done" id="done" hidden>
           <button class="btn" id="share">Share</button>
           <a class="btn quiet" id="save" download="hometowns.mp4">Save video</a>
+          <div class="nets" id="nets"><p>Post it to</p><div id="net-list"></div></div>
         </div>
         <button class="btn quiet" id="link" hidden>Copy link</button>
       </div>
       <p id="say" class="help" role="status"></p>
     </div>
   </aside>
+
+  <footer>
+      <p>Your cities, notes and photos stay on this device. Nothing is uploaded.</p>
+      <p id="demo-credit" hidden>Example photos from Wikimedia Commons: <a href="demo/credits">names and licences</a>.</p>
+      <p>City data © <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map from Natural Earth.</p>
+  </footer>
+
 </div>
-<div class="dock" id="dock"><button class="btn" id="watch">Watch an example</button></div>
 <noscript>Hometowns needs JavaScript to draw your map.</noscript>
 <script type="module" src="app.js"></script>
 </body>

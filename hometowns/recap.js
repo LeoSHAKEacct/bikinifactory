@@ -178,7 +178,7 @@ export function drawTrails(ctx, pts, P, th, u) {
   for (let i = 1; i < pts.length; i++) trail(ctx, P, pts[i - 1], pts[i], 1, th, 5 * u, .85);
 }
 
-export function build(story) {
+export function build(story, credit = '') {
   const th = THEMES[story.theme] || THEMES.facades, pts = layout(story.cities.slice(0, MAX_CITIES)), n = pts.length;
   const title = story.title || 'Everywhere I’ve lived', st = stats(pts);
   const INTRO = 2, OUTRO = 4.6;
@@ -261,6 +261,11 @@ export function build(story) {
     tags.forEach((g, i) => { plate(ctx, { ...g, cx: x + ws[i] / 2, top: 1310, scale: pop((a - .5 - i * .15) / .45) }); x += ws[i] + 26; });
     ctx.globalAlpha = clamp((a - 1.2) / .4);
     plate(ctx, { cx: W / 2, top: 1548, text: 'made with Hometowns', size: 44, max: 600, bg: th.plate, fg: th.onPlate, weight: 700 });
+    if (credit) {
+      ctx.font = `600 27px ${TEXT}`; const w = Math.min(860, ctx.measureText(credit).width);
+      ctx.fillStyle = WHITE; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 22, 1640, w + 44, 48, 12); ctx.fill();
+      ctx.fillStyle = COBALT; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(credit, W / 2, 1673, 860);
+    }
     ctx.globalAlpha = 1;
   }
 
