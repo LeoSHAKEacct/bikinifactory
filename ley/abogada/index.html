@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Consulta con nuestra abogada · HollyAI Ley</title>
+<meta name="description" content="Consulta legal en Colombia con Juliette Torres: respuesta escrita y firmada en menos de 24 horas hábiles, o cita presencial o por videollamada.">
+<meta name="theme-color" content="#1c1f26">
+<link rel="canonical" href="https://ley.hollyai.app/abogada">
+<meta property="og:title" content="Consulta con nuestra abogada · HollyAI Ley">
+<meta property="og:description" content="Respuesta escrita y firmada por una abogada en menos de 24 horas hábiles, o una cita con ella.">
+<meta property="og:image" content="https://ley.hollyai.app/img/juliette.webp">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/abogada/abogada.css">
+</head>
+<body class="ab">
+<header class="nav">
+  <a class="brand" href="https://ley.hollyai.app/"><img src="/img/owl-head.webp" alt="" width="30" height="30">HollyAI <span>Ley</span></a>
+  <nav class="links"><a href="#opciones">Opciones</a><a href="#como">Cómo funciona</a><a href="#faq">Preguntas</a></nav>
+  <a class="btn sm" href="#reservar">Reservar <span class="ar">→</span></a>
+</header>
+<main>
+<section class="ab-hero wrap">
+  <figure class="ab-photo"><img src="/img/juliette.webp" alt="Juliette Torres, abogada" width="720" height="864"></figure>
+  <div class="ab-intro">
+    <p class="eyebrow">Consulta legal en Colombia</p>
+    <h1>Habla con una <em>abogada de verdad.</em></h1>
+    <p class="who"><b>Juliette Torres</b><span>Abogada · Cofundadora de HollyAI</span></p>
+    <p class="sub">Cuéntanos tu caso y recibe una respuesta clara, basada en la ley colombiana vigente y firmada por Juliette. O reserva una hora con ella.</p>
+    <a class="btn" href="#reservar">Reservar consulta <span class="ar">→</span></a>
+  </div>
+</section>
+
+<section id="opciones" class="wrap ab-opts">
+  <article class="ab-card">
+    <p class="tag">Por WhatsApp</p>
+    <h2>Consulta escrita</h2>
+    <p class="price">$90.000 <small>COP</small></p>
+    <ul><li>Le cuentas tu caso a Holly, la asistente de Juliette, cuando quieras.</li><li>Juliette revisa la ley vigente y te responde por escrito, con las normas citadas.</li><li>Respuesta firmada en menos de 24 horas hábiles, por WhatsApp y email.</li></ul>
+    <button class="btn" type="button" data-kind="escrita">Elegir consulta escrita</button>
+  </article>
+  <article class="ab-card">
+    <p class="tag">Presencial o videollamada</p>
+    <h2>Cita con Juliette</h2>
+    <p class="price">$200.000 <small>COP</small></p>
+    <ul><li>Una hora con Juliette para revisar tu caso a fondo.</li><li>Eliges el día y la hora que te sirvan.</li><li>Confirmación por email y WhatsApp, con recordatorio en tu calendario.</li></ul>
+    <button class="btn line" type="button" data-kind="cita">Elegir una cita</button>
+  </article>
+</section>
+
+<section id="reservar" class="wrap ab-book">
+  <form id="bookForm" class="ab-form" novalidate>
+    <h2>Reservar</h2>
+    <div class="seg" role="radiogroup" aria-label="Tipo de consulta">
+      <label><input type="radio" name="kind" value="escrita" checked><span>Consulta escrita · $90.000</span></label>
+      <label><input type="radio" name="kind" value="cita"><span>Cita · $200.000</span></label>
+    </div>
+    <div class="cita-only" hidden>
+      <div class="seg sm" role="radiogroup" aria-label="Modalidad">
+        <label><input type="radio" name="mode" value="video" checked><span>Videollamada</span></label>
+        <label><input type="radio" name="mode" value="presencial"><span>Presencial</span></label>
+      </div>
+      <p class="lbl">Elige el horario <span class="muted">(hora de Colombia)</span></p>
+      <div id="slots" class="slots"><p class="muted">Cargando horarios…</p></div>
+    </div>
+    <div class="grid2">
+      <label>Nombre<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="span2">WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="300 123 4567" required></label>
+    </div>
+    <label class="consent"><input type="checkbox" name="accept"><span>Acepto la <a href="/privacidad#consultas" target="_blank">política de privacidad</a> y que HollyAI me contacte por WhatsApp y email sobre esta consulta.</span></label>
+    <p class="msg" role="status" id="bookMsg"></p>
+    <button class="btn" type="submit" id="bookBtn">Continuar al pago <span class="ar">→</span></button>
+    <p class="fine">Pagas de forma segura con Mercado Pago. Facturación: Mamacitacacao S.A.S.</p>
+  </form>
+  <div id="done" class="ab-done" hidden></div>
+</section>
+
+<section id="como" class="wrap ab-how">
+  <h2>Cómo funciona la consulta escrita</h2>
+  <ol>
+    <li><b>Reservas y pagas</b><span>En dos minutos, desde aquí.</span></li>
+    <li><b>Le cuentas tu caso a Holly</b><span>Por WhatsApp, a tu ritmo. Puedes enviar fotos y documentos.</span></li>
+    <li><b>Juliette revisa</b><span>Holly prepara un borrador con la ley vigente y sus fuentes oficiales. Juliette lo corrige y lo firma.</span></li>
+    <li><b>Recibes tu respuesta</b><span>Por WhatsApp y email, en menos de 24 horas hábiles.</span></li>
+  </ol>
+</section>
+
+<section id="faq" class="wrap ab-faq">
+  <h2>Preguntas</h2>
+  <details><summary>¿Me responde una inteligencia artificial?</summary><p>Holly, nuestra asistente con IA, te hace las preguntas y prepara un borrador consultando la ley vigente en fuentes oficiales (Secretaría del Senado, SUIN-Juriscol, las altas cortes). Juliette lo revisa, lo corrige y lo firma: ninguna respuesta te llega sin su aprobación.</p></details>
+  <details><summary>¿Qué temas puedo consultar?</summary><p>Cualquier tema de derecho colombiano: laboral, familia, arriendos, consumidor, contratos, deudas, trámites ante entidades… Si tu caso necesita más que una respuesta escrita, Juliette te lo dirá.</p></details>
+  <details><summary>¿Cuándo recibo la respuesta?</summary><p>En menos de 24 horas hábiles desde que terminas de contarle tu caso a Holly.</p></details>
+  <details><summary>¿Y si necesito que me represente?</summary><p>La consulta te orienta sobre tu situación y los pasos a seguir. Si necesitas representación, Juliette te explicará las opciones.</p></details>
+  <details><summary>¿Es confidencial?</summary><p>Sí. Lo que cuentas solo lo ven Juliette y el equipo de HollyAI para atender tu consulta. Más detalles en la <a href="/privacidad">política de privacidad</a>.</p></details>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="https://ley.hollyai.app/"><img src="/img/owl-head.webp" alt="" width="30" height="30">HollyAI <span>Ley</span></a>
+  <p><a href="/privacidad">Política de privacidad</a> · <a href="/terminos">Términos del servicio</a></p><p>© 2026 HollyAI · Mamacitacacao S.A.S.</p>
+</div></footer>
+<script src="/abogada/abogada.js" defer></script>
+</body>
+</html>

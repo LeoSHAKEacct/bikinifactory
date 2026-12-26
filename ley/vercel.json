@@ -3,6 +3,9 @@
   "cleanUrls": true,
   "functions": {
     "api/wa.js": {
+      "maxDuration": 300
+    },
+    "api/consulta.js": {
       "maxDuration": 60
     },
     "api/mail-in.js": {

@@ -284,5 +284,40 @@ async function dueHeld() {
   return (rows || []).map(r => ({ firmId: r.firm_id, caseId: r.case_id, memberId: r.member_id, created: Date.parse(r.created_at) }));
 }
 
-module.exports = { TRIAL_DAYS, saveAlert, failAlert, missedAlerts, holdAlert, dueHeld, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
+// ---------- consultations with HollyAI's own lawyer (Supabase only; see _consult.js) ----------
+const fromConsult = r => r && ({ id: r.id, kind: r.kind, status: r.status, name: r.name, email: r.email || '', phone: r.phone,
+  slot: r.slot ? Date.parse(r.slot) : 0, mode: r.mode || '', amount: r.amount, mpPref: r.mp_pref || '', mpPayment: r.mp_payment || '',
+  paidAt: r.paid_at ? Date.parse(r.paid_at) : 0, startedAt: r.started_at ? Date.parse(r.started_at) : 0, question: r.question || null,
+  draft: r.draft || '', sources: r.sources || [], answer: r.answer || '', created: Date.parse(r.created_at), updated: Date.parse(r.updated_at) });
+const CONSULT_COLS = { kind: 'kind', status: 'status', name: 'name', email: 'email', phone: 'phone', mode: 'mode', amount: 'amount', mpPref: 'mp_pref',
+  mpPayment: 'mp_payment', question: 'question', draft: 'draft', sources: 'sources', answer: 'answer' };
+const ts = v => (v ? new Date(v).toISOString() : null);
+function consultRow(c) {
+  const r = { updated_at: new Date().toISOString() };
+  for (const [k, col] of Object.entries(CONSULT_COLS)) if (k in c) r[col] = c[k];
+  for (const [k, col] of [['slot', 'slot'], ['paidAt', 'paid_at'], ['startedAt', 'started_at'], ['answeredAt', 'answered_at']]) if (k in c) r[col] = ts(c[k]);
+  if ('phone' in c) r.phone = digits(c.phone);
+  return r;
+}
+async function createConsult(c) {
+  return fromConsult(one(await sb('ley_consults', { method: 'POST', prefer: 'return=representation', body: Object.assign({ id: c.id }, consultRow(c)) })));
+}
+const getConsult = async id => fromConsult(one(await sb(`ley_consults?id=eq.${enc(id)}&select=*`)));
+// Changes a consultation; with onlyIf (a status or list of statuses) only when it is in one of them. Returns it, or null.
+async function updateConsult(id, patch, onlyIf) {
+  const st = onlyIf ? `&status=in.(${[].concat(onlyIf).join(',')})` : '';
+  return fromConsult(one(await sb(`ley_consults?id=eq.${enc(id)}${st}`, { method: 'PATCH', body: consultRow(patch), prefer: 'return=representation' })));
+}
+// The client's newest consultation still in progress (paid and not yet answered).
+async function openConsult(phone) {
+  return fromConsult(one(await sb(`ley_consults?phone=eq.${enc(digits(phone))}&status=in.(pending,paid,intake,drafting,review,editing,confirmed)&select=*&order=created_at.desc&limit=1`)));
+}
+const consultsIn = async status => (await sb(`ley_consults?status=in.(${[].concat(status).join(',')})&select=*&order=created_at.asc&limit=50`) || []).map(fromConsult);
+// Appointment times already taken (paid, or reserved in the last 2 hours while the client pays).
+async function takenSlots(from, to) {
+  const rows = await sb(`ley_consults?kind=eq.cita&slot=gte.${enc(new Date(from).toISOString())}&slot=lte.${enc(new Date(to).toISOString())}&status=neq.cancelled&select=slot,status,created_at`) || [];
+  return rows.filter(r => r.status !== 'pending' || Date.now() - Date.parse(r.created_at) < 2 * 3600e3).map(r => Date.parse(r.slot));
+}
+
+module.exports = { TRIAL_DAYS, createConsult, getConsult, updateConsult, openConsult, consultsIn, takenSlots, saveAlert, failAlert, missedAlerts, holdAlert, dueHeld, usingSupabase: () => !!SB(), getUser, createUser, updateUser, firmLogins, firmOwner, deleteMember, allUsers, access, getConfig, saveConfig, phoneVariants, findByPhone, rememberOwner, getCase, saveCase, recentCases, listCases,
   firmCode, caseEmail, firmByCode, getChat, saveChat, addChatMsg, chatMsgs };

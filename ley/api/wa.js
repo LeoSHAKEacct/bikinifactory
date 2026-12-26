@@ -11,6 +11,7 @@ const db = require('./_db');
 const billing = require('./_pay');
 const { waReady, digits, send, text, buttons, listMsg, upload } = require('./_wa');
 const intake = require('./_intake');
+const consult = require('./_consult');
 const { sendMail } = require('./_mail');
 let waitUntil = p => p; try { ({ waitUntil } = require('@vercel/functions')); } catch (_) {}
 
@@ -447,6 +448,7 @@ async function emailCase(m) {
 async function failed(st) {
   const a = await db.failAlert(st.id).catch(() => null);
   if (!a) return;
+  if (a.firmId === 'consulta') return consult.undelivered(a.caseId);
   const cfg = await db.getConfig(a.firmId), c = await db.getCase(a.firmId, a.caseId).catch(() => null);
   const m = cfg && cfg.members.find(x => x.id === a.memberId);
   if (!m || !c || !c.details) return;
@@ -512,10 +514,32 @@ const DAY = 864e5;
 async function handle(msg, profileName) {
   const from = msg.from;
   const isButton = msg.type === 'interactive' || msg.type === 'button';
+  const btnId = msg.type === 'interactive' ? (msg.interactive.button_reply || msg.interactive.list_reply || {}).id : msg.type === 'button' ? msg.button.payload : '';
+  const body0 = msg.type === 'text' ? msg.text.body || '' : '';
+  // HollyAI's own lawyer: approving and editing written consultations (see _consult.js).
+  if (consult.isLawyer(from) && db.usingSupabase()) {
+    if (/^q(pay|can|ok|ed):[a-f0-9]{8}$/.test(btnId || '')) return consult.lawyerButton(from, btnId);
+    if (!isButton) {
+      const missed = await db.missedAlerts(from).catch(() => []);
+      const mine = missed.filter(a => a.firmId === 'consulta'), rest = missed.filter(a => a.firmId !== 'consulta');
+      if (mine.length) await consult.resend(mine.map(a => a.caseId));
+      if (body0 && await consult.lawyerText(from, body0)) return;
+      if (mine.length && !rest.length) return;
+      if (rest.length) { const w = await db.findByPhone(from); if (w) return resendMissed(from, w, rest); }
+    }
+  }
   const who = await db.findByPhone(from);
   if (who && !isButton && db.usingSupabase()) {
     const missed = await db.missedAlerts(from).catch(() => []);
     if (missed.length) return resendMissed(from, who, missed);
+  }
+  // A client of a consultation with HollyAI's lawyer (unless they write with a firm's ref).
+  if (!isButton && db.usingSupabase() && !/\bref[\s:#.]*[a-z0-9]{6}\b/i.test(body0) && !consult.isLawyer(from)) {
+    const m = body0.match(/\bconsulta[\s:#.]*([a-f0-9]{8})\b/i);
+    let c = m ? await db.getConsult(m[1].toLowerCase()).catch(() => null) : null;
+    if (c && digits(c.phone) !== digits(from)) c = null;
+    if (!c) { c = await db.openConsult(from).catch(() => null); if (c && Date.now() - c.created > 30 * DAY) c = null; }
+    if (c) return consult.clientMessage(from, c, incoming(msg));
   }
 
   if (!isButton && db.usingSupabase()) {

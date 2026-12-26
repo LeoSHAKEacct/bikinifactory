@@ -1,0 +1,53 @@
+/* /abogada · consultations with HollyAI's lawyer. Builds on home.css. */
+.ab main{padding-top:110px}
+.ab .nav{background:rgba(251,248,244,.8);border-color:var(--line)}
+.ab .nav .links a,.ab .nav .brand{color:var(--ink)}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:600}
+.ab h1,.ab h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+.ab h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+.ab h1 em{display:block;font-style:italic;color:var(--accent)}
+.ab h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin-bottom:18px}
+.ab-hero{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:56px;align-items:center;padding-bottom:70px}
+.ab-photo{margin:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(28,26,23,.18);aspect-ratio:5/6;background:var(--bg-2)}
+.ab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.who{margin:22px 0 0;display:flex;flex-direction:column}
+.who b{font-size:19px;font-weight:600}.who span{color:var(--muted);font-size:15px}
+.ab .sub{font-size:18px;color:var(--ink-2);max-width:520px;margin:18px 0 28px}
+.ab-opts{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-bottom:80px}
+.ab-card{background:var(--card-solid);border:1px solid var(--line);border-radius:24px;padding:30px 30px 28px;display:flex;flex-direction:column}
+.ab-card .tag{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.ab-card h2{margin:0}
+.price{font-family:var(--serif);font-size:40px;margin:10px 0 12px}.price small{font-size:16px;color:var(--muted);font-family:var(--sans)}
+.ab-card ul{margin:0 0 24px;padding-left:18px;color:var(--ink-2)}.ab-card li{margin:6px 0}
+.ab-card .btn{margin-top:auto;align-self:flex-start}
+.ab-book{padding-bottom:90px;scroll-margin-top:90px}
+.ab-form,.ab-done{max-width:720px;margin:0 auto;background:var(--card-solid);border:1px solid var(--line);border-radius:24px;padding:32px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:11px 18px;border-radius:999px;border:1px solid rgba(28,26,23,.18);font-size:15px;transition:.15s}
+.seg input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.seg.sm span{padding:8px 14px;font-size:14px}
+.lbl{margin:4px 0 8px;font-weight:600;font-size:14px}
+.slots{display:grid;gap:12px;margin-bottom:22px;max-height:320px;overflow:auto;padding-right:4px}
+.slots .day b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}.slots .day b::first-letter{text-transform:uppercase}
+.slots .times{display:flex;gap:6px;flex-wrap:wrap}
+.slots .times button{font:inherit;font-size:14px;padding:7px 12px;border-radius:10px;border:1px solid rgba(28,26,23,.18);background:#fff;cursor:pointer}
+.slots .times button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.grid2 .span2{grid-column:1/-1}
+.ab-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.ab-form input[type=text],.ab-form input:not([type]),.ab-form input[type=email],.ab-form input[type=tel]{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(28,26,23,.18);background:#fff}
+.ab-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ab-form .consent{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--ink-2);margin:18px 0 6px}
+.ab-form .consent input{margin-top:4px}
+.ab-form .msg{min-height:22px;margin:8px 0;font-size:14px}.ab-form .msg.bad{color:#a33a2a}
+.fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+.ab-done{text-align:center}.ab-done p{color:var(--ink-2);max-width:520px;margin:10px auto 22px}
+.ab-how,.ab-faq{padding-bottom:80px;max-width:900px}
+.ab-how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.ab-how li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ab-how li::before{content:counter(s);font-family:var(--serif);font-size:28px;color:var(--accent);display:block}
+.ab-how b{display:block;margin:4px 0}.ab-how span{color:var(--ink-2);font-size:14px}
+.ab-faq details{border-top:1px solid var(--line);padding:16px 0}.ab-faq summary{cursor:pointer;font-weight:600}.ab-faq p{color:var(--ink-2);margin:10px 0 0}
+@media (max-width:860px){.ab-hero{grid-template-columns:1fr;gap:28px}.ab-photo{max-width:320px;aspect-ratio:1/1}.ab-opts{grid-template-columns:1fr}.ab-how ol{grid-template-columns:1fr 1fr}.ab .nav .links{display:none}}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}.ab-form,.ab-done{padding:22px}.ab-how ol{grid-template-columns:1fr}}
