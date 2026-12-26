@@ -1,0 +1,9 @@
+# Hometowns
+
+Live at https://hometowns.vercel.app (Vercel project `hometowns`, root directory `hometowns`, production branch `main`).
+
+- `STRIPE_SECRET_KEY` (Production) belongs to the Stripe account "Whaat" of SHAKEapp Inc. It can be a restricted key: it needs
+  Checkout Sessions write, and PaymentIntents and Charges read.
+- **Changing an environment variable needs a new deployment, and a plain Redeploy is cancelled** by `ignoreCommand`
+  because no file changed. Deploy a commit that changes something in this folder.
+- Prices and limits: `FREE` and `PACK` in `app.js`, `MAX_CITIES` in `recap.js`, the amount in `api/checkout.js`.
