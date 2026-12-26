@@ -1,6 +1,5 @@
 import { loadWorld, loadTowns, search, nearest, country } from './geo.js';
-import { W, H, MAX_CITIES, THEMES, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
-import { SONGS, isSong, credit, soundtrack } from './music.js';
+import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
@@ -8,7 +7,7 @@ const NOW = new Date().getFullYear();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 900px)');
 
-const EXAMPLE = { title: 'Everywhere I’ve lived', theme: 'facades', cities: [
+const EXAMPLE = { title: 'Everywhere I’ve lived', cities: [
   { name: 'Medellín', cc: 'CO', lat: 6.251, lon: -75.564, from: 1992, to: 2010, note: 'Where I learned to dance', pic: 'medellin' },
   { name: 'Buenos Aires', cc: 'AR', lat: -34.613, lon: -58.377, from: 2010, to: 2012, note: 'Film school and cheap wine', pic: 'buenosaires' },
   { name: 'Barcelona', cc: 'ES', lat: 41.389, lon: 2.159, from: 2012, to: 2013, note: 'Nine flatmates, one bathroom', pic: 'barcelona' },
@@ -21,7 +20,7 @@ const EXAMPLE = { title: 'Everywhere I’ve lived', theme: 'facades', cities: [
   { name: 'Seoul', cc: 'KR', lat: 37.566, lon: 126.978, from: 2024, now: true, note: 'Home, for now', pic: 'seoul' },
 ] };
 
-let story = { title: '', theme: 'facades', cities: [] };
+let story = { title: '', cities: [] };
 const FREE = 5, PACK = 5;
 let packs = 0;
 const limit = () => Math.min(MAX_CITIES, FREE + PACK * packs);
@@ -53,20 +52,20 @@ addEventListener('pagehide', () => saveTimer && flush());
 
 /* ---------- a story inside a link (no photos) ---------- */
 const pack = s => {
-  const json = JSON.stringify([s.title, s.theme, s.cities.map(c => [c.name, c.cc, c.lat, c.lon, c.from || 0, c.now ? -1 : c.to || 0, c.note || '']), isSong(s.music) || s.music === 'none' ? s.music : '']);
+  const json = JSON.stringify([s.title, '', s.cities.map(c => [c.name, c.cc, c.lat, c.lon, c.from || 0, c.now ? -1 : c.to || 0, c.note || ''])]);
   let bin = ''; new TextEncoder().encode(json).forEach(b => { bin += String.fromCharCode(b); });
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
 function unpack(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
-    const [title, theme, list, music] = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    const [title, , list] = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
     const yr = v => Number.isInteger(v) && v > 1800 && v < 2200 ? v : undefined;
     const cities = list.slice(0, MAX_CITIES).map(([name, cc, lat, lon, from, to, note]) => ({
       name: String(name).slice(0, 80), cc: /^[A-Z]{2}$/.test(cc) ? cc : 'XX', lat: +lat, lon: +lon,
       from: yr(from), to: yr(to), now: to === -1, note: String(note || '').slice(0, 90),
     })).filter(c => c.name && Math.abs(c.lat) <= 90 && Math.abs(c.lon) <= 180);
-    return cities.length ? { title: String(title || '').slice(0, 60), theme: Object.hasOwn(THEMES, theme) ? theme : 'facades', music: isSong(music) || music === 'none' ? music : '', cities } : null;
+    return cities.length ? { title: String(title || '').slice(0, 60), cities } : null;
   } catch { return null; }
 }
 
@@ -218,7 +217,7 @@ function choose(h) {
 
 /* ---------- page state ---------- */
 function frame() {
-  const n = story.cities.length, th = THEMES[current().theme], root = document.documentElement.style;
+  const n = story.cities.length;
   $('intro').hidden = !!n; $('named').hidden = !n;
   const next = visiting ? 'visit' : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
   document.body.dataset.stage = stage = next; $('finish').disabled = !n;
@@ -235,21 +234,17 @@ function frame() {
   $('demo-credit').hidden = stage !== 'landing';
   $('make').hidden = !n || visiting || busy || !!video;
   $('link').hidden = !n || visiting || busy;
-  root.setProperty('--sea', th.scenes[0][0]); root.setProperty('--ink', current().theme === 'night' ? '#ffffff' : '#17348c');
-  const light = current().theme === 'azulejo';
-  root.setProperty('--plate', light ? '#17348c' : th.plate); root.setProperty('--on-plate', light ? '#fff' : th.onPlate);
-  document.querySelector('meta[name=theme-color]').content = th.scenes[0][0];
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
 }
-const current = () => story.cities.length ? story : { ...EXAMPLE, theme: story.theme };
+const current = () => story.cities.length ? story : EXAMPLE;
 
 function drawOverview() {
   if (!ready) return;
   const cv = $('map'), r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   if (!r.width) return;
   cv.width = r.width * dpr; cv.height = r.height * dpr;
-  const ctx = cv.getContext('2d'), th = THEMES[story.theme], vw = cv.width, vh = cv.height, pts = layout(story.cities);
+  const ctx = cv.getContext('2d'), th = THEME, vw = cv.width, vh = cv.height, pts = layout(story.cities);
   const pad = 70 * dpr;
   const cam = pts.length ? fit(pts, vw, vh, { x: pad, y: pad * 1.2, w: vw - pad * 2, h: vh - pad * 2.2 }, .12) : { x: .48, y: .385, w: Math.max(1, .6 * vw / vh) };
   drawMap(ctx, cam, vw, vh, th.scenes[0], th, dpr * .55);
@@ -261,9 +256,8 @@ function drawOverview() {
 
 /* ---------- player ---------- */
 const ctx2 = $('screen').getContext('2d', { alpha: false });
-let at = 0, playing = false, last = 0, ac = null, node = null, tune = null;
+let at = 0, playing = false, last = 0;
 let held = false; // the person pressed pause, so nothing starts by itself
-let muted = false; try { muted = localStorage.getItem('muted') === '1'; } catch {}
 function paint() {
   if (!recap) return;
   const cv = $('screen'), w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1));
@@ -271,20 +265,62 @@ function paint() {
   if (cv.width !== w) { cv.width = w; cv.height = Math.round(w * H / W); }
   ctx2.setTransform(w / W, 0, 0, w / W, 0, 0);
   recap.draw(ctx2, at);
-  $('scrub').value = at / recap.duration * 1000;
-  $('scrub').setAttribute('aria-valuetext', `${Math.round(at)} of ${Math.round(recap.duration)} seconds`);
+  moveRoute();
 }
+
+/* ---------- the time bar: a small route that hops from city to city ---------- */
+const EDGE = 12, FLOOR = 70; // EDGE is half the slider's hidden thumb, so the dot sits under the pointer
+let route = null;
+const svg = (tag, at) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+function drawRoute(wide) {
+  const X = t => EDGE + t / recap.duration * (wide - EDGE * 2), { legs } = recap, places = current().cities;
+  const hop = legs.map(([a, b]) => Math.min(20, (X(b) - X(a)) * .6));
+  let d = `M${EDGE} ${FLOOR}`;
+  legs.forEach(([a, b, c], i) => { d += `L${X(a)} ${FLOOR}Q${(X(a) + X(b)) / 2} ${FLOOR - hop[i] * 2} ${X(b)} ${FLOOR}L${X(c)} ${FLOOR}`; });
+  d += `L${X(recap.duration)} ${FLOOR}`;
+  const clip = svg('clipPath', { id: 'been' }), cover = svg('rect', { x: -10, y: 0, width: 0, height: 100 }); clip.append(cover);
+  const size = Math.max(1.4, Math.min(6, (wide - EDGE * 2) / Math.max(1, legs.length) * .2));
+  const pins = legs.map(([, b]) => svg('circle', { cx: X(b), cy: FLOOR, r: size, style: `stroke-width:${Math.min(3, size)}` }));
+  const dot = svg('circle', { id: 'dot', r: 9 });
+  $('route-line').replaceChildren(clip, svg('path', { class: 'ahead', d }), svg('path', { d, 'clip-path': 'url(#been)' }), ...pins, dot);
+  route = { recap, wide, X, hop, cover, pins, dot, places, stop: null };
+}
+function moveRoute() {
+  const wide = $('route').clientWidth; if (!wide) return;
+  if (route?.recap !== recap || route.wide !== wide) drawRoute(wide);
+  const { X, hop, cover, pins, dot, places } = route, { legs } = recap, x = X(at);
+  const i = legs.findIndex(l => at < l[2]), leg = legs[i], ended = i < 0, before = i === 0 && at < leg[0];
+  const k = leg ? Math.max(0, Math.min(1, (at - leg[0]) / (leg[1] - leg[0]))) : 0, y = FLOOR - (leg ? hop[i] * 4 * k * (1 - k) : 0);
+  cover.setAttribute('width', x + 10); dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+  const stop = ended ? 'end' : before ? 'start' : i;
+  if (stop !== route.stop) {
+    route.stop = stop;
+    $('here-name').textContent = ended ? 'All of it' : before ? 'Start' : places[i].name;
+    $('here-years').textContent = typeof stop === 'number' ? years(places[i]) : '';
+    route.sign = $('here').offsetWidth;
+    $('scrub').setAttribute('aria-valuetext', `${$('here-name').textContent} ${$('here-years').textContent}`.trim());
+  }
+  legs.forEach((l, n) => pins[n].classList.toggle('been', at >= l[1]));
+  $('here').style.transform = `translateX(${Math.max(0, Math.min(wide - route.sign, x - route.sign / 2))}px)`;
+  $('scrub').value = at / recap.duration * 1000;
+}
+// Arrow keys go city by city
+$('scrub').onkeydown = e => {
+  const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!step || !recap) return;
+  e.preventDefault(); held = true; pause();
+  const now = recap.legs.findIndex(l => at < l[2]), here = now < 0 ? recap.legs.length : at < recap.legs[now][1] ? now - .5 : now;
+  const to = step > 0 ? Math.floor(here + 1) : Math.ceil(here - 1);
+  at = to < 0 ? 0 : to >= recap.legs.length ? recap.duration - .5 : recap.holdAt(to); paint();
+};
 function rebuild() {
   if (!ready) return;
-  stopSound();
-  recap = build(current(), stage === 'landing' ? '' : credit(story.music)); tune = null; at = Math.min(at, recap.duration - .05);
-  if (playing) { clearTimeout(soundTimer); soundTimer = setTimeout(startSound, 400); }
+  recap = build(current()); at = Math.min(at, recap.duration - .05);
   frame(); paint();
 }
 function tick(t) {
   if (!playing) return;
   at += Math.min(.25, (t - last) / 1000); last = t;
-  if (at >= recap.duration) { at = 0; stopSound(); startSound(); }
+  if (at >= recap.duration) at = 0;
   paint(); requestAnimationFrame(tick);
 }
 // Plays by itself on arrival and once the story is finished; there is no video while the form is being filled in
@@ -295,44 +331,9 @@ function play() {
   if (!recap || playing) return;
   playing = true; last = performance.now(); document.body.classList.add('playing'); $('tap').setAttribute('aria-label', 'Pause');
   requestAnimationFrame(tick);
-  startSound();
 }
-function pause() { playing = false; stopSound(); document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', 'Play'); }
-let soundTimer;
-const audible = () => playing && !muted && story.music !== 'none';
-let badSong = null; // didn't load, so the preview stops asking for it until it's picked again
-const getTune = async () => {
-  const id = story.music, slow = setTimeout(() => { if (story.music === id) $('song-say').textContent = 'Loading the song'; }, 300);
-  try { const t = await soundtrack(id, recap, ownSong); if (story.music === id) $('song-say').textContent = ''; return t; }
-  catch (e) { console.warn(e); if (story.music !== id) throw e; badSong = id; e.song = true; $('song-say').textContent = story.music === 'own' ? 'That song couldn’t be opened. Try an MP3 or M4A file.' : 'That song didn’t load. Pick another, or try it again in a minute.'; throw e; }
-  finally { clearTimeout(slow); }
-};
-async function startSound() {
-  if (!audible() || (badSong !== null && badSong === story.music)) return;
-  try {
-    if (!ac) { ac = new AudioContext(); ac.onstatechange = () => { speaker(); if (ac.state === 'running') startSound(); }; }
-    // Browsers keep a page silent until the first click or key; the music joins in then
-    if (ac.state !== 'running') { ac.resume(); speaker(); return; }
-    const mine = recap, music = tune || await getTune();
-    if (mine !== recap) return;
-    tune = music;
-    if (!audible() || node) return;
-    node = ac.createBufferSource(); node.buffer = tune; node.connect(ac.destination); node.start(0, at);
-  } catch (e) { console.warn('sound', e); }
-}
-const locked = () => !ac || ac.state !== 'running';
-function speaker() {
-  const on = !muted && !locked();
-  $('sound').hidden = story.music === 'none'; $('sound').setAttribute('aria-pressed', on); $('sound').title = on ? 'Mute' : 'Turn sound on';
-}
-for (const type of ['pointerup', 'keydown']) addEventListener(type, e => { if (!muted && locked() && !e.target.closest?.('#sound')) startSound(); }, true);
-$('sound').onclick = () => {
-  if (!muted && locked()) { if (!playing) { held = false; play(); } startSound(); return; }
-  muted = !muted; try { localStorage.setItem('muted', muted ? '1' : '0'); } catch {}
-  muted ? stopSound() : startSound(); speaker();
-};
+function pause() { playing = false; document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', 'Play'); }
 document.addEventListener('visibilitychange', () => document.hidden ? pause() : autoplay());
-function stopSound() { clearTimeout(soundTimer); try { node?.stop(); } catch {} node = null; }
 $('tap').onclick = () => { held = playing; playing ? pause() : play(); };
 let scrubbing = false;
 $('scrub').onchange = () => { if (scrubbing) play(); scrubbing = false; };
@@ -344,30 +345,6 @@ $('finish').onclick = () => {
 };
 function edit() { dropVideo(); finished = false; save(); renderList(); frame(); scrollTo(0, 0); }
 $('back').onclick = edit;
-
-/* ---------- music ---------- */
-let ownSong = null;
-function pickSong(id) {
-  story.music = id; badSong = null; $('song-say').textContent = ''; dropVideo(); save(); held = false;
-  rebuild(); speaker(); play();
-}
-function drawSongs() {
-  const row = (id, title) => {
-    const input = el('input', { type: 'radio', name: 'song', value: id, checked: (story.music || '') === id, onchange: () => pickSong(id) });
-    return el('label', { className: 'song' }, input, el('span', { textContent: title }));
-  };
-  const file = el('input', { type: 'file', accept: 'audio/*' });
-  file.onchange = () => {
-    if (!file.files[0]) return;
-    ownSong = file.files[0]; idb('readwrite', s => s.put(ownSong, 'song')).catch(() => {});
-    pickSong('own'); drawSongs();
-  };
-  const group = name => el('p', { className: 'group', textContent: name });
-  $('songs').replaceChildren(row('', 'Hometowns tune'), row('none', 'No music'),
-    ...(ownSong ? [row('own', ownSong.name || 'Your song')] : []),
-    el('label', { className: 'song upload' }, file, el('span', { textContent: ownSong ? 'Choose another song from this device' : 'Use a song from this device' })),
-    ...Object.entries(SONGS).flatMap(([name, list]) => [group(name), ...list.map(s => row(...s))]));
-}
 
 /* ---------- making and sharing the video ---------- */
 let busy = false, video = null, stop = null;
@@ -384,21 +361,19 @@ $('make').onclick = async () => {
   let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
   try {
     const { makeVideo } = await import('./export.js');
-    const audio = tune ||= await getTune();
-    const res = await makeVideo(recap, audio, p => { $('meter').value = p; $('pct').textContent = `Making your video: ${Math.round(p * 100)}%`; }, mine.signal);
+    const res = await makeVideo(recap, p => { $('meter').value = p; $('pct').textContent = `Making your video: ${Math.round(p * 100)}%`; }, mine.signal);
     if (mine.signal.aborted) return;
     video = res.file; $('save').href = URL.createObjectURL(video); $('done').hidden = false;
     // Phones hand the video straight to the apps; computers get each site's own upload page
     const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video] });
     $('share').hidden = !canShare; $('nets').hidden = canShare; $('save').classList.toggle('quiet', canShare);
     say(!res.instagramReady ? 'Your video is ready, but this browser can’t make the format Instagram needs. Open Hometowns in Chrome or Safari to get one that works there.'
-      : (res.silent ? 'This browser couldn’t add the music, so the video is silent. ' : '')
-        + (canShare ? 'Tap Share and pick Instagram, TikTok, WhatsApp or any other app.' : 'Your video is ready.'));
+      : canShare ? 'Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there.' : 'Your video is ready. Add a song when you post it.');
     (canShare ? $('share') : $('save')).focus();
   } catch (e) {
     if (e.name !== 'AbortError') {
       console.error(e);
-      say(e.song ? 'The song didn’t load, so the video wasn’t made. Pick another song and try again.' : e.message === 'unsupported' ? 'This browser can’t make videos. Open Hometowns in an up-to-date Chrome or Safari.' : 'The video stopped before it was finished. Close other tabs and try again.');
+      say(e.message === 'unsupported' ? 'This browser can’t make videos. Open Hometowns in an up-to-date Chrome or Safari.' : 'The video stopped before it was finished. Close other tabs and try again.');
     }
   } finally { busy = false; lock?.release?.(); $('progress').hidden = true; frame(); }
 };
@@ -416,7 +391,7 @@ const NETS = [
   ['X', () => 'https://x.com/intent/post?text=' + encodeURIComponent(caption()), 'add hometowns.mp4 to the post'],
   ['WhatsApp', () => 'https://web.whatsapp.com/', 'open a chat and attach hometowns.mp4'],
 ];
-const caption = () => [story.title || 'Everywhere I’ve lived', 'Make yours: ' + location.origin, credit(story.music)].filter(Boolean).join('\n');
+const caption = () => [story.title || 'Everywhere I’ve lived', 'Make yours: ' + location.origin].join('\n');
 $('net-list').append(...NETS.map(([name, page, how]) => el('button', { className: 'mini', type: 'button', textContent: name, onclick: () => {
   navigator.clipboard?.writeText(caption()).catch(() => {});
   $('save').click(); window.open(page(), '_blank', 'noopener');
@@ -448,7 +423,7 @@ function confetti() {
   const cv = el('canvas', { className: 'confetti' }), dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight;
   cv.width = w * dpr; cv.height = h * dpr; document.body.append(cv);
   const c = cv.getContext('2d'), POUR = 3, END = 7.5;
-  const inks = [['#2447b8', '#122a72', '#7f9bf0'], ['#ffffff', '#ccd5ee', '#ffffff'], ['#f7c02f', '#b98208', '#fff0b0'], ['#ef5f7c', '#a92f4a', '#ffc0cc'], ['#3fbdb2', '#1c7a72', '#b9f3ec'], ['#9a83ea', '#5f48b3', '#dcd2ff']];
+  const inks = [['#2447b8', '#122a72', '#7f9bf0'], ['#5fb3f0', '#2b78b5', '#cfe9ff'], ['#f7c02f', '#b98208', '#fff0b0'], ['#ef5f7c', '#a92f4a', '#ffc0cc'], ['#3fbdb2', '#1c7a72', '#b9f3ec'], ['#9a83ea', '#5f48b3', '#dcd2ff']];
   const rnd = (a, b) => a + Math.random() * (b - a);
   const bits = Array.from({ length: Math.round(Math.min(760, 170 + w * .42)) }, (_, i) => {
     const near = Math.random() ** 1.6, size = 6 + near * 10; // nearer pieces are bigger and fall faster
@@ -583,20 +558,13 @@ $('fill-here').onclick = () => {
   }, e => fillSay(e.code === 1 ? 'Your phone said no to sharing where you are. Search for your city instead.' : 'Your place couldn’t be found just now. Search for your city instead.'), { timeout: 15000, maximumAge: 6e5 });
 };
 
-/* ---------- looks, title, start ---------- */
+/* ---------- title, start ---------- */
 // The example gets its photos after the page is up
 let dressed;
 async function dressDemo() {
   dressed ||= Promise.all(EXAMPLE.cities.map(async c => { try { c.photo = await createImageBitmap(await (await fetch(`demo/${c.pic}.jpg`)).blob()); } catch {} }));
   await dressed; if (stage === 'landing') { at = 0; rebuild(); if (calm) { at = recap.duration - .5; paint(); at = 0; } }
 }
-$('looks').append(...Object.entries(THEMES).map(([id, t]) => {
-  const input = el('input', { type: 'radio', name: 'look', value: id, onchange: () => { story.theme = id; dropVideo(); save(); rebuild(); } });
-  input.setAttribute('aria-label', t.label);
-  const i = el('i'); const [a, b, c] = [t.scenes[0][0], t.plate === '#ffffff' ? t.scenes[0][1] : t.plate, (t.scenes[1] || t.scenes[0])[0]];
-  i.style.background = `linear-gradient(135deg, ${a} 0 38%, ${b} 38% 66%, ${c} 66%)`;
-  return el('label', { title: t.label }, input, i);
-}));
 $('title').oninput = e => { story.title = e.target.value.trim(); changed(); };
 $('own').onclick = () => { history.replaceState(null, '', location.pathname); start(); scrollTo(0, 0); };
 addEventListener('hashchange', () => start());
@@ -610,16 +578,13 @@ async function start() {
   visiting = !!shared;
   if (shared) story = shared;
   else {
-    story = { title: '', theme: 'facades', cities: [] }; ownSong = null;
-    try { story = await idb('readonly', s => s.get('story')) || story; ownSong = await idb('readonly', s => s.get('song')) || null; } catch {}
-    if (story.music === 'own' && !ownSong) story.music = '';
+    story = { title: '', cities: [] };
+    try { story = await idb('readonly', s => s.get('story')) || story; } catch {}
     finished = !!story.finished && !new URLSearchParams(location.search).has('paid');
-    if (!THEMES[story.theme]) story.theme = 'facades';
     await Promise.all(story.cities.map(hydrate));
   }
   $('title').value = story.title;
-  document.querySelector(`input[name=look][value=${story.theme}]`).checked = true;
-  stage = ''; renderList(); frame(); rebuild(); drawSongs(); speaker();
+  stage = ''; renderList(); frame(); rebuild();
   if (calm && recap) { at = recap.duration - .5; paint(); at = 0; }
   if (stage === 'landing') dressDemo();
   autoplay();

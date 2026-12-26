@@ -6,15 +6,9 @@ const COBALT = '#17348c', WHITE = '#ffffff';
 const SIGN = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 const TEXT = '"Sofia Sans Variable", system-ui, sans-serif';
 
-// Each scene is a [sea, land] pair: the wall the plates are screwed to.
-export const THEMES = {
-  facades: { label: 'Façades', scenes: [['#f6b3aa', '#fbd0c8'], ['#f5c342', '#fad981'], ['#86cfc9', '#b0e2dc'], ['#b9abe6', '#d3caf2'], ['#a5cc7f', '#c5e0a9']],
-    border: '#ffffff', dot: COBALT, plate: COBALT, onPlate: WHITE, tag: WHITE, onTag: COBALT, trail: COBALT },
-  azulejo: { label: 'Azulejo', scenes: [['#eef3fb', '#2f5cc0'], ['#eef3fb', '#2449a5']],
-    border: '#8fabe6', dot: '#cfdcf7', plate: '#ffffff', onPlate: '#17348c', tag: '#f5c342', onTag: '#17348c', trail: '#f5a51d' },
-  night: { label: 'Night', scenes: [['#0f1838', '#1d2b5c'], ['#1b1440', '#33256b'], ['#0b2436', '#153f5a']],
-    border: '#46569a', dot: '#ffd76a', plate: '#ffd76a', onPlate: '#141d42', tag: WHITE, onTag: '#141d42', trail: '#ffd76a' },
-};
+// Blue and white like azulejo tiles. Each scene is a [sea, land] pair, one per city in turn.
+export const THEME = { scenes: [['#eef3fb', '#2f5cc0'], ['#eef3fb', '#2449a5']],
+  border: '#8fabe6', dot: '#cfdcf7', plate: '#ffffff', onPlate: COBALT, tag: '#f5c342', onTag: COBALT, trail: '#f5a51d' };
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -178,8 +172,8 @@ export function drawTrails(ctx, pts, P, th, u) {
   for (let i = 1; i < pts.length; i++) trail(ctx, P, pts[i - 1], pts[i], 1, th, 5 * u, .85);
 }
 
-export function build(story, credit = '') {
-  const th = THEMES[story.theme] || THEMES.facades, pts = layout(story.cities.slice(0, MAX_CITIES)), n = pts.length;
+export function build(story) {
+  const th = THEME, pts = layout(story.cities.slice(0, MAX_CITIES)), n = pts.length;
   const title = story.title || 'Everywhere I’ve lived', st = stats(pts);
   const INTRO = 2, OUTRO = 4.6;
   // Aim for a minute, so long lives move faster, but never too fast to read (100 cities is just under Instagram's 3)
@@ -261,11 +255,6 @@ export function build(story, credit = '') {
     tags.forEach((g, i) => { plate(ctx, { ...g, cx: x + ws[i] / 2, top: 1310, scale: pop((a - .5 - i * .15) / .45) }); x += ws[i] + 26; });
     ctx.globalAlpha = clamp((a - 1.2) / .4);
     plate(ctx, { cx: W / 2, top: 1548, text: 'made with Hometowns', size: 44, max: 600, bg: th.plate, fg: th.onPlate, weight: 700 });
-    if (credit) {
-      ctx.font = `600 27px ${TEXT}`; const w = Math.min(860, ctx.measureText(credit).width);
-      ctx.fillStyle = WHITE; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 22, 1640, w + 44, 48, 12); ctx.fill();
-      ctx.fillStyle = COBALT; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(credit, W / 2, 1673, 860);
-    }
     ctx.globalAlpha = 1;
   }
 
@@ -302,7 +291,7 @@ export function build(story, credit = '') {
     }
     ctx.restore();
   }
-  return { duration, draw, arrivals: scenes.map(s => s.t1), holdAt: i => scenes[i] ? Math.min(scenes[i].t2 - .05, scenes[i].t1 + 1.3) : 0, outAt };
+  return { duration, draw, legs: scenes.map(s => [s.t0, s.t1, s.t2]), arrivals: scenes.map(s => s.t1), holdAt: i => scenes[i] ? Math.min(scenes[i].t2 - .05, scenes[i].t1 + 1.3) : 0, outAt };
 }
 
 export const fontsReady = () => Promise.all([`800 100px ${SIGN}`, `600 40px ${SIGN}`, `650 40px ${TEXT}`].flatMap(f => [document.fonts.load(f), document.fonts.load(f, 'ął')]));
