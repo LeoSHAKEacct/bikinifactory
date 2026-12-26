@@ -1,4 +1,5 @@
 // World shapes, city list and search. Mercator throughout: the world is 1 unit wide.
+import { lang, otherNames } from './lang.js';
 export const px = lon => (lon + 180) / 360;
 export const py = lat => {
   const s = Math.sin(Math.max(-84, Math.min(84, lat)) * Math.PI / 180);
@@ -8,8 +9,8 @@ export const km = (a, b) => {
   const r = Math.PI / 180, s = Math.sin((b.lat - a.lat) * r / 2), t = Math.sin((b.lon - a.lon) * r / 2);
   return 12742 * Math.asin(Math.min(1, Math.sqrt(s * s + Math.cos(a.lat * r) * Math.cos(b.lat * r) * t * t)));
 };
-const names = new Intl.DisplayNames(['en'], { type: 'region' });
-export const country = cc => { try { return names.of(cc); } catch { return cc; } };
+const names = {};
+export const country = (cc, l = lang) => { try { return (names[l] ||= new Intl.DisplayNames([l === 'pt' ? 'pt-PT' : l], { type: 'region' })).of(cc); } catch { return cc; } };
 export const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ß/g, 'ss').replace(/ı/g, 'i').replace(/['’‘.-]/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -89,10 +90,11 @@ export function search(text, max = 6) {
   const alias = ALIAS[q];
   const top = [], exact = [], start = [], word = [];
   for (const c of cities) {
-    if (where && !fold(c.region).startsWith(where) && !fold(country(c.cc)).startsWith(where) && c.cc.toLowerCase() !== where) continue;
-    if (alias && c.key === alias) top.push(c);
+    if (where && !fold(c.region).startsWith(where) && !fold(country(c.cc)).startsWith(where) && !fold(country(c.cc, 'en')).startsWith(where) && c.cc.toLowerCase() !== where) continue;
+    const other = otherNames(c)?.map(fold);
+    if (alias && c.key === alias || other?.includes(q)) top.push(c);
     else if (c.key === q) exact.push(c);
-    else if (c.key.startsWith(q)) start.length < max && start.push(c);
+    else if (c.key.startsWith(q) || other?.some(o => o.startsWith(q))) start.length < max && start.push(c);
     else if (word.length < max && c.key.includes(' ' + q)) word.push(c);
   }
   // Two exact matches lead, then the biggest names that start with the text

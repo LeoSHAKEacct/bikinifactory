@@ -1,5 +1,6 @@
 // Draws the recap. Every frame is a pure function of time, so the preview and the exported video match.
 import { world, px, py, km, country } from './geo.js';
+import { lang, tr, place } from './lang.js';
 
 export const W = 1080, H = 1920, FPS = 30, MAX_CITIES = 100;
 const COBALT = '#17348c', WHITE = '#ffffff';
@@ -34,7 +35,7 @@ export function layout(cities) {
   return cities.map(c => {
     let x = px(c.lon); const y = py(c.lat);
     if (prev) x += Math.round(prev.x - x);
-    return prev = { ...c, x, y };
+    return prev = { ...c, name: place(c), x, y };
   });
 }
 
@@ -46,7 +47,7 @@ export function stats(cities) {
     km: Math.round(cities.slice(1).reduce((s, c, i) => s + km(cities[i], c), 0)),
   };
 }
-export const years = c => c.from ? (c.now ? `${c.from}–now` : c.to && c.to !== c.from ? `${c.from}–${c.to}` : `${c.from}`) : c.to ? `until ${c.to}` : c.now ? 'home now' : '';
+export const years = c => c.from ? (c.now ? tr('{0}–now', c.from) : c.to && c.to !== c.from ? `${c.from}–${c.to}` : `${c.from}`) : c.to ? tr('until {0}', c.to) : c.now ? tr('home now') : '';
 
 // Camera that fits every place inside rect of a vw × vh view
 export function fit(pts, vw, vh, rect, minW = .03) {
@@ -174,7 +175,7 @@ export function drawTrails(ctx, pts, P, th, u) {
 
 export function build(story) {
   const th = THEME, pts = layout(story.cities.slice(0, MAX_CITIES)), n = pts.length;
-  const title = story.title || 'Everywhere I’ve lived', st = stats(pts);
+  const title = story.title || tr('Everywhere I’ve lived'), st = stats(pts);
   const INTRO = 2, OUTRO = 4.6;
   // Aim for a minute, so long lives move faster, but never too fast to read (100 cities is just under Instagram's 3)
   let flyT = 1.6, holds = pts.map(p => 1.8 + (p.photo ? .7 : 0) + (p.note ? Math.min(1.8, .4 + p.note.length / 45) : 0));
@@ -247,14 +248,14 @@ export function build(story) {
     drawPlaces(ctx, pts, P, th, 1, [50, 560, W - 50, 1270], i => clamp((a - i * Math.min(.12, 1 / n)) / .35), 58);
     const o = { cx: W / 2, text: title, size: 120, max: 800, lines: 2, bg: th.plate, fg: th.onPlate };
     plate(ctx, { ...o, top: 290, scale: pop(a / .45) });
-    const figures = [[st.cities, st.cities === 1 ? 'city' : 'cities'], [st.countries, st.countries === 1 ? 'country' : 'countries']];
-    if (st.km > 0) figures.push([st.km.toLocaleString('en'), 'km moved']);
+    const figures = [[st.cities, tr(st.cities === 1 ? 'city' : 'cities')], [st.countries, tr(st.countries === 1 ? 'country' : 'countries')]];
+    if (st.km > 0) figures.push([st.km.toLocaleString(lang === 'pt' ? 'pt-PT' : lang), tr('km moved')]);
     const tags = figures.map(([v, l]) => ({ text: String(v), over: l, overSize: .42, size: 116, max: 330, bg: th.tag, fg: th.onTag, lines: 1 }));
     const ws = tags.map(g => plate(ctx, { ...g, measure: true }).w), sum = ws.reduce((x, y) => x + y, 0) + 26 * (ws.length - 1);
     let x = W / 2 - sum / 2;
     tags.forEach((g, i) => { plate(ctx, { ...g, cx: x + ws[i] / 2, top: 1310, scale: pop((a - .5 - i * .15) / .45) }); x += ws[i] + 26; });
     ctx.globalAlpha = clamp((a - 1.2) / .4);
-    plate(ctx, { cx: W / 2, top: 1548, text: 'made with Hoptowns', size: 44, max: 600, bg: th.plate, fg: th.onPlate, weight: 700 });
+    plate(ctx, { cx: W / 2, top: 1548, text: tr('made with Hoptowns'), size: 44, max: 600, bg: th.plate, fg: th.onPlate, weight: 700 });
     ctx.globalAlpha = 1;
   }
 

@@ -1,5 +1,6 @@
 import { loadWorld, loadTowns, search, nearest, country } from './geo.js';
 import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
+import { LANGS, lang, setLang, tr, place, translatePage } from './lang.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
@@ -7,7 +8,7 @@ const NOW = new Date().getFullYear();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 900px)');
 
-const EXAMPLE = { title: 'Everywhere I’ve lived', cities: [
+const EXAMPLE = { title: '', cities: [
   { name: 'Medellín', cc: 'CO', lat: 6.251, lon: -75.564, from: 1992, to: 2010, note: 'Where I learned to dance', pic: 'medellin' },
   { name: 'Buenos Aires', cc: 'AR', lat: -34.613, lon: -58.377, from: 2010, to: 2012, note: 'Film school and cheap wine', pic: 'buenosaires' },
   { name: 'Barcelona', cc: 'ES', lat: 41.389, lon: 2.159, from: 2012, to: 2013, note: 'Nine flatmates, one bathroom', pic: 'barcelona' },
@@ -46,7 +47,7 @@ function save() {
 function flush() {
   clearTimeout(saveTimer); saveTimer = null;
   const data = { ...story, finished, cities: story.cities.map(({ photo, url, id, ...c }) => c) };
-  idb('readwrite', s => s.put(data, 'story')).catch(() => { $('q-help').textContent = 'This browser isn’t saving your story, so keep the page open until you’ve made the video.'; });
+  idb('readwrite', s => s.put(data, 'story')).catch(() => { $('q-help').textContent = tr('This browser isn’t saving your story, so keep the page open until you’ve made the video.'); });
 }
 addEventListener('pagehide', () => saveTimer && flush());
 
@@ -95,8 +96,8 @@ function renderList(focus) {
     const label = years(c);
     const inner = [
       c.url ? el('img', { src: c.url, alt: '' }) : null,
-      el('span', { className: 'who' }, el('b', { textContent: c.name }), el('small', { textContent: [c.region !== c.name && c.region, country(c.cc)].filter(Boolean).join(', ') })),
-      label ? el('span', { className: 'yrs', textContent: label }) : visiting || isOpen ? null : el('span', { className: 'yrs none', textContent: 'Add years' }),
+      el('span', { className: 'who' }, el('b', { textContent: place(c) }), el('small', { textContent: [c.region !== c.name && c.region, country(c.cc)].filter(Boolean).join(', ') })),
+      label ? el('span', { className: 'yrs', textContent: label }) : visiting || isOpen ? null : el('span', { className: 'yrs none', textContent: tr('Add years') }),
     ];
     if (visiting) { li.append(el('div', { className: 'row' }, ...inner)); if (c.note) li.append(el('p', { className: 'memory', textContent: c.note })); return li; }
     const row = el('button', { className: 'row', type: 'button', onclick: () => { open = isOpen ? null : c.id; renderList('row' + c.id); } }, ...inner);
@@ -121,7 +122,7 @@ function swipe(li, face, c) {
     const x = e.clientX - x0;
     if (!moved) {
       if (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.clientY - y0)) return;
-      moved = true; li.classList.add('swiping'); face.setPointerCapture(e.pointerId);
+      moved = true; li.dataset.delete = tr('Delete'); li.classList.add('swiping'); face.setPointerCapture(e.pointerId);
     }
     dx = Math.min(0, x); face.style.transform = `translateX(${dx}px)`;
     li.classList.toggle('sure', -dx > li.clientWidth * .4);
@@ -150,11 +151,11 @@ function remove(c) {
   const i = story.cities.indexOf(c);
   if (i < 0) return;
   forget();
-  const undo = el('button', { className: 'mini', type: 'button', textContent: 'Undo', onclick: () => {
+  const undo = el('button', { className: 'mini', type: 'button', textContent: tr('Undo'), onclick: () => {
     clearTimeout(gone.timer); gone = null;
     story.cities.splice(Math.min(i, story.cities.length), 0, c); sortByYear(); changed(); flush(); renderList('row' + c.id); frame();
   } });
-  const bar = el('li', { className: 'gone' }, el('span', { textContent: `${c.name} deleted` }), undo);
+  const bar = el('li', { className: 'gone' }, el('span', { textContent: tr('{0} deleted', place(c)) }), undo);
   bar.setAttribute('role', 'status');
   gone = { c, i, bar, timer: setTimeout(forget, 8000) };
   story.cities.splice(i, 1); if (open === c.id) open = null;
@@ -163,14 +164,14 @@ function remove(c) {
 
 function editor(c, i) {
   const err = el('p', { className: 'err' }); err.setAttribute('role', 'alert'); err.hidden = true;
-  const field = (id, value) => el('input', { id: id + c.id, type: 'text', inputMode: 'numeric', maxLength: 4, value: value || '', placeholder: 'Year', autocomplete: 'off' });
+  const field = (id, value) => el('input', { id: id + c.id, type: 'text', inputMode: 'numeric', maxLength: 4, value: value || '', placeholder: tr('Year'), autocomplete: 'off' });
   const from = field('from', c.from), to = field('to', c.to);
   const now = el('input', { type: 'checkbox', checked: !!c.now });
-  const toBox = el('label', {}, el('span', { textContent: 'Until' }), to); toBox.hidden = !!c.now;
+  const toBox = el('label', {}, el('span', { textContent: tr('Until') }), to); toBox.hidden = !!c.now;
   const read = () => {
     const y = v => v.trim() === '' ? undefined : /^\d{4}$/.test(v.trim()) && +v >= 1900 && +v <= NOW ? +v.trim() : null;
     const a = y(from.value), b = now.checked ? undefined : y(to.value);
-    const bad = a === null || b === null ? `Use a four-digit year between 1900 and ${NOW}.` : a && b && b < a ? 'The last year is before the first one.' : '';
+    const bad = a === null || b === null ? tr('Use a four-digit year between 1900 and {0}.', NOW) : a && b && b < a ? tr('The last year is before the first one.') : '';
     err.textContent = bad; err.hidden = !bad;
     if (bad) return false;
     c.from = a; c.to = b; c.now = now.checked;
@@ -179,7 +180,7 @@ function editor(c, i) {
   const commit = () => { if (read()) changed(c); };
   from.onchange = to.onchange = commit;
   now.onchange = () => { toBox.hidden = now.checked; commit(); };
-  const note = el('textarea', { value: c.note || '', maxLength: 90, rows: 2, placeholder: 'First job, best friends, the flat above the bakery…' });
+  const note = el('textarea', { value: c.note || '', maxLength: 90, rows: 2, placeholder: tr('First job, best friends, the flat above the bakery…') });
   note.oninput = () => { c.note = note.value.replace(/\s+/g, ' ').trim(); changed(c); };
 
   const file = el('input', { type: 'file', accept: 'image/*' });
@@ -189,16 +190,16 @@ function editor(c, i) {
       const blob = await shrink(file.files[0]);
       if (c.url) URL.revokeObjectURL(c.url);
       c.blob = blob; await hydrate(c); read(); changed(c); renderList('row' + c.id);
-    } catch { err.textContent = 'That photo couldn’t be opened. Try a JPG or PNG.'; err.hidden = false; }
+    } catch { err.textContent = tr('That photo couldn’t be opened. Try a JPG or PNG.'); err.hidden = false; }
   };
   const pic = el('div', { className: 'pic' },
-    c.url ? el('img', { src: c.url, alt: `Your photo for ${c.name}` }) : null,
-    el('label', {}, file, el('span', { className: 'mini', textContent: c.url ? 'Change photo' : 'Add a photo' })),
-    c.url ? el('button', { className: 'mini', type: 'button', textContent: 'Remove photo', onclick: () => { URL.revokeObjectURL(c.url); delete c.url; delete c.blob; delete c.photo; read(); changed(c); renderList('row' + c.id); } }) : null);
+    c.url ? el('img', { src: c.url, alt: tr('Your photo for {0}', place(c)) }) : null,
+    el('label', {}, file, el('span', { className: 'mini', textContent: c.url ? tr('Change photo') : tr('Add a photo') })),
+    c.url ? el('button', { className: 'mini', type: 'button', textContent: tr('Remove photo'), onclick: () => { URL.revokeObjectURL(c.url); delete c.url; delete c.blob; delete c.photo; read(); changed(c); renderList('row' + c.id); } }) : null);
 
   const swap = j => { read(); [story.cities[i], story.cities[j]] = [story.cities[j], story.cities[i]]; changed(c); renderList('row' + c.id); };
   const mini = (t, fn, off) => el('button', { className: 'mini', type: 'button', textContent: t, onclick: fn, disabled: !!off });
-  const done = mini('Done', () => {
+  const done = mini(tr('Done'), () => {
     if (!read()) return;
     open = null; sortByYear(); changed(c); renderList(wide.matches && !$('add').hidden ? 'q' : 'row' + c.id);
     $($('add').hidden ? 'more' : 'add').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
@@ -206,14 +207,14 @@ function editor(c, i) {
   done.classList.add('solid');
   const several = story.cities.length > 1;
   return el('div', { className: 'edit' },
-    el('div', { className: 'pair' }, el('label', {}, el('span', { textContent: 'From' }), from), toBox, el('label', { className: 'check' }, now, el('span', { textContent: 'I live here now' }))),
+    el('div', { className: 'pair' }, el('label', {}, el('span', { textContent: tr('From') }), from), toBox, el('label', { className: 'check' }, now, el('span', { textContent: tr('I live here now') }))),
     err,
-    el('label', {}, el('span', { textContent: 'One line about living there' }), note),
+    el('label', {}, el('span', { textContent: tr('One line about living there') }), note),
     pic,
     el('div', { className: 'tools' }, done,
-      several ? mini('Move up', () => swap(i - 1), !canSwap(i, i - 1)) : null,
-      several ? mini('Move down', () => swap(i + 1), !canSwap(i, i + 1)) : null,
-      mini('Delete', () => remove(c))));
+      several ? mini(tr('Move up'), () => swap(i - 1), !canSwap(i, i - 1)) : null,
+      several ? mini(tr('Move down'), () => swap(i + 1), !canSwap(i, i + 1)) : null,
+      mini(tr('Delete'), () => remove(c))));
 }
 
 let changeTimer;
@@ -228,7 +229,7 @@ let hits = [], active = -1, noMatch = '';
 function drawHits() {
   $('hits').replaceChildren(...hits.map((c, i) => {
     const li = el('li', { id: 'hit' + i, onpointerdown: e => e.preventDefault(), onclick: () => choose(c) },
-      el('b', { textContent: c.name }), el('span', { textContent: [c.region !== c.name && c.region, country(c.cc)].filter(Boolean).join(', ') }));
+      el('b', { textContent: place(c) }), el('span', { textContent: [c.region !== c.name && c.region, country(c.cc)].filter(Boolean).join(', ') }));
     li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === active);
     return li;
   }));
@@ -240,7 +241,7 @@ function drawHits() {
 function lookup() {
   const v = $('q').value.trim();
   hits = v ? search(v) : []; active = hits.length ? 0 : -1;
-  noMatch = v.length > 2 && !hits.length ? `No place called “${v}” in the list. Try the nearest bigger town.` : '';
+  noMatch = v.length > 2 && !hits.length ? tr('No place called “{0}” in the list. Try the nearest bigger town.', v) : '';
   drawHits();
 }
 $('q').oninput = lookup;
@@ -273,12 +274,12 @@ function frame() {
   $('fill-open').hidden = !$('fill').hidden; if (visiting || finished) $('fill').hidden = true;
   $('add').hidden = visiting || n >= limit();
   $('more').hidden = visiting || n < limit() || limit() >= MAX_CITIES;
-  $('more-why').textContent = `${n > limit() ? `You have ${n} cities and ${limit()} are unlocked.` : `You’ve used all ${limit()} of your cities.`} Another 5 cost $1, paid once. No subscription.`;
-  $('ask').textContent = n ? 'Where did you move next?' : 'Where does your story start?';
+  $('more-why').textContent = (n > limit() ? tr('You have {0} cities and {1} are unlocked.', n, limit()) : tr('You’ve used all {0} of your cities.', limit())) + ' ' + tr('Another 5 cost $1, paid once. No subscription.');
+  $('ask').textContent = n ? tr('Where did you move next?') : tr('Where does your story start?');
   $('visitor').hidden = !visiting;
   $('title-field').hidden = visiting;
   $('shared-title').className = visiting ? 'sr shown' : 'sr';
-  $('shared-title').textContent = story.title || 'Everywhere I’ve lived';
+  $('shared-title').textContent = story.title || tr('Everywhere I’ve lived');
   $('example').hidden = !!n;
   $('demo-credit').hidden = stage !== 'landing';
   $('make').hidden = !n || visiting || busy || !!video;
@@ -286,7 +287,7 @@ function frame() {
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
 }
-const current = () => story.cities.length ? story : EXAMPLE;
+const current = () => story.cities.length ? story : { ...EXAMPLE, cities: EXAMPLE.cities.map(c => ({ ...c, note: tr(c.note) })) };
 
 function drawOverview() {
   if (!ready) return;
@@ -300,7 +301,7 @@ function drawOverview() {
   const s = vw / cam.w, P = (x, y) => [vw / 2 + (x - cam.x) * s, vh / 2 + (y - cam.y) * s];
   drawTrails(ctx, pts, P, th, dpr * .7);
   drawPlaces(ctx, pts, P, th, dpr * .5, [4, 56 * dpr, vw - 4, vh - 20 * dpr]);
-  cv.setAttribute('aria-label', pts.length ? `Map of ${pts.map(p => p.name).join(', ')}` : 'World map');
+  cv.setAttribute('aria-label', pts.length ? tr('Map of {0}', pts.map(p => p.name).join(', ')) : tr('World map'));
 }
 
 /* ---------- player ---------- */
@@ -344,7 +345,7 @@ function moveRoute() {
   const stop = ended ? 'end' : before ? 'start' : i;
   if (stop !== route.stop) {
     route.stop = stop;
-    $('here-name').textContent = ended ? 'All of it' : before ? 'Start' : places[i].name;
+    $('here-name').textContent = ended ? tr('All of it') : before ? tr('Start') : place(places[i]);
     $('here-years').textContent = typeof stop === 'number' ? years(places[i]) : '';
     route.sign = $('here').offsetWidth;
     $('scrub').setAttribute('aria-valuetext', `${$('here-name').textContent} ${$('here-years').textContent}`.trim());
@@ -378,10 +379,10 @@ function autoplay() {
 }
 function play() {
   if (!recap || playing) return;
-  playing = true; last = performance.now(); document.body.classList.add('playing'); $('tap').setAttribute('aria-label', 'Pause');
+  playing = true; last = performance.now(); document.body.classList.add('playing'); $('tap').setAttribute('aria-label', tr('Pause'));
   requestAnimationFrame(tick);
 }
-function pause() { playing = false; document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', 'Play'); }
+function pause() { playing = false; document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', tr('Play')); }
 document.addEventListener('visibilitychange', () => document.hidden ? pause() : autoplay());
 $('tap').onclick = () => { held = playing; playing ? pause() : play(); };
 let scrubbing = false;
@@ -404,32 +405,32 @@ function dropVideo() {
   $('done').hidden = true; say('');
 }
 $('make').onclick = async () => {
-  if (story.cities.length > limit()) return say(`Your video can have ${limit()} cities. Unlock 5 more under your list, or delete some.`);
+  if (story.cities.length > limit()) return say(tr('Your video can have {0} cities. Unlock 5 more under your list, or delete some.', limit()));
   pause(); say(''); busy = true; stop = new AbortController(); const mine = stop;
-  $('make').hidden = $('link').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = 'Making your video';
+  $('make').hidden = $('link').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = tr('Making your video');
   let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
   try {
     const { makeVideo } = await import('./export.js');
-    const res = await makeVideo(recap, p => { $('meter').value = p; $('pct').textContent = `Making your video: ${Math.round(p * 100)}%`; }, mine.signal);
+    const res = await makeVideo(recap, p => { $('meter').value = p; $('pct').textContent = tr('Making your video: {0}%', Math.round(p * 100)); }, mine.signal);
     if (mine.signal.aborted) return;
     video = res.file; $('save').href = URL.createObjectURL(video); $('done').hidden = false;
     // Phones hand the video straight to the apps; computers get each site's own upload page
     const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video] });
     $('share').hidden = !canShare; $('nets').hidden = canShare; $('save').classList.toggle('quiet', canShare);
-    say(!res.instagramReady ? 'Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.'
-      : canShare ? 'Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there.' : 'Your video is ready. Add a song when you post it.');
+    say(!res.instagramReady ? tr('Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.')
+      : canShare ? tr('Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there.') : tr('Your video is ready. Add a song when you post it.'));
     (canShare ? $('share') : $('save')).focus();
   } catch (e) {
     if (e.name !== 'AbortError') {
       console.error(e);
-      say(e.message === 'unsupported' ? 'This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari.' : 'The video stopped before it was finished. Close other tabs and try again.');
+      say(e.message === 'unsupported' ? tr('This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari.') : tr('The video stopped before it was finished. Close other tabs and try again.'));
     }
   } finally { busy = false; lock?.release?.(); $('progress').hidden = true; frame(); }
 };
-$('cancel').onclick = () => { stop?.abort(); $('pct').textContent = 'Stopping'; };
+$('cancel').onclick = () => { stop?.abort(); $('pct').textContent = tr('Stopping'); };
 $('share').onclick = async () => {
   try { await navigator.share({ files: [video] }); }
-  catch (e) { if (e.name !== 'AbortError') say('Sharing didn’t open. Save the video and post it from Instagram.'); }
+  catch (e) { if (e.name !== 'AbortError') say(tr('Sharing didn’t open. Save the video and post it from Instagram.')); }
 };
 // [name, page that opens, what to do there]
 const NETS = [
@@ -440,28 +441,28 @@ const NETS = [
   ['X', () => 'https://x.com/intent/post?text=' + encodeURIComponent(caption()), 'add hoptowns.mp4 to the post'],
   ['WhatsApp', () => 'https://web.whatsapp.com/', 'open a chat and attach hoptowns.mp4'],
 ];
-const caption = () => [story.title || 'Everywhere I’ve lived', 'Make yours: ' + location.origin].join('\n');
+const caption = () => [story.title || tr('Everywhere I’ve lived'), tr('Make yours: {0}', location.origin)].join('\n');
 $('net-list').append(...NETS.map(([name, page, how]) => el('button', { className: 'mini', type: 'button', textContent: name, onclick: () => {
   navigator.clipboard?.writeText(caption()).catch(() => {});
   $('save').click(); window.open(page(), '_blank', 'noopener');
-  say(`The video is saved and a caption is copied. In ${name}, ${how}.`);
+  say(tr('The video is saved and a caption is copied. In {0}, {1}.', name, tr(how)));
 } })));
 $('link').onclick = async () => {
   const url = location.href.split('#')[0] + '#s=' + pack(story);
-  const photos = story.cities.some(c => c.blob) ? ' Photos aren’t included.' : '';
-  try { await navigator.clipboard.writeText(url); say('Link copied. Anyone with it can see your cities, years and notes.' + photos); }
-  catch { prompt('Copy this link to your story:', url); }
+  const photos = story.cities.some(c => c.blob) ? ' ' + tr('Photos aren’t included.') : '';
+  try { await navigator.clipboard.writeText(url); say(tr('Link copied. Anyone with it can see your cities, years and notes.') + photos); }
+  catch { prompt(tr('Copy this link to your story:'), url); }
 };
 
 /* ---------- five more cities for $1 ---------- */
 $('unlock').onclick = async () => {
-  const b = $('unlock'); b.disabled = true; $('more-say').textContent = 'Opening the payment page';
+  const b = $('unlock'); b.disabled = true; $('more-say').textContent = tr('Opening the payment page');
   try {
     flush();
     const r = await fetch('api/checkout', { method: 'POST' }), j = await r.json().catch(() => ({}));
     if (j.url) return location.assign(j.url);
-    $('more-say').textContent = r.status === 502 ? 'The payment page didn’t open. You haven’t been charged. Try again in a minute.' : 'Payments aren’t open yet. Your story is saved, so you can add more cities later.';
-  } catch { $('more-say').textContent = 'You seem to be offline. Connect and try again.'; }
+    $('more-say').textContent = r.status === 502 ? tr('The payment page didn’t open. You haven’t been charged. Try again in a minute.') : tr('Payments aren’t open yet. Your story is saved, so you can add more cities later.');
+  } catch { $('more-say').textContent = tr('You seem to be offline. Connect and try again.'); }
   b.disabled = false;
 };
 addEventListener('pageshow', () => { $('unlock').disabled = false; });
@@ -518,12 +519,12 @@ async function checkPacks() {
     frame(); foundButton();
     if (id) {
       history.replaceState(null, '', location.pathname + location.hash);
-      if (packs) { confetti(); $('q-help').textContent = `Thank you! You can now add up to ${limit()} cities.`; $('add').scrollIntoView({ block: 'center' }); }
-      else { $('more').hidden || ($('more-say').textContent = 'That payment didn’t go through, so nothing was unlocked.'); }
+      if (packs) { confetti(); $('q-help').textContent = tr('Thank you! You can now add up to {0} cities.', limit()); $('add').scrollIntoView({ block: 'center' }); }
+      else { $('more').hidden || ($('more-say').textContent = tr('That payment didn’t go through, so nothing was unlocked.')); }
     }
   } catch (e) {
     // the id stays in the address, so a reload tries again
-    if (id) $($('more').hidden ? 'q-help' : 'more-say').textContent = 'Your payment couldn’t be checked just now. Reload this page in a minute to get your cities.';
+    if (id) $($('more').hidden ? 'q-help' : 'more-say').textContent = tr('Your payment couldn’t be checked just now. Reload this page in a minute to get your cities.');
   }
 }
 
@@ -548,19 +549,19 @@ function drawFound() {
   $('fill-ways').hidden = !!found.length; $('fill-found').hidden = !found.length;
   $('found').replaceChildren(...found.map(f => el('li', {}, el('label', {},
     el('input', { type: 'checkbox', checked: f.on, onchange: e => { f.on = e.target.checked; keepFound(); foundButton(); } }),
-    el('span', { className: 'who' }, el('b', { textContent: f.name }), el('small', { textContent: country(f.cc) })),
+    el('span', { className: 'who' }, el('b', { textContent: place(f) }), el('small', { textContent: country(f.cc) })),
     el('span', { className: 'yrs', textContent: years(f) })))));
   foundButton();
 }
 function foundButton() {
   const n = found.filter(f => f.on).length, room = Math.max(0, limit() - story.cities.length), add = Math.min(n, room);
-  $('found-add').disabled = !add; $('found-add').textContent = !add ? 'Add cities' : n > room ? (add === 1 ? 'Add the first one' : `Add the first ${add}`) : `Add ${add} ${add === 1 ? 'city' : 'cities'}`;
-  if (found.length) fillSay(n > room ? (room ? `You have room for ${room} now. The rest will wait here while you unlock more.` : 'Your cities are full. Unlock 5 more and these will be waiting here.') : '');
+  $('found-add').disabled = !add; $('found-add').textContent = !add ? tr('Add cities') : n > room ? (add === 1 ? tr('Add the first one') : tr('Add the first {0}', add)) : add === 1 ? tr('Add 1 city') : tr('Add {0} cities', add);
+  if (found.length) fillSay(n > room ? (room ? tr('You have room for {0} now. The rest will wait here while you unlock more.', room) : tr('Your cities are full. Unlock 5 more and these will be waiting here.')) : '');
 }
 $('found-add').onclick = async () => {
   const picked = found.filter(f => f.on).slice(0, limit() - story.cities.length);
   if (!picked.length) return;
-  $('found-add').disabled = true; fillSay('Adding your cities');
+  $('found-add').disabled = true; fillSay(tr('Adding your cities'));
   if (picked.some(f => f.now)) story.cities.forEach(c => { if (c.now) c.now = false; });
   for (const { files, on, sure, ...f } of picked) {
     const c = { ...f }; uid(c);
@@ -578,33 +579,42 @@ $('found-add').onclick = async () => {
 $('found-no').onclick = () => { found = []; keepFound(); drawFound(); fillSay(''); };
 $('fill-photos').onchange = async e => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
-  fillSay('Looking through your photos');
+  fillSay(tr('Looking through your photos'));
   const { fromPhotos, suggest } = await import('./found.js');
-  const points = await fromPhotos(files, (a, b) => fillSay(`Looking through your photos: ${a} of ${b}`));
-  if (!points.length) return fillSay(`${files.length === 1 ? 'That photo has' : 'Those photos have'} no place saved in ${files.length === 1 ? 'it' : 'them'}. Some phones take it out when you share photos with a website. On iPhone, tap Options while picking and turn Location on. On Android, pick them through the Files app.`);
+  const points = await fromPhotos(files, (a, b) => fillSay(tr('Looking through your photos: {0} of {1}', a, b)));
+  if (!points.length) return fillSay(tr('There’s no place saved in what you picked.') + ' ' + tr('Some phones take it out when you share photos with a website. On iPhone, tap Options while picking and turn Location on. On Android, pick them through the Files app.'));
   fillSay(''); setFound(suggest(points));
-  if (!found.length) fillSay('Those places are already in your story, or they looked like trips.');
+  if (!found.length) fillSay(tr('Those places are already in your story, or they looked like trips.'));
 };
 $('fill-timeline').onchange = async e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
-  fillSay('Reading your Timeline');
+  fillSay(tr('Reading your Timeline'));
   try {
     const { fromTimeline, suggest } = await import('./found.js');
     const points = fromTimeline(JSON.parse(await file.text()));
-    if (!points.length) return fillSay('There are no places in that file. Pick the Timeline file exported from your phone.');
+    if (!points.length) return fillSay(tr('There are no places in that file. Pick the Timeline file exported from your phone.'));
     fillSay(''); setFound(suggest(points));
-    if (!found.length) fillSay('Those places are already in your story, or they looked like trips.');
-  } catch (err) { console.warn(err); fillSay('That file couldn’t be read. Pick the Timeline file exported from your phone.'); }
+    if (!found.length) fillSay(tr('Those places are already in your story, or they looked like trips.'));
+  } catch (err) { console.warn(err); fillSay(tr('That file couldn’t be read. Pick the Timeline file exported from your phone.')); }
 };
 $('fill-here').onclick = () => {
-  if (!navigator.geolocation) return fillSay('This browser can’t share where you are. Search for your city instead.');
-  fillSay('Finding your city');
+  if (!navigator.geolocation) return fillSay(tr('This browser can’t share where you are. Search for your city instead.'));
+  fillSay(tr('Finding your city'));
   navigator.geolocation.getCurrentPosition(p => {
     const c = nearest(p.coords.latitude, p.coords.longitude);
-    if (!c) return fillSay('No city was found near you. Search for the nearest one instead.');
+    if (!c) return fillSay(tr('No city was found near you. Search for the nearest one instead.'));
     fillSay(''); setFound([{ name: c.name, cc: c.cc, region: c.region, lat: c.lat, lon: c.lon, now: true, sure: true }]);
-    if (!found.length) fillSay(`${c.name} is already in your story.`);
-  }, e => fillSay(e.code === 1 ? 'Your phone said no to sharing where you are. Search for your city instead.' : 'Your place couldn’t be found just now. Search for your city instead.'), { timeout: 15000, maximumAge: 6e5 });
+    if (!found.length) fillSay(tr('{0} is already in your story.', place(c)));
+  }, e => fillSay(e.code === 1 ? tr('Your phone said no to sharing where you are. Search for your city instead.') : tr('Your place couldn’t be found just now. Search for your city instead.')), { timeout: 15000, maximumAge: 6e5 });
+};
+
+/* ---------- language ---------- */
+$('lang').append(...LANGS.map(([value, textContent]) => el('option', { value, textContent, lang: value })));
+$('lang').value = lang; translatePage();
+$('lang').onchange = e => {
+  setLang(e.target.value); translatePage(); dropVideo();
+  $('tap').setAttribute('aria-label', tr(playing ? 'Pause' : 'Play')); $('q-help').textContent = $('more-say').textContent = ''; fillSay('');
+  renderList(); drawFound(); if (route) route.stop = null; rebuild(); frame();
 };
 
 /* ---------- title, start ---------- */
@@ -642,7 +652,7 @@ async function start() {
 try {
   await Promise.all([loadWorld(), fontsReady()]);
   ready = true;
-} catch (e) { console.error(e); $('q-help').textContent = 'The map didn’t load. Check your connection and reload the page.'; }
+} catch (e) { console.error(e); $('q-help').textContent = tr('The map didn’t load. Check your connection and reload the page.'); }
 await start();
 restoreFound();
 checkPacks();
