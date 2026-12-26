@@ -455,17 +455,19 @@ async function failed(st) {
   // With an approved template (WA_ALERT_TEMPLATE), WhatsApp delivers it even outside the 24-hour window.
   // If the template itself failed, only email is left.
   let tpl = false;
-  if (process.env.WA_ALERT_TEMPLATE && !a.tpl) {
+  if (TPL_NAME() && !a.tpl) {
     try { const j = await templateAlert(a.phone, c, lang); tpl = true; await db.saveAlert(j && j.messages && j.messages[0] && j.messages[0].id, a.firmId, c.id, m.id, a.phone, true).catch(() => {}); }
     catch (e) { console.error('template alert', e.message); }
   }
   if (!tpl && (m.notify || 'wa') === 'wa') await emailAlert(m, c, lang, a.firmId);
 }
 // Template "holly_caso_nuevo" (Utility), body: {{1}} area, {{2}} client, {{3}} summary; quick replies: take / pass / summary.
+// 'off' turns it off; until Meta approves it, the send fails and the email goes as before.
+const TPL_NAME = () => { const t = (process.env.WA_ALERT_TEMPLATE || 'holly_caso_nuevo').trim(); return t === 'off' ? '' : t; };
 const TPL_LANG = { es: 'es', en: 'en_US', pt: 'pt_PT', br: 'pt_BR' };
 function templateAlert(to, c, lang) {
   const d = c.details || {};
-  return send(to, { type: 'template', template: { name: process.env.WA_ALERT_TEMPLATE.trim(), language: { code: TPL_LANG[lang] || 'es' }, components: [
+  return send(to, { type: 'template', template: { name: TPL_NAME(), language: { code: TPL_LANG[lang] || 'es' }, components: [
     { type: 'body', parameters: [(c.hot ? '🔥 ' : '') + c.area, c.client, (d.title || '').slice(0, 200) || '-'].map(t => ({ type: 'text', text: String(t) })) },
     ...['take', 'pass', 'sum'].map((k, i) => ({ type: 'button', sub_type: 'quick_reply', index: String(i), parameters: [{ type: 'payload', payload: `${k}:${c.id}` }] })),
   ] } });
