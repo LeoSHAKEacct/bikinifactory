@@ -2,7 +2,7 @@
 // The key below is the public one: the database only lets a signed-in person touch their own rows.
 const API = 'https://fjwofvidxiydycftjhvs.supabase.co', KEY = 'sb_publishable_CfSYcvQ4NNyaxE0XAXhxZQ_SJ7fb0Sq';
 // false until Supabase accepts this address as a place to come back to (see README); the sign-in buttons stay hidden
-export const ready = false;
+export const ready = true;
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const session = () => store.get('account');
 export const user = () => session()?.user || null;
