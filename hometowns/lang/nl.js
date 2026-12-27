@@ -87,12 +87,8 @@ Your Hoptowns account is deleted. The map on this device stays. | Je Hoptowns-ac
 That didn’t work. Try again in a minute. | Dat is niet gelukt. Probeer het over een minuut opnieuw.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Je steden, notities en foto’s zijn opgeslagen in je account. Alleen jij kunt ze zien, tenzij je je video met een link deelt.
 Pick your link | Kies je link
-Get my link | Mijn link maken
-Turn off my link | Mijn link uitzetten
 Use 3 to 30 letters, numbers or hyphens. | Gebruik 3 tot 30 letters, cijfers of streepjes.
 That name is taken. Try another one. | Die naam is al bezet. Probeer een andere.
-Your link is ready: {0} | Je link is klaar: {0}
-Copied: {0} | Gekopieerd: {0}
 Your link is off. | Je link staat uit.
 There’s no map at this link. Make your own here. | Er staat geen kaart op deze link. Maak hier je eigen kaart.
 This map couldn’t be loaded. Check your connection and reload the page. | Deze kaart kon niet worden geladen. Controleer je verbinding en laad de pagina opnieuw.
@@ -181,9 +177,6 @@ Share with a link | Delen met een link
 Open {0} | {0} openen
 Getting your link ready | Je link wordt klaargemaakt
 Sign in to share your video with a link. | Log in om je video met een link te delen.
-Change the name | Naam wijzigen
-Copy | Kopiëren
-Anyone with the link can see your video, photos and notes, and the changes you make later. | Wie de link heeft, kan je video, foto’s en notities zien, ook als je later iets wijzigt.
 Watch my video: {0} | Bekijk mijn video: {0}
 Your post is open in {0}, with the link to your video. | Je bericht staat open op {0}, met de link naar je video.
 What to share | Wat delen
@@ -248,4 +241,11 @@ You get a video to share | Je krijgt een video om te delen
 Your best photos there | Je beste foto’s daar
 Use this photo | Deze foto gebruiken
 The person in the example isn’t real. The photos were made with AI. | De persoon in het voorbeeld bestaat niet. De foto’s zijn met AI gemaakt.
+Copy link | Link kopiëren
+Copied | Gekopieerd
+Anyone with the link can see your video, photos and notes. | Iedereen met de link kan je video, foto’s en notities zien.
+Change name | Naam wijzigen
+Turn off | Uitzetten
+Your link is ready. | Je link is klaar.
+Save | Opslaan
 `;

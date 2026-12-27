@@ -315,7 +315,7 @@ function frame() {
   $('where').textContent = tr(account.user() ? 'Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
   $('where').hidden = visiting;
   $('go').hidden = $('nets').hidden = $('kind').hidden = $('say').hidden = stage !== 'final' || over;
-  $('back').hidden = $('account-final').hidden = $('link').hidden = visiting;
+  $('back').hidden = $('account-final').hidden = $('link').hidden = visiting || !!saved?.slug && stage === 'final'; // with a link, the card below has Copy
   if ($('go').hidden) $('handoff').hidden = true;
   $('mine').hidden = !saved?.slug || stage !== 'final' || over;
   if (saved?.slug) { $('mine-link').textContent = bare(shortLink()); $('mine-link').href = shortLink(); }
@@ -1206,12 +1206,12 @@ async function sync() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && open === null) sync(); });
 
 const shortLink = () => visiting ? location.origin + location.pathname : `${SITE}/${saved.slug}`, bare = u => u.replace(/^https?:\/\//, '');
+let copied;
 async function copyShort() {
-  const who = tr('Anyone with the link can see your video, photos and notes, and the changes you make later.');
-  try { await navigator.clipboard.writeText(shortLink()); say(tr('Copied: {0}', bare(shortLink())) + '. ' + who); }
-  catch { say(tr('Your link is ready: {0}', bare(shortLink())) + '. ' + who); } // the press was too long ago; the Copy button is right there
+  try { await navigator.clipboard.writeText(shortLink()); say(''); if (shell) phone.touch('done'); const b = $('copy'); b.textContent = tr('Copied'); clearTimeout(copied); copied = setTimeout(() => { b.textContent = tr('Copy link'); }, 2000); }
+  catch { say(tr('Your link is ready.')); } // the press was too long ago; the Copy button is right there
 }
-$('copy').onclick = copyShort;
+$('copy').onclick = () => $('link').onclick();
 $('rename').onclick = () => { $('name-form').hidden = !$('name-form').hidden; $('name').value = saved.slug; if (!$('name-form').hidden) $('name').select(); };
 $('name-form').onsubmit = async e => {
   e.preventDefault();

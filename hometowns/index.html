@@ -186,13 +186,15 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
       <p id="say" class="help" role="status"></p>
       <div class="mine" id="mine" hidden>
         <a id="mine-link" target="_blank"></a>
-        <div class="tools"><button class="mini" id="copy" type="button">Copy</button><button class="mini" id="rename" type="button">Change the name</button><button class="mini" id="unshare" type="button">Turn off my link</button></div>
+        <button class="btn" id="copy" type="button">Copy link</button>
+        <p>Anyone with the link can see your video, photos and notes.</p>
+        <div class="two"><button id="rename" type="button">Change name</button><button id="unshare" type="button">Turn off</button></div>
+        <form class="name-link" id="name-form" hidden>
+          <label for="name">Pick your link</label>
+          <div class="addr"><span>hoptowns.com/</span><input id="name" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"></div>
+          <button class="btn">Save</button>
+        </form>
       </div>
-      <form class="name-link" id="name-form" hidden>
-        <label for="name">Pick your link</label>
-        <div class="addr"><span>hoptowns.com/</span><input id="name" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"></div>
-        <button class="mini solid">Get my link</button>
-      </form>
     </div>
   </aside>
 

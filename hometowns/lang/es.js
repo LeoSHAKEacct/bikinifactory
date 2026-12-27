@@ -87,12 +87,8 @@ Your Hoptowns account is deleted. The map on this device stays. | Tu cuenta de H
 That didn’t work. Try again in a minute. | No funcionó. Inténtalo de nuevo en un minuto.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Tus ciudades, notas y fotos se guardan en tu cuenta. Solo tú puedes verlas, salvo que compartas tu vídeo con un enlace.
 Pick your link | Elige tu enlace
-Get my link | Crear mi enlace
-Turn off my link | Desactivar mi enlace
 Use 3 to 30 letters, numbers or hyphens. | Usa de 3 a 30 letras, números o guiones.
 That name is taken. Try another one. | Ese nombre ya está en uso. Prueba con otro.
-Your link is ready: {0} | Tu enlace está listo: {0}
-Copied: {0} | Copiado: {0}
 Your link is off. | Tu enlace está desactivado.
 There’s no map at this link. Make your own here. | No hay ningún mapa en este enlace. Haz el tuyo aquí.
 This map couldn’t be loaded. Check your connection and reload the page. | No se pudo cargar este mapa. Revisa tu conexión y recarga la página.
@@ -181,9 +177,6 @@ Share with a link | Compartir con un enlace
 Open {0} | Abrir {0}
 Getting your link ready | Preparando tu enlace
 Sign in to share your video with a link. | Inicia sesión para compartir tu vídeo con un enlace.
-Change the name | Cambiar el nombre
-Copy | Copiar
-Anyone with the link can see your video, photos and notes, and the changes you make later. | Quien tenga el enlace puede ver tu vídeo, tus fotos y tus notas, y los cambios que hagas después.
 Watch my video: {0} | Mira mi vídeo: {0}
 Your post is open in {0}, with the link to your video. | Tu publicación está abierta en {0}, con el enlace a tu vídeo.
 What to share | Qué compartir
@@ -248,4 +241,11 @@ You get a video to share | Y te llevas un vídeo para compartir
 Your best photos there | Tus mejores fotos allí
 Use this photo | Usar esta foto
 The person in the example isn’t real. The photos were made with AI. | La persona del ejemplo no es real. Las fotos se hicieron con IA.
+Copy link | Copiar enlace
+Copied | Copiado
+Anyone with the link can see your video, photos and notes. | Quien tenga el enlace puede ver tu vídeo, tus fotos y tus notas.
+Change name | Cambiar nombre
+Turn off | Desactivar
+Your link is ready. | Tu enlace está listo.
+Save | Guardar
 `;
