@@ -909,6 +909,7 @@ function drawAccount() {
     if (u) b.setAttribute('aria-label', tr('Account') + ': ' + b.textContent); else b.removeAttribute('aria-label');
   }
   $('account-open').hidden = $('account-final').hidden = !u && !account.ready;
+  $('back').textContent = u ? tr('Edit my cities') : '‹ ' + tr('Back');
   $('signed-out').hidden = !!u; $('signed-in').hidden = !u || !!choice; $('two').hidden = !choice;
   $('who').textContent = u ? tr('Signed in as {0}.', u.email) : '';
   if (choice) {

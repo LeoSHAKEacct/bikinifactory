@@ -217,4 +217,5 @@ Sound off | Couper le son
 Scan to post it on {0} | Scanne pour publier sur {0}
 Anyone with the code can watch it. | Toute personne qui a le code peut la voir.
 Use this computer | Utiliser cet ordinateur
+Back | Retour
 `;

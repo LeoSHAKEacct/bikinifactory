@@ -217,4 +217,5 @@ Sound off | Quitar sonido
 Scan to post it on {0} | Escanéalo para publicar en {0}
 Anyone with the code can watch it. | Quien tenga el código puede verlo.
 Use this computer | Usar este ordenador
+Back | Volver
 `;

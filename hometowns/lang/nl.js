@@ -217,4 +217,5 @@ Sound off | Geluid uit
 Scan to post it on {0} | Scan om op {0} te plaatsen
 Anyone with the code can watch it. | Wie de code heeft, kan het bekijken.
 Use this computer | Deze computer gebruiken
+Back | Terug
 `;
