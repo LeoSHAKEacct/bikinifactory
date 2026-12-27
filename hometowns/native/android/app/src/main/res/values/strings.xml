@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hoptowns</string>
+    <string name="title_activity_main">Hoptowns</string>
+    <string name="package_name">com.hoptowns.app</string>
+    <string name="custom_url_scheme">com.hoptowns.app</string>
+</resources>

@@ -1,0 +1,112 @@
+{
+ "sourceLanguage": "en",
+ "version": "1.0",
+ "strings": {
+  "NSPhotoLibraryUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns reads where and when your photos were taken to suggest the cities you’ve lived in. This happens on your phone."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns lee dónde y cuándo se hicieron tus fotos para sugerirte las ciudades en las que has vivido. Se hace en tu teléfono."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns lit où et quand tes photos ont été prises pour te proposer les villes où tu as vécu. Tout se passe sur ton téléphone."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns liest, wo und wann deine Fotos entstanden sind, und schlägt dir Städte vor, in denen du gelebt hast. Das passiert auf deinem Handy."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns legge dove e quando sono state scattate le tue foto per suggerirti le città in cui hai vissuto. Avviene sul tuo telefono."
+     }
+    },
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns leest waar en wanneer je foto’s zijn gemaakt en stelt de steden voor waar je hebt gewoond. Dat gebeurt op je telefoon."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Hoptowns lê onde e quando suas fotos foram tiradas para sugerir as cidades em que você morou. Isso acontece no seu celular."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Hoptowns lê onde e quando as tuas fotos foram tiradas para sugerir as cidades onde viveste. Isto acontece no teu telemóvel."
+     }
+    }
+   }
+  },
+  "NSPhotoLibraryAddUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns saves the videos and pictures you make to your photos."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns guarda en tus fotos los vídeos e imágenes que creas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns enregistre dans tes photos les vidéos et images que tu crées."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns speichert deine Videos und Bilder in deinen Fotos."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns salva nelle tue foto i video e le immagini che crei."
+     }
+    },
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoptowns bewaart de video’s en beelden die je maakt in je foto’s."
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Hoptowns salva nas suas fotos os vídeos e imagens que você cria."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Hoptowns guarda nas tuas fotos os vídeos e imagens que crias."
+     }
+    }
+   }
+  }
+ }
+}

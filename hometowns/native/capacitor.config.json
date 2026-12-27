@@ -1,0 +1,7 @@
+{
+  "appId": "com.hoptowns.app",
+  "appName": "Hoptowns",
+  "webDir": "www",
+  "backgroundColor": "#eef3fb",
+  "ios": { "contentInset": "never" }
+}
