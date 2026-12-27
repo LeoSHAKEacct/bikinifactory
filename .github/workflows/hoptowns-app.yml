@@ -4,7 +4,7 @@ name: Hoptowns app
 on:
   push:
     branches: ['claude/**']
-    paths: ['hometowns/**', '.github/workflows/hoptowns-app.yml']
+    paths: ['hometowns/**', '!hometowns/native/store/**', '.github/workflows/hoptowns-app.yml']
 permissions: { contents: read }
 defaults: { run: { working-directory: hometowns/native } }
 jobs:
