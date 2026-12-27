@@ -71,7 +71,11 @@ export function show(stage, sums) {
 $('make-yours').firstElementChild.onclick = () => { set('cities'); does.open('cities'); };
 
 /* ---------- sheets: they slide up, and go away with ✕, a pull down or a tap beside them ---------- */
-const openAdd = () => { document.body.classList.add('adding'); setTimeout(() => $('q').focus(), 60); };
+// The keyboard comes once the sheet stands still: while it moves, an iPhone pushes the whole page up to reach the field
+const openAdd = () => { document.body.classList.add('adding'); $('add').scrollTop = 0; setTimeout(() => document.body.classList.contains('adding') && $('q').focus({ preventScroll: true }), calm ? 0 : 320); };
+// If the phone moves the page for its keyboard all the same, the sheet moves back into view; --keys is the keyboard's height
+const seen = window.visualViewport, follow = () => { const s = $('add').style; s.setProperty('--pan', Math.max(0, seen.offsetTop) + 'px'); s.setProperty('--keys', Math.max(0, innerHeight - seen.height) + 'px'); };
+if (seen) seen.onresize = seen.onscroll = follow;
 export const shutAdd = () => { document.body.classList.remove('adding'); $('q').blur(); if ($('q').value) { $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); } };
 const shutFill = () => { $('fill').hidden = true; $('to-settings').hidden = true; does.settled(); };
 $('plus').onclick = $('by-hand').onclick = () => { phone.touch(); openAdd(); };

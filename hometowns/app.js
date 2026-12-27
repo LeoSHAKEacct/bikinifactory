@@ -285,7 +285,7 @@ function lookup() {
   drawHits();
 }
 $('q').oninput = lookup;
-$('q').onfocus = () => { if (!wide.matches) setTimeout(() => $('add').scrollIntoView({ block: 'start' }), 60); loadTowns().then(() => $('q').value && document.activeElement === $('q') && lookup()); };
+$('q').onfocus = () => { if (!wide.matches && !shell) setTimeout(() => $('add').scrollIntoView({ block: 'start' }), 60); loadTowns().then(() => $('q').value && document.activeElement === $('q') && lookup()); };
 $('q').onkeydown = e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     if (!hits.length) return;

@@ -17,6 +17,11 @@ addEventListener('error', e => say('ERROR', e.message)); addEventListener('unhan
     $('found-add').click(); await until('photos of the cities', () => document.querySelectorAll('#cities img').length === 3); say('photos in the list', 3);
     scrollTo(0, 0); await shot('5-cities');
     document.querySelector('#cities .row').click(); await until('other photos to pick', () => document.querySelectorAll('.picks img').length > 1); say('to pick from', document.querySelectorAll('.picks img').length); await shot('6-city'); document.querySelector('.edit .shut').click(); await wait(500);
+    // + with the keyboard: the field must be in view, also when the list was scrolled
+    scrollTo(0, 9999); await wait(400); $('plus').click(); await wait(3000);
+    { const v = visualViewport, r = $('q').getBoundingClientRect(), top = r.top - v.offsetTop; say('typing: field at', Math.round(top), 'to', Math.round(r.bottom - v.offsetTop), 'of', Math.round(v.height), '| page', innerHeight, 'moved', Math.round(v.offsetTop), 'keyboard', innerHeight - Math.round(v.height), 'focus', document.activeElement.id); await shot('add');
+      if (top < 40 || r.bottom - v.offsetTop > v.height) throw new Error('the search field is out of view'); }
+    document.querySelector('#add .shut').click(); await wait(800);
     document.querySelector('[data-go=me]').click(); await shot('7-you');
     document.querySelector('[data-go=video]').click(); await wait(6000); await shot('8-video');
     const t = performance.now(); $('save').click(); await until('saving', () => $('say').textContent && $('progress').hidden, 1000); say('save:', $('say').textContent, Math.round((performance.now() - t) / 1000) + 's');

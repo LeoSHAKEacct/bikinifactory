@@ -59,7 +59,7 @@ body:has(#q:focus) #tabs{visibility:hidden}
 @keyframes up{from{transform:translateY(100%)}}
 .app :is(#add,#fill,.edit){position:fixed;inset:auto 0 0;z-index:40;margin:0;max-height:calc(100dvh - var(--top) - 14px);overflow:auto;overscroll-behavior:contain;background:var(--sea);border-radius:26px 26px 0 0;padding:0 20px calc(20px + var(--low));transition:translate .2s}
 .app :is(#add,#fill),.app .edit.in{animation:up .3s cubic-bezier(.2,.9,.3,1)}
-.app #add{height:calc(100dvh - var(--top) - 14px)}
+.app #add{height:calc(100dvh - var(--top) - 14px);bottom:calc(0px - var(--pan,0px));padding-bottom:calc(20px + var(--low) + var(--keys,0px))}
 .app #fill{min-height:62dvh}
 .app body:not(.adding) #add{display:none}
 .app body.adding::after,.app body:has(#fill:not([hidden]))::after,.app body:has(.edit)::after{content:"";position:fixed;inset:0;z-index:39;background:rgba(11,11,12,.5)}

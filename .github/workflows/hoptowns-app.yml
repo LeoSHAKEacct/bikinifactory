@@ -19,6 +19,7 @@ jobs:
       - name: Start the iPhone early (it takes minutes)
         run: |
           id=$(xcrun simctl list devices available | grep -E 'iPhone [0-9]+ Pro Max' | tail -1 | grep -oE '[0-9A-F-]{36}')
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           echo "PHONE=$id" >> "$GITHUB_ENV"; xcrun simctl boot "$id"
       - run: npm ci && npm run web && cp ci/selftest.js www/ && echo '<script type="module" src="selftest.js"></script>' >> www/index.html && npx cap sync ios
       - name: Build
