@@ -102,6 +102,8 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
       <p id="more-why"></p>
       <div class="tools"><button class="btn" id="unlock" type="button"></button><button class="mini" id="restore" type="button" hidden>Restore purchases</button></div>
       <p class="help">By paying you agree to the <a href="/terms" data-doc="terms" target="_blank">terms</a>.</p>
+      <button class="as-link" id="have-code" type="button" hidden>I have a free code</button>
+      <form id="code-form" class="code-form" hidden><input id="code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Your code" placeholder="Your code"><button class="btn" type="submit">Use it</button></form>
       <p id="more-say" class="help" role="status"></p>
     </section>
 

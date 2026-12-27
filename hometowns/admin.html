@@ -18,6 +18,18 @@
 .adm dl{margin:26px 0 0;border-top:4px solid var(--black)}
 .adm dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:4px solid var(--black);padding:12px 0}
 .adm dd{margin:0;font:900 30px/1 var(--sign);white-space:nowrap}
+.adm h2{margin:40px 0 8px}
+.adm .new{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.adm .new label{display:grid;gap:6px;font-weight:600}
+.adm .new input{width:100%;height:56px;background:#fff;color:var(--black);box-shadow:inset 0 0 0 3px var(--black);font:600 19px var(--text);letter-spacing:0;padding:0 16px}
+.adm #codes{list-style:none;margin:14px 0 0;padding:0}
+.adm #codes:not(:empty){border-top:4px solid var(--black)}
+.adm #codes li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;align-items:center;border-bottom:4px solid var(--black);padding:12px 0}
+.adm #codes b{font:900 28px/1 var(--sign);letter-spacing:.03em;overflow-wrap:anywhere}
+.adm #codes small{display:block;font-size:16px;margin-top:3px}
+.adm #codes button{height:46px;font-size:18px;padding:0 14px;border-radius:14px}
+.adm #codes button+button{background:none;box-shadow:inset 0 0 0 3px var(--black)}
+.adm #codes .off b{text-decoration:line-through;opacity:.5}
 .adm .foot{margin:22px 0;display:flex;gap:10px}
 .adm .foot button{height:48px;font-size:19px;padding:0 18px;border-radius:14px}
 .adm .foot button+button{background:none;box-shadow:inset 0 0 0 3px var(--black)}
@@ -29,6 +41,11 @@
   <div class="big"><div class="card"><span>Users</span><b id="users"></b></div><div class="card"><span>They spent</span><b id="spent"></b></div></div>
   <dl id="rest"></dl>
   <p id="note"></p>
+  <h2>Free codes</h2>
+  <p>Whoever uses a code gets all their cities free, up to 100. Send them the link: they sign in and it’s done, on the website and in the app.</p>
+  <form id="new" class="new"><label>Who is it for?<input id="c-note" maxlength="60" placeholder="Maria"></label><label>Your own code (optional)<input id="c-make" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="We’ll make one"></label><label>How many people<input id="c-uses" type="number" inputmode="numeric" min="1" max="10000" value="1"></label><button>Make a free code</button></form>
+  <p id="c-say" role="status"></p>
+  <ul id="codes"></ul>
   <div class="foot"><button id="again" type="button">Refresh</button><button id="out" type="button">Lock</button></div>
 </div>
 <p id="say" role="status"></p>
@@ -52,8 +69,25 @@ async function open(body) {
   if (j.money?.back) lines.push(['Refunded', usd(j.money.back)]);
   $('rest').replaceChildren(...lines.map(([k, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), n = document.createElement('dd'); t.textContent = k; n.textContent = v.toLocaleString('en-US'); d.append(t, n); return d; }));
   $('note').textContent = 'Users are people who signed in and saved a map. People who don’t sign in aren’t counted, but what they paid is.' + (j.money ? j.money.more ? ' Only the latest 4,000 Stripe payments are added up.' : '' : ' Stripe didn’t answer, so there’s no amount right now.');
-  $('door').hidden = true; $('in').hidden = false; $('say').textContent = '';
+  $('door').hidden = true; $('in').hidden = false; $('say').textContent = ''; codes({});
 }
+const link = c => `https://hoptowns.com/?code=${c}`;
+async function codes(ask) {
+  let r, j; try { r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device, codes: ask }) }); j = await r.json(); } catch {}
+  if (!j || r.status >= 500) return $('c-say').textContent = 'That didn’t work. Try again in a minute.';
+  if (j.error) return $('c-say').textContent = { taken: 'That code already exists. Choose another.', length: 'Use 4 to 20 letters and numbers.' }[j.error] || 'Lock this page and open it again.';
+  $('codes').replaceChildren(...j.codes.map(c => {
+    const li = document.createElement('li'), a = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small'), full = c.used >= c.uses;
+    b.textContent = c.code; s.textContent = [c.note, `${c.used} of ${c.uses} used`, c.stopped && 'stopped'].filter(Boolean).join(' · '); a.append(b, s); li.append(a);
+    if (c.stopped || full) { li.className = 'off'; return li; }
+    const copy = document.createElement('button'), stop = document.createElement('button'); copy.type = stop.type = 'button'; copy.textContent = 'Copy link'; stop.textContent = 'Stop';
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(link(c.code)); copy.textContent = 'Copied'; } catch { prompt('Copy this link', link(c.code)); } setTimeout(() => copy.textContent = 'Copy link', 2000); };
+    stop.onclick = () => confirm(`Stop ${c.code}? People who already used it keep their cities.`) && codes({ stop: c.code });
+    li.append(copy, stop); return li;
+  }));
+  if (j.made) { $('new').reset(); $('c-say').textContent = `${j.made} is ready. Copy its link below and send it.`; } else $('c-say').textContent = '';
+}
+$('new').onsubmit = e => { e.preventDefault(); codes({ make: $('c-make').value, note: $('c-note').value, uses: $('c-uses').value }); };
 $('door').onsubmit = e => { e.preventDefault(); open({ code: $('code').value }); };
 $('again').onclick = () => open({ device });
 $('out').onclick = () => { key.set(null); device = null; door(''); };

@@ -67,6 +67,14 @@ The rest of your story | El resto de tu historia
 {0} of your {1} cities are free. | {0} de tus {1} ciudades son gratis.
 You have {0} of your {1} cities. | Tienes {0} de tus {1} ciudades.
 Every 5 more cost {0}. | Cada 5 más cuestan {0}.
+I have a free code | Tengo un código gratis
+Your code | Tu código
+Use it | Usarlo
+Your code gives you all your cities for free. Sign in to use it. | Con tu código, todas tus ciudades son gratis. Inicia sesión para usarlo.
+This code has already been used. | Este código ya se usó.
+Too many wrong codes. Try again tomorrow. | Demasiados códigos incorrectos. Prueba mañana.
+That code isn’t right. Check it and try again. | Ese código no es correcto. Revísalo e inténtalo de nuevo.
+It’s yours: up to {0} cities, free. In the app, sign in with this same account. | Es tuyo: hasta {0} ciudades, gratis. En la app, entra con esta misma cuenta.
 Play again | Ver otra vez
 Get your video for {0} | Consigue tu vídeo por {0}
 Get your video | Consigue tu vídeo

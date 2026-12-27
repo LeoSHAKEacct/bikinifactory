@@ -67,6 +67,14 @@ The rest of your story | De rest van je verhaal
 {0} of your {1} cities are free. | {0} van je {1} steden zijn gratis.
 You have {0} of your {1} cities. | Je hebt {0} van je {1} steden.
 Every 5 more cost {0}. | Elke 5 extra kosten {0}.
+I have a free code | Ik heb een gratis code
+Your code | Je code
+Use it | Gebruiken
+Your code gives you all your cities for free. Sign in to use it. | Met je code zijn al je steden gratis. Log in om hem te gebruiken.
+This code has already been used. | Deze code is al gebruikt.
+Too many wrong codes. Try again tomorrow. | Te veel verkeerde codes. Probeer het morgen weer.
+That code isn’t right. Check it and try again. | Die code klopt niet. Controleer hem en probeer het opnieuw.
+It’s yours: up to {0} cities, free. In the app, sign in with this same account. | Van jou: tot {0} steden, gratis. Log in de app in met ditzelfde account.
 Play again | Opnieuw afspelen
 Get your video for {0} | Haal je video voor {0}
 Get your video | Haal je video

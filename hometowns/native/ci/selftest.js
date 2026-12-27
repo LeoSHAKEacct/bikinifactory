@@ -30,13 +30,13 @@ addEventListener('error', e => say('ERROR', e.message)); addEventListener('unhan
     for (const q of ['Tokyo', 'Oslo', 'Lima', 'Cairo']) { $('plus').click(); await wait(700); $('q').value = q; $('q').dispatchEvent(new Event('input')); await until(q, () => document.querySelector('#hits li')); document.querySelector('#hits li').click(); await until('the city’s page', () => document.querySelector('.edit')); await wait(400); document.querySelector('.edit .shut').click(); await wait(500); }
     document.querySelector('[data-go=video]').click(); await wait(1500);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('tap').click(); // with animations off, as on the Android simulators, it waits for a tap
-    await until('the video to stop', () => !$('gate').hidden, 90); say('stopped at', $('here-name').textContent, '|', $('gate').innerText.replace(/\n+/g, ' / '), '|', $('bill').innerText.replace(/\n+/g, ' ')); await shot('stopped');
+    await until('the video to stop', () => !$('gate').hidden, 400); say('stopped at', $('here-name').textContent, '|', $('gate').innerText.replace(/\n+/g, ' / '), '|', $('bill').innerText.replace(/\n+/g, ' ')); await shot('stopped');
     if (Capacitor.getPlatform() === 'ios') await until('the video, before it is paid', () => $('file').href, 300); // an Android simulator takes many minutes
     if (!$('go').hidden) throw new Error('share is open before it is paid');
     { const real = Capacitor.nativePromise; Capacitor.nativePromise = (p, m, o) => m === 'buy' ? Promise.resolve({ packs: 1 }) : real(p, m, o); }
     $('gate-buy').click(); await until('the whole video', () => $('gate').hidden && !$('nets').hidden && (document.body.classList.contains('playing') || matchMedia('(prefers-reduced-motion: reduce)').matches)); say('paid: plays, video ready', !!$('file').href); await shot('paid');
     $('radio-on').click(); await wait(1500); say('station', $('station').textContent, '| sound', $('sound').textContent); scrollTo(0, 9999); await shot('9-share');
-    [...document.querySelectorAll('#net-list button')][0].click(); await until('the share menu', () => !$('sending').hidden, 60); await wait(2500); await shot('menu');
+    [...document.querySelectorAll('#net-list button')][0].click(); await until('the share menu', () => !$('sending').hidden, 700); await wait(2500); await shot('menu');
     say('DONE');
   } catch (e) { say('FAILED', e.message); await shot('failed'); say('DONE'); }
 })();

@@ -122,6 +122,12 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--black);margin:0;f
 #bill dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 #bill div:last-child:not(:first-child){border-top:3px solid var(--black);font:900 30px/1 var(--sign);text-transform:uppercase;padding:14px 0 11px}
 #more-why{margin:14px 0 0}
+.as-link{border:0;background:none;padding:10px 0;min-height:44px;color:var(--black);font:600 17px/1.2 var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.code-form{display:flex;gap:10px;margin-top:10px;max-width:440px}
+.code-form input{flex:1;min-width:0;height:56px;border:0;border-radius:16px;background:#fff;color:var(--black);padding:0 18px;font:800 22px var(--sign);letter-spacing:.06em;text-transform:uppercase}
+.code-form input::placeholder{text-transform:none;letter-spacing:0;color:#6b6e79}
+.code-form[hidden]{display:none}
+#more .code-form .btn{margin:0;flex:none}
 #more-why:empty{display:none}
 .combo{position:relative}
 .combo input{display:block;width:100%;min-height:76px;border:0;border-radius:20px;padding:10px 72px 8px 18px;color:#fff;caret-color:var(--sun);font:700 clamp(27px,7.6vw,38px)/1 var(--sign);letter-spacing:.005em;
