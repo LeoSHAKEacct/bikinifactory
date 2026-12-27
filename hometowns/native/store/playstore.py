@@ -58,13 +58,14 @@ def page():
 def probe():
     # Which kind of change this key may save: each one is tried alone and says yes or no
     x = json.load(open(here + '/listing.json'))['locales']['en-US']
-    def one(name, *calls):
+    def one(name, *calls, end=''):
         e = api('POST', '/edits', {})['id']
         try:
             for m, path, body in calls: api(m, f'/edits/{e}{path}', body)
-            api('POST', f'/edits/{e}:commit'); print(name, 'yes')
+            api('POST', f'/edits/{e}:commit{end}'); print(name, 'yes')
         except SystemExit as no: print(name, 'NO', no)
     one('nothing changed'); one('texts', ('PUT', '/listings/en-US', {'language': 'en-US', 'title': x['name'], 'shortDescription': x['short'], 'fullDescription': x['text']}))
+    one('texts, held back from review', ('PUT', '/listings/en-US', {'language': 'en-US', 'title': x['name'], 'shortDescription': x['short'], 'fullDescription': x['text']}), end='?changesNotSentForReview=true')
     one('contact', ('PUT', '/details', {'defaultLanguage': 'en-US', 'contactEmail': MAIL, 'contactWebsite': SITE}))
     for path in ('/oneTimeProducts?pageSize=10', '/subscriptions?pageSize=10', '/inappproducts'):
         try: print(path, 'yes', list(api('GET', path)))
