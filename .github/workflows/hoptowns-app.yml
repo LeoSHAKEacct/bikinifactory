@@ -11,11 +11,15 @@ jobs:
   iphone:
     runs-on: macos-latest
     timeout-minutes: 30
-    concurrency: { group: 'hoptowns-app-${{ github.job }}-${{ github.ref }}', cancel-in-progress: false }
+    concurrency: { group: 'hoptowns-iphone-${{ github.ref }}', cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
+      - name: Start the iPhone early (it takes minutes)
+        run: |
+          id=$(xcrun simctl list devices available | grep -E 'iPhone [0-9]+ Pro Max' | tail -1 | grep -oE '[0-9A-F-]{36}')
+          echo "PHONE=$id" >> "$GITHUB_ENV"; xcrun simctl boot "$id"
       - run: npm ci && npm run web && cp ci/selftest.js www/ && echo '<script type="module" src="selftest.js"></script>' >> www/index.html && npx cap sync ios
       - name: Build
         run: |
@@ -25,9 +29,7 @@ jobs:
       - name: Try it on an iPhone
         run: |
           python3 ci/photos.py photos
-          xcrun simctl list devices available | grep iPhone
-          id=$(xcrun simctl list devices available | grep -E 'iPhone [0-9]+ Pro Max' | tail -1 | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          xcrun simctl bootstatus "$PHONE" -b | tail -2
           xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 || true
           xcrun simctl addmedia booted photos/*.jpg
           xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/App.app
@@ -42,7 +44,7 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    concurrency: { group: 'hoptowns-app-${{ github.job }}-${{ github.ref }}', cancel-in-progress: false }
+    concurrency: { group: 'hoptowns-android-${{ github.ref }}', cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
