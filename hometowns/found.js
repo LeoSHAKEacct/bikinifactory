@@ -61,6 +61,7 @@ export function fromTimeline(json) {
 }
 
 /* ---------- from days in places to cities lived in ---------- */
+const MONTHS2 = 60, OFTEN = 8; // lived there: photos on at least this many days, at least two months from first to last
 export function suggest(points, today = Date.now()) {
   const spots = new Map(), days = new Map(); // city → Map(day → point)
   for (const p of points) {
@@ -94,15 +95,17 @@ export function suggest(points, today = Date.now()) {
     for (const [city, e] of few ? ranked : ranked.slice(0, 1)) runs.push({ city, a: k, b: k, days: e.n, files: e.files });
   }
   const join = () => { runs = runs.reduce((r, x) => { const l = r.at(-1); if (l && l.city === x.city) { l.b = Math.max(l.b, x.b); l.days += x.days; l.files = l.files.concat(x.files); } else r.push({ ...x }); return r; }, []); };
-  const span = r => r.b - r.a + 1;
+  const span = r => r.b - r.a + 1, monthOf = d => { const t = new Date(d * DAY); return t.getUTCFullYear() * 12 + t.getUTCMonth(); };
+  // Days from the first photo to the last, counting the months on either side that were split with another city
+  const stay = r => { const its = [...days.get(r.city).keys()].filter(d => { const k = monthOf(d); return k >= r.a - 1 && k <= r.b + 1; }); return Math.max(...its) - Math.min(...its); };
   join();
   if (!few) {
     runs = runs.filter((r, i) => !(span(r) <= 2 && runs[i - 1] && runs[i - 1].city === runs[i + 1]?.city)); join(); // trips away and back
-    runs = runs.filter(r => span(r) >= 2 || r.days >= 20); join(); // other trips
+    runs = runs.filter(r => r.days >= OFTEN && stay(r) >= MONTHS2); join(); // other trips
   }
   const now = new Date(today).getUTCFullYear() * 12 + new Date(today).getUTCMonth(), year = k => Math.floor(k / 12);
   return runs.map((r, i) => {
     const { name, cc, region, lat, lon } = r.city, current = i === runs.length - 1 && now - r.b <= 3 && !few;
-    return { name, cc, region, lat, lon, from: year(r.a), to: current ? undefined : year(r.b), now: current, sure: few || span(r) >= 4, files: r.files };
+    return { name, cc, region, lat, lon, from: year(r.a), to: current ? undefined : year(r.b), now: current, sure: true, files: r.files };
   });
 }

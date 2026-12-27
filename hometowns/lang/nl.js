@@ -62,7 +62,7 @@ Privacy | Privacy
 Language | Taal
 Find my cities in my photos | Vind mijn steden in mijn foto’s
 Other ways | Andere manieren
-Pick lots of old photos at once. We read where and when they were taken, on your phone, and suggest your cities. | Kies veel oude foto’s tegelijk. We lezen op je telefoon waar en wanneer ze zijn gemaakt en stellen je steden voor.
+Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Kies veel oude foto’s tegelijk, of zelfs allemaal. We lezen op je telefoon waar en wanneer ze zijn gemaakt en stellen de steden voor waar je twee maanden of langer was.
 Unlock your {0} cities | Ontgrendel je {0} steden
 The first {0} are free. | De eerste {0} zijn gratis.
 You’ve unlocked {0}. | Je hebt er {0} ontgrendeld.
@@ -133,10 +133,7 @@ Your video is ready, but this browser can’t make the format Instagram needs. O
 This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari. | Deze browser kan geen video’s maken. Open Hoptowns in een recente Chrome of Safari.
 The video stopped before it was finished. Close other tabs and try again. | De video stopte voordat hij klaar was. Sluit andere tabbladen en probeer het opnieuw.
 Sharing didn’t open. Save the video and post it from Instagram. | Delen ging niet open. Sla de video op en plaats hem via Instagram.
-press Create, then choose hoptowns.mp4 | druk op Maken en kies hoptowns.mp4
-choose hoptowns.mp4 | kies hoptowns.mp4
 Make yours: {0} | Maak die van jou: {0}
-The video is saved and a caption is copied. In {0}, {1}. | De video is opgeslagen en een bijschrift is gekopieerd. Op {0}: {1}.
 Opening the payment page | De betaalpagina wordt geopend
 The payment page didn’t open. You haven’t been charged. Try again in a minute. | De betaalpagina ging niet open. Er is niets afgeschreven. Probeer het over een minuut opnieuw.
 Payments aren’t open yet. Your story is saved, so you can add more cities later. | Betalen kan nog niet. Je verhaal is opgeslagen, dus je kunt later meer steden toevoegen.
@@ -196,4 +193,25 @@ Copy | Kopiëren
 Anyone with the link can see your video, photos and notes, and the changes you make later. | Wie de link heeft, kan je video, foto’s en notities zien, ook als je later iets wijzigt.
 Watch my video: {0} | Bekijk mijn video: {0}
 Your post is open in {0}, with the link to your video. | Je bericht staat open op {0}, met de link naar je video.
+What to share | Wat delen
+Video | Video
+Carousel | Carrousel
+Your pictures | Je afbeeldingen
+Picture {0} | Afbeelding {0}
+Save the pictures | Afbeeldingen opslaan
+The pictures are in your downloads. | De afbeeldingen staan in je downloads.
+A post takes {0} pictures, so {1} of your {2} cities are in it. Cities with a photo go first. | In een bericht passen {0} afbeeldingen, dus {1} van je {2} steden staan erin. Steden met een foto gaan voor.
+Post it on {0} from your phone | Plaats het op {0} met je telefoon
+Scan this with your phone’s camera. Then tap {0} there, and it goes straight into your post. | Scan dit met de camera van je telefoon. Tik daar op {0} en het komt meteen in je bericht.
+Sign in to send it to your phone. | Log in om het naar je telefoon te sturen.
+This makes your link. Anyone with it can see your video, photos and notes. | Hiermee maak je je link. Wie die heeft, kan je video, foto’s en notities zien.
+Show the code | Code tonen
+Use this computer instead | Liever deze computer gebruiken
+Code to scan with your phone | Code om met je telefoon te scannen
+X takes 4 pictures, so it gets the first 4. | X neemt 4 afbeeldingen, dus krijgt de eerste 4.
+It’s in your downloads and a caption is copied. In {0}, {1}. | Het staat in je downloads en er is een bijschrift gekopieerd. Op {0}: {1}.
+press Create, then choose {0} | klik op Maken en kies {0}
+choose {0} | kies {0}
+add {0} to the post | voeg {0} toe aan het bericht
+the hoptowns pictures | de hoptowns-afbeeldingen
 `;

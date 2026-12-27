@@ -146,6 +146,17 @@ function plate(ctx, { cx, top, text, over, overSize = .3, size, max, bg, fg, sca
   return h;
 }
 
+// The person's own words on a white card, centred. Returns its height
+function noteBox(ctx, text, top, measure) {
+  ctx.font = `650 46px ${TEXT}`;
+  const rows = wrap(ctx, text, 720, 3), w = Math.max(...rows.map(r => ctx.measureText(r).width)) + 72, h = rows.length * 58 + 44;
+  if (measure) return h;
+  ctx.fillStyle = WHITE; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, top, w, h, 24); ctx.fill();
+  ctx.fillStyle = COBALT; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  rows.forEach((r, i) => ctx.fillText(r, W / 2, top + 22 + 58 * i + 43));
+  return h;
+}
+
 // Pins with name plates, skipping a name rather than letting two collide
 export function drawPlaces(ctx, pts, P, th, u, bounds, reveal = () => 1, size = 46) {
   const seen = new Set(), taken = pts.map(p => { const [x, y] = P(p.x, p.y); return [x - 12 * u, y - 12 * u, x + 12 * u, y + 12 * u]; });
@@ -282,13 +293,9 @@ export function build(story) {
     const yr = years(p);
     if (yr) y += plate(ctx, { cx: W / 2, top: y - 16, text: yr, size: 92, max: 500, bg: th.tag, fg: th.onTag, scale: pop((a - .25) / .45) }) - 16;
     if (p.note) {
-      ctx.font = `650 46px ${TEXT}`;
-      const rows = wrap(ctx, p.note, 720, 3), k = out((a - .5) / .45);
-      const w = Math.max(...rows.map(r => ctx.measureText(r).width)) + 72, h = rows.length * 58 + 44;
-      ctx.globalAlpha = alpha * k; ctx.translate(0, 24 * (1 - k)); y += 26;
-      ctx.fillStyle = WHITE; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, y, w, h, 24); ctx.fill();
-      ctx.fillStyle = COBALT; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-      rows.forEach((r, i) => ctx.fillText(r, W / 2, y + 22 + 58 * i + 43));
+      const k = out((a - .5) / .45);
+      ctx.globalAlpha = alpha * k; ctx.translate(0, 24 * (1 - k));
+      noteBox(ctx, p.note, y + 26);
     }
     ctx.restore();
   }
@@ -304,6 +311,44 @@ export function shareCard(ctx, story) {
   drawPlaces(ctx, pts, P, th, .8, [16, 190, w - 16, h - 90]);
   plate(ctx, { cx: w / 2, top: 34, text: story.title || tr('Everywhere I’ve lived'), size: 104, max: 960, lines: 1, bg: th.plate, fg: th.onPlate });
   plate(ctx, { cx: w / 2, top: h - 78, text: 'hoptowns.com', size: 42, max: 500, lines: 1, bg: th.tag, fg: th.onTag, weight: 700 });
+}
+
+// A carousel: the whole map first, then one picture per city, 4:5 as Instagram shows them.
+// Past `max`, cities with a photo go first. Returns functions that draw on a 1080 × 1350 canvas
+export const SLIDE_H = 1350;
+export function slides(story, max) {
+  const th = THEME, h = SLIDE_H, pts = layout(story.cities.slice(0, MAX_CITIES)), st = stats(pts);
+  const seen = new Set([...pts].sort((a, b) => !!b.photo - !!a.photo).slice(0, max - 1));
+  const at = cam => { const s = W / cam.w; return (x, y) => [W / 2 + (x - cam.x) * s, h / 2 + (y - cam.y) * s]; };
+  const cover = ctx => {
+    const cam = fit(pts, W, h, { x: 180, y: 430, w: W - 360, h: h - 800 }, .12), P = at(cam);
+    drawMap(ctx, cam, W, h, th.scenes[0], th);
+    drawTrails(ctx, pts, P, th, 1.1);
+    drawPlaces(ctx, pts, P, th, 1, [30, 340, W - 30, h - 270]);
+    plate(ctx, { cx: W / 2, top: 70, text: story.title || tr('Everywhere I’ve lived'), size: 120, max: 800, lines: 2, bg: th.plate, fg: th.onPlate });
+    plate(ctx, { cx: W / 2, top: h - 250, text: `${st.cities} ${tr(st.cities === 1 ? 'city' : 'cities')}, ${st.countries} ${tr(st.countries === 1 ? 'country' : 'countries')}`, size: 64, max: 800, lines: 1, bg: th.tag, fg: th.onTag });
+    plate(ctx, { cx: W / 2, top: h - 120, text: 'hoptowns.com', size: 40, max: 500, lines: 1, bg: th.plate, fg: th.onPlate, weight: 700 });
+  };
+  const city = (p, i) => ctx => {
+    const name = { cx: W / 2, text: p.name, over: country(p.cc), size: 170, max: 800, lines: 2, bg: th.plate, fg: th.onPlate };
+    const yr = years(p), when = { cx: W / 2, text: yr, size: 92, max: 500, lines: 1, bg: th.tag, fg: th.onTag };
+    const tall = plate(ctx, { ...name, measure: true }).h + (yr ? plate(ctx, { ...when, measure: true }).h - 16 : 0) + (p.note ? 26 + noteBox(ctx, p.note, 0, true) : 0);
+    let y;
+    if (p.photo) {
+      const m = p.photo, f = Math.max(W / m.width, h / m.height);
+      ctx.drawImage(m, (W - m.width * f) / 2, (h - m.height * f) / 2, m.width * f, m.height * f);
+      y = h - 64 - tall;
+    } else {
+      const cam = { x: p.x, y: 0, w: .05 }, pinY = Math.min(520, h - 120 - tall); cam.y = p.y + (h / 2 - pinY) / W * cam.w;
+      drawMap(ctx, cam, W, h, th.scenes[i % th.scenes.length], th);
+      drawTrails(ctx, pts, at(cam), th, 1.4); pin(ctx, W / 2, pinY, 17, th);
+      y = pinY + 52;
+    }
+    y += plate(ctx, { ...name, top: y });
+    if (yr) y += plate(ctx, { ...when, top: y - 16 }) - 16;
+    if (p.note) noteBox(ctx, p.note, y + 26);
+  };
+  return [cover, ...pts.map((p, i) => seen.has(p) && city(p, i)).filter(Boolean)];
 }
 
 export const fontsReady = () => Promise.all([`800 100px ${SIGN}`, `600 40px ${SIGN}`, `650 40px ${TEXT}`].flatMap(f => [document.fonts.load(f), document.fonts.load(f, 'ął')]));

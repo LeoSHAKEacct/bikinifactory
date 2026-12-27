@@ -133,8 +133,8 @@ export async function setLang(l) { if (!known(l)) return; await load(l); try { l
 export const tr = (en, ...v) => (lang !== 'en' && words.get(en) || en).replace(/\{(\d)\}/g, (_, i) => v[i]);
 export const place = c => places.get(c.name + '/' + c.cc)?.[ORDER.indexOf(lang)] || c.name;
 export const otherNames = c => places.get(c.name + '/' + c.cc);
-// The language they picked before, or the first of the browser's that we have. app.js waits for this before anything else
-export const loadLang = () => load([kept(), ...(navigator.languages || []).flatMap(l => [l, l.slice(0, 2)])].find(known) || 'en').catch(e => console.warn(e));
+// The one in a scanned code, the language they picked before, or the first of the browser's that we have. app.js waits for this before anything else
+export const loadLang = () => load([new URLSearchParams(location.search).get('lang'), kept(), ...(navigator.languages || []).flatMap(l => [l, l.slice(0, 2)])].find(known) || 'en').catch(e => console.warn(e));
 
 // The words that sit in index.html, found once and rewritten on every change
 let fixed;

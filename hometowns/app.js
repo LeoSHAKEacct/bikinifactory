@@ -1,5 +1,5 @@
 import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
-import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, shareCard, fontsReady } from './recap.js';
+import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, shareCard, slides, SLIDE_H, fontsReady } from './recap.js';
 import { LANGS, lang, short, loadLang, setLang, tr, place, translatePage } from './lang.js';
 import { MARKS } from './marks.js';
 import * as account from './account.js';
@@ -30,6 +30,8 @@ let packs = 0;
 const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
 const limit = () => Math.min(MAX_CITIES, FREE + PACK * packs);
 let saved = null; // how the account's copy looked when this device last saw it
+// hoptowns.com/<name>?post=Instagram: the person scanned the code on their computer to post from this phone
+const posting = new URLSearchParams(location.search).get('post');
 let visiting = false, finished = false, stage = '', open = null, recap = null, ready = false;
 
 /* ---------- saving (IndexedDB, so photos fit) ---------- */
@@ -270,7 +272,7 @@ function choose(h) {
 function frame() {
   const n = story.cities.length;
   $('intro').hidden = !!n; $('named').hidden = !n;
-  const next = visiting ? 'visit' : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
+  const next = visiting ? (posting != null ? 'final' : 'visit') : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
   document.body.dataset.stage = stage = next; $('finish').disabled = !n;
   if (visiting || finished) $('fill').hidden = true;
   $('help-me').hidden = visiting || finished || !$('fill').hidden;
@@ -293,12 +295,14 @@ function frame() {
   $('example').hidden = !!n;
   $('demo-credit').hidden = stage !== 'landing';
   $('where').textContent = tr(account.user() ? 'Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
-  $('go').hidden = $('nets').hidden = $('say').hidden = stage !== 'final' || over;
+  $('go').hidden = $('nets').hidden = $('kind').hidden = $('say').hidden = stage !== 'final' || over;
+  $('back').hidden = $('account-final').hidden = $('link').hidden = visiting;
+  if ($('go').hidden) $('handoff').hidden = true;
   $('mine').hidden = !saved?.slug || stage !== 'final' || over;
   if (saved?.slug) { $('mine-link').textContent = bare(shortLink()); $('mine-link').href = shortLink(); }
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
-  prepareSoon();
+  prepareSoon(); drawStrip();
 }
 const current = () => story.cities.length ? story : { ...EXAMPLE, cities: EXAMPLE.cities.map(c => ({ ...c, note: tr(c.note) })) };
 
@@ -412,10 +416,11 @@ $('back').onclick = edit;
 /* ---------- making and sharing the video ---------- */
 // The video is made quietly as soon as this page opens, so that one press is enough to post it
 let video = null, making = null, stop = null, unfit = false, broken = false, inDownloads = false, waiting = null;
-const phoneShare = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video || new File(['x'], 'hoptowns.mp4', { type: 'video/mp4' })] });
+const phoneShare = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: files() || [new File(['x'], 'hoptowns.mp4', { type: 'video/mp4' })] });
 const say = t => { $('say').textContent = t; };
 const payable = () => story.cities.length > limit();
 function dropVideo() {
+  dropPics(); $('handoff').hidden = true;
   stop?.abort(); making = null; waiting = null; broken = inDownloads = false;
   if (video) { URL.revokeObjectURL($('file').href); video = null; }
   $('progress').hidden = $('post').hidden = true; say('');
@@ -433,11 +438,12 @@ function prepare() {
   })();
 }
 function prepareSoon() {
-  if (stage === 'final' && !payable() && !video && !making && !broken && recap) prepare().catch(e => e.name !== 'AbortError' && console.warn(e));
+  if (stage === 'final' && kind === 'video' && !payable() && !video && !making && !broken && recap) prepare().catch(e => e.name !== 'AbortError' && console.warn(e));
 }
 // Runs `then` with the finished video: at once if it's ready, or after showing how far it is
 async function withVideo(then) {
-  $('post').hidden = true; say('');
+  $('post').hidden = $('handoff').hidden = true; say('');
+  if (kind === 'photos') { try { await makePics(); } catch (e) { console.warn(e); return say(tr('That didn’t work. Try again in a minute.')); } return then(); }
   if (!video) {
     const mine = waiting = {}; let lock;
     $('meter').value = 0; $('pct').textContent = tr('Making your video'); $('progress').hidden = false;
@@ -453,17 +459,81 @@ async function withVideo(then) {
   return then();
 }
 $('cancel').onclick = () => { waiting = null; $('progress').hidden = true; };
-function download() { if (!inDownloads) $('file').click(); inDownloads = true; }
+function download() {
+  if (kind === 'photos') { if (!picsDown) pics.forEach((f, i) => setTimeout(() => { const a = el('a', { href: picUrls[i], download: f.name }); document.body.append(a); a.click(); a.remove(); }, i * 300)); picsDown = true; return; }
+  if (!inDownloads) $('file').click(); inDownloads = true;
+}
+
+/* ---------- the same story as a carousel of pictures ---------- */
+let kind = 'video', pics = null, picUrls = [], drawingPics = null, picsDown = false;
+const files = () => kind === 'photos' ? pics : video && [video];
+// Instagram takes 20 pictures in a post; Chrome on Android hands over 10 at most
+const PICS = /android/i.test(navigator.userAgent) ? 10 : 20;
+function dropPics() { picUrls.forEach(u => URL.revokeObjectURL(u)); pics = drawingPics = null; picUrls = []; picsDown = false; $('strip').replaceChildren(); }
+function makePics() {
+  if (drawingPics) return drawingPics;
+  const run = drawingPics = (async () => {
+    const cv = el('canvas', { width: W, height: SLIDE_H }), ctx = cv.getContext('2d', { alpha: false }), list = [];
+    for (const draw of slides(story, PICS)) {
+      draw(ctx);
+      const b = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('picture')), 'image/jpeg', .9));
+      list.push(new File([b], `hoptowns-${list.length + 1}.jpg`, { type: 'image/jpeg' }));
+    }
+    if (drawingPics !== run) throw new Error('changed meanwhile');
+    pics = list; picUrls = list.map(f => URL.createObjectURL(f));
+  })();
+  run.catch(() => { if (drawingPics === run) drawingPics = null; });
+  return run;
+}
+async function drawStrip() {
+  const on = kind === 'photos' && !$('kind').hidden, all = story.cities.length;
+  $('strip').hidden = !on; $('strip-say').hidden = !on || all < PICS;
+  $('as-video').ariaPressed = kind === 'video'; $('as-photos').ariaPressed = kind === 'photos';
+  $('save').textContent = tr(kind === 'photos' ? 'Save the pictures' : 'Save video');
+  $('strip-say').textContent = tr('A post takes {0} pictures, so {1} of your {2} cities are in it. Cities with a photo go first.', PICS, PICS - 1, all);
+  if (!on || !ready || $('strip').childElementCount) return;
+  try { await makePics(); } catch (e) { return console.warn(e); }
+  if (!$('strip').childElementCount) $('strip').append(...picUrls.map((src, i) => el('img', { src, alt: tr('Picture {0}', i + 1), width: 144, height: 180 })));
+}
+for (const [id, k] of [['as-video', 'video'], ['as-photos', 'photos']]) $(id).onclick = () => { if (kind === k) return; kind = k; waiting = null; $('progress').hidden = $('post').hidden = $('handoff').hidden = true; say(''); drawStrip(); prepareSoon(); };
+
+/* ---------- from this computer to the phone, where the apps take the video itself ---------- */
+// Websites can't put a file into another website's post. A phone's share menu can, so the code opens this video there
+function handoff(net) {
+  const [name, , , pictures] = net, on = linkReady(), first = !saved?.slug;
+  $('handoff').hidden = false; $('qr').hidden = !on; $('handoff-go').hidden = on;
+  $('handoff-title').textContent = tr('Post it on {0} from your phone', name);
+  $('handoff-why').textContent = on ? tr('Scan this with your phone’s camera. Then tap {0} there, and it goes straight into your post.', name)
+    : (account.user() ? '' : tr('Sign in to send it to your phone.') + ' ') + (first ? tr('This makes your link. Anyone with it can see your video, photos and notes.') : '');
+  $('handoff-go').onclick = async () => {
+    if (!account.user()) return openAccount(tr('Sign in to send it to your phone.'));
+    if (await makeLink()) handoff(net);
+  };
+  $('handoff-here').hidden = kind === 'video' && !!pictures;
+  $('handoff-here').onclick = () => withVideo(() => sendFile(net));
+  if (on) drawCode(`${shortLink()}?post=${name}${kind === 'photos' ? '&as=photos' : ''}&lang=${lang}`).catch(e => { console.warn(e); $('handoff').hidden = true; say(tr('That didn’t work. Try again in a minute.')); });
+}
+async function drawCode(url) {
+  const { default: qrcode } = await import('./vendor/qrcode.js');
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+}
+function press(net) {
+  if (phoneShare()) return withVideo(() => sendFile(net));
+  if (net[3] && kind === 'video') return sendLink(net);
+  say(''); $('post').hidden = true; handoff(net); $('handoff-title').focus({ preventScroll: true }); $('handoff').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+}
+
 const notForInstagram = () => tr('Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.');
 
-// [name, page that opens, what to do there]. LinkedIn and X take a finished post with a link; Instagram and TikTok only take the file
+// [name, page that opens, what to do there, whether it takes a finished post with a link]
 const NETS = [
-  ['Instagram', () => 'https://www.instagram.com/', 'press Create, then choose hoptowns.mp4'],
-  ['TikTok', () => 'https://www.tiktok.com/upload', 'choose hoptowns.mp4'],
-  ['LinkedIn', () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(caption())],
-  ['X', () => 'https://x.com/intent/tweet?text=' + encodeURIComponent(caption())],
+  ['Instagram', () => 'https://www.instagram.com/', 'press Create, then choose {0}'],
+  ['TikTok', () => 'https://www.tiktok.com/upload', 'choose {0}'],
+  ['LinkedIn', () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(caption()), 'add {0} to the post', true],
+  ['X', () => 'https://x.com/intent/tweet?text=' + encodeURIComponent(caption()), 'add {0} to the post', true],
 ];
-const caption = () => [story.title || tr('Everywhere I’ve lived'), saved?.slug ? tr('Watch my video: {0}', shortLink()) : tr('Make yours: {0}', location.origin)].join('\n');
+const caption = () => [story.title || tr('Everywhere I’ve lived'), saved?.slug || visiting ? tr('Watch my video: {0}', shortLink()) : tr('Make yours: {0}', location.origin)].join('\n');
 // Browsers only open another page right after a press. If that moment has passed, one button is left to press
 function later(text, act) { $('post').hidden = false; $('post').textContent = text; $('post').onclick = () => { $('post').hidden = true; act(); }; $('post').focus(); }
 function visit(name, url) {
@@ -473,44 +543,48 @@ function visit(name, url) {
 async function sendFile([name, page, how]) {
   if (phoneShare()) {
     if (name) { say(tr('Pick {0} in the list.', name)); navigator.clipboard?.writeText(caption()).catch(() => {}); }
-    try { await navigator.share({ files: [video] }); }
+    const all = files(), few = name === 'X' && all.length > 4;
+    if (few) say(tr('Pick {0} in the list.', name) + ' ' + tr('X takes 4 pictures, so it gets the first 4.'));
+    try { await navigator.share({ files: few ? all.slice(0, 4) : all }); }
     catch (e) {
-      if (e.name === 'NotAllowedError') { say(tr('Your video is ready.')); later(name ? tr('Post on {0}', name) : tr('Save video'), () => sendFile([name, page, how])); }
+      if (e.name === 'NotAllowedError') { say(kind === 'photos' ? '' : tr('Your video is ready.')); later(name ? tr('Post on {0}', name) : $('save').textContent, () => sendFile([name, page, how])); }
       else if (e.name !== 'AbortError') { download(); say(tr('Sharing didn’t open. Save the video and post it from Instagram.')); }
     }
     return;
   }
   navigator.clipboard?.writeText(caption()).catch(() => {});
   download();
-  say(unfit ? notForInstagram() : tr('The video is saved and a caption is copied. In {0}, {1}.', name, tr(how)));
+  say(unfit && kind === 'video' ? notForInstagram() : tr('It’s in your downloads and a caption is copied. In {0}, {1}.', name, tr(how, kind === 'photos' ? tr('the hoptowns pictures') : 'hoptowns.mp4')));
   visit(name, page());
 }
-async function sendLink([name, page]) {
+async function sendLink(net) {
+  const [name, page] = net;
   if (!account.user()) return openAccount(tr('Sign in to share your video with a link.'));
-  const done = () => { visit(name, page()); say(tr('Your post is open in {0}, with the link to your video.', name)); };
+  const done = () => { visit(name, page()); say(tr('Your post is open in {0}, with the link to your video.', name)); handoff(net); };
   if (linkReady()) return done();
   // The tab opens now, while the press still counts, and moves on when the link exists
   const tab = window.open('', '_blank');
   if (tab) { tab.document.title = 'Hoptowns'; tab.document.body.style.font = '600 20px system-ui'; tab.document.body.textContent = tr('Getting your link ready'); }
   if (!await makeLink()) return tab?.close();
   if (!tab || tab.closed) { say(''); return later(tr('Open {0}', name), done); }
-  tab.opener = null; tab.location.replace(page()); say(tr('Your post is open in {0}, with the link to your video.', name));
+  tab.opener = null; tab.location.replace(page()); say(tr('Your post is open in {0}, with the link to your video.', name)); handoff(net);
 }
 $('net-list').append(...NETS.map(net => {
-  const b = el('button', { className: 'btn quiet', type: 'button', onclick: () => net[2] || phoneShare() ? withVideo(() => sendFile(net)) : sendLink(net) });
+  const b = el('button', { className: 'btn quiet', type: 'button', onclick: () => press(net) });
+  if (posting?.toLowerCase() === net[0].toLowerCase()) b.className = 'btn';
   b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARKS[net[0]]}"/></svg>`; b.append(net[0]);
   return b;
 }));
 $('save').onclick = () => withVideo(() => {
   if (apple && phoneShare()) return sendFile([]); // on iPhone the share menu's Save Video puts it in Photos
-  inDownloads = false; download(); say(unfit ? notForInstagram() : tr('Your video is ready.'));
+  inDownloads = picsDown = false; download(); say(kind === 'photos' ? tr('The pictures are in your downloads.') : unfit ? notForInstagram() : tr('Your video is ready.'));
 });
 
 /* ---------- a link that plays the video: hoptowns.com/<name> ---------- */
 // The link holds the story, smaller copies of its photos and a preview picture; the page plays the same video from them
 const key = c => [c.name, c.cc, c.from || 0].join('|');
 const print = () => JSON.stringify([story.title, story.cities.map(c => [key(c), c.to, c.now, c.blob?.size || 0])]);
-const linkReady = () => !!saved?.slug && saved.print === print() && saved.body === body(story);
+const linkReady = () => visiting || !!saved?.slug && saved.print === print() && saved.body === body(story);
 const keepSaved = () => idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
 async function squeeze(blob, side, q) {
   const img = await createImageBitmap(blob), k = Math.min(1, side / Math.min(img.width, img.height));
@@ -524,7 +598,7 @@ async function publish(more = {}) {
     const k = key(c); if (!c.blob && before[k] != null && !saved.sent?.includes(k)) photos[k] = before[k];
   }
   const free = Array.from({ length: 100 }, (_, i) => i).filter(i => !Object.values(photos).includes(i)), sent = [];
-  for (const c of story.cities) if (c.blob && photos[key(c)] == null) { const n = photos[key(c)] = free.shift(); sent.push(key(c)); todo.push([`p${n}.jpg`, () => squeeze(c.blob, 760, .82)]); }
+  for (const c of story.cities) if (c.blob && photos[key(c)] == null) { const n = photos[key(c)] = free.shift(); sent.push(key(c)); todo.push([`p${n}.jpg`, () => squeeze(c.blob, 1080, .8)]); }
   todo.push(['card.jpg', async () => { const cv = el('canvas', { width: 1200, height: 630 }); shareCard(cv.getContext('2d'), story); return new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88)); }]);
   await Promise.all(Array.from({ length: 4 }, async () => { for (let t; t = todo.shift();) await account.upload(t[0], await t[1]()); }));
   const row = await account.update({ media: { v: Date.now(), photos }, ...more });
@@ -828,7 +902,7 @@ async function sync() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && open === null) sync(); });
 
-const shortLink = () => `${SITE}/${saved.slug}`, bare = u => u.replace(/^https?:\/\//, '');
+const shortLink = () => visiting ? location.origin + location.pathname : `${SITE}/${saved.slug}`, bare = u => u.replace(/^https?:\/\//, '');
 async function copyShort() {
   const who = tr('Anyone with the link can see your video, photos and notes, and the changes you make later.');
   try { await navigator.clipboard.writeText(shortLink()); say(tr('Copied: {0}', bare(shortLink())) + '. ' + who); }
@@ -844,14 +918,14 @@ $('name-form').onsubmit = async e => {
   try {
     const row = await account.update({ slug });
     if (!row) throw new Error('no saved story');
-    saved.slug = row.slug; keepSaved(); $('name-form').hidden = true; frame(); copyShort();
+    saved.slug = row.slug; keepSaved(); $('name-form').hidden = $('handoff').hidden = true; frame(); copyShort();
   } catch (err) { console.warn(err); say(tr(err.code === '23505' || err.code === '23514' ? 'That name is taken. Try another one.' : 'That didn’t work. Try again in a minute.')); }
 };
 $('unshare').onclick = async () => {
   try {
     while (linking) await new Promise(r => setTimeout(r, 100));
     await account.removePictures(); await account.update({ slug: null, media: null });
-    Object.assign(saved, { slug: null, media: null, print: null, sent: null }); keepSaved(); $('name-form').hidden = true; frame(); say(tr('Your link is off.'));
+    Object.assign(saved, { slug: null, media: null, print: null, sent: null }); keepSaved(); $('name-form').hidden = $('handoff').hidden = true; frame(); say(tr('Your link is off.'));
   } catch (e) { console.warn(e); say(tr('That didn’t work. Try again in a minute.')); }
 };
 
@@ -905,6 +979,7 @@ async function start() {
     await Promise.all(story.cities.map(hydrate));
   }
   $('title').value = story.title;
+  if (visiting && posting != null && new URLSearchParams(location.search).get('as') === 'photos') kind = 'photos';
   stage = ''; renderList(); frame(); rebuild();
   if (calm && recap) { at = recap.duration - .5; paint(); at = 0; }
   if (stage === 'landing') dressDemo();

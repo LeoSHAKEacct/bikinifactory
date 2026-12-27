@@ -62,7 +62,7 @@ Privacy | Datenschutz
 Language | Sprache
 Find my cities in my photos | Meine Städte in Fotos finden
 Other ways | Andere Wege
-Pick lots of old photos at once. We read where and when they were taken, on your phone, and suggest your cities. | Wähle viele alte Fotos auf einmal. Wir lesen auf deinem Handy, wo und wann sie entstanden sind, und schlagen deine Städte vor.
+Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Wähle viele alte Fotos auf einmal aus, gern auch alle. Wir lesen auf deinem Handy, wo und wann sie entstanden sind, und schlagen die Städte vor, in denen du zwei Monate oder länger warst.
 Unlock your {0} cities | Schalte deine {0} Städte frei
 The first {0} are free. | Die ersten {0} sind kostenlos.
 You’ve unlocked {0}. | Du hast {0} freigeschaltet.
@@ -133,10 +133,7 @@ Your video is ready, but this browser can’t make the format Instagram needs. O
 This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari. | Dieser Browser kann keine Videos erstellen. Öffne Hoptowns in einem aktuellen Chrome oder Safari.
 The video stopped before it was finished. Close other tabs and try again. | Das Video wurde vor dem Ende abgebrochen. Schließe andere Tabs und versuche es noch einmal.
 Sharing didn’t open. Save the video and post it from Instagram. | Das Teilen-Menü hat sich nicht geöffnet. Speichere das Video und poste es über Instagram.
-press Create, then choose hoptowns.mp4 | drücke auf „Erstellen“ und wähle hoptowns.mp4
-choose hoptowns.mp4 | wähle hoptowns.mp4
 Make yours: {0} | Mach deine eigene: {0}
-The video is saved and a caption is copied. In {0}, {1}. | Das Video ist gespeichert und eine Bildunterschrift kopiert. Auf {0}: {1}.
 Opening the payment page | Zahlungsseite wird geöffnet
 The payment page didn’t open. You haven’t been charged. Try again in a minute. | Die Zahlungsseite hat sich nicht geöffnet. Dir wurde nichts berechnet. Versuche es in einer Minute noch einmal.
 Payments aren’t open yet. Your story is saved, so you can add more cities later. | Zahlungen sind noch nicht möglich. Deine Geschichte ist gespeichert, du kannst später weitere Städte hinzufügen.
@@ -196,4 +193,25 @@ Copy | Kopieren
 Anyone with the link can see your video, photos and notes, and the changes you make later. | Wer den Link hat, sieht dein Video, deine Fotos und Notizen und auch spätere Änderungen.
 Watch my video: {0} | Schau dir mein Video an: {0}
 Your post is open in {0}, with the link to your video. | Dein Beitrag ist auf {0} geöffnet, mit dem Link zu deinem Video.
+What to share | Was teilen
+Video | Video
+Carousel | Karussell
+Your pictures | Deine Bilder
+Picture {0} | Bild {0}
+Save the pictures | Bilder speichern
+The pictures are in your downloads. | Die Bilder sind in deinen Downloads.
+A post takes {0} pictures, so {1} of your {2} cities are in it. Cities with a photo go first. | Ein Beitrag fasst {0} Bilder, also sind {1} deiner {2} Städte dabei. Städte mit Foto haben Vorrang.
+Post it on {0} from your phone | Poste es mit dem Handy auf {0}
+Scan this with your phone’s camera. Then tap {0} there, and it goes straight into your post. | Scanne den Code mit deiner Handykamera. Tippe dort auf {0}, und es landet direkt in deinem Beitrag.
+Sign in to send it to your phone. | Melde dich an, um es an dein Handy zu schicken.
+This makes your link. Anyone with it can see your video, photos and notes. | Damit entsteht dein Link. Wer ihn hat, sieht dein Video, deine Fotos und Notizen.
+Show the code | Code anzeigen
+Use this computer instead | Lieber diesen Computer nutzen
+Code to scan with your phone | Code zum Scannen mit dem Handy
+X takes 4 pictures, so it gets the first 4. | X nimmt 4 Bilder, also bekommt es die ersten 4.
+It’s in your downloads and a caption is copied. In {0}, {1}. | Es ist in deinen Downloads und ein Text ist kopiert. Auf {0}: {1}.
+press Create, then choose {0} | auf „Erstellen“ klicken und {0} auswählen
+choose {0} | {0} auswählen
+add {0} to the post | {0} zum Beitrag hinzufügen
+the hoptowns pictures | die hoptowns-Bilder
 `;

@@ -61,7 +61,7 @@
       <div class="help-me" id="help-me">
         <label class="btn" id="quick"><input type="file" id="quick-photos" accept="image/*" multiple>Find my cities in my photos</label>
         <button class="btn quiet" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Other ways</button>
-        <p class="help">Pick lots of old photos at once. We read where and when they were taken, on your phone, and suggest your cities.</p>
+        <p class="help">Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more.</p>
         <p class="help tip" id="quick-tip" hidden></p>
       </div>
     </section>
@@ -124,7 +124,18 @@
         <button class="btn quiet" id="cancel">Cancel</button>
       </div>
       <div id="lock"></div>
+      <div class="kind" id="kind" role="group" aria-label="What to share" hidden>
+        <button type="button" id="as-video" aria-pressed="true">Video</button><button type="button" id="as-photos" aria-pressed="false">Carousel</button>
+      </div>
+      <div class="strip" id="strip" tabindex="0" role="group" aria-label="Your pictures" hidden></div>
+      <p class="help" id="strip-say" hidden></p>
       <div class="nets" id="nets" hidden><h3>Share it on</h3><div id="net-list"></div></div>
+      <section class="handoff" id="handoff" aria-labelledby="handoff-title" hidden>
+        <div id="qr" role="img" aria-label="Code to scan with your phone"></div>
+        <div><h3 id="handoff-title" tabindex="-1"></h3><p id="handoff-why"></p>
+          <button class="btn" id="handoff-go" type="button">Show the code</button>
+          <button class="mini" id="handoff-here" type="button">Use this computer instead</button></div>
+      </section>
       <div class="go" id="go" hidden>
         <button class="btn" id="post" type="button" hidden></button>
         <button class="btn" id="link" type="button">Share with a link</button>

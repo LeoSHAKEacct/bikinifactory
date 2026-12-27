@@ -62,7 +62,7 @@ Privacy | Privacy
 Language | Lingua
 Find my cities in my photos | Trova le mie città nelle foto
 Other ways | Altri modi
-Pick lots of old photos at once. We read where and when they were taken, on your phone, and suggest your cities. | Scegli tante vecchie foto insieme. Leggiamo dove e quando sono state scattate, sul tuo telefono, e ti suggeriamo le tue città.
+Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Scegli tante vecchie foto insieme, anche tutte. Leggiamo dove e quando sono state scattate, sul tuo telefono, e ti suggeriamo le città in cui hai passato almeno due mesi.
 Unlock your {0} cities | Sblocca le tue {0} città
 The first {0} are free. | Le prime {0} sono gratis.
 You’ve unlocked {0}. | Ne hai sbloccate {0}.
@@ -133,10 +133,7 @@ Your video is ready, but this browser can’t make the format Instagram needs. O
 This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari. | Questo browser non può creare video. Apri Hoptowns in una versione aggiornata di Chrome o Safari.
 The video stopped before it was finished. Close other tabs and try again. | Il video si è interrotto prima della fine. Chiudi le altre schede e riprova.
 Sharing didn’t open. Save the video and post it from Instagram. | Il menu di condivisione non si è aperto. Salva il video e pubblicalo da Instagram.
-press Create, then choose hoptowns.mp4 | premi Crea, poi scegli hoptowns.mp4
-choose hoptowns.mp4 | scegli hoptowns.mp4
 Make yours: {0} | Crea la tua: {0}
-The video is saved and a caption is copied. In {0}, {1}. | Il video è salvato e una didascalia è stata copiata. Su {0}, {1}.
 Opening the payment page | Apertura della pagina di pagamento
 The payment page didn’t open. You haven’t been charged. Try again in a minute. | La pagina di pagamento non si è aperta. Non ti è stato addebitato nulla. Riprova tra un minuto.
 Payments aren’t open yet. Your story is saved, so you can add more cities later. | I pagamenti non sono ancora attivi. La tua storia è salvata, potrai aggiungere altre città più avanti.
@@ -196,4 +193,25 @@ Copy | Copia
 Anyone with the link can see your video, photos and notes, and the changes you make later. | Chi ha il link può vedere il video, le foto e le note, e le modifiche che farai in seguito.
 Watch my video: {0} | Guarda il mio video: {0}
 Your post is open in {0}, with the link to your video. | Il tuo post è aperto su {0}, con il link al video.
+What to share | Cosa condividere
+Video | Video
+Carousel | Carosello
+Your pictures | Le tue immagini
+Picture {0} | Immagine {0}
+Save the pictures | Salva le immagini
+The pictures are in your downloads. | Le immagini sono nei download.
+A post takes {0} pictures, so {1} of your {2} cities are in it. Cities with a photo go first. | Un post contiene {0} immagini, quindi ci sono {1} delle tue {2} città. Quelle con foto hanno la precedenza.
+Post it on {0} from your phone | Pubblica su {0} dal telefono
+Scan this with your phone’s camera. Then tap {0} there, and it goes straight into your post. | Inquadra il codice con la fotocamera del telefono. Poi tocca {0} e finisce direttamente nel tuo post.
+Sign in to send it to your phone. | Accedi per inviarlo al telefono.
+This makes your link. Anyone with it can see your video, photos and notes. | Così si crea il tuo link. Chi ce l’ha può vedere il video, le foto e le note.
+Show the code | Mostra il codice
+Use this computer instead | Usa questo computer
+Code to scan with your phone | Codice da inquadrare con il telefono
+X takes 4 pictures, so it gets the first 4. | X accetta 4 immagini, quindi riceve le prime 4.
+It’s in your downloads and a caption is copied. In {0}, {1}. | È nei download e una didascalia è copiata. Su {0}, {1}.
+press Create, then choose {0} | premi Crea e scegli {0}
+choose {0} | scegli {0}
+add {0} to the post | aggiungi {0} al post
+the hoptowns pictures | le immagini hoptowns
 `;

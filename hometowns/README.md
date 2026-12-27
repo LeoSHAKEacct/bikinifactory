@@ -17,8 +17,9 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
   must stay in Supabase's Google provider, after the first ID, which other apps use.
   Tables `hoptowns_stories` (one row per account, `slug` = public link) and `hoptowns_packs`; row-level security limits people to their own rows.
   Photos are uploaded only for a video shared by link.
-- Sharing: the video is made in the browser as soon as the final page opens. Phones hand the file to the chosen app; on computers Instagram and
-  TikTok get a download and their upload page, LinkedIn and X a post with the link. The link page plays the video from the story and smaller photos in
+- Sharing: the video is made in the browser as soon as the final page opens. Phones hand the file to the chosen app; computers show a QR code
+  (`/<name>?post=Instagram&as=photos&lang=fr`) that opens the same video on the phone, ready for its share menu; LinkedIn and X also open a post with the
+  link. The carousel (`slides` in `recap.js`) is the map plus one 1080 × 1350 picture per city. The link page plays the video from the story and smaller photos in
   the public bucket `hoptowns` (`<user id>/p0..99.jpg`, `card.jpg`), listed in the story's `media` column; turning the link off deletes them.
   Deleting a user in Supabase doesn't delete those files, so remove their folder too.
 - Link previews: `api/card.js`, for the bots named in `vercel.json`.
