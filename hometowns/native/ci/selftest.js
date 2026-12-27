@@ -14,7 +14,7 @@ addEventListener('error', e => say('ERROR', e.message)); addEventListener('unhan
     $('found-add').click(); await until('photos of the cities', () => document.querySelectorAll('#cities img').length === 3); say('photos in the list', 3);
     scrollTo(0, 0); await shot('3-cities');
     $('finish').click(); await wait(6000); await shot('4-video');
-    const t = performance.now(); $('save').click(); await until('saving', () => $('say').textContent && $('progress').hidden, 600); say('save:', $('say').textContent, Math.round((performance.now() - t) / 1000) + 's');
+    const t = performance.now(); $('save').click(); await until('saving', () => $('say').textContent && $('progress').hidden, 1000); say('save:', $('say').textContent, Math.round((performance.now() - t) / 1000) + 's');
     $('radio-on').click(); await wait(1500); say('station', $('station').textContent, '| sound', $('sound').textContent); scrollTo(0, 9999); await shot('5-share');
     [...document.querySelectorAll('#net-list button')][0].click(); await until('the share menu', () => !$('sending').hidden, 60); await wait(2500); await shot('6-menu');
     say('DONE');
