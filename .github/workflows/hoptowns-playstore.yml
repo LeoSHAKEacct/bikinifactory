@@ -16,5 +16,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q 'pyjwt[crypto]' --break-system-packages
       - run: |
-          step=$(head -1 PLAYSTORE | awk '{print $1}'); case "$step" in check|bundle|page|packs|all) ;; *) echo "PLAYSTORE must start with check, bundle, page, packs or all"; exit 1;; esac
+          step=$(head -1 PLAYSTORE | awk '{print $1}'); case "$step" in check|probe|bundle|page|packs|all) ;; *) echo "PLAYSTORE must start with check, bundle, page, packs or all"; exit 1;; esac
           python3 -u playstore.py "$step"

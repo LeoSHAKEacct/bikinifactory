@@ -55,6 +55,21 @@ def page():
         print('texts, icon, banner and 5 pictures:', l)
     api('POST', f'/edits/{e}:commit'); print('STORE PAGE SAVED')
 
+def probe():
+    # Which kind of change this key may save: each one is tried alone and says yes or no
+    x = json.load(open(here + '/listing.json'))['locales']['en-US']
+    def one(name, *calls):
+        e = api('POST', '/edits', {})['id']
+        try:
+            for m, path, body in calls: api(m, f'/edits/{e}{path}', body)
+            api('POST', f'/edits/{e}:commit'); print(name, 'yes')
+        except SystemExit as no: print(name, 'NO', no)
+    one('nothing changed'); one('texts', ('PUT', '/listings/en-US', {'language': 'en-US', 'title': x['name'], 'shortDescription': x['short'], 'fullDescription': x['text']}))
+    one('contact', ('PUT', '/details', {'defaultLanguage': 'en-US', 'contactEmail': MAIL, 'contactWebsite': SITE}))
+    for path in ('/oneTimeProducts?pageSize=10', '/subscriptions?pageSize=10', '/inappproducts'):
+        try: print(path, 'yes', list(api('GET', path)))
+        except SystemExit as no: print(path, 'NO', no)
+
 def packs():
     # 19 one-time purchases. The app looks them up as pack01 to pack19, and the "buy" option is the one its lookup sees
     money = {'currencyCode': 'USD', 'units': '0', 'nanos': 990000000}; c = api('POST', '/pricing:convertRegionPrices', {'price': money})
@@ -74,4 +89,4 @@ def packs():
 
 if __name__ == '__main__':
     if not os.environ.get('PLAY_KEY', '').strip(): raise SystemExit('Not saved on GitHub yet: PLAY_KEY')
-    for f in {'check': [check], 'bundle': [bundle], 'page': [page], 'packs': [packs], 'all': [check, bundle, page, packs]}[sys.argv[1]]: f()
+    for f in {'check': [check], 'probe': [probe], 'bundle': [bundle], 'page': [page], 'packs': [packs], 'all': [check, bundle, page, packs]}[sys.argv[1]]: f()
