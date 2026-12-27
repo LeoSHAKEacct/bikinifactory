@@ -10,7 +10,7 @@ else
   snap() { adb exec-out screencap -p > "$out/$1.png"; }
 fi
 seen=0
-for _ in $(seq 1 420); do
+for _ in $(seq 1 ${LIMIT:-300}); do
   while read -r name; do snap "$name"; echo "took $name"; done < <(grep -a -o 'HOPTEST SHOT [a-z0-9-]*' "$log" | awk '{print $3}' | tail -n +$((seen + 1)))
   seen=$(grep -a -c 'HOPTEST SHOT' "$log")
   grep -a -q 'HOPTEST DONE' "$log" && break
@@ -18,4 +18,5 @@ for _ in $(seq 1 420); do
 done
 snap last
 grep -a 'HOPTEST\|FATAL\|rror' "$log" | cut -c1-400 | tee "$out/result.txt"
+grep -a -q HOPTEST "$log" || { echo "--- nothing from the test; the log starts"; head -40 "$log" | cut -c1-300; }
 grep -a -q 'HOPTEST DONE' "$log" && ! grep -a -q 'HOPTEST FAILED' "$log"
