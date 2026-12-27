@@ -31,9 +31,9 @@ $('add').append(dom('<button class="plain" id="use-timeline" type="button">Use m
 $('fill').append(dom('<button class="btn" id="to-settings" type="button" hidden>Open settings</button>'));
 $('found').before(dom('<p id="choosing" role="status" hidden>Choosing your best photos</p>'));
 document.querySelector('.page').append(dom(`<main id="me">
-  <h1>You</h1>
+  <h1 id="me-title">You</h1>
   <div id="me-in"><b id="me-letter" aria-hidden="true"></b><div><strong id="me-name"></strong><span id="me-mail"></span></div></div>
-  <div id="me-out"><p>Sign in, and your cities and photos are saved for you.</p>
+  <div id="me-out"><div class="fan" aria-hidden="true">${faces}</div><h1>Keep your story</h1><p>Sign in, and your cities and photos are saved for you.</p>
     <button class="btn apple" type="button" data-in="apple">${$('apple').innerHTML}</button><button class="btn google" type="button" data-in="google">${$('google').innerHTML}</button></div>
   <ul id="me-sum"><li><b></b><span></span></li><li><b></b><span></span></li><li><b></b><span></span></li></ul>
   <ul class="list"><li id="me-lang"><span>Language</span></li>
@@ -64,7 +64,7 @@ for (const b of document.querySelectorAll('#tabs button')) b.onclick = () => { p
 export function show(stage, sums) {
   if (stage !== was) { if (tab !== 'me') set(stage === 'final' ? 'video' : stage === 'landing' && tab === 'video' && was === 'landing' ? 'video' : 'cities'); was = stage; }
   const u = account.user();
-  $('me-in').hidden = $('me-leave').hidden = !u; $('me-out').hidden = !!u;
+  $('me-title').hidden = $('me-in').hidden = $('me-leave').hidden = !u; $('me-out').hidden = !!u;
   if (u) { $('me-name').textContent = u.name || tr('Account'); $('me-mail').textContent = u.email; $('me-letter').textContent = (u.name || u.email || '?')[0].toUpperCase(); }
   $('me-sum').hidden = !sums; if (sums) [...$('me-sum').children].forEach((li, i) => { li.firstChild.textContent = sums[i][0]; li.lastChild.textContent = sums[i][1]; });
 }
@@ -100,9 +100,15 @@ for (const b of document.querySelectorAll('[data-in]')) b.onclick = () => { say(
 
 /* ---------- the first time: the film, then signing in, then the app ---------- */
 const WORDS = ['Your photos know where you’ve lived', 'We find your cities, and your best photo in each', 'You get a video to share'];
-let leave;
+let leave = () => {};
 const bye = () => { kept.set('hello', '1'); $('hello').classList.add('gone'); setTimeout(() => { $('hello').hidden = true; leave(); }, calm ? 0 : 320); };
 $('hello-later').onclick = () => { phone.touch(); bye(); };
+// Signed out: the same screen, with a goodbye on it, and an empty app behind it
+export function out() {
+  const box = $('hello'), words = $('hello-in');
+  words.querySelector('h1').textContent = tr('See you soon'); words.querySelector('p').textContent = tr('Your cities are safe. Sign in to get them back.');
+  say(''); shutAdd(); $('fill').hidden = true; set('cities'); box.classList.remove('gone'); box.dataset.step = 'in'; box.hidden = false;
+}
 // Resolves once they are in the app. `dressed` gives the example story with its photos
 export async function hello(dressed) {
   if (account.user() || /[#&](id_token|error)=/.test(location.hash)) kept.set('hello', '1'); // signed in, or just back from Google

@@ -248,4 +248,6 @@ Change name | Naam wijzigen
 Turn off | Uitzetten
 Your link is ready. | Je link is klaar.
 Save | Opslaan
+See you soon | Tot snel
+Your cities are safe. Sign in to get them back. | Je steden zijn veilig. Log in om ze terug te krijgen.
 `;

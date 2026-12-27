@@ -248,4 +248,6 @@ Change name | Cambiar nombre
 Turn off | Desactivar
 Your link is ready. | Tu enlace está listo.
 Save | Guardar
+See you soon | Hasta pronto
+Your cities are safe. Sign in to get them back. | Tus ciudades están a salvo. Inicia sesión para recuperarlas.
 `;

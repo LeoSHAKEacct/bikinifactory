@@ -1078,7 +1078,7 @@ $('sign-out').onclick = async () => {
     const mine = await idb('readonly', s => s.get('story')), copy = await idb('readonly', s => s.get('saved')), key = awayKey();
     await idb('readwrite', s => { if (mine?.cities.length) s.put({ story: mine, saved: copy }, key); s.delete('story'); return s.delete('found'); });
   } catch (e) { console.warn(e); return openAccount(tr('That didn’t work. Try again in a minute.')); }
-  account.signOut(); forgetAccount(''); // signed out here at once; telling the server can take its time
+  account.signOut(); forgetAccount(''); shell?.out(); // signed out here at once; telling the server can take its time
   if (!own) return;
   $('handoff').hidden = $('post').hidden = true; say(''); found = []; drawFound(); $('fill').hidden = true;
   story.cities.forEach(c => c.url && URL.revokeObjectURL(c.url));
