@@ -46,3 +46,7 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
 - Purchases: 19 one-time products, each 5 more cities (`com.hoptowns.app.pack01`…`19` on iPhone, `pack01`…`19` on Android). Stripe is only for the website.
 - `store/make.py` writes the store texts to `listing.json`; the pictures are in `store/shots/` (their photos are from Unsplash).
 - `.github/workflows/hoptowns-release.yml` uploads to Apple, fills in the App Store page and sends it to review (`store/appstore.py`) when `store/RELEASE` changes.
+
+## Admin
+
+`/admin` (`admin.html`, `api/admin.js`) shows how many people have an account and how much was paid through Stripe, totals only. The code that opens it is stored hashed in the database (table `hoptowns_admin`, function `hoptowns_admin_numbers`), which allows 20 wrong tries a day in all. A device that got in stays in for 90 days. Sales inside the phone apps are not included.
