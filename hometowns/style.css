@@ -249,6 +249,7 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 #more .tools{justify-content:flex-start;align-items:center;flex-wrap:wrap}
 #more .tools .mini:last-child{margin-left:0}
 .app .page{padding-top:var(--top)}
+.app body::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--sea);z-index:20} /* the page passes under the clock, not through it */
 .app .ways li:has(#fill-photos),.app .ways li:has(#fill-here){display:none}
 /* What stands behind the phone's own share menu, which covers the lower two thirds */
 .sending{position:fixed;inset:0;z-index:30;background:var(--sun);color:var(--black);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-content:start;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 20px 0}

@@ -489,7 +489,7 @@ function prepare() {
       let res, song; do { song = story.music; res = await wrapUp(cut, song); } while (song !== story.music && !mine.signal.aborted);
       if (mine.signal.aborted) throw new DOMException('Cancelled', 'AbortError');
       video = res.file; unfit = !res.instagramReady; $('file').href = URL.createObjectURL(video);
-    } catch (e) { if (!mine.signal.aborted) { broken = true; making = null; } throw e; }
+    } catch (e) { if (!mine.signal.aborted) { broken = true; making = null; console.warn('video:', e.message); } throw e; }
   })();
 }
 function prepareSoon() {
