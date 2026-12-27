@@ -1,0 +1,203 @@
+// English | translation, one line each. The English side must stay the same in every file
+export default `
+Hoptowns: a map and video of every city you’ve lived in | Hoptowns : la carte et la vidéo de toutes les villes où tu as vécu
+Every city you’ve lived in, on one map | Toutes les villes où tu as vécu, sur une seule carte
+Add them in order and get a video to share on Instagram. Your first 5 cities are free. | Ajoute-les dans l’ordre et obtiens une vidéo à partager sur Instagram. Les 5 premières villes sont gratuites.
+Title | Titre
+Everywhere I’ve lived | Partout où j’ai vécu
+Swipe a city left to delete it. | Fais glisser une ville vers la gauche pour la supprimer.
+Where does your story start? | Où commence ton histoire ?
+Where did you move next? | Où es-tu parti vivre ensuite ?
+Search for a city or town | Cherche une ville ou un village
+Matching places | Lieux trouvés
+Fill it in for me | Remplir pour moi
+Let your phone remember | Laisse ton téléphone se souvenir
+We’ll suggest cities and years, and you pick the right ones. Everything is read on this device. | On te propose des villes et des années, tu gardes les bonnes. Tout est lu sur cet appareil.
+Old photos | Vieilles photos
+Pick some from each place you’ve lived. Their saved dates and places do the rest. | Choisis-en quelques-unes de chaque endroit où tu as vécu. Les dates et les lieux enregistrés font le reste.
+Google Maps Timeline | Trajets Google Maps
+Pick the Timeline file you exported from your phone. | Choisis le fichier de tes trajets exporté depuis ton téléphone.
+How to get that file | Comment obtenir ce fichier
+Settings, Location, Location services, Timeline, Export Timeline data. | Paramètres, Position, Services de localisation, Vos trajets, Exporter les données.
+Google Maps, your picture, Your Timeline, the ••• menu, Location and privacy settings, Export Timeline data. | Google Maps, ta photo, Vos trajets, le menu •••, Paramètres de localisation et de confidentialité, Exporter les données.
+Where I am now | Là où je suis
+Add the city you’re in today. | Ajoute la ville où tu es aujourd’hui.
+Did you live here? | As-tu vécu ici ?
+Untick the trips. You can fix the years afterwards. | Décoche les voyages. Tu pourras corriger les années ensuite.
+Start over | Recommencer
+By paying you agree to the | En payant, tu acceptes les
+terms | conditions
+Someone shared their story with you. Where have you lived? | Quelqu’un a partagé son histoire avec toi. Et toi, où as-tu vécu ?
+Make my own map | Créer ma carte
+See my video | Voir ma vidéo
+Recap video | Vidéo récap
+Recap preview | Aperçu de la vidéo
+Example | Exemple
+Play | Lecture
+Pause | Pause
+Edit my cities | Modifier mes villes
+Your video | Ta vidéo
+Position in video | Position dans la vidéo
+Making your video | Création de ta vidéo
+Making your video: {0}% | Création de ta vidéo : {0} %
+Cancel | Annuler
+Stopping | Arrêt en cours
+Make the video | Créer la vidéo
+Share | Partager
+Save video | Enregistrer la vidéo
+Hoptowns now lives at hoptowns.com. | Hoptowns se trouve maintenant sur hoptowns.com.
+Take my map and photos there | Y emporter ma carte et mes photos
+Bringing your map and photos over | Transfert de ta carte et de tes photos
+Done. {0} photos came over. | C’est fait. Photos transférées : {0}.
+Nothing came over. Go back to the old page and press the button again. | Rien n’est arrivé. Retourne sur l’ancienne page et appuie de nouveau sur le bouton.
+Share it on | Partager sur
+Post on {0} | Publier sur {0}
+Pick {0} in the list. | Choisis {0} dans la liste.
+Your video is ready. | Ta vidéo est prête.
+Copy link | Copier le lien
+Your cities, notes and photos stay on this device. Nothing is uploaded. | Tes villes, tes notes et tes photos restent sur cet appareil. Rien n’est envoyé.
+Example photos from Wikimedia Commons: | Photos d’exemple de Wikimedia Commons :
+names and licences | noms et licences
+City data © | Données des villes ©
+. Map from Natural Earth. | . Carte de Natural Earth.
+Terms | Conditions
+Privacy | Confidentialité
+© 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Tous droits réservés. Créé par
+Language | Langue
+Find my cities in my photos | Trouver mes villes dans mes photos
+Other ways | Autres façons
+Pick lots of old photos at once. We read where and when they were taken, on your phone, and suggest your cities. | Choisis plein de vieilles photos d’un coup. On lit où et quand elles ont été prises, sur ton téléphone, et on te propose tes villes.
+Unlock your {0} cities | Débloque tes {0} villes
+The first {0} are free. | Les {0} premières sont gratuites.
+You’ve unlocked {0}. | Tu en as débloqué {0}.
+To make or share your video with all of them, pay \${0} once. No subscription. | Pour créer ou partager ta vidéo avec toutes, paie {0} $ US une seule fois. Sans abonnement.
+Unlock them for \${0} | Débloquer pour {0} $ US
+Thank you! You can now publish up to {0} cities. | Merci ! Tu peux maintenant publier jusqu’à {0} villes.
+Sign in | Connexion
+Account | Compte
+Your account | Ton compte
+Close | Fermer
+Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device. | Connecte-toi pour enregistrer tes villes et tes notes dans ton compte, les ouvrir sur n’importe quel appareil et avoir un lien court à partager. Les photos restent sur cet appareil.
+Continue with Google | Continuer avec Google
+By signing in you agree to the | En te connectant, tu acceptes les
+Signed in as {0}. | Connecté en tant que {0}.
+Sign out | Se déconnecter
+Delete saved copy | Supprimer la copie enregistrée
+You have two different maps. Which one do you want to keep? The other one will be replaced. | Tu as deux cartes différentes. Laquelle veux-tu garder ? L’autre sera remplacée.
+From my account ({0}) | Celle de mon compte ({0})
+From this device ({0}) | Celle de cet appareil ({0})
+Your cities and notes are saved in your account. | Tes villes et tes notes sont enregistrées dans ton compte.
+Saving | Enregistrement
+Your map couldn’t be saved to your account just now. It’s still on this device, and we’ll try again when you change something. | Impossible d’enregistrer ta carte dans ton compte pour l’instant. Elle est toujours sur cet appareil, et on réessaiera à ta prochaine modification.
+You were signed out. Sign in again to keep saving. | Tu as été déconnecté. Reconnecte-toi pour continuer à enregistrer.
+Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google ne permet pas de se connecter dans cette app. Ouvre d’abord hoptowns.com dans Safari ou Chrome.
+Signing in didn’t work. Try again. | La connexion n’a pas marché. Réessaie.
+You’re signed out. Your map is still on this device. | Tu es déconnecté. Ta carte est toujours sur cet appareil.
+Delete the copy in your account and turn off your link? The map on this device stays. | Supprimer la copie de ton compte et désactiver ton lien ? La carte sur cet appareil reste.
+The saved copy is deleted and you’re signed out. | La copie enregistrée est supprimée et tu es déconnecté.
+That didn’t work. Try again in a minute. | Ça n’a pas marché. Réessaie dans une minute.
+Your cities and notes are saved in your account. Photos stay on this device. | Tes villes et tes notes sont enregistrées dans ton compte. Les photos restent sur cet appareil.
+Sign in to get a short link. | Connecte-toi pour avoir un lien court.
+Pick your link | Choisis ton lien
+Get my link | Obtenir mon lien
+Turn off my link | Désactiver mon lien
+Use 3 to 30 letters, numbers or hyphens. | Utilise 3 à 30 lettres, chiffres ou tirets.
+That name is taken. Try another one. | Ce nom est déjà pris. Essaies-en un autre.
+Your link is ready: {0} | Ton lien est prêt : {0}
+Anyone with it can see your cities, years and notes, and the changes you make later. | Toute personne qui l’a peut voir tes villes, tes années et tes notes, et tes futures modifications.
+Copied: {0} | Copié : {0}
+Your link is off. | Ton lien est désactivé.
+There’s no map at this link. Make your own here. | Il n’y a pas de carte à ce lien. Crée la tienne ici.
+This map couldn’t be loaded. Check your connection and reload the page. | Impossible de charger cette carte. Vérifie ta connexion et recharge la page.
+This browser isn’t saving your story, so keep the page open until you’ve made the video. | Ce navigateur n’enregistre pas ton histoire. Garde la page ouverte jusqu’à ce que la vidéo soit créée.
+Add years | Ajouter les années
+Year | Année
+From | De
+Until | À
+I live here now | J’y vis en ce moment
+Use a four-digit year between 1900 and {0}. | Utilise une année à quatre chiffres entre 1900 et {0}.
+The last year is before the first one. | La dernière année est avant la première.
+One line about living there | Une phrase sur ta vie là-bas
+First job, best friends, the flat above the bakery… | Premier boulot, meilleurs amis, l’appart au-dessus de la boulangerie…
+That photo couldn’t be opened. Try a JPG or PNG. | Impossible d’ouvrir cette photo. Essaie un JPG ou un PNG.
+Your photo for {0} | Ta photo de {0}
+Change photo | Changer la photo
+Add a photo | Ajouter une photo
+Remove photo | Retirer la photo
+Done | Terminé
+Move up | Monter
+Move down | Descendre
+Delete | Supprimer
+Undo | Annuler
+{0} deleted | {0} : supprimé
+No place called “{0}” in the list. Try the nearest bigger town. | « {0} » n’est pas dans la liste. Essaie la plus grande ville la plus proche.
+World map | Carte du monde
+Map of {0} | Carte de {0}
+All of it | Tout
+Start | Début
+Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there. | Ta vidéo est prête, mais ce navigateur ne peut pas créer le format demandé par Instagram. Ouvre Hoptowns dans Chrome ou Safari pour en avoir une qui marche.
+Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there. | Appuie sur Partager et choisis Instagram, TikTok, WhatsApp ou une autre app. Tu pourras y ajouter une chanson.
+Your video is ready. Add a song when you post it. | Ta vidéo est prête. Ajoute une chanson en la publiant.
+This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari. | Ce navigateur ne peut pas créer de vidéos. Ouvre Hoptowns dans une version récente de Chrome ou Safari.
+The video stopped before it was finished. Close other tabs and try again. | La vidéo s’est arrêtée avant la fin. Ferme les autres onglets et réessaie.
+Sharing didn’t open. Save the video and post it from Instagram. | Le partage ne s’est pas ouvert. Enregistre la vidéo et publie-la depuis Instagram.
+press Create, then choose hoptowns.mp4 | appuie sur Créer, puis choisis hoptowns.mp4
+choose hoptowns.mp4 | choisis hoptowns.mp4
+add hoptowns.mp4 to the post | ajoute hoptowns.mp4 à la publication
+open a chat and attach hoptowns.mp4 | ouvre une discussion et joins hoptowns.mp4
+Make yours: {0} | Crée la tienne : {0}
+The video is saved and a caption is copied. In {0}, {1}. | La vidéo est enregistrée et une légende est copiée. Sur {0}, {1}.
+Link copied. Anyone with it can see your cities, years and notes. | Lien copié. Toute personne qui l’a peut voir tes villes, tes années et tes notes.
+Photos aren’t included. | Les photos ne sont pas incluses.
+Copy this link to your story: | Copie ce lien vers ton histoire :
+Opening the payment page | Ouverture de la page de paiement
+The payment page didn’t open. You haven’t been charged. Try again in a minute. | La page de paiement ne s’est pas ouverte. Rien ne t’a été débité. Réessaie dans une minute.
+Payments aren’t open yet. Your story is saved, so you can add more cities later. | Les paiements ne sont pas encore ouverts. Ton histoire est enregistrée, tu pourras ajouter des villes plus tard.
+You seem to be offline. Connect and try again. | Tu sembles hors ligne. Connecte-toi à Internet et réessaie.
+That payment didn’t go through, so nothing was unlocked. | Le paiement n’a pas abouti, rien n’a donc été débloqué.
+Your payment couldn’t be checked just now. Reload this page in a minute to get your cities. | Impossible de vérifier ton paiement pour l’instant. Recharge cette page dans une minute pour avoir tes villes.
+Add cities | Ajouter des villes
+Add 1 city | Ajouter 1 ville
+Add {0} cities | Ajouter {0} villes
+Adding your cities | Ajout de tes villes
+Looking through your photos | On regarde tes photos
+Looking through your photos: {0} of {1} | On regarde tes photos : {0} sur {1}
+There’s no place saved in what you picked. | Aucun lieu n’est enregistré dans ce que tu as choisi.
+Some phones take it out when you share photos with a website. On iPhone, tap Options while picking and turn Location on. On Android, pick them through the Files app. | Certains téléphones le retirent quand tu partages des photos avec un site. Sur iPhone, touche Options pendant la sélection et active Position. Sur Android, choisis-les avec l’app Fichiers.
+Pick them through the Files app, so the places stay in them. | Choisis-les avec l’app Fichiers, pour que les lieux y restent.
+While picking, tap Options and turn Location on. | Pendant la sélection, touche Options et active Position.
+One of your cities got a photo. | Une de tes villes a reçu une photo.
+{0} of your cities got a photo. | {0} de tes villes ont reçu une photo.
+No new cities in those photos. | Pas de nouvelle ville dans ces photos.
+{0} of {1} photos have no place or date saved in them. | Photos sans lieu ni date enregistrés : {0} sur {1}.
+Those places are already in your story, or they looked like trips. | Ces lieux sont déjà dans ton histoire, ou ressemblaient à des voyages.
+Reading your Timeline | Lecture de tes trajets
+There are no places in that file. Pick the Timeline file exported from your phone. | Il n’y a aucun lieu dans ce fichier. Choisis le fichier de tes trajets exporté depuis ton téléphone.
+That file couldn’t be read. Pick the Timeline file exported from your phone. | Impossible de lire ce fichier. Choisis le fichier de tes trajets exporté depuis ton téléphone.
+This browser can’t share where you are. Search for your city instead. | Ce navigateur ne peut pas indiquer où tu es. Cherche plutôt ta ville.
+Finding your city | Recherche de ta ville
+No city was found near you. Search for the nearest one instead. | Aucune ville trouvée près de toi. Cherche plutôt la plus proche.
+{0} is already in your story. | {0} est déjà dans ton histoire.
+Your phone said no to sharing where you are. Search for your city instead. | Ton téléphone a refusé d’indiquer où tu es. Cherche plutôt ta ville.
+Your place couldn’t be found just now. Search for your city instead. | Impossible de te localiser pour l’instant. Cherche plutôt ta ville.
+The map didn’t load. Check your connection and reload the page. | La carte ne s’est pas chargée. Vérifie ta connexion et recharge la page.
+{0}–now | depuis {0}
+until {0} | jusqu’en {0}
+home now | chez moi
+city | ville
+cities | villes
+country | pays
+countries | pays
+km moved | km parcourus
+made with Hoptowns | créé avec Hoptowns
+Where I learned to dance | Là où j’ai appris à danser
+Film school and cheap wine | École de ciné et vin pas cher
+Nine flatmates, one bathroom | Neuf colocs, une salle de bains
+Six floors up, no elevator | Sixième étage sans ascenseur
+First real job, last techno phase | Premier vrai boulot, dernière phase techno
+Came for a week, stayed for a season | Venu pour une semaine, resté une saison
+First real winter | Mon premier vrai hiver
+The smallest kitchen of my life | La plus petite cuisine de ma vie
+Got lost every single day | Perdu tous les jours
+Home, for now | Chez moi, pour l’instant
+`;

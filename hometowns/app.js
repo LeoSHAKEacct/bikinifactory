@@ -1,11 +1,12 @@
 import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
 import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
-import { LANGS, lang, setLang, tr, place, translatePage } from './lang.js';
+import { LANGS, lang, short, loadLang, setLang, tr, place, translatePage } from './lang.js';
 import { MARKS } from './marks.js';
 import * as account from './account.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+await loadLang();
 const NOW = new Date().getFullYear();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 900px)');
@@ -447,7 +448,7 @@ $('make').onclick = async () => {
       console.error(e);
       say(e.message === 'unsupported' ? tr('This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari.') : tr('The video stopped before it was finished. Close other tabs and try again.'));
     }
-  } finally { busy = false; lock?.release?.(); $('progress').hidden = true; frame(); }
+  } finally { busy = false; lock?.release?.(); $('progress').hidden = true; frame(); autoplay(); }
 };
 $('cancel').onclick = () => { stop?.abort(); $('pct').textContent = tr('Stopping'); };
 $('share').onclick = async () => {
@@ -785,9 +786,10 @@ $('unshare').onclick = async () => {
 
 /* ---------- language ---------- */
 $('lang').append(...LANGS.map(([value, textContent]) => el('option', { value, textContent, lang: value })));
-$('lang').value = lang; $('lang-now').textContent = lang.toUpperCase(); translatePage(); drawAccount();
-$('lang').onchange = e => {
-  setLang(e.target.value); $('lang-now').textContent = lang.toUpperCase(); translatePage(); phoneTip(); drawAccount(); dropVideo();
+$('lang').value = lang; $('lang-now').textContent = short(); translatePage(); drawAccount();
+$('lang').onchange = async e => {
+  try { await setLang(e.target.value); } catch (err) { console.warn(err); }
+  $('lang').value = lang; $('lang-now').textContent = short(); translatePage(); phoneTip(); drawAccount(); dropVideo();
   $('tap').setAttribute('aria-label', tr(playing ? 'Pause' : 'Play')); $('q-help').textContent = $('more-say').textContent = ''; fillSay('');
   renderList(); drawFound(); if (route) route.stop = null; rebuild(); frame();
 };

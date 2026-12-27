@@ -1,5 +1,5 @@
 // World shapes, city list and search. Mercator throughout: the world is 1 unit wide.
-import { lang, otherNames } from './lang.js';
+import { locale, otherNames } from './lang.js';
 export const px = lon => (lon + 180) / 360;
 export const py = lat => {
   const s = Math.sin(Math.max(-84, Math.min(84, lat)) * Math.PI / 180);
@@ -10,7 +10,7 @@ export const km = (a, b) => {
   return 12742 * Math.asin(Math.min(1, Math.sqrt(s * s + Math.cos(a.lat * r) * Math.cos(b.lat * r) * t * t)));
 };
 const names = {};
-export const country = (cc, l = lang) => { try { return (names[l] ||= new Intl.DisplayNames([l === 'pt' ? 'pt-PT' : l], { type: 'region' })).of(cc); } catch { return cc; } };
+export const country = (cc, l = locale()) => { try { return (names[l] ||= new Intl.DisplayNames([l], { type: 'region' })).of(cc); } catch { return cc; } };
 export const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ß/g, 'ss').replace(/ı/g, 'i').replace(/['’‘.-]/g, ' ').replace(/\s+/g, ' ').trim();
 

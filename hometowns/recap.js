@@ -1,6 +1,6 @@
 // Draws the recap. Every frame is a pure function of time, so the preview and the exported video match.
 import { world, px, py, km, country } from './geo.js';
-import { lang, tr, place } from './lang.js';
+import { locale, tr, place } from './lang.js';
 
 export const W = 1080, H = 1920, FPS = 30, MAX_CITIES = 100;
 const COBALT = '#17348c', WHITE = '#ffffff';
@@ -249,7 +249,7 @@ export function build(story) {
     const o = { cx: W / 2, text: title, size: 120, max: 800, lines: 2, bg: th.plate, fg: th.onPlate };
     plate(ctx, { ...o, top: 290, scale: pop(a / .45) });
     const figures = [[st.cities, tr(st.cities === 1 ? 'city' : 'cities')], [st.countries, tr(st.countries === 1 ? 'country' : 'countries')]];
-    if (st.km > 0) figures.push([st.km.toLocaleString(lang === 'pt' ? 'pt-PT' : lang), tr('km moved')]);
+    if (st.km > 0) figures.push([st.km.toLocaleString(locale()), tr('km moved')]);
     const tags = figures.map(([v, l]) => ({ text: String(v), over: l, overSize: .42, size: 116, max: 330, bg: th.tag, fg: th.onTag, lines: 1 }));
     const ws = tags.map(g => plate(ctx, { ...g, measure: true }).w), sum = ws.reduce((x, y) => x + y, 0) + 26 * (ws.length - 1);
     let x = W / 2 - sum / 2;

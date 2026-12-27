@@ -1,0 +1,60 @@
+Dit is een vertaling. Bij verschillen geldt de <a href="{EN}">Engelse versie</a>, tenzij de wet in jouw land anders bepaalt.
+Gebruiksvoorwaarden
+Laatst bijgewerkt op 27 december 2026
+Hoptowns is gemaakt door SHAKEapp Inc., een vennootschap uit Delaware in de Verenigde Staten (“wij”). Door Hoptowns te gebruiken ga je akkoord met deze voorwaarden. Ben je het er niet mee eens, gebruik het dan niet.
+Wat Hoptowns doet
+Jij voegt de steden toe waar je hebt gewoond, en Hoptowns maakt er een kaart en een video van. Je hebt geen account nodig. Je kunt inloggen met Google om je kaart op te slaan en een korte link te krijgen.
+Wie het mag gebruiken
+Je moet minstens 13 jaar zijn, of ouder als jouw land een hogere leeftijd vraagt om zelfstandig onlinediensten te gebruiken. Ben je jonger dan 18, vraag dan toestemming aan een ouder of voogd voordat je iets betaalt.
+Betalen voor meer steden
+Je kunt gratis tot 100 steden toevoegen en een voorbeeld van je video bekijken. Een video met meer dan 5 steden maken of delen kost geld: elk extra pakket van 5 kost US$ 1. Het is een eenmalige betaling, geen abonnement, en waar de wet dat vereist kan er belasting bij komen. Stripe verwerkt de betaling, en de afschrijving kan op naam staan van Whaat, een van onze merken.
+Pakketten worden bewaard in de browser waarmee je hebt betaald, en in je account als je bent ingelogd. Zonder account ben je ze kwijt als je de browsergegevens wist of een ander apparaat gebruikt. Bewaar je betaalbewijs en schrijf ons, dan helpen we je.
+Terugbetaling
+Werkte een pakket niet, schrijf dan binnen 30 dagen na betaling naar {M}. We lossen het op of geven je je geld terug. Een terugbetaald pakket werkt niet meer. Rechten op terugbetaling of herroeping die de wet in jouw land je geeft, blijven gewoon gelden.
+Jouw steden, foto’s en video’s
+Die blijven van jou. Wij maken er geen aanspraak op. Als je een korte link maakt, vraag je ons je kaart te tonen aan iedereen die hem opent. We kunnen een linknaam terugnemen die zich voordoet als iemand anders, de wet overtreedt of deze voorwaarden schendt. Voeg alleen foto’s en notities toe die je mag gebruiken, en denk aan de mensen die erop staan voordat je deelt. Voeg je muziek toe als je een video plaatst, dan moet je zelf het recht hebben om die te gebruiken.
+Wat niet mag
+Gebruik Hoptowns niet om de wet te overtreden, iemands woonadres of verblijfplaats zonder toestemming te delen, iemand lastig te vallen, of de dienst aan te vallen, te overbelasten of de limieten ervan te omzeilen.
+Wat van ons is
+De naam, het ontwerp en de code van Hoptowns zijn van SHAKEapp Inc. of van wie ze aan ons in licentie geeft. Stadsgegevens, kaartgegevens en voorbeeldfoto’s zijn van hun eigen makers en worden gebruikt volgens hun licenties. Je mag de video’s die je maakt plaatsen en houden, ook voor je werk.
+Geen loze beloften
+Hoptowns wordt geleverd zoals het is. Stadsnamen, grenzen, afstanden en voorgestelde plaatsen kunnen onjuist zijn, en de grenzen op de kaart zijn geen politiek standpunt. Je kaart kan verloren gaan als je je browsergegevens wist zonder ingelogd te zijn, dus sla de video’s op die je wilt bewaren. We kunnen de dienst wijzigen of stoppen.
+Onze aansprakelijkheid
+Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor indirecte schade of verloren gegevens, en zijn we je hooguit verschuldigd wat je ons in de 12 maanden vóór het probleem voor Hoptowns hebt betaald. Niets hier beperkt rechten die volgens de wet niet beperkt mogen worden, ook niet je rechten als consument.
+Toepasselijk recht
+Op deze voorwaarden is het recht van de staat Delaware (VS) van toepassing. Ben je consument, dan houd je ook de bescherming van de wetten waar je woont en kun je naar de rechter in je eigen land.
+Wijzigingen
+Als we deze voorwaarden wijzigen, passen we de datum bovenaan aan. Wijzigingen gelden niet voor pakketten die je al hebt betaald.
+Contact
+SHAKEapp Inc., {M}, {S}
+---
+Privacy
+Laatst bijgewerkt op 27 december 2026
+Hoptowns is gemaakt door SHAKEapp Inc., een vennootschap uit Delaware in de Verenigde Staten (“wij”), die verantwoordelijk is voor de persoonsgegevens die hier worden beschreven. Kort gezegd: je verhaal blijft op je apparaat, tenzij je inlogt om het op te slaan. We verkopen geen gegevens en tonen geen advertenties.
+Wat op je apparaat blijft
+Je steden, jaren, notities, foto’s en video’s worden in je browser bewaard. Als je niet inlogt, ontvangen wij ze niet. Foto’s en video’s verlaten je apparaat nooit via Hoptowns, ingelogd of niet. Hetzelfde geldt voor “Vul het voor me in”: foto’s, tijdlijnbestanden van Google Maps en je huidige locatie worden op je apparaat gelezen, en alleen als je ervoor kiest ze te gebruiken.
+Wil je alles verwijderen, wis dan de gegevens van deze site in je browserinstellingen.
+Als je inlogt
+Inloggen met Google is niet verplicht. Google geeft ons je naam, e-mailadres, het adres van je profielfoto en je Google-account-ID. We bewaren die samen met je titel, steden, jaren en notities, je korte link als je er een maakt, en de referenties van de pakketten die je hebt betaald, zodat je je kaart op elk apparaat kunt openen. We kunnen je Google-wachtwoord niet zien. Je account wordt gedeeld met andere diensten van SHAKEapp Inc. die dezelfde login gebruiken, je kaart niet.
+Alleen jij kunt je opgeslagen kaart openen, tenzij je een korte link maakt. “Opgeslagen kopie verwijderen” in je account verwijdert de kaart en de link meteen. Wil je het account en alles erin verwijderen, schrijf dan naar {M}.
+Als je deelt
+Als je een korte link maakt (hoptowns.com/jouw-naam), kan iedereen die hem heeft of de naam raadt je titel, steden, jaren en notities zien, ook latere wijzigingen, totdat je hem uitzet.
+Als je een link kopieert zonder in te loggen, staan de titel, steden, jaren en notities in de link zelf. Foto’s niet. Wij krijgen geen kopie, maar iedereen met de link kan het lezen, en een verstuurde link kunnen we niet uitzetten. Als je een video op Instagram, TikTok of in een andere app plaatst, gelden de privacyregels van die app.
+Wat we wel ontvangen
+<b>Betalingen.</b> Stripe verzamelt je kaartgegevens, e-mailadres en factuurgegevens om de betaling te verwerken. Wij zien nooit je volledige kaartnummer. In ons Stripe-account zien we de betaling, met je e-mailadres, het bedrag en de datum.
+<b>Bezoeken.</b> Onze hostingprovider, Vercel, verwerkt technische gegevens zoals je IP-adres, browsertype en de opgevraagde pagina’s, om de site te leveren en veilig te houden.
+<b>Berichten.</b> Als je ons mailt, bewaren we het bericht zodat we kunnen antwoorden.
+Cookies
+We gebruiken één eigen cookie, <code>ht_packs</code>. Die wordt geplaatst nadat je hebt betaald en onthoudt welke pakketten je hebt gekocht, tot 400 dagen na je laatste bezoek. Als je inlogt, bewaart je browser ook wat je ingelogd houdt, totdat je uitlogt. Vercel kan een beveiligingscookie plaatsen om mensen van bots te onderscheiden. We gebruiken geen advertentie- of analysecookies.
+Waarom we deze gegevens mogen gebruiken
+Om de kaart op te slaan en te tonen zoals je ons vroeg, je te geven waarvoor je hebt betaald, de site werkend en veilig te houden, je te antwoorden en de administratie te bewaren die belasting- en boekhoudwetten vereisen. We bewaren betaalgegevens zolang die wetten dat vereisen, en je account en opgeslagen kaart totdat je ze verwijdert.
+Waar ze naartoe gaan
+Stripe, Vercel en Supabase (onze aanbieder voor database en login) verwerken gegevens voor ons in de Verenigde Staten en andere landen, met de bescherming die de wet vraagt als gegevens jouw land verlaten. We delen gegevens alleen met anderen als de wet dat vereist. We verkopen ze niet en gebruiken ze niet voor reclame.
+Jouw rechten
+Afhankelijk van waar je woont, kun je vragen je persoonsgegevens in te zien, te corrigeren, te verwijderen of er een kopie van te krijgen, of bezwaar maken tegen het gebruik ervan. Schrijf naar {M}. Je kunt ook een klacht indienen bij de toezichthouder voor gegevensbescherming in jouw land.
+Kinderen
+Hoptowns is niet bedoeld voor kinderen onder de 13, en we verzamelen niet bewust hun gegevens.
+Wijzigingen
+Als er iets verandert, werken we eerst deze pagina en de datum bij.
+Contact
+SHAKEapp Inc., {M}

@@ -20,6 +20,8 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
 - `/<slug>` is rewritten to the page in `vercel.json` and read through the `hoptowns_shared()` function. New page names must also be reserved in the
   `hoptowns_slug_ok` constraint.
 - Everyone can add up to 100 cities; making or sharing a video with more than 5 is what's paid, all missing packs in one payment (`metadata.packs`).
-- Page words in English, Portuguese and Spanish: `lang.js`.
+- Page words: `lang.js` (languages, city names) and one file per language in `lang/` (English, Spanish, French, German, Italian, Dutch,
+  Brazilian and European Portuguese). A new or changed sentence needs its line in every file.
+- Terms and privacy: English in `terms.html` and `privacy.html`, translations in `tools/legal/`; `node tools/build-legal.mjs` writes `<language>/`.
 - Moving from hometowns.vercel.app: photos live in the browser per address, so a bar there opens hoptowns.com and hands the map over with
   `postMessage` between the two tabs (end of `app.js`). Nothing passes through a server.

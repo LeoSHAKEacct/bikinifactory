@@ -129,10 +129,8 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .phone{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 0 0 8px #fff,0 14px 0 8px rgba(12,20,60,.16)}
 .phone canvas{display:block;width:100%;height:100%}
 .example{position:absolute;left:14px;top:14px;background:#fff;color:#17348c;border-radius:6px;padding:4px 10px;font-weight:700;font-size:15px}
-.tap{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end center;padding-bottom:3%}
+.tap{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
 .tap:focus-visible{outline-offset:-6px}
-.tap svg{width:64px;height:64px;padding:17px 13px 17px 19px;border-radius:50%;background:#fff;fill:#17348c}
-.playing .tap svg{opacity:0}
 .confetti{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
 .deck{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 /* The time bar is the journey: flat while in a city, a hop for each move */
