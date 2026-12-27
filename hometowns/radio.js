@@ -9,9 +9,10 @@ const files = new Map();
 function frames(id) {
   if (!files.has(id)) {
     const got = fetch(`/radio/${id}.aac`).then(async r => {
-      if (!r.ok) throw new Error('radio ' + r.status);
+      if (!r.ok && r.status) throw new Error('radio ' + r.status); // inside the iPhone app a sound file has no status: 0
       const b = new Uint8Array(await r.arrayBuffer()), list = [];
       for (let i = 0; i + 7 < b.length;) { const n = (b[i + 3] & 3) << 11 | b[i + 4] << 3 | b[i + 5] >> 5; if (n < 8) break; list.push(b.subarray(i, i + n)); i += n; }
+      if (!list.length) throw new Error('radio empty');
       return list;
     });
     files.set(id, got); got.catch(() => files.delete(id));
