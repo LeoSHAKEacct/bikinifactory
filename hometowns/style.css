@@ -192,7 +192,6 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 #radio-on{min-height:44px;min-width:34cqw;padding:4px 14px;border:0;border-radius:.8cqw;transform:skewX(-14deg);background:linear-gradient(90deg,#26262c 0 50%,#0d0d10 50%);color:#fff;font:700 max(15px,3.7cqw)/1.1 var(--text);cursor:pointer;box-shadow:0 .6cqw 0 #6d0a0d,inset 0 0 0 .35cqw #4a4a53}
 #radio-on[aria-pressed=true]{background:#ffd84a;color:#17120a;box-shadow:0 .2cqw 0 #6d0a0d,inset 0 .5cqw 0 rgba(90,60,0,.25)}
 @media (min-width:900px){.radio{flex-basis:400px;flex-grow:0}.radio.on .beam{opacity:1}}
-@media (max-width:899px){.radio{width:min(100%,372px);margin-inline:auto}}
 #sound{position:absolute;right:10px;top:10px;z-index:3;min-height:44px;background:#fff}
 .strip{flex-basis:100%;display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;min-height:186px;min-width:0;max-width:100%}
 .strip img{flex:none;border-radius:8px;height:180px;width:144px;background:#fff}
@@ -260,8 +259,17 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
   [data-stage=visit] #player{order:-1;margin-top:26px}
   #player{margin-top:34px}
   .phone{width:min(100%,300px)}
-  [data-stage=final] #player{margin-top:18px}
-  [data-stage=final] .phone{width:min(100% - 16px,max(130px,calc((100dvh - 560px)*9/16)))}
+  /* One centred column. The piece in the middle of the screen is full size, the others ease down (see "the lens" in app.js) */
+  [data-stage=final] #player{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:22px;overflow-x:clip}
+  [data-stage=final] .deck{display:contents}
+  [data-stage=final] .deck>*{flex:none;width:100%;max-width:360px;margin:0;will-change:transform}
+  [data-stage=final] .deck>#lock:empty,[data-stage=final] .deck>#say:empty{display:none}
+  [data-stage=final] .deck>.tools{order:-1;max-width:none;justify-content:space-between}
+  [data-stage=final] .phone{flex:none;width:min(66vw,calc(58dvh*9/16));margin:8px auto 14px;will-change:transform}
+  [data-stage=final] #ready{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  [data-stage=final] .deck>.radio{width:min(100%,300px)}
+  [data-stage=final] .nets h3{text-align:center}
+  [data-stage=final] #say{text-align:center}
 }
 @media (min-width:900px){
   .page{padding-bottom:60px}

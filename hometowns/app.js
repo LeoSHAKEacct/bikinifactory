@@ -304,8 +304,30 @@ function frame() {
   if (saved?.slug) { $('mine-link').textContent = bare(shortLink()); $('mine-link').href = shortLink(); }
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
-  prepareSoon(); drawStrip();
+  prepareSoon(); drawStrip(); look();
 }
+/* ---------- the lens: on the phone's video page, what's in the middle is big and the rest eases down ---------- */
+const narrow = matchMedia('(max-width:899px)'), pieces = [document.querySelector('.phone'), ...document.querySelectorAll('.deck > :not(.tools, #ready, #lock)')];
+let looking = 0;
+function lens() {
+  looking = 0;
+  const on = stage === 'final' && narrow.matches && !calm, list = on ? pieces.filter(p => p.offsetHeight) : [];
+  for (const p of pieces) if (!list.includes(p)) p.style.transform = '';
+  if (list.length < 2) return;
+  const y = Math.max(0, scrollY), end = Math.max(1, document.documentElement.scrollHeight - innerHeight), t = Math.min(1, y / end);
+  const spots = list.map(p => { let top = 0; for (let e = p; e; e = e.offsetParent) top += e.offsetTop; return [p, top + p.offsetHeight / 2, p.offsetHeight / 2]; });
+  // The middle slides from the first piece to the last, so both get their turn
+  const eye = y + spots[0][1] * (1 - t) + (spots.at(-1)[1] - end) * t;
+  for (const [p, mid, half] of spots) {
+    const away = Math.min(1, Math.max(0, Math.abs(mid - eye) - half) / (innerHeight * .34)), typing = p.contains(document.activeElement) && document.activeElement.matches('input:not([type=range])');
+    p.style.transformOrigin = mid > eye ? '50% 0' : '50% 100%';
+    p.style.transform = typing ? '' : `scale(${(1 - .26 * away * away * (3 - 2 * away)).toFixed(4)})`;
+  }
+}
+const look = () => { looking ||= requestAnimationFrame(lens); };
+addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
+{ const o = new ResizeObserver(look); pieces.forEach(p => o.observe(p)); o.observe(document.body); }
+
 const current = () => story.cities.length ? story : { ...EXAMPLE, cities: EXAMPLE.cities.map(c => ({ ...c, note: tr(c.note) })) };
 
 function drawOverview() {
@@ -912,12 +934,13 @@ const awayKey = () => 'away:' + account.user().id;
 let away = null;
 $('sign-out').onclick = async () => {
   const own = !visiting;
+  $('account').close(); pause();
   try {
     if (own) { forget(); await flush(); clearTimeout(syncTimer); for (let i = 0; syncing && i < 50; i++) await new Promise(r => setTimeout(r, 100)); }
     const mine = await idb('readonly', s => s.get('story')), copy = await idb('readonly', s => s.get('saved')), key = awayKey();
     await idb('readwrite', s => { if (mine?.cities.length) s.put({ story: mine, saved: copy }, key); s.delete('story'); return s.delete('found'); });
-  } catch (e) { console.warn(e); return accountSay(tr('That didn’t work. Try again in a minute.')); }
-  await account.signOut(); forgetAccount(''); $('account').close();
+  } catch (e) { console.warn(e); return openAccount(tr('That didn’t work. Try again in a minute.')); }
+  account.signOut(); forgetAccount(''); // signed out here at once; telling the server can take its time
   if (!own) return;
   $('handoff').hidden = $('post').hidden = true; say(''); found = []; drawFound(); $('fill').hidden = true;
   story.cities.forEach(c => c.url && URL.revokeObjectURL(c.url));
@@ -1086,6 +1109,7 @@ addEventListener('hashchange', () => start());
 // The phone's own Back button goes from the video to the form
 addEventListener('popstate', () => { if (finished && stage === 'final') edit(); });
 let resizing; addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { drawOverview(); paint(); }); });
+
 
 // The photos that came with a shared video; one that's missing or slow is left out
 async function pictures(s, { media, owner }) {
