@@ -151,6 +151,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--black);margin:0;f
 .combo li[aria-selected=true]{background:var(--sun);color:var(--black)}
 .combo li[aria-selected=true] span{color:#33301f}
 .help{min-height:1.45em;margin-top:8px;font-size:16px}
+.report{color:var(--soft);font-size:16px;padding:10px 0}
 .visitor{margin-top:26px;display:grid;gap:12px;justify-items:start;font-size:19px}
 footer{margin-top:44px;font-size:14.5px;display:grid;gap:4px}
 footer a,.help a,.doc a:not(.mark){color:inherit}

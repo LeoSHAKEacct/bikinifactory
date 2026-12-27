@@ -226,6 +226,7 @@ Anyone with the code can watch it. | Wer den Code hat, kann es ansehen.
 Use this computer | Diesen Computer nutzen
 Back | Zurück
 Better on the app | Besser in der App
+Report this | Das melden
 Restore purchases | Käufe wiederherstellen
 There was nothing to bring back. | Es gab nichts wiederherzustellen.
 None of your photos have a place saved in them. | In keinem deiner Fotos ist ein Ort gespeichert.
