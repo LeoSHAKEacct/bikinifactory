@@ -11,10 +11,10 @@ Where did you move next? | Wohin ging es als Nächstes?
 Search for a city or town | Stadt oder Ort suchen
 Matching places | Gefundene Orte
 Fill it in for me | Für mich ausfüllen
-Let your phone remember | Lass dein Handy sich erinnern
+Let my phone remember | Mein Handy erinnert sich
 We’ll suggest cities and years, and you pick the right ones. Everything is read on this device. | Wir schlagen Städte und Jahre vor, du wählst die richtigen aus. Alles wird nur auf diesem Gerät gelesen.
 Old photos | Alte Fotos
-Pick some from each place you’ve lived. Their saved dates and places do the rest. | Wähle ein paar von jedem Ort, an dem du gelebt hast. Datum und Ort in den Fotos erledigen den Rest.
+Pick lots at once, even all of them. | Wähle viele auf einmal aus, gern auch alle.
 Google Maps Timeline | Google Maps-Zeitachse
 Pick the Timeline file you exported from your phone. | Wähle die Zeitachsen-Datei, die du aus deinem Handy exportiert hast.
 How to get that file | So bekommst du die Datei
@@ -60,9 +60,6 @@ Terms | Nutzungsbedingungen
 Privacy | Datenschutz
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Alle Rechte vorbehalten. Erstellt von
 Language | Sprache
-Find my cities in my photos | Meine Städte in Fotos finden
-Other ways | Andere Wege
-Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Wähle viele alte Fotos auf einmal aus, gern auch alle. Wir lesen auf deinem Handy, wo und wann sie entstanden sind, und schlagen die Städte vor, in denen du zwei Monate oder länger warst.
 Unlock your {0} cities | Schalte deine {0} Städte frei
 The first {0} are free. | Die ersten {0} sind kostenlos.
 You’ve unlocked {0}. | Du hast {0} freigeschaltet.
@@ -73,7 +70,6 @@ Sign in | Anmelden
 Account | Konto
 Your account | Dein Konto
 Close | Schließen
-Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device unless you share your video with a link. | Melde dich an, um deine Städte und Notizen in deinem Konto zu speichern, sie auf jedem Gerät zu öffnen und einen kurzen Link zum Teilen zu bekommen. Fotos bleiben auf diesem Gerät, es sei denn, du teilst dein Video mit einem Link.
 Continue with Google | Weiter mit Google
 By signing in you agree to the | Mit der Anmeldung akzeptierst du die
 Signed in as {0}. | Angemeldet als {0}.

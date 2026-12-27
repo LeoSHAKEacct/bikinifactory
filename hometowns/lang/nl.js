@@ -11,10 +11,10 @@ Where did you move next? | Waar ging je daarna wonen?
 Search for a city or town | Zoek een stad of dorp
 Matching places | Gevonden plaatsen
 Fill it in for me | Vul het voor me in
-Let your phone remember | Laat je telefoon het onthouden
+Let my phone remember | Mijn telefoon weet het nog
 We’ll suggest cities and years, and you pick the right ones. Everything is read on this device. | Wij stellen steden en jaren voor, jij kiest de juiste. Alles wordt op dit apparaat gelezen.
 Old photos | Oude foto’s
-Pick some from each place you’ve lived. Their saved dates and places do the rest. | Kies er een paar van elke plek waar je hebt gewoond. De bewaarde datums en plaatsen doen de rest.
+Pick lots at once, even all of them. | Kies er veel tegelijk, of zelfs allemaal.
 Google Maps Timeline | Google Maps-tijdlijn
 Pick the Timeline file you exported from your phone. | Kies het tijdlijnbestand dat je van je telefoon hebt geëxporteerd.
 How to get that file | Zo krijg je dat bestand
@@ -60,9 +60,6 @@ Terms | Voorwaarden
 Privacy | Privacy
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Alle rechten voorbehouden. Gemaakt door
 Language | Taal
-Find my cities in my photos | Vind mijn steden in mijn foto’s
-Other ways | Andere manieren
-Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Kies veel oude foto’s tegelijk, of zelfs allemaal. We lezen op je telefoon waar en wanneer ze zijn gemaakt en stellen de steden voor waar je twee maanden of langer was.
 Unlock your {0} cities | Ontgrendel je {0} steden
 The first {0} are free. | De eerste {0} zijn gratis.
 You’ve unlocked {0}. | Je hebt er {0} ontgrendeld.
@@ -73,7 +70,6 @@ Sign in | Inloggen
 Account | Account
 Your account | Jouw account
 Close | Sluiten
-Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device unless you share your video with a link. | Log in om je steden en notities in je account op te slaan, ze op elk apparaat te openen en een korte link te krijgen om te delen. Foto’s blijven op dit apparaat, tenzij je je video met een link deelt.
 Continue with Google | Doorgaan met Google
 By signing in you agree to the | Door in te loggen ga je akkoord met de
 Signed in as {0}. | Ingelogd als {0}.

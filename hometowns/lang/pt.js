@@ -11,10 +11,10 @@ Where did you move next? | Para onde foste a seguir?
 Search for a city or town | Procura uma cidade ou vila
 Matching places | Lugares encontrados
 Fill it in for me | Preenche por mim
-Let your phone remember | Deixa o telemóvel lembrar-se
+Let my phone remember | Deixar o telemóvel lembrar-se
 We’ll suggest cities and years, and you pick the right ones. Everything is read on this device. | Sugerimos cidades e anos, e tu escolhes os certos. Tudo é lido neste aparelho.
 Old photos | Fotos antigas
-Pick some from each place you’ve lived. Their saved dates and places do the rest. | Escolhe algumas de cada lugar onde viveste. As datas e os locais guardados nelas fazem o resto.
+Pick lots at once, even all of them. | Escolhe muitas de uma vez, ou até todas.
 Google Maps Timeline | Cronologia do Google Maps
 Pick the Timeline file you exported from your phone. | Escolhe o ficheiro da Cronologia que exportaste do telemóvel.
 How to get that file | Como obter esse ficheiro
@@ -60,9 +60,6 @@ Terms | Termos
 Privacy | Privacidade
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Todos os direitos reservados. Criado por
 Language | Idioma
-Find my cities in my photos | Encontrar as minhas cidades nas fotos
-Other ways | Outras formas
-Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Escolhe muitas fotos antigas de uma vez, ou até todas. Lemos onde e quando foram tiradas, no teu telemóvel, e sugerimos as cidades onde passaste dois meses ou mais.
 Unlock your {0} cities | Desbloqueia as tuas {0} cidades
 The first {0} are free. | As primeiras {0} são grátis.
 You’ve unlocked {0}. | Já desbloqueaste {0}.
@@ -73,7 +70,6 @@ Sign in | Entrar
 Account | Conta
 Your account | A tua conta
 Close | Fechar
-Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device unless you share your video with a link. | Entra para guardar as tuas cidades e notas na tua conta, abri-las em qualquer aparelho e ter um link curto para partilhar. As fotos ficam neste aparelho, a não ser que partilhes o teu vídeo com um link.
 Continue with Google | Continuar com o Google
 By signing in you agree to the | Ao entrar, aceitas os
 Signed in as {0}. | Entraste como {0}.

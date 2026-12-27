@@ -11,10 +11,10 @@ Where did you move next? | Dove ti sei trasferito dopo?
 Search for a city or town | Cerca una città o un paese
 Matching places | Luoghi trovati
 Fill it in for me | Compila per me
-Let your phone remember | Lascia che il telefono ricordi
+Let my phone remember | Lascia ricordare al telefono
 We’ll suggest cities and years, and you pick the right ones. Everything is read on this device. | Ti suggeriamo città e anni, tu scegli quelli giusti. Tutto viene letto su questo dispositivo.
 Old photos | Vecchie foto
-Pick some from each place you’ve lived. Their saved dates and places do the rest. | Scegline alcune per ogni posto in cui hai vissuto. Le date e i luoghi salvati fanno il resto.
+Pick lots at once, even all of them. | Scegline tante insieme, anche tutte.
 Google Maps Timeline | Spostamenti di Google Maps
 Pick the Timeline file you exported from your phone. | Scegli il file degli spostamenti esportato dal telefono.
 How to get that file | Come ottenere quel file
@@ -60,9 +60,6 @@ Terms | Termini
 Privacy | Privacy
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Tutti i diritti riservati. Creato da
 Language | Lingua
-Find my cities in my photos | Trova le mie città nelle foto
-Other ways | Altri modi
-Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Scegli tante vecchie foto insieme, anche tutte. Leggiamo dove e quando sono state scattate, sul tuo telefono, e ti suggeriamo le città in cui hai passato almeno due mesi.
 Unlock your {0} cities | Sblocca le tue {0} città
 The first {0} are free. | Le prime {0} sono gratis.
 You’ve unlocked {0}. | Ne hai sbloccate {0}.
@@ -73,7 +70,6 @@ Sign in | Accedi
 Account | Account
 Your account | Il tuo account
 Close | Chiudi
-Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device unless you share your video with a link. | Accedi per salvare città e note nel tuo account, aprirle su qualsiasi dispositivo e avere un link breve da condividere. Le foto restano su questo dispositivo, a meno che tu non condivida il video con un link.
 Continue with Google | Continua con Google
 By signing in you agree to the | Accedendo accetti i
 Signed in as {0}. | Accesso effettuato come {0}.

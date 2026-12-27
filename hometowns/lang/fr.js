@@ -11,10 +11,10 @@ Where did you move next? | Où es-tu parti vivre ensuite ?
 Search for a city or town | Cherche une ville ou un village
 Matching places | Lieux trouvés
 Fill it in for me | Remplir pour moi
-Let your phone remember | Laisse ton téléphone se souvenir
+Let my phone remember | Laisser mon téléphone se souvenir
 We’ll suggest cities and years, and you pick the right ones. Everything is read on this device. | On te propose des villes et des années, tu gardes les bonnes. Tout est lu sur cet appareil.
 Old photos | Vieilles photos
-Pick some from each place you’ve lived. Their saved dates and places do the rest. | Choisis-en quelques-unes de chaque endroit où tu as vécu. Les dates et les lieux enregistrés font le reste.
+Pick lots at once, even all of them. | Choisis-en beaucoup d’un coup, même toutes.
 Google Maps Timeline | Trajets Google Maps
 Pick the Timeline file you exported from your phone. | Choisis le fichier de tes trajets exporté depuis ton téléphone.
 How to get that file | Comment obtenir ce fichier
@@ -60,9 +60,6 @@ Terms | Conditions
 Privacy | Confidentialité
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Tous droits réservés. Créé par
 Language | Langue
-Find my cities in my photos | Trouver mes villes dans mes photos
-Other ways | Autres façons
-Pick lots of old photos at once, even all of them. We read where and when they were taken, on your phone, and suggest the cities where you spent two months or more. | Choisis beaucoup de vieilles photos d’un coup, ou même toutes. Nous lisons où et quand elles ont été prises, sur ton téléphone, et suggérons les villes où tu as passé deux mois ou plus.
 Unlock your {0} cities | Débloque tes {0} villes
 The first {0} are free. | Les {0} premières sont gratuites.
 You’ve unlocked {0}. | Tu en as débloqué {0}.
@@ -73,7 +70,6 @@ Sign in | Connexion
 Account | Compte
 Your account | Ton compte
 Close | Fermer
-Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device unless you share your video with a link. | Connecte-toi pour enregistrer tes villes et tes notes dans ton compte, les ouvrir sur n’importe quel appareil et avoir un lien court à partager. Les photos restent sur cet appareil, sauf si tu partages ta vidéo par un lien.
 Continue with Google | Continuer avec Google
 By signing in you agree to the | En te connectant, tu acceptes les
 Signed in as {0}. | Connecté en tant que {0}.

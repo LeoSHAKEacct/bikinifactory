@@ -29,7 +29,7 @@ ol,ul{list-style:none}
 .account{border:0;border-radius:18px;padding:22px 22px 24px;width:min(440px,calc(100vw - 32px));color:var(--ink);background:#fff;box-shadow:0 18px 60px rgba(12,20,60,.35)}
 .account::backdrop{background:rgba(12,20,60,.5)}
 .account h2{margin:0 0 12px;font:800 38px/1 var(--sign);text-transform:uppercase}
-.account .close{float:right}
+.account .close{float:right;border:0;background:none;width:44px;padding:0;justify-content:center;font-size:24px;margin:-6px -8px 0 0}
 .account>div{display:grid;gap:14px}
 .account[open] [hidden]{display:none}
 .account .tools .mini:last-child{margin-left:0}
@@ -192,7 +192,6 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 
 .fill{margin-top:22px;background:#fff;color:#17348c;border-radius:14px;padding:18px 16px}
 .fill h2{margin:0 0 6px;font:800 34px/1 var(--sign);text-transform:uppercase}
-#fill-open{margin-top:0}
 .ways{margin-top:14px;display:grid;gap:10px}
 .way{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:11px;padding:12px 14px;background:none;cursor:pointer;position:relative}
 .way:hover{border-color:#17348c}
@@ -251,18 +250,12 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.help-me{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.help-me .btn{margin-top:0}
-.help-me p{flex-basis:100%;margin:0}
-#quick{position:relative;cursor:pointer}
-#quick input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}
-#quick:focus-within{outline:3px solid var(--ink);outline-offset:3px}
-.with-phone{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.with-phone img{width:100px;height:auto;flex:none;margin:-34px -4px -14px 0}
+.help-me{display:flex;align-items:center;gap:14px;margin-top:14px}
+.help-me img{width:56px;height:auto;flex:none}
+.help-me .btn{margin-top:0;flex:0 1 auto}
 .fine{margin-top:10px;font-size:12px;line-height:1.5;color:var(--soft)}
 .fine p{margin:0}
 #account-open,#account-final{display:inline-block;max-width:min(9.5rem,34vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.help-me .tip{font-weight:600}
 [data-stage=edit] .help-me{margin:22px 0 20px}
 [data-stage=edit] .fill{margin:22px 0 20px}
 .moved:not([hidden]){position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:10px 16px;background:var(--ink);color:#fff}

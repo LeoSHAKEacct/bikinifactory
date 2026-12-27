@@ -276,7 +276,7 @@ function frame() {
   const next = visiting ? (posting != null ? 'final' : 'visit') : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
   document.body.dataset.stage = stage = next; $('finish').disabled = !n;
   if (visiting || finished) $('fill').hidden = true;
-  $('help-me').hidden = visiting || finished || !$('fill').hidden;
+  $('help-me').hidden = visiting || finished; $('fill-open').ariaExpanded = !$('fill').hidden;
   // With a list of cities, the photos button goes above it, not below the last one
   if (next === 'edit' && $('help-me').parentElement === $('add')) $('cities').before($('help-me'), $('fill'));
   if (next === 'landing' && $('help-me').parentElement !== $('add')) { $('add').append($('help-me')); $('add').after($('fill')); }
@@ -769,7 +769,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-$('fill-open').onclick = () => { $('fill').hidden = false; $('help-me').hidden = true; fillSay(''); drawFound(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
@@ -816,8 +816,8 @@ $('found-add').onclick = async () => {
 $('found-no').onclick = () => { found = []; keepFound(); drawFound(); fillSay(''); };
 // Android's photo picker removes the place from every photo. Without "images only" it offers the Files app too, which doesn't
 const android = /Android/i.test(navigator.userAgent), apple = /iPhone|iPad/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
-if (android) for (const id of ['quick-photos', 'fill-photos']) $(id).removeAttribute('accept');
-function phoneTip() { $('quick-tip').hidden = !android && !apple; $('quick-tip').textContent = android ? tr('Pick them through the Files app, so the places stay in them.') : tr('While picking, tap Options and turn Location on.'); }
+if (android) $('fill-photos').removeAttribute('accept');
+function phoneTip() { $('photo-tip').textContent = android ? tr('Pick them through the Files app, so the places stay in them.') : apple ? tr('While picking, tap Options and turn Location on.') : ''; }
 phoneTip();
 const here = (c, lat, lon) => km(c, { lat, lon }) < 15;
 const during = (c, from, to) => !c.from || from <= (c.now || !c.to && c === story.cities.at(-1) ? Infinity : c.to || c.from) && to >= c.from;
@@ -831,10 +831,9 @@ async function picture(points) {
   if (n) { changed(); renderList(); }
   return n;
 }
-$('quick-photos').onchange = $('fill-photos').onchange = async e => {
+$('fill-photos').onchange = async e => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
-  if ($('fill').hidden) $('fill-open').onclick();
-  fillSay(tr('Looking through your photos'));
+  $('fill').hidden = false; frame(); fillSay(tr('Looking through your photos'));
   const { fromPhotos, suggest } = await import('./found.js');
   const points = await fromPhotos(files, (a, b) => fillSay(tr('Looking through your photos: {0} of {1}', a, b)));
   if (!points.length) return fillSay(tr('There’s no place saved in what you picked.') + ' ' + tr('Some phones take it out when you share photos with a website. On iPhone, tap Options while picking and turn Location on. On Android, pick them through the Files app.'));
