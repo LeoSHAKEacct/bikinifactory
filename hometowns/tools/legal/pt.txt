@@ -8,6 +8,7 @@ Quem pode usar
 Tens de ter pelo menos 13 anos, ou mais se o teu país exigir uma idade superior para usares sozinho serviços online. Se tens menos de 18, fala com os teus pais ou tutores antes de pagares seja o que for.
 Pagar por mais cidades
 Podes adicionar até 100 cidades e pré-visualizar o vídeo de graça. Criar ou partilhar um vídeo com mais de 5 cidades é pago: cada pacote extra de 5 custa 1 dólar americano. É um pagamento único, não uma subscrição, e podem acrescer impostos onde a lei o exija. A Stripe trata do pagamento, e a cobrança pode aparecer com o nome Whaat, uma das nossas marcas.
+Na app para iPhone e Android, a App Store ou o Google Play recebe o pagamento, ao preço mostrado lá. Os pacotes comprados lá pertencem à tua conta Apple ou Google, e os reembolsos pedem-se à Apple ou à Google.
 Os pacotes ficam guardados no navegador com que pagaste, e na tua conta se tiveres sessão iniciada. Sem conta, perdem-se se apagares os dados do navegador ou mudares de aparelho. Guarda o recibo e escreve-nos, que ajudamos.
 Reembolsos
 Se um pacote não funcionou, escreve para {M} até 30 dias depois do pagamento e resolvemos o problema ou devolvemos-te o dinheiro. Um pacote reembolsado deixa de funcionar. Isto não te retira nenhum direito de reembolso ou de resolução que a lei do teu país te dê.
@@ -33,15 +34,18 @@ Privacidade
 O Hoptowns é feito pela SHAKEapp Inc., uma sociedade do Delaware, nos Estados Unidos (“nós”), responsável pelos dados pessoais aqui descritos. Em resumo: a tua história fica no teu aparelho, a não ser que entres para a guardar, e não vendemos dados nem mostramos anúncios.
 O que fica no teu aparelho
 As tuas cidades, anos, notas, fotos e vídeos ficam guardados no teu navegador. Se não entrares, não os recebemos. Através do Hoptowns, as fotos só saem do teu aparelho se entrares ou se partilhares o teu vídeo com um link, e o ficheiro do vídeo nunca sai. Com “Preenche por mim”, as fotos, os ficheiros da Cronologia do Google Maps e a tua localização atual são lidos no teu aparelho, e só se decidires usá-los.
+Na app para iPhone e Android, «Deixar o telemóvel lembrar-se» pede para ver as tuas fotos. Lê no teu telemóvel onde e quando foram tiradas, e nada disso nos é enviado.
 Para apagar tudo, limpa os dados deste site nas definições do navegador.
 Se entrares
 Entrar com o Google é opcional. O Google dá-nos o teu nome, o teu email, o endereço da tua foto de perfil e o ID da tua conta Google. Guardamo-los com o teu título, cidades, anos, notas e fotos, o teu link curto se criares um, e as referências dos pacotes que pagaste, para poderes abrir o teu mapa em qualquer aparelho. Não vemos a tua palavra-passe do Google. A tua conta é partilhada com outros serviços da SHAKEapp Inc. que usam o mesmo início de sessão, mas o teu mapa não.
+Num iPhone também podes iniciar sessão com a Apple. A Apple dá-nos o teu nome e o teu e-mail, ou um endereço privado se preferires ocultar o teu.
 Só tu podes abrir o teu mapa guardado, a não ser que cries um link curto. “Apagar a cópia guardada”, na tua conta, remove o mapa, as fotos dele e o link com tudo o que é partilhado nele. Para apagares a conta e tudo o que lá está, escreve para {M}.
 Quando partilhas
 Se criares um link curto (hoptowns.com/o-teu-nome), guardamos cópias reduzidas das fotos do teu vídeo e uma imagem de pré-visualização. Quem tiver o link ou adivinhar o nome pode ver o teu vídeo, com o título, as cidades, os anos, as notas e as fotos, incluindo alterações futuras, até o desligares. Ao desligá-lo, essas imagens são apagadas.
 Quando publicas um vídeo no Instagram, no TikTok ou noutra app, aplicam-se as regras de privacidade dessa app.
 O que recebemos
 <b>Pagamentos.</b> A Stripe recolhe os dados do teu cartão, o email e os dados de faturação para cobrar o pagamento. Nunca vemos o número completo do cartão. Na nossa conta Stripe vemos o pagamento, com o teu email, o valor e a data.
+Na app para iPhone e Android, é a Apple ou a Google que recebe o pagamento. Não nos dão os dados do teu cartão.
 <b>Visitas.</b> A empresa que aloja o site, a Vercel, trata dados técnicos como o teu endereço IP, o tipo de navegador e as páginas pedidas, para mostrar o site e mantê-lo seguro.
 <b>Mensagens.</b> Se nos escreveres, guardamos a mensagem para podermos responder.
 Cookies

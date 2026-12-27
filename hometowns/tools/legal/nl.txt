@@ -8,6 +8,7 @@ Wie het mag gebruiken
 Je moet minstens 13 jaar zijn, of ouder als jouw land een hogere leeftijd vraagt om zelfstandig onlinediensten te gebruiken. Ben je jonger dan 18, vraag dan toestemming aan een ouder of voogd voordat je iets betaalt.
 Betalen voor meer steden
 Je kunt gratis tot 100 steden toevoegen en een voorbeeld van je video bekijken. Een video met meer dan 5 steden maken of delen kost geld: elk extra pakket van 5 kost US$ 1. Het is een eenmalige betaling, geen abonnement, en waar de wet dat vereist kan er belasting bij komen. Stripe verwerkt de betaling, en de afschrijving kan op naam staan van Whaat, een van onze merken.
+In de iPhone- en Android-app neemt de App Store of Google Play de betaling aan, voor de prijs die daar staat. Pakketten die je daar koopt horen bij je Apple- of Google-account, en terugbetaling vraag je aan bij Apple of Google.
 Pakketten worden bewaard in de browser waarmee je hebt betaald, en in je account als je bent ingelogd. Zonder account ben je ze kwijt als je de browsergegevens wist of een ander apparaat gebruikt. Bewaar je betaalbewijs en schrijf ons, dan helpen we je.
 Terugbetaling
 Werkte een pakket niet, schrijf dan binnen 30 dagen na betaling naar {M}. We lossen het op of geven je je geld terug. Een terugbetaald pakket werkt niet meer. Rechten op terugbetaling of herroeping die de wet in jouw land je geeft, blijven gewoon gelden.
@@ -33,15 +34,18 @@ Laatst bijgewerkt op 27 december 2026
 Hoptowns is gemaakt door SHAKEapp Inc., een vennootschap uit Delaware in de Verenigde Staten (“wij”), die verantwoordelijk is voor de persoonsgegevens die hier worden beschreven. Kort gezegd: je verhaal blijft op je apparaat, tenzij je inlogt om het op te slaan. We verkopen geen gegevens en tonen geen advertenties.
 Wat op je apparaat blijft
 Je steden, jaren, notities, foto’s en video’s worden in je browser bewaard. Als je niet inlogt, ontvangen wij ze niet. Foto’s verlaten je apparaat via Hoptowns alleen als je inlogt of je video met een link deelt, het videobestand nooit. Bij “Vul het voor me in” worden foto’s, tijdlijnbestanden van Google Maps en je huidige locatie op je apparaat gelezen, en alleen als je ervoor kiest ze te gebruiken.
+In de iPhone- en Android-app vraagt ‘Mijn telefoon weet het nog’ of de app je foto’s mag zien. Op je telefoon wordt gelezen waar en wanneer ze zijn gemaakt, en niets daarvan wordt naar ons gestuurd.
 Wil je alles verwijderen, wis dan de gegevens van deze site in je browserinstellingen.
 Als je inlogt
 Inloggen met Google is niet verplicht. Google geeft ons je naam, e-mailadres, het adres van je profielfoto en je Google-account-ID. We bewaren die samen met je titel, steden, jaren, notities en foto’s, je korte link als je er een maakt, en de referenties van de pakketten die je hebt betaald, zodat je je kaart op elk apparaat kunt openen. We kunnen je Google-wachtwoord niet zien. Je account wordt gedeeld met andere diensten van SHAKEapp Inc. die dezelfde login gebruiken, je kaart niet.
+Op een iPhone kun je ook inloggen met Apple. Apple geeft ons je naam en je e-mailadres, of een privéadres als je het jouwe wilt verbergen.
 Alleen jij kunt je opgeslagen kaart openen, tenzij je een korte link maakt. “Opgeslagen kopie verwijderen” in je account verwijdert de kaart, de foto’s ervan en de link met alles wat ermee is gedeeld. Wil je het account en alles erin verwijderen, schrijf dan naar {M}.
 Als je deelt
 Als je een korte link maakt (hoptowns.com/jouw-naam), bewaren we verkleinde kopieën van de foto’s uit je video en een voorbeeldafbeelding. Iedereen die de link heeft of de naam raadt, kan je video zien, met titel, steden, jaren, notities en foto’s, ook latere wijzigingen, totdat je hem uitzet. Als je hem uitzet, worden die afbeeldingen verwijderd.
 Als je een video op Instagram, TikTok of in een andere app plaatst, gelden de privacyregels van die app.
 Wat we wel ontvangen
 <b>Betalingen.</b> Stripe verzamelt je kaartgegevens, e-mailadres en factuurgegevens om de betaling te verwerken. Wij zien nooit je volledige kaartnummer. In ons Stripe-account zien we de betaling, met je e-mailadres, het bedrag en de datum.
+In de iPhone- en Android-app neemt Apple of Google de betaling aan. Ze geven ons je kaartgegevens niet.
 <b>Bezoeken.</b> Onze hostingprovider, Vercel, verwerkt technische gegevens zoals je IP-adres, browsertype en de opgevraagde pagina’s, om de site te leveren en veilig te houden.
 <b>Berichten.</b> Als je ons mailt, bewaren we het bericht zodat we kunnen antwoorden.
 Cookies
