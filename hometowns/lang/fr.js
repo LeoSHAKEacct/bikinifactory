@@ -88,7 +88,7 @@ You’re signed out. Sign in to get your map back. | Tu es déconnecté. Connect
 Delete the copy in your account and turn off your link? The map on this device stays. | Supprimer la copie de ton compte et désactiver ton lien ? La carte sur cet appareil reste.
 The saved copy is deleted and you’re signed out. | La copie enregistrée est supprimée et tu es déconnecté.
 That didn’t work. Try again in a minute. | Ça n’a pas marché. Réessaie dans une minute.
-Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link. | Tes villes et tes notes sont enregistrées dans ton compte. Les photos restent sur cet appareil, sauf si tu partages ta vidéo par un lien.
+Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Tes villes, tes notes et tes photos sont enregistrées dans ton compte. Toi seul peux les voir, sauf si tu partages ta vidéo par un lien.
 Pick your link | Choisis ton lien
 Get my link | Obtenir mon lien
 Turn off my link | Désactiver mon lien

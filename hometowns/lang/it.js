@@ -88,7 +88,7 @@ You’re signed out. Sign in to get your map back. | Sei uscito. Accedi per ritr
 Delete the copy in your account and turn off your link? The map on this device stays. | Eliminare la copia nel tuo account e disattivare il link? La mappa su questo dispositivo resta.
 The saved copy is deleted and you’re signed out. | La copia salvata è stata eliminata e hai effettuato l’uscita.
 That didn’t work. Try again in a minute. | Non ha funzionato. Riprova tra un minuto.
-Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link. | Le tue città e le note sono salvate nel tuo account. Le foto restano su questo dispositivo, a meno che tu non condivida il video con un link.
+Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Le tue città, le note e le foto sono salvate nel tuo account. Solo tu puoi vederle, a meno che tu non condivida il video con un link.
 Pick your link | Scegli il tuo link
 Get my link | Crea il mio link
 Turn off my link | Disattiva il mio link

@@ -295,7 +295,7 @@ function frame() {
   $('shared-title').textContent = story.title || tr('Everywhere I’ve lived');
   $('example').hidden = !!n;
   $('demo-credit').hidden = stage !== 'landing';
-  $('where').textContent = tr(account.user() ? 'Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
+  $('where').textContent = tr(account.user() ? 'Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
   $('where').hidden = visiting;
   $('go').hidden = $('nets').hidden = $('kind').hidden = $('say').hidden = stage !== 'final' || over;
   $('back').hidden = $('account-final').hidden = $('link').hidden = visiting;
@@ -672,7 +672,7 @@ let linking = false;
 // Makes or refreshes the link. True when it's ready
 async function makeLink() {
   if (linking) return false;
-  linking = true; say(tr('Getting your link ready'));
+  linking = true; if (saved) saved.clean = false; say(tr('Getting your link ready'));
   try {
     while (syncing) await new Promise(r => setTimeout(r, 100));
     await sync(); if (choice || !account.user()) { say(''); return false; }
@@ -877,7 +877,7 @@ const accountSay = t => { $('account-say').textContent = t; };
 const body = s => JSON.stringify([s.title, rows(s).map(c => c.slice(0, 7))]);
 function remember(row, s) {
   const same = saved?.user === account.user().id;
-  saved = { user: account.user().id, body: body(s), slug: row.slug, media: row.media, ...(same && { print: saved.print, sent: saved.sent }) };
+  saved = { user: account.user().id, body: body(s), slug: row.slug, media: row.media, ...(same && { print: saved.print, sent: saved.sent, pics: saved.pics, clean: saved.clean }) };
   idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
 }
 function drawAccount() {
@@ -955,6 +955,55 @@ async function take(row, theirs) {
   forget(); open = null; story = { ...theirs, finished, music: radio.station(row.media?.music)?.[0] || story.music }; $('title').value = story.title;
   remember(row, story); dropVideo(); flush(); clearTimeout(syncTimer); renderList(); rebuild(); frame();
 }
+// Signed-in people's photos are saved with their map, for them alone. Compares this device, the account, and what both had last time
+const marks = new WeakMap();
+async function mark(blob) {
+  if (!marks.has(blob)) marks.set(blob, [...new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join(''));
+  return marks.get(blob);
+}
+const fourAtOnce = (list, fn) => { list = [...list]; return Promise.all([1, 2, 3, 4].map(async () => { while (list.length) await fn(list.shift()); })); };
+let filing = false;
+async function filePhotos() {
+  if (filing || visiting || choice || !account.user() || saved?.user !== account.user().id || saved.body !== body(story)) return;
+  filing = true; let redo = false;
+  const who = saved.user, mine = () => account.user()?.id === who && saved?.user === who && !visiting;
+  try {
+    const row = await account.load(); if (!row || !mine()) return;
+    const last = saved.pics || {}, there = row.pics || {}, next = {}, up = [], down = [], cities = story.cities.slice(); let changedHere = false;
+    for (const c of cities) {
+      const k = key(c), here = c.blob ? await mark(c.blob) : undefined;
+      if (here !== last[k]) { if (here) { next[k] = here; if (there[k] !== here) up.push([here, c.blob]); } } // changed on this device
+      else if (there[k] !== here) { // changed on another one
+        if (there[k]) { next[k] = there[k]; down.push([c, k]); }
+        else { URL.revokeObjectURL(c.url); delete c.blob; delete c.photo; delete c.url; changedHere = true; }
+      } else if (here) next[k] = here;
+    }
+    await fourAtOnce(up, ([name, blob]) => account.keepPhoto(name, blob));
+    const known = { ...next };
+    await fourAtOnce(down, async ([c, k]) => {
+      try {
+        const blob = await account.getPhoto(there[k]), before = c.blob; if (!story.cities.includes(c) || (before ? await mark(before) : undefined) !== last[k]) return;
+        if (c.url) URL.revokeObjectURL(c.url);
+        c.blob = blob; await hydrate(c); changedHere = true;
+      } catch (e) { console.warn(e); if (last[k]) known[k] = last[k]; else delete known[k]; } // tried again next time
+    });
+    const flat = o => JSON.stringify(Object.entries(o).sort());
+    if (!mine()) return;
+    if (flat(next) !== flat(there)) {
+      if (!await account.update({ pics: next }, row.updated_at)) { redo = true; return; }
+      const gone = Object.values(there).filter(n => !Object.values(next).includes(n));
+      if (gone.length) account.dropPhotos(gone).catch(e => console.warn(e));
+    }
+    if (!mine()) return;
+    saved.pics = known;
+    // No link: nothing of theirs stays in the public folder, not even from a try that failed
+    if (!row.slug && !linking && !saved.clean) { await account.removePictures(); saved.clean = true; }
+    if (!mine()) return;
+    keepSaved();
+    if (changedHere) { dropVideo(); flush(); if (open === null) renderList(); rebuild(); frame(); }
+  } catch (e) { console.warn(e); }
+  finally { filing = false; if (redo) syncSoon(); }
+}
 async function sync() {
   if (!account.user() || visiting || choice) return;
   if (syncing) { again = true; return; }
@@ -979,7 +1028,7 @@ async function sync() {
     console.warn(e); picked = false;
     if (!account.user()) { forgetAccount(''); openAccount(tr('You were signed out. Sign in again to keep saving.')); }
     else { drawAccount(); accountSay(tr('Your map couldn’t be saved to your account just now. It’s still on this device, and we’ll try again when you change something.')); if (welcome) { welcome = false; openAccount($('account-say').textContent); } }
-  } finally { syncing = false; if (again) syncSoon(); }
+  } finally { syncing = false; if (again) syncSoon(); else filePhotos(); }
   // A link that's on follows the changes, photos included, from the device that shared it
   if (!linking && !again && !choice && saved?.slug && saved.print && saved.print !== print() && saved.body === body(story) && !payable()) {
     linking = true; try { await publish(); } catch (e) { console.warn(e); } finally { linking = false; }

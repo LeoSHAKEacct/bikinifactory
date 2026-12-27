@@ -88,7 +88,7 @@ You’re signed out. Sign in to get your map back. | Je bent uitgelogd. Log in o
 Delete the copy in your account and turn off your link? The map on this device stays. | De kopie in je account verwijderen en je link uitzetten? De kaart op dit apparaat blijft.
 The saved copy is deleted and you’re signed out. | De opgeslagen kopie is verwijderd en je bent uitgelogd.
 That didn’t work. Try again in a minute. | Dat is niet gelukt. Probeer het over een minuut opnieuw.
-Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link. | Je steden en notities zijn opgeslagen in je account. Foto’s blijven op dit apparaat, tenzij je je video met een link deelt.
+Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Je steden, notities en foto’s zijn opgeslagen in je account. Alleen jij kunt ze zien, tenzij je je video met een link deelt.
 Pick your link | Kies je link
 Get my link | Mijn link maken
 Turn off my link | Mijn link uitzetten

@@ -59,21 +59,21 @@ export async function signOut() {
   if (s) await call('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(() => {});
 }
 
-const TABLE = '/rest/v1/hoptowns_stories', COLS = 'select=title,cities,slug,media,updated_at', BACK = 'return=representation';
+const TABLE = '/rest/v1/hoptowns_stories', COLS = 'select=title,cities,slug,media,pics,updated_at', BACK = 'return=representation';
 const mine = () => 'user_id=eq.' + user().id;
 export const load = async () => { const t = await token(); return (await call(`${TABLE}?${mine()}&${COLS}`, { token: t }))[0] || null; };
 export const create = async row => (await call(`${TABLE}?${COLS}`, { method: 'POST', body: row, prefer: BACK, token: await token() }))[0];
 // Only if nobody changed it since `at`; null if they did
 export const update = async (row, at) => { const t = await token(); return (await call(`${TABLE}?${mine()}&${COLS}${at ? '&updated_at=eq.' + encodeURIComponent(at) : ''}`, { method: 'PATCH', body: row, prefer: BACK, token: t }))[0] || null; };
-export const erase = async () => { await removePictures(); const t = await token(); await call(`${TABLE}?${mine()}`, { method: 'DELETE', token: t }); };
+export const erase = async () => { const pics = Object.values((await load())?.pics || {}); if (pics.length) await dropPhotos(pics); await removePictures(); const t = await token(); await call(`${TABLE}?${mine()}`, { method: 'DELETE', token: t }); };
 // What anyone sees at hoptowns.com/<name>, or null
 export const shared = name => call('/rest/v1/rpc/hoptowns_shared', { method: 'POST', body: { name } });
 
 // Pictures of a video shared by link: bucket "hoptowns", one public folder per person, only they can change it
-const PICS = '/storage/v1/object/', BUCKET = 'hoptowns';
+const PICS = '/storage/v1/object/', BUCKET = 'hoptowns', PRIVATE = 'hoptowns-private';
 export const pictureUrl = (owner, file, v) => `${API}${PICS}public/${BUCKET}/${owner}/${file}?v=${+v || 0}`;
-export async function upload(file, blob) {
-  const r = await fetch(`${API}${PICS}${BUCKET}/${user().id}/${file}`, { method: 'POST', body: blob,
+export async function upload(file, blob, bucket = BUCKET) {
+  const r = await fetch(`${API}${PICS}${bucket}/${user().id}/${file}`, { method: 'POST', body: blob,
     headers: { apikey: KEY, Authorization: 'Bearer ' + await token(), 'Content-Type': 'image/jpeg', 'x-upsert': 'true', 'cache-control': 'max-age=3600' } });
   if (!r.ok) throw Object.assign(new Error('picture ' + r.status), { status: r.status });
 }
@@ -81,3 +81,11 @@ export async function upload(file, blob) {
 export async function removePictures(files = ['card.jpg', ...Array.from({ length: 100 }, (_, i) => `p${i}.jpg`)]) {
   await call(PICS + BUCKET, { method: 'DELETE', body: { prefixes: files.map(f => `${user().id}/${f}`) }, token: await token() });
 }
+// The photos of a saved story: bucket "hoptowns-private", which only their owner can read. Files are named after their contents
+export const keepPhoto = (name, blob) => upload(name + '.jpg', blob, PRIVATE);
+export async function getPhoto(name) {
+  const r = await fetch(`${API}${PICS}authenticated/${PRIVATE}/${user().id}/${name}.jpg`, { headers: { apikey: KEY, Authorization: 'Bearer ' + await token() }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error('photo ' + r.status);
+  return r.blob();
+}
+export const dropPhotos = async names => call(PICS + PRIVATE, { method: 'DELETE', body: { prefixes: names.map(n => `${user().id}/${n}.jpg`) }, token: await token() });
