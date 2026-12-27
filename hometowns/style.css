@@ -47,8 +47,8 @@ ol,ul{list-style:none}
 
 .intro h1{font:800 clamp(46px,12.5vw,76px)/.88 var(--sign);text-transform:uppercase;text-wrap:balance;max-width:11em}
 .intro p{margin-top:12px;font-size:19px;max-width:32em}
-.named label span{display:block;font-weight:650;font-size:15px}
-.named input{width:100%;border:0;border-bottom:2.5px solid var(--ink);border-radius:0;background:none;padding:0 0 2px;font:800 clamp(36px,9vw,56px)/1.05 var(--sign);text-transform:uppercase}
+.named label span{display:block;font-weight:650;font-size:15px;color:var(--black)}
+.named input{width:100%;border:0;border-radius:0;background:none;padding:4px 0 0;color:var(--black);font:900 calc(clamp(50px,14.2vw,84px)*var(--fit,1))/.95 var(--sign);letter-spacing:-.015em;text-transform:uppercase}
 .named input::placeholder{color:inherit;opacity:.62}
 .named .sr.shown{position:static;width:auto;height:auto;clip-path:none;overflow-wrap:anywhere;font:800 clamp(42px,11vw,68px)/.9 var(--sign);text-transform:uppercase}
 
@@ -144,14 +144,15 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 /* The time bar is the journey: flat while in a city, a hop for each move */
 .route{position:relative;flex-basis:100%;height:86px;touch-action:pan-y}
 .route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.route path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.route path{fill:none;stroke:var(--black);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .route .ahead{stroke-width:3;stroke-dasharray:.1 8;opacity:.75}
-.route circle{fill:var(--sea);stroke:var(--ink);stroke-width:3;transition:fill .2s}
-.route circle.been{fill:var(--ink)}
-.route #dot{fill:var(--on-plate);stroke-width:5;transition:none}
+.route circle{fill:var(--sea);stroke:var(--black);stroke-width:3;transition:fill .2s}
+.route circle.been{fill:var(--black)}
+.route #dot{fill:var(--sun);stroke-width:5;transition:none}
 .route:hover #dot,.route:has(:active) #dot{stroke-width:7}
-.here{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:8px;max-width:100%;white-space:nowrap;background:var(--green);color:#fff;border-radius:6px;padding:7px 13px 5px;
-  font:800 23px/1 var(--sign);text-transform:uppercase;box-shadow:inset 0 0 0 2px var(--green),inset 0 0 0 3.5px #fff}
+.here{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:8px;max-width:100%;white-space:nowrap;background:var(--black);color:#fff;border-radius:10px;padding:8px 13px 6px;
+  font:800 23px/1 var(--sign);text-transform:uppercase}
+.here small{color:var(--sun)}
 .here span{overflow:hidden;text-overflow:ellipsis}
 .here small:empty{display:none}
 .here small{font-size:18px;font-weight:650}
@@ -160,14 +161,15 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 #scrub::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:58px}
 #scrub::-moz-range-thumb{width:24px;height:58px;border:0}
 .route:has(:focus-visible){outline:3px solid var(--ink);outline-offset:6px;border-radius:8px}
-#ready{font:800 48px/1 var(--sign);text-transform:uppercase;padding:0;margin-bottom:8px}
+#ready{color:var(--black);font:900 64px/.9 var(--sign);letter-spacing:-.015em;text-transform:uppercase;padding:0;margin-bottom:8px}
 #ready{margin:4px 0 0;flex-basis:100%;outline:none}
-.back{border-color:#17348c}
+.back{border-color:var(--black)}
+.deck>.tools .mini{border-radius:14px;color:var(--black);border-color:var(--black)}
 .nets{flex-basis:100%}
-.nets h3{font:650 17px/1.3 var(--text);margin:4px 0 10px}
-.kind button{flex:1;min-height:44px;border:0;border-radius:8px;background:none;color:#17348c;font:650 17px/1 var(--text);cursor:pointer}
-.kind{flex-basis:100%;display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
-#kind [aria-pressed=true]{background:#17348c;color:#fff}
+.nets h3{margin:4px 0 12px;color:var(--black);font:900 clamp(44px,12vw,54px)/.86 var(--sign);letter-spacing:-.015em;text-transform:uppercase}
+.kind button{flex:1;min-height:44px;border:0;border-radius:16px;background:none;color:#fff;font:800 25px/1 var(--sign);text-transform:uppercase;padding:3px 6px 0;cursor:pointer}
+.kind{flex-basis:100%;display:flex;gap:4px;padding:4px;border-radius:20px;background:var(--black)}
+#kind [aria-pressed=true]{background:var(--sun);color:var(--black)}
 /* A red plastic torch radio: its lamp comes on with the music. Everything scales with its width (1cqw = 4.6 drawing units) */
 .radio{flex-basis:100%;min-width:0;position:relative;aspect-ratio:460/262;container-type:inline-size;margin:4px 0 8px}
 .torch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 0 rgba(12,20,60,.13))}
@@ -202,8 +204,9 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 #qr{flex:none;width:168px}
 #qr svg{display:block;width:100%;height:auto}
 #net-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#net-list .btn{padding:8px 6px}
-#net-list svg{width:22px;height:22px;fill:currentColor;margin-right:10px;flex:none}
+#net-list .btn{min-height:62px;padding:8px 6px 6px;border-radius:20px;background:#fff;box-shadow:none;color:var(--black);font:800 clamp(21px,6.8vw,27px)/1 var(--sign);text-transform:uppercase}
+#net-list .btn:hover{background:var(--sun);filter:none}
+#net-list svg{width:24px;height:24px;margin-top:-3px;fill:currentColor;margin-right:10px;flex:none}
 .mine{flex-basis:100%;display:grid;gap:10px}
 .mine>a{color:inherit;justify-self:start;font-weight:700;font-size:18px;overflow-wrap:anywhere}
 
@@ -233,7 +236,20 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 
 .go,.progress{flex-basis:100%;display:flex;gap:10px;margin-top:4px}
 .go{flex-wrap:wrap}
-.go .btn{flex:1 0 auto;padding:8px 12px}
+.go .btn{flex:1 0 auto;min-height:62px;padding:8px 16px 5px;border-radius:20px;background:var(--black);color:#fff;font:800 27px/1 var(--sign);text-transform:uppercase}
+.go .btn.quiet{background:none;color:var(--black);box-shadow:inset 0 0 0 3px var(--black)}
+.go #post{background:var(--sun);color:var(--black)}
+#fill-open{font:800 clamp(20px,6.3vw,25px)/1 var(--sign);text-transform:uppercase;border-radius:20px;padding-top:4px}
+/* What stands behind the phone's own share menu, which covers the lower two thirds */
+.sending{position:fixed;inset:0;z-index:30;background:var(--sun);color:var(--black);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-content:start;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 20px 0}
+.sending-show{position:relative;height:min(29dvh,270px);aspect-ratio:9/16}
+.sending-show canvas{display:block;width:100%;height:100%;border-radius:14px;box-shadow:0 0 0 4px var(--black)}
+.sending-show:has(img){aspect-ratio:4/5;height:min(26dvh,240px);margin-right:26px}
+.sending-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:0 0 0 4px var(--black)}
+.sending-show img:nth-last-child(2){transform:rotate(5deg) translate(9%,2%)}
+.sending-show img:nth-last-child(3){transform:rotate(10deg) translate(17%,5%)}
+.sending p{padding-right:30px;font:900 clamp(38px,11.4vw,64px)/.84 var(--sign);letter-spacing:-.015em;text-transform:uppercase;overflow-wrap:anywhere}
+.sending-close{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border:0;background:none;font-size:24px;font-weight:700;cursor:pointer}
 .progress{align-items:center;flex-wrap:wrap}
 .progress p{flex-basis:100%;font-weight:650}
 progress{flex:1;height:14px;accent-color:var(--ink)}
@@ -241,7 +257,9 @@ progress{flex:1;height:14px;accent-color:var(--ink)}
 
 /* One screen at a time: the example on arrival, then the form alone, then the video alone */
 .dock{position:sticky;bottom:0;padding:18px 0 calc(14px + env(safe-area-inset-bottom));z-index:4;pointer-events:none}
-.dock .btn{width:100%;box-shadow:0 0 0 4px var(--sea);pointer-events:auto}
+.dock{background:linear-gradient(transparent,var(--sea) 34%)}
+.dock .btn{width:100%;min-height:72px;justify-content:flex-start;padding:4px 86px 0 20px;border-radius:20px;color:#fff;font:800 clamp(29px,8vw,38px)/1 var(--sign);text-transform:uppercase;pointer-events:auto;
+  background:var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Cpath fill='%23f6c23f' d='M0 0h76v76H0z'/%3E%3Cpath d='M27 19v38l31-19z' fill='%230b0b0c'/%3E%3C/svg%3E") no-repeat right center/auto 100%}
 body:has(.edit) .dock,body:has(#hits:not([hidden])) .dock{display:none}
 body:has(#fill-found:not([hidden])) .dock{position:static}
 [data-stage=landing] .dock,[data-stage=visit] .dock{display:none}

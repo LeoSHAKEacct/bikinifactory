@@ -305,6 +305,7 @@ function frame() {
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
   prepareSoon(); drawStrip(); look();
+  fitTitle();
 }
 /* ---------- the lens: on the phone's video page, what's in the middle is big and the rest eases down ---------- */
 const narrow = matchMedia('(max-width:899px)'), pieces = [document.querySelector('.phone'), ...document.querySelectorAll('.deck > :not(.tools, #ready, #lock)')];
@@ -327,6 +328,16 @@ function lens() {
 const look = () => { looking ||= requestAnimationFrame(lens); };
 addEventListener('scroll', look, { passive: true }); addEventListener('resize', look);
 { const o = new ResizeObserver(look); pieces.forEach(p => o.observe(p)); o.observe(document.body); }
+
+// The title is as big as it can be on one line
+const ruler = document.createElement('canvas').getContext('2d');
+function fitTitle() {
+  const t = $('title'); if (!t.clientWidth) return;
+  t.style.removeProperty('--fit');
+  const s = getComputedStyle(t); ruler.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+  t.style.setProperty('--fit', Math.max(.45, Math.min(1, (t.clientWidth - 4) / ruler.measureText((t.value || t.placeholder).toUpperCase()).width)).toFixed(3));
+}
+addEventListener('resize', fitTitle); document.fonts?.ready.then(fitTitle);
 
 const current = () => story.cities.length ? story : { ...EXAMPLE, cities: EXAMPLE.cities.map(c => ({ ...c, note: tr(c.note) })) };
 
@@ -623,16 +634,37 @@ function visit(name, url) {
   const tab = window.open(url, '_blank'); if (tab) tab.opener = null; else later(tr('Open {0}', name), () => visit(name, url));
 }
 // Phones hand the video itself to the app; computers can't, so it goes to the downloads and the network's upload page opens
+// Behind the phone's share menu (which the phone draws, and no website can style): the video playing, and where to press
+let sendingFrame;
+function sending(name) {
+  const show = $('sending-show'); show.replaceChildren(); cancelAnimationFrame(sendingFrame);
+  $('sending-say').textContent = name ? tr('Pick {0} in the list.', name).replace(/\.$/, '') : kind === 'photos' ? tr('Your pictures') : tr('Your video is ready.').replace(/\.$/, '');
+  if (kind === 'photos') show.append(...[...$('strip').querySelectorAll('img')].slice(0, 3).reverse().map(i => el('img', { src: i.src, alt: '' })));
+  else if (recap) {
+    const cv = el('canvas', { width: 324, height: 576 }), ctx = cv.getContext('2d'), film = recap, began = performance.now(); show.append(cv); ctx.scale(cv.width / W, cv.height / H);
+    const draw = now => { film.draw(ctx, calm ? film.duration - .5 : (1.2 + (now - began) / 1000) % film.duration); if (!calm) sendingFrame = requestAnimationFrame(draw); };
+    draw(began);
+  }
+  $('sending').hidden = false;
+}
+function sent() { cancelAnimationFrame(sendingFrame); $('sending').hidden = true; }
+$('sending-close').onclick = sent;
+// The phone's share menu shows the file's name, so it's the story's title
+const named = list => {
+  const t = (story.title || tr('Everywhere I’ve lived')).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').trim().slice(0, 60) || 'Hoptowns';
+  return list.map((f, i) => new File([f], t + (list.length > 1 ? ' ' + (i + 1) : '') + f.name.slice(f.name.lastIndexOf('.')), { type: f.type }));
+};
 async function sendFile([name, page, how]) {
   if (phoneShare()) {
     if (name) { say(tr('Pick {0} in the list.', name)); navigator.clipboard?.writeText(caption()).catch(() => {}); }
     const all = files(), few = name === 'X' && all.length > 4;
     if (few) say(tr('Pick {0} in the list.', name) + ' ' + tr('X takes 4 pictures, so it gets the first 4.'));
-    try { await navigator.share({ files: few ? all.slice(0, 4) : all }); }
+    sending(name);
+    try { await navigator.share({ files: named(few ? all.slice(0, 4) : all) }); }
     catch (e) {
       if (e.name === 'NotAllowedError') { say(kind === 'photos' ? '' : tr('Your video is ready.')); later(name ? tr('Post on {0}', name) : $('save').textContent, () => sendFile([name, page, how])); }
       else if (e.name !== 'AbortError') { download(); say(tr('Sharing didn’t open. Save the video and post it from Instagram.')); }
-    }
+    } finally { sent(); }
     return;
   }
   navigator.clipboard?.writeText(caption()).catch(() => {});
@@ -1092,7 +1124,7 @@ $('lang').append(...LANGS.map(([value, textContent]) => el('option', { value, te
 $('lang').value = lang; $('lang-now').textContent = short(); translatePage(); drawAccount();
 $('lang').onchange = async e => {
   try { await setLang(e.target.value); } catch (err) { console.warn(err); }
-  $('lang').value = lang; $('lang-now').textContent = short(); translatePage(); phoneTip(); drawAccount(); dropVideo();
+  $('lang').value = lang; $('lang-now').textContent = short(); translatePage(); fitTitle(); phoneTip(); drawAccount(); dropVideo();
   $('tap').setAttribute('aria-label', tr(playing ? 'Pause' : 'Play')); $('q-help').textContent = $('more-say').textContent = ''; fillSay('');
   renderList(); drawFound(); if (route) route.stop = null; rebuild(); frame();
 };
@@ -1104,7 +1136,7 @@ async function dressDemo() {
   dressed ||= Promise.all(EXAMPLE.cities.map(async c => { try { c.photo = await createImageBitmap(await (await fetch(`demo/${c.pic}.jpg`)).blob()); } catch {} }));
   await dressed; if (stage === 'landing') { at = 0; rebuild(); if (calm) { at = recap.duration - .5; paint(); at = 0; } }
 }
-$('title').oninput = e => { story.title = e.target.value.trim(); changed(); };
+$('title').oninput = e => { story.title = e.target.value.trim(); fitTitle(); changed(); };
 $('own').onclick = () => { history.replaceState(null, '', '/'); start().then(sync); scrollTo(0, 0); };
 addEventListener('hashchange', () => start());
 // The phone's own Back button goes from the video to the form
