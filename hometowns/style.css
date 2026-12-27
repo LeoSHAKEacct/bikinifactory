@@ -72,7 +72,7 @@ button.row:hover .who b{text-decoration:underline;text-decoration-thickness:4px;
 @media (pointer:coarse){[data-stage=edit] .cities:has(.city)+.swipe-tip{display:block}}
 .row img{width:64px;height:64px;object-fit:cover;flex:none}
 .who{min-width:0;flex:1}
-.who b{display:block;font:900 clamp(40px,11.5vw,58px)/.84 var(--sign);letter-spacing:-.01em;text-transform:uppercase;overflow-wrap:anywhere}
+.who b{display:block;font:900 calc(clamp(40px,11.5vw,58px)*var(--fit,1))/.84 var(--sign);letter-spacing:-.01em;text-transform:uppercase;overflow-wrap:anywhere}
 .who small{display:block;margin-top:4px;font-size:15px;color:#4b4b52}
 .yrs{flex:none;align-self:stretch;display:grid;place-items:center;margin:-12px 0;padding:4px 12px 0;min-width:78px;background:var(--sun);font:900 31px/.9 var(--sign)}
 .yrs.none{background:var(--black);color:#fff;font-size:24px}
@@ -247,6 +247,7 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .app{--top:var(--safe-area-inset-top,env(safe-area-inset-top));-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .app input,.app textarea{-webkit-user-select:auto;user-select:auto}
 #more .tools{justify-content:flex-start;align-items:center;flex-wrap:wrap}
+#more .tools .mini:last-child{margin-left:0}
 .app .page{padding-top:var(--top)}
 .app .ways li:has(#fill-photos),.app .ways li:has(#fill-here){display:none}
 /* What stands behind the phone's own share menu, which covers the lower two thirds */

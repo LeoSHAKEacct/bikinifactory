@@ -118,6 +118,7 @@ function renderList(focus) {
     return li;
   }));
   if (gone) $('cities').insertBefore(gone.bar, $('cities').children[gone.i] || null);
+  fitNames();
   if (focus) $(focus)?.focus({ preventScroll: focus.startsWith('row') });
 }
 
@@ -342,7 +343,16 @@ function fitTitle() {
   const s = getComputedStyle(t); ruler.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
   t.style.setProperty('--fit', Math.max(.45, Math.min(1, (t.clientWidth - 4) / ruler.measureText((t.value || t.placeholder).toUpperCase()).width)).toFixed(3));
 }
-addEventListener('resize', fitTitle); document.fonts?.ready.then(fitTitle);
+// and a city's name as big as its longest word allows, so no word is cut in two
+function fitNames() {
+  const names = [...document.querySelectorAll('.who b')].filter(b => b.clientWidth); if (!names.length) return;
+  names.forEach(b => b.style.removeProperty('--fit'));
+  const s = getComputedStyle(names[0]); ruler.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+  const fits = names.map(b => (b.clientWidth - 2) / Math.max(...b.textContent.toUpperCase().split(/[\s-]+/).map(w => ruler.measureText(w).width)));
+  names.forEach((b, i) => { if (fits[i] < 1) b.style.setProperty('--fit', Math.max(.4, fits[i]).toFixed(3)); });
+}
+const fitAll = () => { fitTitle(); fitNames(); };
+addEventListener('resize', fitAll); document.fonts?.ready.then(fitAll);
 
 const current = () => story.cities.length ? story : { ...EXAMPLE, cities: EXAMPLE.cities.map(c => ({ ...c, note: tr(c.note) })) };
 
@@ -874,7 +884,7 @@ function drawFound() {
     el('input', { type: 'checkbox', checked: f.on, onchange: e => { f.on = e.target.checked; keepFound(); foundButton(); } }),
     el('span', { className: 'who' }, el('b', { textContent: place(f) }), el('small', { textContent: country(f.cc) })),
     el('span', { className: 'yrs', textContent: years(f) })))));
-  foundButton();
+  foundButton(); fitNames();
 }
 function foundButton() {
   const n = found.filter(f => f.on).length, room = Math.max(0, MAX_CITIES - story.cities.length), add = Math.min(n, room);
