@@ -12,7 +12,7 @@ export async function photos(tell) {
     for (const [id, t, lat, lon] of r.points) points.push({ t, end: t, lat, lon, file: { photo: id } });
     if (next) tell(Math.min(next, total), total);
   } while (next);
-  return { points, total };
+  return { points: points.sort((a, b) => a.t - b.t), total };
 }
 const fromText = async (data, type) => (await fetch(`data:${type};base64,${data}`)).blob();
 export const photo = async id => fromText((await call('photo', { id, size: 1600 })).data, 'image/jpeg');
