@@ -106,9 +106,12 @@ def page():
     none = dict.fromkeys('alcoholTobaccoOrDrugUseOrReferences contests gamblingSimulated gunsOrOtherWeapons medicalOrTreatmentInformation profanityOrCrudeHumor sexualContentGraphicAndNudity sexualContentOrNudity horrorOrFearThemes matureOrSuggestiveThemes violenceCartoonOrFantasy violenceRealisticProlongedGraphicOrSadistic violenceRealistic'.split(), 'NONE')
     no = dict.fromkeys('advertising gambling healthOrWellnessTopics lootBox messagingAndChat parentalControls ageAssurance unrestrictedWebAccess userGeneratedContent socialMedia'.split(), False)
     change('ageRatingDeclarations', api('GET', f'/v1/appInfos/{info}/ageRatingDeclaration')['data']['id'], {**none, **no, 'ageRatingOverrideV2': 'THIRTEEN_PLUS'}); print('age rating')
-    if not (api('GET', f'/v1/apps/{a}/appPriceSchedule', ok=(404,)) or {}).get('data'):
+    # Apple answers with a price schedule even when no price is in it, so look at the prices themselves
+    prices = lambda: (api('GET', f'/v1/appPriceSchedules/{a}/manualPrices', ok=(404,)) or {}).get('data')
+    if not prices():
         free = [p for p in every(f'/v1/apps/{a}/appPricePoints?filter[territory]=USA&limit=200') if float(p['attributes']['customerPrice']) == 0][0]['id']
         make('appPriceSchedules', app=('apps', a), baseTerritory=('territories', 'USA'), manualPrices=[('appPrices', '${p}')], included=[data('appPrices', id='${p}', appPricePoint=('appPricePoints', free))])
+    print('price:', 'set' if prices() else 'STILL MISSING')
     # Everywhere but mainland China, which asks for a Chinese licence first
     lands = [t['id'] for t in every('/v1/territories?limit=200')]
     if not (api('GET', f'/v1/apps/{a}/appAvailabilityV2', ok=(404,)) or {}).get('data'):
@@ -128,11 +131,12 @@ def packs(a, lands):
         for loc, (name, what) in PACK.items():
             if loc not in got: make('inAppPurchaseLocalizations', {'locale': loc, 'name': name.format(n=n), 'description': what}, inAppPurchaseV2=(me, p))
         if not (api('GET', f'/v2/inAppPurchases/{p}/inAppPurchaseAvailability', ok=(404,)) or {}).get('data'): make('inAppPurchaseAvailabilities', {'availableInNewTerritories': True}, inAppPurchase=(me, p), availableTerritories=[('territories', t) for t in lands])
-        if not (api('GET', f'/v2/inAppPurchases/{p}/iapPriceSchedule', ok=(404,)) or {}).get('data'):
+        if not (api('GET', f'/v1/inAppPurchasePriceSchedules/{p}/manualPrices', ok=(404,)) or {}).get('data'):
+            print('price for pack', n)
             point = [x for x in every(f'/v2/inAppPurchases/{p}/pricePoints?filter[territory]=USA&limit=200') if x['attributes']['customerPrice'] == '0.99'][0]['id']
             make('inAppPurchasePriceSchedules', inAppPurchase=(me, p), baseTerritory=('territories', 'USA'), manualPrices=[('inAppPurchasePrices', '${p}')], included=[data('inAppPurchasePrices', id='${p}', inAppPurchaseV2=(me, p), inAppPurchasePricePoint=('inAppPurchasePricePoints', point))])
         if not (api('GET', f'/v2/inAppPurchases/{p}/appStoreReviewScreenshot', ok=(404,)) or {}).get('data'): upload('inAppPurchaseAppStoreReviewScreenshots', shot, inAppPurchaseV2=(me, p))
-    print('19 packs of 5 cities')
+    print('19 packs of 5 cities:', sorted({x['attributes']['state'] for x in every(f'/v1/apps/{a}/inAppPurchasesV2?limit=200')}))
 
 def contact(a, v):
     """Who Apple can call: the same person as on the company's other apps, so nobody types it again. Never printed."""
