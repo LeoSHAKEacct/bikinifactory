@@ -160,21 +160,27 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .kind button{flex:1;min-height:44px;border:0;border-radius:8px;background:none;color:#17348c;font:650 17px/1 var(--text);cursor:pointer}
 .kind{flex-basis:100%;display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
 #kind [aria-pressed=true]{background:#17348c;color:#fff}
-.radio{flex-basis:100%;min-width:0;background:#17348c;color:#fff;border-radius:14px;padding:14px 16px}
-.radio .set{display:flex;align-items:center;gap:8px}
-.radio .mini{border-color:#fff3;padding:6px 12px;flex:none}
-.radio .set .mini:first-child,.radio #seek-on{font-size:24px;line-height:1;width:44px;padding:0 0 4px;justify-content:center}
-#station{flex:1;min-width:0;text-align:center;font:800 27px/1.05 var(--sign);text-transform:uppercase;font-variant-numeric:tabular-nums}
-.tuner{position:relative;height:62px;margin:12px 8px 0}
-.tuner svg{position:absolute;inset:0 0 auto;width:100%;height:46px}
-#marks{stroke:#8fabe6;stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}
-.mhz span{position:absolute;top:24px;transform:translateX(-50%);font:650 15px/1 var(--text);color:#cfdcf7}
-#needle{position:absolute;top:-6px;width:4px;height:54px;margin-left:-2px;border-radius:2px;background:#cfdcf7;pointer-events:none}
-.radio.on #needle{background:#f5a51d}
-#dial{position:absolute;inset:-6px -8px;width:calc(100% + 16px);height:62px;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.tuner:has(:focus-visible){outline:3px solid #fff;outline-offset:4px;border-radius:6px}
-.radio .help{color:#cfdcf7;margin:0}
-@media (max-width:899px){#station{font-size:22px}.radio:not(.on) .tuner,.radio:not(.on) .help{display:none}}
+/* An old wooden set: walnut body, lit dial, two bakelite knobs */
+.radio{flex-basis:100%;min-width:0;padding:16px;border-radius:20px 20px 12px 12px;color:#3a1d0b;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .01 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='600' height='220' filter='url(%23g)'/%3E%3C/svg%3E") center/600px 220px,linear-gradient(#a8652f,#8a4c20 55%,#6f3a17);
+  box-shadow:inset 0 2px 0 #d39a63,inset 0 -4px 0 #4a240c,inset 0 0 0 2px #5b2e11,0 6px 0 -1px rgba(12,20,60,.16)}
+.tuner{position:relative;height:98px;border-radius:10px;overflow:hidden;border:3px solid #c79a4b;background:#c9b78f;box-shadow:inset 0 3px 8px rgba(50,22,4,.55),0 1px 0 #f1cf8c,0 0 0 2px #54290e;transition:background .3s}
+.radio.on .tuner{background:radial-gradient(ellipse at 50% 45%,#fff3cc,#fbd98c 75%,#eeb95a)}
+#station{position:absolute;inset:9px 8px auto;text-align:center;font:800 29px/1 var(--sign);text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tuner svg{position:absolute;left:20px;right:20px;top:46px;width:calc(100% - 40px);height:22px}
+#marks{stroke:#3a1d0b;stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}
+.mhz{position:absolute;left:20px;right:20px;top:71px}
+.mhz span{position:absolute;transform:translateX(-50%);font:700 15px/1 var(--text)}
+#needle{position:absolute;top:42px;bottom:0;width:4px;margin-left:-2px;background:#c3260f;box-shadow:1px 0 2px rgba(50,22,4,.5);pointer-events:none}
+#dial{position:absolute;inset:0 12px;width:calc(100% - 24px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.tuner:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.radio .set{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
+.knob{flex:none;width:56px;height:56px;padding:0 0 5px;border:0;border-radius:50%;color:#f6dca6;font:700 30px/1 var(--text);cursor:pointer;
+  background:radial-gradient(circle at 36% 28%,#7a5138,#3b2114 58%,#241209);box-shadow:0 0 0 3px #c79a4b,0 0 0 4px #54290e,0 5px 6px 2px rgba(35,14,2,.5)}
+.knob:active{transform:rotate(14deg)}
+#radio-on{min-height:46px;padding:8px 20px;border:0;border-radius:8px;background:linear-gradient(#fdf1d3,#e6cf9d);color:#3a1d0b;font:700 17px/1.1 var(--text);cursor:pointer;box-shadow:0 3px 0 #7d5a2c,0 5px 6px rgba(35,14,2,.45)}
+#radio-on[aria-pressed=true],#radio-on:active{transform:translateY(2px);box-shadow:0 1px 0 #7d5a2c,inset 0 2px 4px rgba(70,35,8,.35)}
+@media (max-width:899px){.radio:not(.on) .tuner{display:none}.radio:not(.on) .set{margin:0}.radio:not(.on){padding:12px 16px 14px}}
 #sound{position:absolute;right:10px;top:10px;z-index:3;min-height:44px;background:#fff}
 .strip{flex-basis:100%;display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;min-height:186px;min-width:0;max-width:100%}
 .strip img{flex:none;border-radius:8px;height:180px;width:144px;background:#fff}

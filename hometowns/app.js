@@ -473,9 +473,9 @@ function download() {
 const spot = mhz => (mhz - radio.LOW) / (radio.HIGH - radio.LOW);
 const tuned = () => radio.station(story.music);
 let mute = false, tuning = false;
-$('marks').setAttribute('d', Array.from({ length: 42 }, (_, i) => `M${i * 10} 0V${i % 4 === 1 ? 20 : i % 2 ? 13 : 8}`).join(''));
+$('marks').setAttribute('d', Array.from({ length: 42 }, (_, i) => `M${i * 10} 22V${i % 4 === 1 ? 0 : i % 2 ? 8 : 13}`).join(''));
 $('mhz').append(...[88, 92, 96, 100, 104, 108].map(m => { const s = el('span', { textContent: m }); s.style.left = spot(m) * 100 + '%'; return s; }));
-function needle() { $('needle').style.left = spot(+$('dial').value) * 100 + '%'; }
+function needle() { $('needle').style.left = `calc(20px + ${spot(+$('dial').value)} * (100% - 40px))`; }
 function drawRadio() {
   const s = tuned();
   $('radio').hidden = $('kind').hidden || kind !== 'video';
@@ -907,7 +907,32 @@ function forgetAccount(t) {
   saved = null; choice = null; clearTimeout(syncTimer); idb('readwrite', o => o.delete('saved')).catch(() => {});
   $('name-form').hidden = true; drawAccount(); frame(); accountSay(t);
 }
-$('sign-out').onclick = async () => { await account.signOut(); forgetAccount(tr('You’re signed out. Your map is still on this device.')); };
+// Signing out clears the page. The map and its photos (which are nowhere else) wait on this device, under that person's id
+const awayKey = () => 'away:' + account.user().id;
+let away = null;
+$('sign-out').onclick = async () => {
+  const own = !visiting;
+  try {
+    if (own) { forget(); await flush(); clearTimeout(syncTimer); for (let i = 0; syncing && i < 50; i++) await new Promise(r => setTimeout(r, 100)); }
+    const mine = await idb('readonly', s => s.get('story')), copy = await idb('readonly', s => s.get('saved')), key = awayKey();
+    await idb('readwrite', s => { if (mine?.cities.length) s.put({ story: mine, saved: copy }, key); s.delete('story'); return s.delete('found'); });
+  } catch (e) { console.warn(e); return accountSay(tr('That didn’t work. Try again in a minute.')); }
+  await account.signOut(); forgetAccount(''); $('account').close();
+  if (!own) return;
+  $('handoff').hidden = $('post').hidden = true; say(''); found = []; drawFound(); $('fill').hidden = true;
+  story.cities.forEach(c => c.url && URL.revokeObjectURL(c.url));
+  await start(); drawRadio(); scrollTo(0, 0); $('q-help').textContent = tr('You’re signed out. Sign in to get your map back.');
+};
+async function comeBack() {
+  if (visiting || !account.user()) return;
+  try { away = await idb('readonly', s => s.get(awayKey())) || null; } catch { return; }
+  if (!away || story.cities.length) return; // with a map already here, only its photos may be needed
+  const { story: s, saved: c } = away;
+  await idb('readwrite', o => { o.put(s, 'story'); if (c) o.put(c, 'saved'); return o.delete(awayKey()); }); away = null;
+  await start(); drawRadio();
+}
+// Signed out in another tab: this one lets go of the map too
+addEventListener('storage', e => { if (e.key?.endsWith('account') && e.oldValue && (!e.newValue || e.newValue === 'null') && !visiting) { clearTimeout(saveTimer); saveTimer = null; location.reload(); } });
 $('erase').onclick = async () => {
   if (!confirm(tr('Delete the copy in your account and turn off your link? The map on this device stays.'))) return;
   try { await account.erase(); await account.signOut(); forgetAccount(tr('The saved copy is deleted and you’re signed out.')); }
@@ -920,10 +945,10 @@ function syncSoon() { if (account.user() && !visiting) { clearTimeout(syncTimer)
 function settled() { drawAccount(); frame(); accountSay(tr('Your cities and notes are saved in your account.')); welcome = false; if (picked) { picked = false; $('account').close(); } carryOn(); }
 // The account's copy replaces the one here; photos on this device stay with their cities
 async function take(row, theirs) {
-  const old = story.cities.slice();
+  const old = [...story.cities, ...(away?.story.cities || [])];
   for (const c of theirs.cities) {
     const i = old.findIndex(o => o.name === c.name && o.cc === c.cc && o.from === c.from), o = i < 0 ? null : old.splice(i, 1)[0];
-    if (o?.blob) Object.assign(c, { blob: o.blob, photo: o.photo, url: o.url });
+    if (o?.blob) { Object.assign(c, { blob: o.blob, photo: o.photo, url: o.url }); if (!o.photo) await hydrate(c); }
     if (o?.region) c.region ||= o.region;
   }
   old.forEach(o => o.url && URL.revokeObjectURL(o.url));
@@ -1054,7 +1079,7 @@ await start();
 restoreFound();
 try { if (await account.finishSignIn()) welcome = true; }
 catch (e) { console.warn(e); drawAccount(); openAccount(tr('Signing in didn’t work. Try again.')); }
-drawAccount(); frame(); checkPacks(); const synced = sync();
+await comeBack(); drawAccount(); frame(); checkPacks(); const synced = sync();
 
 /* ---------- moving from the old address: photos live in the browser per address, so one tab hands them to the other ---------- */
 const local = location.hostname === 'localhost', OLD = local ? 'http://localhost:8125' : 'https://hometowns.vercel.app', NEW = local ? 'http://localhost:8124' : SITE;

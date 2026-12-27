@@ -84,7 +84,7 @@ Your map couldn’t be saved to your account just now. It’s still on this devi
 You were signed out. Sign in again to keep saving. | Je bent uitgelogd. Log opnieuw in om te blijven opslaan.
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google staat inloggen in deze app niet toe. Open hoptowns.com eerst in Safari of Chrome.
 Signing in didn’t work. Try again. | Inloggen is niet gelukt. Probeer het opnieuw.
-You’re signed out. Your map is still on this device. | Je bent uitgelogd. Je kaart staat nog op dit apparaat.
+You’re signed out. Sign in to get your map back. | Je bent uitgelogd. Log in om je kaart terug te krijgen.
 Delete the copy in your account and turn off your link? The map on this device stays. | De kopie in je account verwijderen en je link uitzetten? De kaart op dit apparaat blijft.
 The saved copy is deleted and you’re signed out. | De opgeslagen kopie is verwijderd en je bent uitgelogd.
 That didn’t work. Try again in a minute. | Dat is niet gelukt. Probeer het over een minuut opnieuw.
@@ -214,7 +214,6 @@ Next station | Volgende zender
 Radio dial | Afstemschaal
 Sound on | Geluid aan
 Sound off | Geluid uit
-Drag the dial to find a station. It’s our own music, free to use in your posts. | Sleep de naald om een zender te vinden. De muziek is van ons en je mag die vrij gebruiken in je berichten.
 Scan to post it on {0} | Scan om op {0} te plaatsen
 Anyone with the code can watch it. | Wie de code heeft, kan het bekijken.
 Use this computer | Deze computer gebruiken

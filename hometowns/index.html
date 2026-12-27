@@ -125,9 +125,8 @@
         <button type="button" id="as-video" aria-pressed="true">Video</button><button type="button" id="as-photos" aria-pressed="false">Carousel</button>
       </div>
       <section class="radio" id="radio" aria-label="Music" hidden>
-        <div class="set"><button type="button" class="mini" id="seek-back" aria-label="Previous station">‹</button><b id="station" aria-live="polite"></b><button type="button" class="mini" id="seek-on" aria-label="Next station">›</button><button type="button" class="mini" id="radio-on" aria-pressed="false">Add music</button></div>
-        <div class="tuner"><svg viewBox="0 0 410 46" preserveAspectRatio="none" aria-hidden="true"><path id="marks"/></svg><div class="mhz" id="mhz" aria-hidden="true"></div><i id="needle" aria-hidden="true"></i><input type="range" id="dial" min="87.5" max="108" step="0.1" value="98" aria-label="Radio dial"></div>
-        <p class="help">Drag the dial to find a station. It’s our own music, free to use in your posts.</p>
+        <div class="tuner"><b id="station" aria-live="polite"></b><svg viewBox="0 0 410 22" preserveAspectRatio="none" aria-hidden="true"><path id="marks"/></svg><div class="mhz" id="mhz" aria-hidden="true"></div><i id="needle" aria-hidden="true"></i><input type="range" id="dial" min="87.5" max="108" step="0.1" value="98" aria-label="Radio dial"></div>
+        <div class="set"><button type="button" class="knob" id="seek-back" aria-label="Previous station">‹</button><button type="button" id="radio-on" aria-pressed="false">Add music</button><button type="button" class="knob" id="seek-on" aria-label="Next station">›</button></div>
       </section>
       <div class="strip" id="strip" tabindex="0" role="group" aria-label="Your pictures" hidden></div>
       <p class="help" id="strip-say" hidden></p>

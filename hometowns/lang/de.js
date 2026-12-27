@@ -84,7 +84,7 @@ Your map couldn’t be saved to your account just now. It’s still on this devi
 You were signed out. Sign in again to keep saving. | Du wurdest abgemeldet. Melde dich wieder an, um weiter zu speichern.
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google erlaubt die Anmeldung in dieser App nicht. Öffne hoptowns.com zuerst in Safari oder Chrome.
 Signing in didn’t work. Try again. | Die Anmeldung hat nicht geklappt. Versuche es noch einmal.
-You’re signed out. Your map is still on this device. | Du bist abgemeldet. Deine Karte ist noch auf diesem Gerät.
+You’re signed out. Sign in to get your map back. | Du bist abgemeldet. Melde dich an, um deine Karte zurückzubekommen.
 Delete the copy in your account and turn off your link? The map on this device stays. | Die Kopie in deinem Konto löschen und deinen Link abschalten? Die Karte auf diesem Gerät bleibt.
 The saved copy is deleted and you’re signed out. | Die gespeicherte Kopie ist gelöscht und du bist abgemeldet.
 That didn’t work. Try again in a minute. | Das hat nicht geklappt. Versuche es in einer Minute noch einmal.
@@ -214,7 +214,6 @@ Next station | Nächster Sender
 Radio dial | Senderskala
 Sound on | Ton an
 Sound off | Ton aus
-Drag the dial to find a station. It’s our own music, free to use in your posts. | Zieh den Regler, um einen Sender zu finden. Die Musik ist von uns, du kannst sie in deinen Beiträgen frei nutzen.
 Scan to post it on {0} | Scannen und auf {0} posten
 Anyone with the code can watch it. | Wer den Code hat, kann es ansehen.
 Use this computer | Diesen Computer nutzen
