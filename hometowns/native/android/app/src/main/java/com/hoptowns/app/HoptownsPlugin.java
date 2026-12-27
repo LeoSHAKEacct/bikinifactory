@@ -55,7 +55,9 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
+import java.util.Currency;
 import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
@@ -491,7 +493,14 @@ public class HoptownsPlugin extends Plugin {
             r.put("packs", mine.size());
             if (!price) { call.resolve(r); return; }
             next(mine, p -> {
-                if (p != null && p.getOneTimePurchaseOfferDetails() != null) r.put("price", p.getOneTimePurchaseOfferDetails().getFormattedPrice());
+                if (p != null && p.getOneTimePurchaseOfferDetails() != null) {
+                    ProductDetails.OneTimePurchaseOfferDetails one = p.getOneTimePurchaseOfferDetails();
+                    NumberFormat money = NumberFormat.getCurrencyInstance();
+                    money.setCurrency(Currency.getInstance(one.getPriceCurrencyCode()));
+                    JSArray sums = new JSArray();
+                    for (int n = 1; n <= 19; n++) sums.put(money.format(one.getPriceAmountMicros() * n / 1e6));
+                    r.put("sums", sums);
+                }
                 call.resolve(r);
             });
         });

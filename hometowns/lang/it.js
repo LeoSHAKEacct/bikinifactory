@@ -57,11 +57,20 @@ Terms | Termini
 Privacy | Privacy
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Tutti i diritti riservati. Creato da
 Language | Lingua
-Unlock your {0} cities | Sblocca le tue {0} città
-The first {0} are free. | Le prime {0} sono gratis.
-You’ve unlocked {0}. | Ne hai sbloccate {0}.
-To make or share your video with all of them, pay \${0} once. No subscription. | Per creare o condividere il video con tutte, paghi {0} US$ una volta sola. Nessun abbonamento.
-Unlock them for \${0} | Sblocca per {0} US$
+Get your video with all {0} cities | Il tuo video con tutte le {0} città
+Cities {0}–{1} | Città {0}–{1}
+Free | Gratis
+Already yours | Già tue
+Total | Totale
+Every 5 more cities cost {0}. You pay once, no subscription. | Ogni 5 città in più costano {0}. Paghi una volta, nessun abbonamento.
+The rest of your story | Il resto della tua storia
+{0} of your {1} cities are free. | {0} delle tue {1} città sono gratis.
+You have {0} of your {1} cities. | Hai {0} delle tue {1} città.
+Every 5 more cost {0}. | Ogni 5 in più costano {0}.
+Play again | Rivedi
+Get your video for {0} | Ottieni il video per {0}
+Get your video | Ottieni il video
+You’ll confirm {0} purchases, one for every 5 cities. | Confermerai {0} acquisti, uno ogni 5 città.
 Thank you! You can now publish up to {0} cities. | Grazie! Ora puoi pubblicare fino a {0} città.
 Sign in | Accedi
 Account | Account
@@ -208,9 +217,6 @@ Scan to post it on {0} | Scansiona per pubblicare su {0}
 Anyone with the code can watch it. | Chi ha il codice può guardarlo.
 Use this computer | Usa questo computer
 Back | Indietro
-Each time you buy, you get 5 more. No subscription. | Con ogni acquisto ne hai altre 5. Nessun abbonamento.
-Get 5 more for {0} | Altre 5 per {0}
-Get 5 more cities | Altre 5 città
 Restore purchases | Ripristina acquisti
 There was nothing to bring back. | Non c’era niente da ripristinare.
 None of your photos have a place saved in them. | Nessuna delle tue foto ha un luogo salvato.

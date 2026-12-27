@@ -73,7 +73,7 @@ How to try it: a short film opens the app; press "Get started", then "Not now" t
 
 Photos: "Find my cities in my photos" reads, on the phone, where and when the photos were taken and whether there is a face in them, to suggest cities and a good photo for each. It does not recognise who anyone is, and stores nothing about faces. Nothing is uploaded by it. People can also refuse and add cities by hand.
 
-Purchases: the first 5 cities are free. Making a video with more than 5 shows a button to buy 5 more. pack01 to pack19 are the same thing bought again (each adds 5 cities, up to 100). "Restore purchases" is there and in the You tab.
+Purchases: the first 5 cities are free. With more than 5, the video stops after the fifth city and shows the price of the rest and a button to buy it. Each purchase adds 5 cities, so 16 cities ask for three purchases in a row. pack01 to pack19 are the same thing bought again (each adds 5 cities, up to 100). "Restore purchases" is there and in the You tab.
 
 Accounts are optional (Sign in with Apple or Google, to keep the map and share it with a link). In the You tab, "Delete my account" deletes the Hoptowns account there and then: the map, the photos, the shared link and the pack references. No email or call is needed.'''
 

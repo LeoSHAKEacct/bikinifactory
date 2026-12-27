@@ -248,7 +248,7 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
         Task {
             let mine = await owned()
             var answer: [String: Any] = ["packs": mine.count]
-            if let next = Self.packs.first(where: { !mine.contains($0) }), let product = try? await Product.products(for: [next]).first { answer["price"] = product.displayPrice }
+            if let next = Self.packs.first(where: { !mine.contains($0) }), let product = try? await Product.products(for: [next]).first { answer["sums"] = (1...19).map { (product.price * Decimal($0)).formatted(product.priceFormatStyle) } }
             call.resolve(answer)
         }
     }

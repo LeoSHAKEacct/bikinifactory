@@ -57,11 +57,20 @@ Terms | Conditions
 Privacy | Confidentialité
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Tous droits réservés. Créé par
 Language | Langue
-Unlock your {0} cities | Débloque tes {0} villes
-The first {0} are free. | Les {0} premières sont gratuites.
-You’ve unlocked {0}. | Tu en as débloqué {0}.
-To make or share your video with all of them, pay \${0} once. No subscription. | Pour créer ou partager ta vidéo avec toutes, paie {0} $ US une seule fois. Sans abonnement.
-Unlock them for \${0} | Débloquer pour {0} $ US
+Get your video with all {0} cities | Ta vidéo avec tes {0} villes
+Cities {0}–{1} | Villes {0} à {1}
+Free | Gratuit
+Already yours | Déjà à toi
+Total | Total
+Every 5 more cities cost {0}. You pay once, no subscription. | Chaque lot de 5 villes en plus coûte {0}. Tu paies une fois, sans abonnement.
+The rest of your story | La suite de ton histoire
+{0} of your {1} cities are free. | {0} de tes {1} villes sont gratuites.
+You have {0} of your {1} cities. | Tu as {0} de tes {1} villes.
+Every 5 more cost {0}. | Chaque lot de 5 en plus coûte {0}.
+Play again | Revoir
+Get your video for {0} | Obtenir ta vidéo pour {0}
+Get your video | Obtenir ta vidéo
+You’ll confirm {0} purchases, one for every 5 cities. | Tu confirmeras {0} achats, un pour chaque lot de 5 villes.
 Thank you! You can now publish up to {0} cities. | Merci ! Tu peux maintenant publier jusqu’à {0} villes.
 Sign in | Connexion
 Account | Compte
@@ -208,9 +217,6 @@ Scan to post it on {0} | Scanne pour publier sur {0}
 Anyone with the code can watch it. | Toute personne qui a le code peut la voir.
 Use this computer | Utiliser cet ordinateur
 Back | Retour
-Each time you buy, you get 5 more. No subscription. | Chaque achat t’en donne 5 de plus. Sans abonnement.
-Get 5 more for {0} | 5 de plus pour {0}
-Get 5 more cities | 5 villes de plus
 Restore purchases | Restaurer les achats
 There was nothing to bring back. | Il n’y avait rien à restaurer.
 None of your photos have a place saved in them. | Aucune de tes photos n’a de lieu enregistré.

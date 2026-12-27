@@ -57,11 +57,20 @@ Terms | Voorwaarden
 Privacy | Privacy
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Alle rechten voorbehouden. Gemaakt door
 Language | Taal
-Unlock your {0} cities | Ontgrendel je {0} steden
-The first {0} are free. | De eerste {0} zijn gratis.
-You’ve unlocked {0}. | Je hebt er {0} ontgrendeld.
-To make or share your video with all of them, pay \${0} once. No subscription. | Om je video met alle steden te maken of te delen, betaal je eenmalig US$ {0}. Geen abonnement.
-Unlock them for \${0} | Ontgrendelen voor US$ {0}
+Get your video with all {0} cities | Je video met alle {0} steden
+Cities {0}–{1} | Steden {0}–{1}
+Free | Gratis
+Already yours | Al van jou
+Total | Totaal
+Every 5 more cities cost {0}. You pay once, no subscription. | Elke 5 extra steden kosten {0}. Je betaalt één keer, geen abonnement.
+The rest of your story | De rest van je verhaal
+{0} of your {1} cities are free. | {0} van je {1} steden zijn gratis.
+You have {0} of your {1} cities. | Je hebt {0} van je {1} steden.
+Every 5 more cost {0}. | Elke 5 extra kosten {0}.
+Play again | Opnieuw afspelen
+Get your video for {0} | Haal je video voor {0}
+Get your video | Haal je video
+You’ll confirm {0} purchases, one for every 5 cities. | Je bevestigt {0} aankopen, één per 5 steden.
 Thank you! You can now publish up to {0} cities. | Bedankt! Je kunt nu tot {0} steden publiceren.
 Sign in | Inloggen
 Account | Account
@@ -208,9 +217,6 @@ Scan to post it on {0} | Scan om op {0} te plaatsen
 Anyone with the code can watch it. | Wie de code heeft, kan het bekijken.
 Use this computer | Deze computer gebruiken
 Back | Terug
-Each time you buy, you get 5 more. No subscription. | Met elke aankoop krijg je er 5 bij. Geen abonnement.
-Get 5 more for {0} | 5 extra voor {0}
-Get 5 more cities | 5 extra steden
 Restore purchases | Aankopen herstellen
 There was nothing to bring back. | Er was niets om te herstellen.
 None of your photos have a place saved in them. | In geen van je foto’s is een plaats opgeslagen.

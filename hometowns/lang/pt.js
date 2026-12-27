@@ -57,11 +57,20 @@ Terms | Termos
 Privacy | Privacidade
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Todos os direitos reservados. Criado por
 Language | Idioma
-Unlock your {0} cities | Desbloqueia as tuas {0} cidades
-The first {0} are free. | As primeiras {0} são grátis.
-You’ve unlocked {0}. | Já desbloqueaste {0}.
-To make or share your video with all of them, pay \${0} once. No subscription. | Para criares ou partilhares o vídeo com todas, pagas {0} $ uma só vez. Sem subscrição.
-Unlock them for \${0} | Desbloquear por {0} $
+Get your video with all {0} cities | O teu vídeo com as {0} cidades
+Cities {0}–{1} | Cidades {0}–{1}
+Free | Grátis
+Already yours | Já são tuas
+Total | Total
+Every 5 more cities cost {0}. You pay once, no subscription. | Cada 5 cidades a mais custam {0}. Pagas uma vez, sem subscrição.
+The rest of your story | O resto da tua história
+{0} of your {1} cities are free. | {0} das tuas {1} cidades são grátis.
+You have {0} of your {1} cities. | Tens {0} das tuas {1} cidades.
+Every 5 more cost {0}. | Cada 5 a mais custam {0}.
+Play again | Ver outra vez
+Get your video for {0} | Obter o teu vídeo por {0}
+Get your video | Obter o teu vídeo
+You’ll confirm {0} purchases, one for every 5 cities. | Vais confirmar {0} compras, uma por cada 5 cidades.
 Thank you! You can now publish up to {0} cities. | Obrigado! Agora podes publicar até {0} cidades.
 Sign in | Entrar
 Account | Conta
@@ -208,9 +217,6 @@ Scan to post it on {0} | Lê o código para publicar no {0}
 Anyone with the code can watch it. | Quem tiver o código pode vê-lo.
 Use this computer | Usar este computador
 Back | Voltar
-Each time you buy, you get 5 more. No subscription. | Cada compra dá mais 5. Sem subscrição.
-Get 5 more for {0} | Mais 5 por {0}
-Get 5 more cities | Mais 5 cidades
 Restore purchases | Restaurar compras
 There was nothing to bring back. | Não havia nada para restaurar.
 None of your photos have a place saved in them. | Nenhuma das tuas fotos tem um local guardado.
