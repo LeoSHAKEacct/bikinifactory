@@ -25,7 +25,7 @@ def api(method, path, body=None, ok=()):
             t = e.read().decode(errors='replace')
             if e.code in (429, 500, 502, 503) and n < 3: time.sleep(5 * (n + 1)); continue
             if e.code in ok: return None
-            try: why = ' / '.join(f"{x.get('code')}: {x.get('detail')}" for x in json.loads(t)['errors'])
+            try: why = ' / '.join(f"{x.get('code')}: {x.get('detail')}" for x in json.loads(t)['errors'] + [y for x in json.loads(t)['errors'] for z in ((x.get('meta') or {}).get('associatedErrors') or {}).values() for y in z])
             except Exception: why = t[:300]
             raise SystemExit(f'Apple refused {method} {path.split("?")[0]} ({e.code}): {why}')
 def every(path):
@@ -95,9 +95,12 @@ def page():
         pics = sorted(glob.glob(f'{here}/shots/{loc}/*.png')) or sorted(glob.glob(f'{here}/shots/en-US/*.png'))
         sets = [s for s in every(f'/v1/appStoreVersionLocalizations/{texts[loc]}/appScreenshotSets') if s['attributes']['screenshotDisplayType'] == 'APP_IPHONE_67']
         s = sets[0]['id'] if sets else make('appScreenshotSets', {'screenshotDisplayType': 'APP_IPHONE_67'}, appStoreVersionLocalization=('appStoreVersionLocalizations', texts[loc]))['id']
-        have = {p['attributes']['sourceFileChecksum'] for p in every(f'/v1/appScreenshotSets/{s}/appScreenshots')}
-        for p in pics:
-            if hashlib.md5(open(p, 'rb').read()).hexdigest() not in have: upload('appScreenshots', p, appScreenshotSet=('appScreenshotSets', s))
+        there = every(f'/v1/appScreenshotSets/{s}/appScreenshots'); sums = [hashlib.md5(open(p, 'rb').read()).hexdigest() for p in pics]
+        old = [p for p in there if p['attributes']['sourceFileChecksum'] not in sums]; have = {p['attributes']['sourceFileChecksum'] for p in there}
+        for p in old: api('DELETE', f"/v1/appScreenshots/{p['id']}")  # pictures of an earlier version of the app
+        if old: print('old pictures taken away:', len(old))
+        for p, sum_ in zip(pics, sums):
+            if sum_ not in have: upload('appScreenshots', p, appScreenshotSet=('appScreenshotSets', s))
         print('texts and', len(pics), 'pictures:', loc)
     # Nothing in the app is violent, sexual, gambling and so on; it is for 13 and up, as our terms say
     none = dict.fromkeys('alcoholTobaccoOrDrugUseOrReferences contests gamblingSimulated gunsOrOtherWeapons medicalOrTreatmentInformation profanityOrCrudeHumor sexualContentGraphicAndNudity sexualContentOrNudity horrorOrFearThemes matureOrSuggestiveThemes violenceCartoonOrFantasy violenceRealisticProlongedGraphicOrSadistic violenceRealistic'.split(), 'NONE')
@@ -160,12 +163,13 @@ def submit():
     change('appStoreVersions', v, build=('builds', b[0]['id'])); print('build', b[0]['attributes']['version'], 'chosen')
     old = [r for r in every(f'/v1/reviewSubmissions?filter[app]={a}&filter[platform]=IOS') if r['attributes']['state'] == 'READY_FOR_REVIEW']
     r = old[0]['id'] if old else make('reviewSubmissions', {'platform': 'IOS'}, app=('apps', a))['id']; into = ('reviewSubmissions', r)
-    if not every(f'/v1/reviewSubmissions/{r}/items'):
-        make('reviewSubmissionItems', reviewSubmission=into, appStoreVersion=('appStoreVersions', v))
-        for p in every(f'/v1/apps/{a}/inAppPurchasesV2?limit=200'):
-            if p['attributes']['state'] == 'APPROVED': continue
-            w = every(f"/v2/inAppPurchases/{p['id']}/versions"); w = w[0]['id'] if w else make('inAppPurchaseVersions', inAppPurchase=('inAppPurchases', p['id']))['id']
-            make('reviewSubmissionItems', reviewSubmission=into, inAppPurchaseVersion=('inAppPurchaseVersions', w))
+    for i in every(f'/v1/reviewSubmissions/{r}/items'): api('DELETE', f"/v1/reviewSubmissionItems/{i['id']}")  # left from a try that stopped halfway
+    make('reviewSubmissionItems', reviewSubmission=into, appStoreVersion=('appStoreVersions', v)); n = 0
+    for p in every(f'/v1/apps/{a}/inAppPurchasesV2?limit=200'):
+        if p['attributes']['state'] == 'APPROVED': continue
+        w = every(f"/v2/inAppPurchases/{p['id']}/versions"); w = w[0]['id'] if w else make('inAppPurchaseVersions', inAppPurchase=('inAppPurchases', p['id']))['id']
+        make('reviewSubmissionItems', reviewSubmission=into, inAppPurchaseVersion=('inAppPurchaseVersions', w)); n += 1
+    print('the app and', n, 'packs go together')
     change('reviewSubmissions', r, {'submitted': True}); print('SENT TO APPLE FOR REVIEW')
 
 def phone():
