@@ -73,7 +73,7 @@ Continue with Google | Continuar com o Google
 By signing in you agree to the | Ao entrar, aceitas os
 Signed in as {0}. | Entraste como {0}.
 Sign out | Terminar sessão
-Delete saved copy | Apagar a cópia guardada
+Delete my account | Apagar a minha conta
 You have two different maps. Which one do you want to keep? The other one will be replaced. | Tens dois mapas diferentes. Qual queres manter? O outro será substituído.
 From my account ({0}) | O da minha conta ({0})
 From this device ({0}) | O deste aparelho ({0})
@@ -84,8 +84,8 @@ You were signed out. Sign in again to keep saving. | A tua sessão terminou. Ent
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | O Google não deixa entrar dentro desta app. Abre primeiro hoptowns.com no Safari ou no Chrome.
 Signing in didn’t work. Try again. | Não foi possível entrar. Tenta de novo.
 You’re signed out. Sign in to get your map back. | Terminaste a sessão. Entra para teres o teu mapa de volta.
-Delete the copy in your account and turn off your link? The map on this device stays. | Apagar a cópia da tua conta e desligar o teu link? O mapa deste aparelho fica.
-The saved copy is deleted and you’re signed out. | A cópia guardada foi apagada e saíste da conta.
+Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays. | Apagar a tua conta do Hoptowns? O teu mapa guardado, as tuas fotos e o teu link são apagados para sempre, e podes perder os pacotes comprados em hoptowns.com. O mapa deste aparelho fica.
+Your Hoptowns account is deleted. The map on this device stays. | A tua conta do Hoptowns foi apagada. O mapa deste aparelho fica.
 That didn’t work. Try again in a minute. | Não funcionou. Tenta de novo daqui a um minuto.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | As tuas cidades, notas e fotos ficam na tua conta. Só tu as podes ver, a não ser que partilhes o teu vídeo com um link.
 Pick your link | Escolhe o teu link

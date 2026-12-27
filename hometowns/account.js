@@ -81,7 +81,15 @@ export const load = async () => { const t = await token(); return (await call(`$
 export const create = async row => (await call(`${TABLE}?${COLS}`, { method: 'POST', body: row, prefer: BACK, token: await token() }))[0];
 // Only if nobody changed it since `at`; null if they did
 export const update = async (row, at) => { const t = await token(); return (await call(`${TABLE}?${mine()}&${COLS}${at ? '&updated_at=eq.' + encodeURIComponent(at) : ''}`, { method: 'PATCH', body: row, prefer: BACK, token: t }))[0] || null; };
-export const erase = async () => { const pics = Object.values((await load())?.pics || {}); if (pics.length) await dropPhotos(pics); await removePictures(); const t = await token(); await call(`${TABLE}?${mine()}`, { method: 'DELETE', token: t }); };
+// Everything Hoptowns keeps for this person. The sign-in itself stays: other SHAKEapp services use the same one
+export async function erase() {
+  for (const bucket of [BUCKET, PRIVATE]) for (let i = 0; i < 20; i++) {
+    const files = await call(`${PICS}list/${bucket}`, { method: 'POST', body: { prefix: user().id, limit: 1000 }, token: await token() });
+    if (!files.length) break;
+    await call(PICS + bucket, { method: 'DELETE', body: { prefixes: files.map(f => `${user().id}/${f.name}`) }, token: await token() });
+  }
+  for (const table of ['/rest/v1/hoptowns_packs', TABLE]) await call(`${table}?${mine()}`, { method: 'DELETE', token: await token() });
+}
 // What anyone sees at hoptowns.com/<name>, or null
 export const shared = name => call('/rest/v1/rpc/hoptowns_shared', { method: 'POST', body: { name } });
 

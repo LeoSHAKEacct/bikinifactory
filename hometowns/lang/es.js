@@ -73,7 +73,7 @@ Continue with Google | Continuar con Google
 By signing in you agree to the | Al iniciar sesión aceptas los
 Signed in as {0}. | Sesión iniciada como {0}.
 Sign out | Cerrar sesión
-Delete saved copy | Borrar la copia guardada
+Delete my account | Borrar mi cuenta
 You have two different maps. Which one do you want to keep? The other one will be replaced. | Tienes dos mapas distintos. ¿Cuál quieres conservar? El otro será reemplazado.
 From my account ({0}) | El de mi cuenta ({0})
 From this device ({0}) | El de este dispositivo ({0})
@@ -84,8 +84,8 @@ You were signed out. Sign in again to keep saving. | Tu sesión terminó. Inicia
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google no permite iniciar sesión dentro de esta app. Abre primero hoptowns.com en Safari o Chrome.
 Signing in didn’t work. Try again. | No se pudo iniciar sesión. Inténtalo de nuevo.
 You’re signed out. Sign in to get your map back. | Has cerrado sesión. Inicia sesión para recuperar tu mapa.
-Delete the copy in your account and turn off your link? The map on this device stays. | ¿Borrar la copia de tu cuenta y desactivar tu enlace? El mapa de este dispositivo se queda.
-The saved copy is deleted and you’re signed out. | La copia guardada se borró y has cerrado sesión.
+Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays. | ¿Borrar tu cuenta de Hoptowns? Tu mapa guardado, tus fotos y tu enlace se borran para siempre, y puedes perder los paquetes comprados en hoptowns.com. El mapa de este dispositivo se queda.
+Your Hoptowns account is deleted. The map on this device stays. | Tu cuenta de Hoptowns se ha borrado. El mapa de este dispositivo se queda.
 That didn’t work. Try again in a minute. | No funcionó. Inténtalo de nuevo en un minuto.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Tus ciudades, notas y fotos se guardan en tu cuenta. Solo tú puedes verlas, salvo que compartas tu vídeo con un enlace.
 Pick your link | Elige tu enlace

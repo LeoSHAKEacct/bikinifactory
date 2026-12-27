@@ -1047,10 +1047,15 @@ async function comeBack() {
 }
 // Signed out in another tab: this one lets go of the map too
 addEventListener('storage', e => { if (e.key?.endsWith('account') && e.oldValue && (!e.newValue || e.newValue === 'null') && !visiting) { clearTimeout(saveTimer); saveTimer = null; location.reload(); } });
+let erasing = false;
 $('erase').onclick = async () => {
-  if (!confirm(tr('Delete the copy in your account and turn off your link? The map on this device stays.'))) return;
-  try { await account.erase(); await account.signOut(); forgetAccount(tr('The saved copy is deleted and you’re signed out.')); }
-  catch (e) { console.warn(e); accountSay(tr('That didn’t work. Try again in a minute.')); }
+  if (erasing || !confirm(tr('Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays.'))) return;
+  erasing = true; clearTimeout(syncTimer);
+  try {
+    for (let i = 0; (syncing || filing || linking) && i < 100; i++) await new Promise(r => setTimeout(r, 100)); // nothing may be saved again behind it
+    await account.erase(); await account.signOut(); forgetAccount(tr('Your Hoptowns account is deleted. The map on this device stays.'));
+  } catch (e) { console.warn(e); accountSay(tr('That didn’t work. Try again in a minute.')); }
+  finally { erasing = false; }
 };
 $('use-saved').onclick = async () => { const c = choice; choice = null; picked = true; await take(c.row, c.theirs); settled(); };
 $('use-here').onclick = async () => { const c = choice; choice = null; picked = true; saved = { user: account.user().id, body: body(c.theirs), slug: c.row.slug, media: c.row.media }; drawAccount(); await sync(); };
@@ -1119,12 +1124,15 @@ async function filePhotos() {
   finally { filing = false; if (redo) syncSoon(); }
 }
 async function sync() {
-  if (!account.user() || visiting || choice) return;
+  if (!account.user() || visiting || choice || erasing) return;
   if (syncing) { again = true; return; }
   syncing = true; again = false; clearTimeout(syncTimer);
   try {
     const row = await account.load(), known = saved?.user === account.user()?.id ? saved : null, here = body(story);
     if (visiting || !account.user()) return;
+    if (!row && known && !welcome) { // deleted on another device: don't bring it back from here
+      await account.signOut(); forgetAccount(''); openAccount(tr('Your Hoptowns account is deleted. The map on this device stays.')); return;
+    }
     if (!row) {
       if (story.cities.length) { const sent = { title: story.title, cities: rows(story) }, copy = fromRows(sent.title, sent.cities); remember(await account.create(sent), copy); }
       settled();
@@ -1142,7 +1150,7 @@ async function sync() {
     console.warn(e); picked = false;
     if (!account.user()) { forgetAccount(''); openAccount(tr('You were signed out. Sign in again to keep saving.')); }
     else { drawAccount(); accountSay(tr('Your map couldn’t be saved to your account just now. It’s still on this device, and we’ll try again when you change something.')); if (welcome) { welcome = false; openAccount($('account-say').textContent); } }
-  } finally { syncing = false; if (again) syncSoon(); else filePhotos(); }
+  } finally { syncing = false; if (again) syncSoon(); else if (account.user()) filePhotos(); }
   // A link that's on follows the changes, photos included, from the device that shared it
   if (!linking && !again && !choice && saved?.slug && saved.print && saved.print !== print() && saved.body === body(story) && !payable()) {
     linking = true; try { await publish(); } catch (e) { console.warn(e); } finally { linking = false; }

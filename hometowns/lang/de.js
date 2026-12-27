@@ -73,7 +73,7 @@ Continue with Google | Weiter mit Google
 By signing in you agree to the | Mit der Anmeldung akzeptierst du die
 Signed in as {0}. | Angemeldet als {0}.
 Sign out | Abmelden
-Delete saved copy | Gespeicherte Kopie löschen
+Delete my account | Mein Konto löschen
 You have two different maps. Which one do you want to keep? The other one will be replaced. | Du hast zwei verschiedene Karten. Welche möchtest du behalten? Die andere wird ersetzt.
 From my account ({0}) | Aus meinem Konto ({0})
 From this device ({0}) | Von diesem Gerät ({0})
@@ -84,8 +84,8 @@ You were signed out. Sign in again to keep saving. | Du wurdest abgemeldet. Meld
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google erlaubt die Anmeldung in dieser App nicht. Öffne hoptowns.com zuerst in Safari oder Chrome.
 Signing in didn’t work. Try again. | Die Anmeldung hat nicht geklappt. Versuche es noch einmal.
 You’re signed out. Sign in to get your map back. | Du bist abgemeldet. Melde dich an, um deine Karte zurückzubekommen.
-Delete the copy in your account and turn off your link? The map on this device stays. | Die Kopie in deinem Konto löschen und deinen Link abschalten? Die Karte auf diesem Gerät bleibt.
-The saved copy is deleted and you’re signed out. | Die gespeicherte Kopie ist gelöscht und du bist abgemeldet.
+Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays. | Dein Hoptowns-Konto löschen? Deine gespeicherte Karte, deine Fotos und dein Link werden endgültig gelöscht, und auf hoptowns.com gekaufte Pakete können verloren gehen. Die Karte auf diesem Gerät bleibt.
+Your Hoptowns account is deleted. The map on this device stays. | Dein Hoptowns-Konto ist gelöscht. Die Karte auf diesem Gerät bleibt.
 That didn’t work. Try again in a minute. | Das hat nicht geklappt. Versuche es in einer Minute noch einmal.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Deine Städte, Notizen und Fotos sind in deinem Konto gespeichert. Nur du kannst sie sehen, es sei denn, du teilst dein Video mit einem Link.
 Pick your link | Wähle deinen Link
