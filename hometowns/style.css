@@ -167,27 +167,31 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .kind button{flex:1;min-height:44px;border:0;border-radius:8px;background:none;color:#17348c;font:650 17px/1 var(--text);cursor:pointer}
 .kind{flex-basis:100%;display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
 #kind [aria-pressed=true]{background:#17348c;color:#fff}
-/* An old wooden set: walnut body, lit dial, two bakelite knobs */
-.radio{flex-basis:100%;min-width:0;padding:16px;border-radius:20px 20px 12px 12px;color:#3a1d0b;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .16' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .01 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='600' height='220' filter='url(%23g)'/%3E%3C/svg%3E") center/600px 220px,linear-gradient(#a8652f,#8a4c20 55%,#6f3a17);
-  box-shadow:inset 0 2px 0 #d39a63,inset 0 -4px 0 #4a240c,inset 0 0 0 2px #5b2e11,0 6px 0 -1px rgba(12,20,60,.16)}
-.tuner{position:relative;height:98px;border-radius:10px;overflow:hidden;border:3px solid #c79a4b;background:#c9b78f;box-shadow:inset 0 3px 8px rgba(50,22,4,.55),0 1px 0 #f1cf8c,0 0 0 2px #54290e;transition:background .3s}
-.radio.on .tuner{background:radial-gradient(ellipse at 50% 45%,#fff3cc,#fbd98c 75%,#eeb95a)}
-#station{position:absolute;inset:9px 8px auto;text-align:center;font:800 29px/1 var(--sign);text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tuner svg{position:absolute;left:20px;right:20px;top:46px;width:calc(100% - 40px);height:22px}
-#marks{stroke:#3a1d0b;stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}
-.mhz{position:absolute;left:20px;right:20px;top:71px}
-.mhz span{position:absolute;transform:translateX(-50%);font:700 15px/1 var(--text)}
-#needle{position:absolute;top:42px;bottom:0;width:4px;margin-left:-2px;background:#c3260f;box-shadow:1px 0 2px rgba(50,22,4,.5);pointer-events:none}
-#dial{position:absolute;inset:0 12px;width:calc(100% - 24px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+/* A red plastic torch radio: its lamp comes on with the music. Everything scales with its width (1cqw = 4.6 drawing units) */
+.radio{flex-basis:100%;min-width:0;position:relative;aspect-ratio:460/262;container-type:inline-size;margin:4px 0 8px}
+.torch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 0 rgba(12,20,60,.13))}
+.torch .lit,.torch .beam{opacity:0;transition:opacity .35s}
+.radio.on .lit{opacity:1}
+.tuner{position:absolute;left:21.5%;right:6.5%;top:38.5%;height:32.5%;transform:skewX(-14deg);overflow:hidden;color:#fff;background:#0d0d10;box-shadow:0 0 0 .55cqw #7d0d10,inset 0 0 0 .3cqw #33333b}
+.tuner::after{content:"";position:absolute;inset:auto 0 0;height:13%;background:repeating-linear-gradient(90deg,#0d0d10 0 .3cqw,transparent .3cqw 2.2cqw),#2f49d1;pointer-events:none}
+#station{position:absolute;inset:6% 0 auto;text-align:center;font:800 7.4cqw/1 var(--sign);text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
+.radio.on #station{color:#ffe27a}
+.tuner svg{position:absolute;left:20px;right:20px;top:44%;width:calc(100% - 40px);height:17%}
+#marks{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}
+.mhz{position:absolute;left:20px;right:20px;top:64.5%}
+.mhz span{position:absolute;transform:translateX(-50%);font:700 max(12px,3.5cqw)/1 var(--text)}
+#needle{position:absolute;top:40%;bottom:0;width:4px;margin-left:-2px;background:#ff3b2b;z-index:1;pointer-events:none}
+#dial{position:absolute;inset:0 12px;width:calc(100% - 24px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:2}
 .tuner:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-.radio .set{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
-.knob{flex:none;width:56px;height:56px;padding:0 0 5px;border:0;border-radius:50%;color:#f6dca6;font:700 30px/1 var(--text);cursor:pointer;
-  background:radial-gradient(circle at 36% 28%,#7a5138,#3b2114 58%,#241209);box-shadow:0 0 0 3px #c79a4b,0 0 0 4px #54290e,0 5px 6px 2px rgba(35,14,2,.5)}
-.knob:active{transform:rotate(14deg)}
-#radio-on{min-height:46px;padding:8px 20px;border:0;border-radius:8px;background:linear-gradient(#fdf1d3,#e6cf9d);color:#3a1d0b;font:700 17px/1.1 var(--text);cursor:pointer;box-shadow:0 3px 0 #7d5a2c,0 5px 6px rgba(35,14,2,.45)}
-#radio-on[aria-pressed=true],#radio-on:active{transform:translateY(2px);box-shadow:0 1px 0 #7d5a2c,inset 0 2px 4px rgba(70,35,8,.35)}
-@media (max-width:899px){.radio:not(.on) .tuner{display:none}.radio:not(.on) .set{margin:0}.radio:not(.on){padding:12px 16px 14px}}
+.radio .set{position:absolute;left:19%;right:8%;top:74.5%;height:19.5%;display:flex;align-items:center;justify-content:space-between}
+.knob{flex:none;width:max(44px,10.6cqw);aspect-ratio:1;padding:0 0 .8cqw;border:0;border-radius:50%;color:#fff;font:700 6cqw/1 var(--text);cursor:pointer;
+  background:radial-gradient(circle,#34343b 0 52%,transparent 53%),repeating-conic-gradient(#0b0b0d 0 9deg,#3d3d45 9deg 18deg);box-shadow:0 .5cqw 0 #6d0a0d,0 0 0 .4cqw #0b0b0d;transition:transform .15s}
+.knob:hover{transform:rotate(9deg)}
+.knob:active{transform:rotate(27deg)}
+#radio-on{min-height:44px;min-width:34cqw;padding:4px 14px;border:0;border-radius:.8cqw;transform:skewX(-14deg);background:linear-gradient(90deg,#26262c 0 50%,#0d0d10 50%);color:#fff;font:700 max(15px,3.7cqw)/1.1 var(--text);cursor:pointer;box-shadow:0 .6cqw 0 #6d0a0d,inset 0 0 0 .35cqw #4a4a53}
+#radio-on[aria-pressed=true]{background:#ffd84a;color:#17120a;box-shadow:0 .2cqw 0 #6d0a0d,inset 0 .5cqw 0 rgba(90,60,0,.25)}
+@media (min-width:900px){.radio{flex-basis:400px;flex-grow:0}.radio.on .beam{opacity:1}}
+@media (max-width:899px){.radio{width:min(100%,372px);margin-inline:auto}}
 #sound{position:absolute;right:10px;top:10px;z-index:3;min-height:44px;background:#fff}
 .strip{flex-basis:100%;display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;min-height:186px;min-width:0;max-width:100%}
 .strip img{flex:none;border-radius:8px;height:180px;width:144px;background:#fff}

@@ -125,6 +125,29 @@
         <button type="button" id="as-video" aria-pressed="true">Video</button><button type="button" id="as-photos" aria-pressed="false">Carousel</button>
       </div>
       <section class="radio" id="radio" aria-label="Music" hidden>
+        <svg class="torch" viewBox="0 0 460 262" aria-hidden="true">
+          <defs>
+            <linearGradient id="t-red" x2="0" y2="1"><stop stop-color="#f4473c"/><stop offset=".16" stop-color="#e02620"/><stop offset=".8" stop-color="#cb1a18"/><stop offset="1" stop-color="#8f0f12"/></linearGradient>
+            <linearGradient id="t-arc" x2="0" y2="1"><stop stop-color="#ff6a5c"/><stop offset=".3" stop-color="#df2620"/><stop offset="1" stop-color="#b81617"/></linearGradient>
+            <linearGradient id="t-rod" x2="0" y2="1"><stop stop-color="#8b9099"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#6d727c"/></linearGradient>
+            <linearGradient id="t-lens"><stop stop-color="#f3f6f8"/><stop offset=".55" stop-color="#c3ccd3"/><stop offset="1" stop-color="#8f9aa4"/></linearGradient>
+            <linearGradient id="t-lit"><stop stop-color="#fffdf0"/><stop offset=".6" stop-color="#ffe98a"/><stop offset="1" stop-color="#f3b92e"/></linearGradient>
+            <linearGradient id="t-beam" x1="1" x2="0"><stop stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></linearGradient>
+            <pattern id="t-ribs" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 .5h13M.5 0v13" stroke="#5e6a75" stroke-opacity=".5" fill="none"/></pattern>
+          </defs>
+          <path class="beam" d="M6 74-78 20v252L6 254Z" fill="url(#t-beam)"/>
+          <path d="M392 78c-2-40 14-60 36-52 24 9 32 36 26 62l-8 14Z" fill="#b01416"/><path d="M400 70c0-28 10-40 24-36 15 5 22 24 19 44Z" fill="#e23a31"/>
+          <path fill="url(#t-arc)" fill-rule="evenodd" d="M88 88 117 34C126 14 138 6 158 6h196c22 0 34 10 41 30l17 52ZM150 78h186V54c0-10-5-15-15-15H183c-10 0-15 4-19 12Z"/>
+          <path d="M122 38c8-16 18-24 38-24h190" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 76h380q14 0 13 14l-10 150q-1 16-17 16H60Z" fill="url(#t-red)"/>
+          <path d="M74 84h362" stroke="#ff8a7c" stroke-width="3" stroke-linecap="round"/><path d="M70 246h362" stroke="#6d0a0d" stroke-opacity=".5" stroke-width="3"/>
+          <g class="rod"><rect x="86" y="86" width="258" height="6" rx="3" fill="url(#t-rod)"/><rect x="82" y="82" width="26" height="13" rx="3" fill="url(#t-rod)"/><circle cx="346" cy="89" r="6" fill="url(#t-rod)"/></g>
+          <path d="M14 70q-9 0-9 11v165q0 11 9 11h38l22-14V84L52 70Z" fill="#a81316"/>
+          <path class="glass" d="M14 66q-10 0-10 12v170q0 12 10 12h34l18-15V81L48 66Z" fill="url(#t-lens)"/>
+          <path class="glass lit" d="M14 66q-10 0-10 12v170q0 12 10 12h34l18-15V81L48 66Z" fill="url(#t-lit)"/>
+          <path d="M14 66q-10 0-10 12v170q0 12 10 12h34l18-15V81L48 66Z" fill="url(#t-ribs)" stroke="#fff" stroke-width="2.5"/>
+          <ellipse cx="29" cy="163" rx="15" ry="66" fill="#fff" fill-opacity=".38" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+        </svg>
         <div class="tuner"><b id="station" aria-live="polite"></b><svg viewBox="0 0 410 22" preserveAspectRatio="none" aria-hidden="true"><path id="marks"/></svg><div class="mhz" id="mhz" aria-hidden="true"></div><i id="needle" aria-hidden="true"></i><input type="range" id="dial" min="87.5" max="108" step="0.1" value="98" aria-label="Radio dial"></div>
         <div class="set"><button type="button" class="knob" id="seek-back" aria-label="Previous station">‹</button><button type="button" id="radio-on" aria-pressed="false">Add music</button><button type="button" class="knob" id="seek-on" aria-label="Next station">›</button></div>
       </section>
