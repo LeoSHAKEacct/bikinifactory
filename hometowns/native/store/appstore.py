@@ -180,7 +180,7 @@ def phone():
         b = api('GET', f'/v1/builds?filter[app]={a}&sort=-uploadedDate&limit=1&include=buildBetaDetail'); st = b['data'][0]['attributes']['processingState'] if b['data'] else 'none'
         if st not in ('PROCESSING', 'none'): break
         time.sleep(20)
-    print('newest build:', st, *[i['attributes'].get('internalBuildState') for i in b.get('included', [])])
+    print('newest build:', b['data'][0]['attributes']['version'] if b['data'] else '-', st, *[i['attributes'].get('internalBuildState') for i in b.get('included', [])])
 
 def check(): print('the key works;', 'the app exists' if app() else '')
 if __name__ == '__main__':
