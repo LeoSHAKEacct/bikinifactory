@@ -146,7 +146,7 @@ export function translatePage() {
     for (let n; n = walk.nextNode();) { const node = n, [, a, en, b] = n.data.match(/^(\s*)([^]*?)(\s*)$/); if (en) keep(en, t => { node.data = a + t + b; }); }
     for (const e of document.body.querySelectorAll('[aria-label],[placeholder]')) for (const k of ['aria-label', 'placeholder']) if (e.hasAttribute(k)) keep(e.getAttribute(k), t => e.setAttribute(k, t));
     keep(document.title, t => { document.title = t; });
-    for (const e of document.querySelectorAll('a[data-doc]')) fixed.push(() => { e.href = (lang === 'en' ? '/' : `/${lang}/`) + e.dataset.doc; });
+    for (const e of document.querySelectorAll('a[data-doc]')) fixed.push(() => { e.href = (window.Capacitor ? 'https://hoptowns.com' : '') + (lang === 'en' ? '/' : `/${lang}/`) + e.dataset.doc; });
   }
   document.documentElement.lang = locale(); fixed.forEach(f => f());
 }

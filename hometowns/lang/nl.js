@@ -217,4 +217,14 @@ Scan to post it on {0} | Scan om op {0} te plaatsen
 Anyone with the code can watch it. | Wie de code heeft, kan het bekijken.
 Use this computer | Deze computer gebruiken
 Back | Terug
+Each time you buy, you get 5 more. No subscription. | Met elke aankoop krijg je er 5 bij. Geen abonnement.
+Get 5 more for {0} | 5 extra voor {0}
+Get 5 more cities | 5 extra steden
+Restore purchases | Aankopen herstellen
+There was nothing to bring back. | Er was niets om te herstellen.
+None of your photos have a place saved in them. | In geen van je foto’s is een plaats opgeslagen.
+There are no photos on this phone. | Er staan geen foto’s op deze telefoon.
+Let Hoptowns see your photos in your phone’s settings, then press the button again. | Geef Hoptowns toegang tot je foto’s in de instellingen van je telefoon en druk dan opnieuw op de knop.
+Saved to your photos. | Opgeslagen in je foto’s.
+Continue with Apple | Doorgaan met Apple
 `;

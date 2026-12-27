@@ -1,5 +1,6 @@
 import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
 import * as radio from './radio.js';
+import * as phone from './native.js';
 import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, shareCard, slides, SLIDE_H, fontsReady } from './recap.js';
 import { LANGS, lang, short, loadLang, setLang, tr, place, translatePage } from './lang.js';
 import { MARKS } from './marks.js';
@@ -27,15 +28,19 @@ const EXAMPLE = { title: '', cities: [
 
 let story = { title: '', cities: [] };
 const FREE = 5, PACK = 5;
-let packs = 0;
+let packs = 0, bought = 0, price = ''; // bought: in the phone app, from its app store
 const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
-const limit = () => Math.min(MAX_CITIES, FREE + PACK * packs);
+const limit = () => Math.min(MAX_CITIES, FREE + PACK * (packs + bought));
 let saved = null; // how the account's copy looked when this device last saw it
 // hoptowns.com/<name>?post=Instagram: the person scanned the code on their computer to post from this phone
 const posting = new URLSearchParams(location.search).get('post');
 let visiting = false, finished = false, stage = '', open = null, recap = null, ready = false;
 
 /* ---------- saving (IndexedDB, so photos fit) ---------- */
+if (phone.app) {
+  document.documentElement.classList.add('app', phone.platform);
+  for (const a of document.querySelectorAll('a[href^="/"]')) a.href = 'https://hoptowns.com' + a.getAttribute('href');
+}
 const db = new Promise((ok, no) => {
   const r = indexedDB.open('hometowns', 1);
   r.onupgradeneeded = () => r.result.createObjectStore('kv');
@@ -80,7 +85,7 @@ function fromRows(title, list) {
 }
 
 /* ---------- photos ---------- */
-const shrink = file => squeeze(file, 1100, .86);
+const shrink = async file => squeeze(file.photo ? await phone.photo(file.photo) : file, 1100, .86);
 async function hydrate(c) {
   if (!c.blob) return;
   try { c.photo = await createImageBitmap(c.blob); c.url = URL.createObjectURL(c.blob); } catch { delete c.blob; }
@@ -285,8 +290,8 @@ function frame() {
   $('add').hidden = visiting || n >= MAX_CITIES;
   $('more').hidden = !over;
   $('more-title').textContent = tr('Unlock your {0} cities', n);
-  $('more-why').textContent = tr(packs ? 'You’ve unlocked {0}.' : 'The first {0} are free.', limit()) + ' ' + tr('To make or share your video with all of them, pay ${0} once. No subscription.', needed());
-  $('unlock').textContent = tr('Unlock them for ${0}', needed());
+  $('more-why').textContent = tr(packs + bought ? 'You’ve unlocked {0}.' : 'The first {0} are free.', limit()) + ' ' + (phone.app ? tr('Each time you buy, you get 5 more. No subscription.') : tr('To make or share your video with all of them, pay ${0} once. No subscription.', needed()));
+  $('unlock').textContent = !phone.app ? tr('Unlock them for ${0}', needed()) : price ? tr('Get 5 more for {0}', price) : tr('Get 5 more cities'); $('restore').hidden = !phone.app;
   if (over) (stage === 'final' ? $('lock') : $('add')).after($('more'));
   $('ask').textContent = n ? tr('Where did you move next?') : tr('Where does your story start?');
   $('visitor').hidden = !visiting;
@@ -451,7 +456,7 @@ $('back').onclick = edit;
 /* ---------- making and sharing the video ---------- */
 // The video is made quietly as soon as this page opens, so that one press is enough to post it
 let video = null, reel = null, making = null, stop = null, unfit = false, broken = false, inDownloads = false, waiting = null;
-const phoneShare = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: files() || [new File(['x'], 'hoptowns.mp4', { type: 'video/mp4' })] });
+const phoneShare = () => phone.app || matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: files() || [new File(['x'], 'hoptowns.mp4', { type: 'video/mp4' })] });
 const say = t => { $('say').textContent = t; };
 const payable = () => story.cities.length > limit();
 function dropVideo() {
@@ -627,11 +632,11 @@ const NETS = [
   ['LinkedIn', () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(caption()), 'add {0} to the post', true],
   ['X', () => 'https://x.com/intent/tweet?text=' + encodeURIComponent(caption()), 'add {0} to the post', true],
 ];
-const caption = () => [story.title || tr('Everywhere I’ve lived'), saved?.slug || visiting ? tr('Watch my video: {0}', shortLink()) : tr('Make yours: {0}', location.origin)].join('\n');
+const caption = () => [story.title || tr('Everywhere I’ve lived'), saved?.slug || visiting ? tr('Watch my video: {0}', shortLink()) : tr('Make yours: {0}', SITE)].join('\n');
 // Browsers only open another page right after a press. If that moment has passed, one button is left to press
 function later(text, act) { $('post').hidden = false; $('post').textContent = text; $('post').onclick = () => { $('post').hidden = true; act(); }; $('post').focus(); }
 function visit(name, url) {
-  const tab = window.open(url, '_blank'); if (tab) tab.opener = null; else later(tr('Open {0}', name), () => visit(name, url));
+  const tab = window.open(url, '_blank'); if (phone.app) return; if (tab) tab.opener = null; else later(tr('Open {0}', name), () => visit(name, url));
 }
 // Phones hand the video itself to the app; computers can't, so it goes to the downloads and the network's upload page opens
 // Behind the phone's share menu (which the phone draws, and no website can style): the video playing, and its title
@@ -660,7 +665,7 @@ async function sendFile([name, page, how]) {
     const all = files(), few = name === 'X' && all.length > 4;
     if (few) say(tr('X takes 4 pictures, so it gets the first 4.'));
     sending();
-    try { await navigator.share({ files: named(few ? all.slice(0, 4) : all) }); }
+    try { const out = named(few ? all.slice(0, 4) : all); phone.app ? await phone.share(out) : await navigator.share({ files: out }); }
     catch (e) {
       if (e.name === 'NotAllowedError') { say(kind === 'photos' ? '' : tr('Your video is ready.')); later(name ? tr('Post on {0}', name) : $('save').textContent, () => sendFile([name, page, how])); }
       else if (e.name !== 'AbortError') { download(); say(tr('Sharing didn’t open. Save the video and post it from Instagram.')); }
@@ -690,7 +695,12 @@ $('net-list').append(...NETS.map(net => {
   b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARKS[net[0]]}"/></svg>`; b.append(net[0]);
   return b;
 }));
-$('save').onclick = () => withVideo(() => {
+$('save').onclick = () => withVideo(async () => {
+  if (phone.app) {
+    say(''); try { await phone.keep(named(files())); say(tr('Saved to your photos.')); }
+    catch (e) { console.warn(e); say(/denied/.test(e.message) ? tr('Let Hoptowns see your photos in your phone’s settings, then press the button again.') : tr('That didn’t work. Try again in a minute.')); }
+    return;
+  }
   if (apple && phoneShare()) return sendFile([]); // on iPhone the share menu's Save Video puts it in Photos
   inDownloads = picsDown = false; download(); say(kind === 'photos' ? tr('The pictures are in your downloads.') : unfit ? notForInstagram() : tr('Your video is ready.'));
 });
@@ -749,6 +759,7 @@ $('link').onclick = async () => {
 
 /* ---------- five more cities for $1 ---------- */
 $('unlock').onclick = async () => {
+  if (phone.app) return shop(phone.buy);
   const b = $('unlock'); b.disabled = true; $('more-say').textContent = tr('Opening the payment page');
   try {
     flush();
@@ -759,6 +770,17 @@ $('unlock').onclick = async () => {
   b.disabled = false;
 };
 addEventListener('pageshow', () => { $('unlock').disabled = false; });
+// In the phone app the App Store or Google Play takes the payment, and remembers it for the person's other phones
+async function shop(what) {
+  const had = bought; $('unlock').disabled = $('restore').disabled = true; $('more-say').textContent = '';
+  try {
+    ({ packs: bought } = await what()); frame(); foundButton();
+    if (bought > had) { idb('readwrite', s => s.put(bought, 'bought')).catch(() => {}); confetti(); if ($('more').hidden) (stage === 'final' ? say : t => { $('q-help').textContent = t; })(tr('Thank you! You can now publish up to {0} cities.', limit())); }
+    else if (what === phone.restore) $('more-say').textContent = tr('There was nothing to bring back.');
+  } catch (e) { console.warn(e); $('more-say').textContent = tr('That didn’t work. Try again in a minute.'); }
+  $('unlock').disabled = $('restore').disabled = false;
+}
+$('restore').onclick = () => shop(phone.restore);
 
 // Paper and foil pouring from the top edge. Each piece tumbles in 3D: its far side is darker, and it glints when it faces you.
 function confetti() {
@@ -802,10 +824,14 @@ function confetti() {
 async function checkPacks() {
   const id = new URLSearchParams(location.search).get('paid');
   try { packs = Math.max(0, +await idb('readonly', s => s.get('packs')) || 0); } catch {}
+  if (phone.app) {
+    try { bought = Math.max(0, +await idb('readonly', s => s.get('bought')) || 0); } catch {}
+    phone.store().then(s => { bought = s.packs; price = s.price || ''; idb('readwrite', o => o.put(bought, 'bought')).catch(() => {}); frame(); foundButton(); }).catch(e => console.warn(e));
+  }
   frame();
   try {
     const token = account.user() && await account.token().catch(() => null);
-    const r = await fetch('/api/unlocks' + (id ? '?session=' + encodeURIComponent(id) : ''), token ? { headers: { Authorization: 'Bearer ' + token } } : {});
+    const r = await fetch((phone.app ? SITE : '') + '/api/unlocks' + (id ? '?session=' + encodeURIComponent(id) : ''), token ? { headers: { Authorization: 'Bearer ' + token } } : {});
     if (!r.ok) throw new Error('unlocks ' + r.status);
     const answer = await r.json(), now = answer.partial ? Math.max(packs, answer.packs) : answer.packs;
     if (!Number.isInteger(now)) throw new Error('unlocks');
@@ -828,7 +854,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (phone.app && !found.length) return lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
@@ -901,6 +927,22 @@ $('fill-photos').onchange = async e => {
   fillSay([n === 1 ? tr('One of your cities got a photo.') : n ? tr('{0} of your cities got a photo.', n) : '',
     !found.length ? tr('No new cities in those photos.') : '', lost ? tr('{0} of {1} photos have no place or date saved in them.', lost, files.length) : ''].filter(Boolean).join(' '));
 };
+// In the phone app one press is enough: it asks to see the photos, and finds the cities in all of them
+let scanning = false;
+async function lookThrough() {
+  if (scanning) return; scanning = true; $('fill-ways').hidden = true; fillSay(tr('Looking through your photos'));
+  try {
+    const { suggest } = await import('./found.js');
+    const { points, total } = await phone.photos((a, b) => fillSay(tr('Looking through your photos: {0} of {1}', a.toLocaleString(lang), b.toLocaleString(lang))));
+    if (!points.length) { drawFound(); return fillSay(tr(total ? 'None of your photos have a place saved in them.' : 'There are no photos on this phone.')); }
+    const n = await picture(points);
+    setFound(suggest(points).filter(f => !story.cities.some(c => here(c, f.lat, f.lon) && during(c, f.from, f.to ?? f.from))));
+    fillSay([n === 1 ? tr('One of your cities got a photo.') : n ? tr('{0} of your cities got a photo.', n) : '', !found.length ? tr('No new cities in those photos.') : ''].filter(Boolean).join(' '));
+  } catch (e) {
+    console.warn(e); drawFound();
+    fillSay(/denied/.test(e.message) ? tr('Let Hoptowns see your photos in your phone’s settings, then press the button again.') : tr('That didn’t work. Try again in a minute.'));
+  } finally { scanning = false; }
+}
 $('fill-timeline').onchange = async e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   fillSay(tr('Reading your Timeline'));
@@ -924,7 +966,7 @@ $('fill-here').onclick = () => {
 };
 
 /* ---------- account: a saved copy of the story, and a short link to it ---------- */
-const SITE = location.hostname === 'localhost' ? location.origin : 'https://hoptowns.com';
+const SITE = location.hostname === 'localhost' && !phone.app ? location.origin : 'https://hoptowns.com';
 let syncing = false, again = false, syncTimer, welcome = false, picked = false, choice = null;
 const accountSay = t => { $('account-say').textContent = t; };
 // What counts as "the same map": everything but the region names
@@ -957,6 +999,10 @@ $('google').onclick = async () => {
   if (account.insideApp) return openAccount(tr('Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first.'));
   if (!visiting) await flush();
   try { await account.signIn(); } catch (e) { console.warn(e); accountSay(tr('Signing in didn’t work. Try again.')); }
+};
+$('apple').onclick = async () => {
+  if (!visiting) await flush();
+  try { if (await account.appleSignIn()) location.reload(); } catch (e) { console.warn(e); accountSay(tr('Signing in didn’t work. Try again.')); }
 };
 function forgetAccount(t) {
   saved = null; choice = null; clearTimeout(syncTimer); idb('readwrite', o => o.delete('saved')).catch(() => {});
@@ -1188,7 +1234,7 @@ catch (e) { console.warn(e); drawAccount(); openAccount(tr('Signing in didn’t 
 await comeBack(); drawAccount(); frame(); checkPacks(); const synced = sync();
 
 /* ---------- moving from the old address: photos live in the browser per address, so one tab hands them to the other ---------- */
-const local = location.hostname === 'localhost', OLD = local ? 'http://localhost:8125' : 'https://hometowns.vercel.app', NEW = local ? 'http://localhost:8124' : SITE;
+const local = location.hostname === 'localhost' && !phone.app, OLD = local ? 'http://localhost:8125' : 'https://hometowns.vercel.app', NEW = local ? 'http://localhost:8124' : SITE;
 if (location.origin === OLD && !visiting && story.cities.length) {
   $('moved').hidden = false;
   $('move').onclick = () => {
@@ -1224,4 +1270,4 @@ if (location.origin === NEW && location.hash === '#move') {
   addEventListener('message', receive);
   opener?.postMessage('hoptowns-ready', OLD);
 }
-if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!phone.app && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

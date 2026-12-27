@@ -4,11 +4,13 @@ const API = 'https://fjwofvidxiydycftjhvs.supabase.co', KEY = 'sb_publishable_Cf
 // Public too. It must also be listed in Supabase, Sign In / Providers, Google, Client IDs, after the first one (which other apps use)
 const GOOGLE = '965475181598-nq41la9rbt2pptq3unf8t2ei7qo5s3ql.apps.googleusercontent.com';
 export const ready = true;
+import * as phone from './native.js';
+const SITE = phone.app ? 'https://hoptowns.com' : location.origin;
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const session = () => store.get('account');
 export const user = () => session()?.user || null;
 // Google refuses to open inside other apps' built-in browsers
-export const insideApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|; wv\)/i.test(navigator.userAgent);
+export const insideApp = !phone.app && /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|; wv\)/i.test(navigator.userAgent);
 
 async function call(path, { method = 'GET', body, token, prefer } = {}) {
   const r = await fetch(API + path, { method, body: body && JSON.stringify(body), headers: {
@@ -37,15 +39,29 @@ const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', 
 // Straight to Google with Hoptowns' own client, so its screen names Hoptowns and not the app that owns Supabase's default client.
 // Google hands back a signed token, which Supabase checks and turns into a session. The nonce ties the token to this browser.
 export async function signIn() {
-  const nonce = b64(crypto.getRandomValues(new Uint8Array(32))), state = b64(crypto.getRandomValues(new Uint8Array(16)));
+  const nonce = b64(crypto.getRandomValues(new Uint8Array(32))), state = (phone.app ? 'app.' : '') + b64(crypto.getRandomValues(new Uint8Array(16)));
   const nonceHash = await hex(nonce);
   store.set('signing-in', { nonce, state });
-  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE, redirect_uri: location.origin + '/',
-    response_type: 'id_token', scope: 'openid email profile', nonce: nonceHash, state, prompt: 'select_account' }));
+  const url = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: GOOGLE, redirect_uri: SITE + '/',
+    response_type: 'id_token', scope: 'openid email profile', nonce: nonceHash, state, prompt: 'select_account' });
+  if (!phone.app) return location.assign(url);
+  // The app opens Google in the phone's own browser. hoptowns.com hands the answer back (index.html), and it's read as on the web
+  let back; try { back = await phone.signIn(url); } catch (e) { if (/cancel/.test(e.message)) return; throw e; }
+  history.replaceState(null, '', '#' + back.split('#')[1]); location.reload();
+}
+// The app on an iPhone. True when signed in, false if they changed their mind
+export async function appleSignIn() {
+  const nonce = b64(crypto.getRandomValues(new Uint8Array(32)));
+  let r; try { r = await phone.appleSignIn(await hex(nonce)); } catch (e) { if (/cancel/.test(e.message)) return false; throw e; }
+  const s = await call('/auth/v1/token?grant_type=id_token', { method: 'POST', body: { provider: 'apple', id_token: r.token, nonce } });
+  if (r.name) s.user.user_metadata = { ...s.user.user_metadata, given_name: r.name }; // Apple says the name only the first time
+  keep(s); store.set('welcome', true);
+  return true;
 }
 // Back from Google. true: signed in, false: nothing to do; throws if it went wrong
 export async function finishSignIn() {
   const h = new URLSearchParams(location.hash.slice(1)), idToken = h.get('id_token'), error = h.get('error');
+  if (store.get('welcome')) { store.set('welcome', null); return true; }
   if (!idToken && !error) return false;
   history.replaceState(null, '', location.pathname);
   const sent = store.get('signing-in'); store.set('signing-in', null);

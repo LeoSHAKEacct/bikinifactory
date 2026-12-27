@@ -6,6 +6,12 @@ const NAME = 'ht_packs', MAX = 19;
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  // The phone app asks from its own address, always as the signed-in person and never with cookies
+  const from = req.headers.origin;
+  if (from === 'capacitor://localhost' || from === 'https://localhost') {
+    res.setHeader('Access-Control-Allow-Origin', from); res.setHeader('Vary', 'Origin'); res.setHeader('Access-Control-Allow-Headers', 'Authorization');
+    if (req.method === 'OPTIONS') return res.status(204).end();
+  }
   const raw = (req.headers.cookie || '').split(/;\s*/).find(c => c.startsWith(NAME + '='));
   const added = new URL(req.url, 'http://x').searchParams.get('session');
   const token = account.bearer(req);

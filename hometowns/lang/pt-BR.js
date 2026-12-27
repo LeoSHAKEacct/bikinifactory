@@ -217,4 +217,14 @@ Scan to post it on {0} | Escaneie para publicar no {0}
 Anyone with the code can watch it. | Quem tiver o código pode ver.
 Use this computer | Usar este computador
 Back | Voltar
+Each time you buy, you get 5 more. No subscription. | Cada compra dá mais 5. Sem assinatura.
+Get 5 more for {0} | Mais 5 por {0}
+Get 5 more cities | Mais 5 cidades
+Restore purchases | Restaurar compras
+There was nothing to bring back. | Não havia nada para restaurar.
+None of your photos have a place saved in them. | Nenhuma das suas fotos tem um lugar salvo.
+There are no photos on this phone. | Não há fotos neste celular.
+Let Hoptowns see your photos in your phone’s settings, then press the button again. | Permita que o Hoptowns veja suas fotos nos ajustes do celular e toque no botão de novo.
+Saved to your photos. | Salvo nas suas fotos.
+Continue with Apple | Continuar com a Apple
 `;
