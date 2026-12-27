@@ -14,6 +14,8 @@ for _ in $(seq 1 ${LIMIT:-900}); do
   while read -r name; do snap "$name"; echo "took $name"; done < <(grep -a -o 'HOPTEST SHOT [a-z0-9-]*' "$log" | awk '{print $3}' | tail -n +$((seen + 1)))
   seen=$(grep -a -c 'HOPTEST SHOT' "$log")
   grep -a -q 'HOPTEST DONE' "$log" && break
+  # The iPhone may still ask about the photos: press "Allow Full Access"
+  [ "$1" = ios ] && [ "$seen" -ge 1 ] && ! grep -a -q 'HOPTEST found' "$log" && { asked=$((${asked:-0} + 1)); [ $((asked % 15)) = 12 ] && [ $asked -lt 80 ] && { echo 'pressing Allow'; idb ui tap 217 736 2>&1 | tail -2; }; }
   sleep 1
 done
 snap last

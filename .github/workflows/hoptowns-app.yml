@@ -11,7 +11,7 @@ jobs:
   iphone:
     runs-on: macos-latest
     timeout-minutes: 30
-    concurrency: { group: 'hoptowns-iphone-${{ github.ref }}', cancel-in-progress: false }
+    concurrency: { group: 'hoptowns-iphone-${{ github.ref }}', cancel-in-progress: true }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,7 +33,7 @@ jobs:
           xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 || true
           xcrun simctl addmedia booted photos/*.jpg
           xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl privacy booted grant photos com.hoptowns.app
+          bash ci/allow.sh "$PHONE"
           ci/run.sh ios out
       - name: Show the pictures
         if: always()
