@@ -87,12 +87,8 @@ Your Hoptowns account is deleted. The map on this device stays. | Dein Hoptowns-
 That didn’t work. Try again in a minute. | Das hat nicht geklappt. Versuche es in einer Minute noch einmal.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Deine Städte, Notizen und Fotos sind in deinem Konto gespeichert. Nur du kannst sie sehen, es sei denn, du teilst dein Video mit einem Link.
 Pick your link | Wähle deinen Link
-Get my link | Meinen Link erstellen
-Turn off my link | Meinen Link abschalten
 Use 3 to 30 letters, numbers or hyphens. | Verwende 3 bis 30 Buchstaben, Ziffern oder Bindestriche.
 That name is taken. Try another one. | Dieser Name ist vergeben. Versuche einen anderen.
-Your link is ready: {0} | Dein Link ist fertig: {0}
-Copied: {0} | Kopiert: {0}
 Your link is off. | Dein Link ist abgeschaltet.
 There’s no map at this link. Make your own here. | Unter diesem Link gibt es keine Karte. Erstelle hier deine eigene.
 This map couldn’t be loaded. Check your connection and reload the page. | Diese Karte konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.
@@ -181,9 +177,6 @@ Share with a link | Mit einem Link teilen
 Open {0} | {0} öffnen
 Getting your link ready | Dein Link wird vorbereitet
 Sign in to share your video with a link. | Melde dich an, um dein Video mit einem Link zu teilen.
-Change the name | Namen ändern
-Copy | Kopieren
-Anyone with the link can see your video, photos and notes, and the changes you make later. | Wer den Link hat, sieht dein Video, deine Fotos und Notizen und auch spätere Änderungen.
 Watch my video: {0} | Schau dir mein Video an: {0}
 Your post is open in {0}, with the link to your video. | Dein Beitrag ist auf {0} geöffnet, mit dem Link zu deinem Video.
 What to share | Was teilen
@@ -248,4 +241,11 @@ You get a video to share | Du bekommst ein Video zum Teilen
 Your best photos there | Deine besten Fotos dort
 Use this photo | Dieses Foto verwenden
 The person in the example isn’t real. The photos were made with AI. | Die Person im Beispiel gibt es nicht. Die Fotos wurden mit KI erstellt.
+Copy link | Link kopieren
+Copied | Kopiert
+Anyone with the link can see your video, photos and notes. | Wer den Link hat, kann dein Video, deine Fotos und Notizen sehen.
+Change name | Name ändern
+Turn off | Ausschalten
+Your link is ready. | Dein Link ist fertig.
+Save | Speichern
 `;
