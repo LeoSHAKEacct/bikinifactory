@@ -175,10 +175,11 @@ def phone():
     owner = [u['attributes'] for u in every('/v1/users?limit=200') if 'ACCOUNT_HOLDER' in u['attributes']['roles']][0]
     if not every(f'/v1/betaGroups/{g}/betaTesters'):
         make('betaTesters', {'email': owner['username'], 'firstName': owner['firstName'], 'lastName': owner['lastName']}, betaGroups=[('betaGroups', g)])
+    want = open(f'{here}/STORE').read().split('\n')[1].strip(); want = int(want) if want.isdigit() else 0 # the build to wait for
     print('the owner can test')
     for _ in range(40):
         b = api('GET', f'/v1/builds?filter[app]={a}&sort=-uploadedDate&limit=1&include=buildBetaDetail'); st = b['data'][0]['attributes']['processingState'] if b['data'] else 'none'
-        if st not in ('PROCESSING', 'none'): break
+        if st not in ('PROCESSING', 'none') and int(b['data'][0]['attributes']['version']) >= want: break
         time.sleep(20)
     print('newest build:', b['data'][0]['attributes']['version'] if b['data'] else '-', st, *[i['attributes'].get('internalBuildState') for i in b.get('included', [])])
 
