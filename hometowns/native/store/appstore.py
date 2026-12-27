@@ -5,10 +5,15 @@ Apple has no way to create the app itself or to answer the privacy questions fro
 import base64, glob, hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 here = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(here + '/listing.json')); BUNDLE = L['bundle']; VERSION = os.environ.get('VERSION', '1.0')
 _t = [0, '']
+def pem():
+    """The key as Apple's file has it, also when it was pasted without its first and last line or with its lines run together."""
+    raw = os.environ['ASC_KEY']; body = re.sub(r'\s|\\n', '', re.sub(r'-+\s*(BEGIN|END)[A-Z ]*-+', '', raw)); body = body.strip('"\'')
+    if not re.fullmatch(r'MI[A-Za-z0-9+/]{100,}={0,2}', body): raise SystemExit(f'ASC_KEY is not the text of the key file ({"short, like an ID" if len(body) < 60 else "part of it is missing or there is something else in it"}).')
+    return '-----BEGIN PRIVATE KEY-----\n' + '\n'.join(body[i:i + 64] for i in range(0, len(body), 64)) + '\n-----END PRIVATE KEY-----\n'
 def token():
     if time.time() > _t[0]:
         import jwt
-        _t[:] = [time.time() + 600, jwt.encode({'iss': os.environ['ASC_ISSUER_ID'], 'exp': int(time.time()) + 1100, 'aud': 'appstoreconnect-v1'}, os.environ['ASC_KEY'], algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID']})]
+        _t[:] = [time.time() + 600, jwt.encode({'iss': os.environ['ASC_ISSUER_ID'].strip(), 'exp': int(time.time()) + 1100, 'aud': 'appstoreconnect-v1'}, pem(), algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID'].strip()})]
     return _t[1]
 def api(method, path, body=None, ok=()):
     url = path if path.startswith('http') else 'https://api.appstoreconnect.apple.com' + path
@@ -167,4 +172,4 @@ def check(): print('the key works;', 'the app exists' if app() else '')
 if __name__ == '__main__':
     gone = [k for k in ('ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_KEY') if not os.environ.get(k, '').strip()]
     if gone: raise SystemExit('Not saved on GitHub yet: ' + ', '.join(gone))
-    {'check': check, 'bundle': bundle, 'page': page, 'submit': submit}[sys.argv[1]]()
+    {'check': check, 'bundle': bundle, 'page': page, 'submit': submit, 'keyfile': lambda: open(sys.argv[2], 'w').write(pem())}[sys.argv[1]]()
