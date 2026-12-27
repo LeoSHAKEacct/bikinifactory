@@ -164,4 +164,7 @@ def submit():
     change('reviewSubmissions', r, {'submitted': True}); print('SENT TO APPLE FOR REVIEW')
 
 def check(): print('the key works;', 'the app exists' if app() else '')
-if __name__ == '__main__': {'check': check, 'bundle': bundle, 'page': page, 'submit': submit}[sys.argv[1]]()
+if __name__ == '__main__':
+    gone = [k for k in ('ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_KEY') if not os.environ.get(k, '').strip()]
+    if gone: raise SystemExit('Not saved on GitHub yet: ' + ', '.join(gone))
+    {'check': check, 'bundle': bundle, 'page': page, 'submit': submit}[sys.argv[1]]()

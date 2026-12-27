@@ -25,9 +25,10 @@ jobs:
       - name: Check the key and the app record
         env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
         run: |
+          set -o pipefail
           pip install -q 'pyjwt[crypto]'
           echo "STEP=$(head -1 store/RELEASE | awk '{print $1}')" >> "$GITHUB_ENV"
-          echo "TEAM=$(python3 store/appstore.py bundle | tail -1)" >> "$GITHUB_ENV"
+          team=$(python3 store/appstore.py bundle | tail -1); echo "::add-mask::$team"; echo "TEAM=$team" >> "$GITHUB_ENV"
           python3 store/appstore.py check
       - run: npm ci && npm run web && npx cap sync ios
       - name: Make the app and upload it
