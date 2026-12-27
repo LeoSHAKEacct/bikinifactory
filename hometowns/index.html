@@ -98,6 +98,7 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
 
     <section class="add" id="more" hidden>
       <h2 id="more-title"></h2>
+      <dl id="bill"></dl>
       <p id="more-why"></p>
       <div class="tools"><button class="btn" id="unlock" type="button"></button><button class="mini" id="restore" type="button" hidden>Restore purchases</button></div>
       <p class="help">By paying you agree to the <a href="/terms" data-doc="terms" target="_blank">terms</a>.</p>
@@ -124,6 +125,11 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
       <p id="example" class="example">Example</p>
       <button id="tap" class="tap" aria-label="Play"></button>
       <button id="sound" class="mini" type="button" hidden></button>
+      <div id="gate" class="gate" hidden>
+        <h3>The rest of your story</h3><p id="gate-why"></p>
+        <button class="btn" id="gate-buy" type="button"></button>
+        <button class="again" id="gate-again" type="button">Play again</button>
+      </div>
     </div>
     <div class="deck">
       <div class="tools"><button class="mini back" id="back" type="button">Edit my cities</button><button class="mini" id="account-final" type="button">Sign in</button></div>

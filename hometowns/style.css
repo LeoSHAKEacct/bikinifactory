@@ -116,6 +116,13 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--black);margin:0;f
 .add>label,.add>h2{display:block;margin:0 0 14px;color:var(--black);font:900 clamp(56px,16.5vw,92px)/.8 var(--sign);letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
 .add>h2{font-size:clamp(44px,12vw,64px);line-height:.88}
 #more .btn{margin-top:14px}
+#bill{margin:0;background:#fff;border-radius:20px;padding:4px 20px;max-width:440px;color:var(--black);font-size:18px;font-weight:550}
+#bill div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #d9e0f0}
+#bill div:first-child{border:0}
+#bill dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#bill div:last-child:not(:first-child){border-top:3px solid var(--black);font:900 30px/1 var(--sign);text-transform:uppercase;padding:14px 0 11px}
+#more-why{margin:14px 0 0}
+#more-why:empty{display:none}
 .combo{position:relative}
 .combo input{display:block;width:100%;min-height:76px;border:0;border-radius:20px;padding:10px 72px 8px 18px;color:#fff;caret-color:var(--sun);font:700 clamp(27px,7.6vw,38px)/1 var(--sign);letter-spacing:.005em;
   background:var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Cpath fill='%23f6c23f' d='M0 0h76v76H0z'/%3E%3Ccircle cx='34' cy='34' r='13' fill='none' stroke='%230b0b0c' stroke-width='6'/%3E%3Cpath d='m43 43 15 15' stroke='%230b0b0c' stroke-width='7'/%3E%3C/svg%3E") no-repeat right center/auto 100%}
@@ -150,6 +157,15 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .example{position:absolute;left:14px;top:14px;background:#fff;color:#17348c;border-radius:6px;padding:4px 10px;font-weight:700;font-size:15px}
 .tap{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
 .tap:focus-visible{outline-offset:-6px}
+/* Where the free part of the video ends */
+.gate{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:20px 18px 14px;background:linear-gradient(rgba(11,11,12,.12),rgba(11,11,12,.95) 46%);color:#fff;animation:gate .4s}
+.gate[hidden]{display:none}
+@keyframes gate{from{opacity:0}}
+.gate h3{margin:0;font:900 clamp(34px,10vw,44px)/.9 var(--sign);text-transform:uppercase;color:#fff;text-wrap:balance}
+.gate p{margin:0;font-size:16px;line-height:1.35;color:#fff}
+.gate .btn,.app .gate .btn{width:100%;min-height:54px;padding:6px 10px 3px;border:0;border-radius:16px;background:var(--sun);color:var(--black);font:800 21px/1.05 var(--sign);text-transform:uppercase;justify-content:center;text-align:center}
+.gate .again{min-height:44px;border:0;background:none;color:#fff;font:600 16px/1 var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#route-line circle.shut{opacity:.3}
 .confetti{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
 .deck{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 /* The time bar is the journey: flat while in a city, a hop for each move */
@@ -308,6 +324,7 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
   [data-stage=final] .deck{display:contents}
   [data-stage=final] .deck>*{flex:none;width:100%;max-width:360px;margin:0;will-change:transform}
   [data-stage=final] .deck>#lock:empty,[data-stage=final] .deck>#say:empty{display:none}
+  .paid .deck>#lock~*:not(#nets){order:1} /* just paid: Share is right under the video */
   [data-stage=final] .deck>.tools{order:-1;max-width:none;justify-content:space-between}
   [data-stage=final] .phone{flex:none;width:min(66vw,calc(58dvh*9/16));margin:8px auto 14px;will-change:transform}
   [data-stage=final] #ready{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

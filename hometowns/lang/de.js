@@ -57,11 +57,20 @@ Terms | Nutzungsbedingungen
 Privacy | Datenschutz
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Alle Rechte vorbehalten. Erstellt von
 Language | Sprache
-Unlock your {0} cities | Schalte deine {0} Städte frei
-The first {0} are free. | Die ersten {0} sind kostenlos.
-You’ve unlocked {0}. | Du hast {0} freigeschaltet.
-To make or share your video with all of them, pay \${0} once. No subscription. | Um dein Video mit allen zu erstellen oder zu teilen, zahlst du einmalig {0} US-$. Kein Abo.
-Unlock them for \${0} | Für {0} US-$ freischalten
+Get your video with all {0} cities | Dein Video mit allen {0} Städten
+Cities {0}–{1} | Städte {0}–{1}
+Free | Gratis
+Already yours | Hast du schon
+Total | Gesamt
+Every 5 more cities cost {0}. You pay once, no subscription. | Je 5 weitere Städte kosten {0}. Du zahlst einmal, kein Abo.
+The rest of your story | Der Rest deiner Geschichte
+{0} of your {1} cities are free. | {0} deiner {1} Städte sind gratis.
+You have {0} of your {1} cities. | Du hast {0} deiner {1} Städte.
+Every 5 more cost {0}. | Je 5 weitere kosten {0}.
+Play again | Nochmal abspielen
+Get your video for {0} | Video holen für {0}
+Get your video | Video holen
+You’ll confirm {0} purchases, one for every 5 cities. | Du bestätigst {0} Käufe, einen für je 5 Städte.
 Thank you! You can now publish up to {0} cities. | Danke! Du kannst jetzt bis zu {0} Städte veröffentlichen.
 Sign in | Anmelden
 Account | Konto
@@ -208,9 +217,6 @@ Scan to post it on {0} | Scannen und auf {0} posten
 Anyone with the code can watch it. | Wer den Code hat, kann es ansehen.
 Use this computer | Diesen Computer nutzen
 Back | Zurück
-Each time you buy, you get 5 more. No subscription. | Mit jedem Kauf bekommst du 5 dazu. Kein Abo.
-Get 5 more for {0} | 5 weitere für {0}
-Get 5 more cities | 5 weitere Städte
 Restore purchases | Käufe wiederherstellen
 There was nothing to bring back. | Es gab nichts wiederherzustellen.
 None of your photos have a place saved in them. | In keinem deiner Fotos ist ein Ort gespeichert.

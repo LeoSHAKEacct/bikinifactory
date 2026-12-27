@@ -29,7 +29,7 @@ const EXAMPLE = { title: '', cities: [
 
 let story = { title: '', cities: [] };
 const FREE = 5, PACK = 5;
-let packs = 0, bought = 0, price = ''; // bought: in the phone app, from its app store
+let packs = 0, bought = 0, sums = []; // bought: in the phone app, from its app store
 const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
 const limit = () => Math.min(MAX_CITIES, FREE + PACK * (packs + bought));
 let saved = null; // how the account's copy looked when this device last saw it
@@ -324,9 +324,7 @@ function frame() {
   const over = !visiting && n > limit();
   $('add').hidden = visiting || n >= MAX_CITIES;
   $('more').hidden = !over;
-  $('more-title').textContent = tr('Unlock your {0} cities', n);
-  $('more-why').textContent = tr(packs + bought ? 'You’ve unlocked {0}.' : 'The first {0} are free.', limit()) + ' ' + (phone.app ? tr('Each time you buy, you get 5 more. No subscription.') : tr('To make or share your video with all of them, pay ${0} once. No subscription.', needed()));
-  $('unlock').textContent = !phone.app ? tr('Unlock them for ${0}', needed()) : price ? tr('Get 5 more for {0}', price) : tr('Get 5 more cities'); $('restore').hidden = !phone.app;
+if (over) drawBill(n); $('restore').hidden = !phone.app;
   if (over) (stage === 'final' ? $('lock') : $('add')).after($('more'));
   $('ask').textContent = n ? tr('Where did you move next?') : tr('Where does your story start?');
   $('visitor').hidden = !visiting;
@@ -343,10 +341,11 @@ function frame() {
   $('mine').hidden = !saved?.slug || stage !== 'final' || over;
   if (saved?.slug) { $('mine-link').textContent = bare(shortLink()); $('mine-link').href = shortLink(); }
   drawOverview();
-  if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
+  if (moved) { $('gate').hidden = true; if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
   prepareSoon(); drawStrip(); look();
   fitTitle();
   if (shell) { const s = n && stats(story.cities); shell.show(stage, s && [[s.cities, tr(s.cities === 1 ? 'city' : 'cities')], [s.countries, tr(s.countries === 1 ? 'country' : 'countries')], [s.km.toLocaleString(lang), tr('km moved')]]); if (shell.at() === 'cities') pause(); }
+  opened();
 }
 /* ---------- the lens: on the phone's video page, what's in the middle is big and the rest eases down ---------- */
 const narrow = matchMedia('(max-width:899px)'), pieces = [document.querySelector('.phone'), ...document.querySelectorAll('.deck > :not(.tools, #ready, #lock)')];
@@ -418,9 +417,23 @@ function paint() {
   if (!w) return;
   if (cv.width !== w || cv.height !== Math.round(w * H / W)) { cv.width = w; cv.height = Math.round(w * H / W); }
   ctx2.setTransform(w / W, 0, 0, w / W, 0, 0);
+  const end = wall(); if (at >= end) at = end;
   recap.draw(ctx2, at);
-  moveRoute();
+  moveRoute(); drawGate(at >= end);
 }
+// With more cities than are free or paid for, the video stops in the last unlocked one and asks for the rest
+const wall = () => !visiting && recap && payable() && recap.legs[limit()] ? recap.legs[limit() - 1][2] - .05 : Infinity;
+function drawGate(shut) {
+  if (shut) {
+    if (playing) pause();
+    const have = limit(), one = cost(1);
+    $('gate-why').textContent = tr(have > FREE ? 'You have {0} of your {1} cities.' : '{0} of your {1} cities are free.', have, story.cities.length) + (one ? ' ' + tr('Every 5 more cost {0}.', one) : '');
+    $('gate-buy').textContent = $('unlock').textContent;
+  }
+  $('gate').hidden = !shut;
+}
+$('gate-buy').onclick = () => $('unlock').click();
+$('gate-again').onclick = () => { at = 0; held = false; play(); };
 
 /* ---------- the time bar: a small route that hops from city to city ---------- */
 const EDGE = 12, FLOOR = 70; // EDGE is half the slider's hidden thumb, so the dot sits under the pointer
@@ -454,7 +467,7 @@ function moveRoute() {
     route.sign = $('here').offsetWidth;
     $('scrub').setAttribute('aria-valuetext', `${$('here-name').textContent} ${$('here-years').textContent}`.trim());
   }
-  legs.forEach((l, n) => pins[n].classList.toggle('been', at >= l[1]));
+  legs.forEach((l, n) => { pins[n].classList.toggle('been', at >= l[1]); pins[n].classList.toggle('shut', !visiting && payable() && n >= limit()); });
   $('here').style.transform = `translateX(${Math.max(0, Math.min(wide - route.sign, x - route.sign / 2))}px)`;
   $('scrub').value = at / recap.duration * 1000;
 }
@@ -473,14 +486,14 @@ function rebuild() {
 }
 function tick(t) {
   if (!playing) return;
-  at += Math.min(.25, (t - last) / 1000); last = t;
+  at += Math.max(0, Math.min(.25, (t - last) / 1000)); last = t;
   if (at >= recap.duration) { at = 0; soundtrack(); }
-  paint(); requestAnimationFrame(tick);
+  paint(); if (playing) requestAnimationFrame(tick);
 }
 // Plays by itself on arrival and once the story is finished; there is no video while the form is being filled in
 function autoplay() {
   if (shell && (shell.at() !== 'video' || !$('hello').hidden)) return;
-  if (stage && stage !== 'edit' && !held && !calm && !document.hidden) play();
+  if (stage && stage !== 'edit' && !held && !calm && !document.hidden && $('gate').hidden) play();
 }
 function play() {
   if (!recap || playing) return;
@@ -491,7 +504,7 @@ function pause() { playing = false; soundtrack(); document.body.classList.remove
 document.addEventListener('visibilitychange', () => document.hidden ? pause() : autoplay());
 $('tap').onclick = () => { held = playing; playing ? pause() : play(); };
 let scrubbing = false;
-$('scrub').onchange = () => { if (scrubbing) play(); scrubbing = false; };
+$('scrub').onchange = () => { if (scrubbing && $('gate').hidden) play(); scrubbing = false; };
 $('scrub').oninput = e => { scrubbing ||= playing; pause(); at = Math.min(e.target.value / 1000, .999) * recap.duration; paint(); };
 
 $('finish').onclick = () => {
@@ -532,8 +545,9 @@ function prepare() {
     } catch (e) { if (!mine.signal.aborted) { broken = true; making = null; console.warn('video:', e.message); } throw e; }
   })();
 }
+// In the phone app it's made before it is paid for too, so it can be shared the moment the payment is through
 function prepareSoon() {
-  if (stage === 'final' && kind === 'video' && !payable() && !video && !making && !broken && recap) prepare().catch(e => e.name !== 'AbortError' && console.warn(e));
+  if (stage === 'final' && kind === 'video' && (!payable() || phone.app) && !video && !making && !broken && recap) prepare().catch(e => e.name !== 'AbortError' && console.warn(e));
 }
 // Runs `then` with the finished video: at once if it's ready, or after showing how far it is
 async function withVideo(then) {
@@ -813,8 +827,21 @@ $('link').onclick = async () => {
 };
 
 /* ---------- five more cities for $1 ---------- */
+// What n packs cost. In the phone app the store says it, in the person's own money
+const cost = n => phone.app ? sums[n - 1] || '' : new Intl.NumberFormat(document.documentElement.lang || 'en', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+// The bill: which cities are free, what every 5 more cost, and the total
+function drawBill(n) {
+  const have = limit(), need = needed(), one = cost(1), rows = [[tr('Cities {0}–{1}', 1, have), tr(have > FREE ? 'Already yours' : 'Free')]];
+  if (need > 4) rows.push([tr('Cities {0}–{1}', have + 1, have + need * PACK), one && `${need} × ${one}`]);
+  else for (let i = 0; i < need; i++) rows.push([tr('Cities {0}–{1}', have + i * PACK + 1, have + (i + 1) * PACK), one]);
+  if (one) rows.push([tr('Total'), cost(need)]);
+  $('bill').replaceChildren(...rows.map(([a, b]) => el('div', {}, el('dt', { textContent: a }), el('dd', { textContent: b }))));
+  $('more-title').textContent = tr('Get your video with all {0} cities', n);
+  $('more-why').textContent = [one && tr('Every 5 more cities cost {0}. You pay once, no subscription.', one), phone.app && need > 1 && tr('You’ll confirm {0} purchases, one for every 5 cities.', need)].filter(Boolean).join(' ');
+  $('unlock').textContent = one ? tr('Get your video for {0}', cost(need)) : tr('Get your video');
+}
 $('unlock').onclick = async () => {
-  if (phone.app) return shop(phone.buy);
+  if (phone.app) return shop(buyAll);
   const b = $('unlock'); b.disabled = true; $('more-say').textContent = tr('Opening the payment page');
   try {
     flush();
@@ -822,18 +849,34 @@ $('unlock').onclick = async () => {
     if (j.url) return location.assign(j.url);
     $('more-say').textContent = r.status === 502 ? tr('The payment page didn’t open. You haven’t been charged. Try again in a minute.') : tr('Payments aren’t open yet. Your story is saved, so you can add more cities later.');
   } catch { $('more-say').textContent = tr('You seem to be offline. Connect and try again.'); }
-  b.disabled = false;
+  b.disabled = false; $('more-say').scrollIntoView({ block: 'center' });
 };
 addEventListener('pageshow', () => { $('unlock').disabled = false; });
+// Paid: the whole video plays from the start, with the buttons to share it under it
+function opened() {
+  if (stage !== 'final' || $('gate').hidden) return;
+  if (wall() < Infinity) { paint(); return autoplay(); }
+  document.body.classList.add('paid'); at = 0; held = false; paint(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); autoplay();
+}
+// The stores sell one pack at a time: ask for each one that's needed, and stop when the person does
+async function buyAll() {
+  let now = { packs: bought };
+  for (let left = needed(); left > 0; left--) {
+    const next = await phone.buy().catch(e => { if (now.packs > bought) return now; throw e; });
+    if (next.packs <= now.packs) break;
+    now = next;
+  }
+  return now;
+}
 // In the phone app the App Store or Google Play takes the payment, and remembers it for the person's other phones
 async function shop(what) {
-  const had = bought; $('unlock').disabled = $('restore').disabled = true; $('more-say').textContent = '';
+  const had = bought; $('unlock').disabled = $('gate-buy').disabled = $('restore').disabled = true; $('more-say').textContent = '';
   try {
     ({ packs: bought } = await what()); frame(); foundButton();
     if (bought > had) { idb('readwrite', s => s.put(bought, 'bought')).catch(() => {}); confetti(); if ($('more').hidden) (stage === 'final' ? say : t => { $('q-help').textContent = t; })(tr('Thank you! You can now publish up to {0} cities.', limit())); }
     else if (what === phone.restore) $('more-say').textContent = tr('There was nothing to bring back.');
   } catch (e) { console.warn(e); $('more-say').textContent = tr('That didn’t work. Try again in a minute.'); }
-  $('unlock').disabled = $('restore').disabled = false;
+  $('unlock').disabled = $('gate-buy').disabled = $('restore').disabled = false;
   shell?.say(bought > had ? tr('Thank you! You can now publish up to {0} cities.', limit()) : $('more-say').textContent);
 }
 $('restore').onclick = () => shop(phone.restore);
@@ -882,7 +925,7 @@ async function checkPacks() {
   try { packs = Math.max(0, +await idb('readonly', s => s.get('packs')) || 0); } catch {}
   if (phone.app) {
     try { bought = Math.max(0, +await idb('readonly', s => s.get('bought')) || 0); } catch {}
-    phone.store().then(s => { bought = s.packs; price = s.price || ''; idb('readwrite', o => o.put(bought, 'bought')).catch(() => {}); frame(); foundButton(); }).catch(e => console.warn(e));
+    phone.store().then(s => { bought = s.packs; sums = s.sums || []; idb('readwrite', o => o.put(bought, 'bought')).catch(() => {}); frame(); foundButton(); }).catch(e => console.warn(e));
   }
   frame();
   try {
@@ -897,7 +940,7 @@ async function checkPacks() {
       history.replaceState(null, '', location.pathname + location.hash);
       if (packs) {
         confetti(); const thanks = tr('Thank you! You can now publish up to {0} cities.', limit());
-        stage === 'final' ? say(thanks) : ($('q-help').textContent = thanks); $(stage === 'final' ? 'say' : 'add').scrollIntoView({ block: 'center' });
+        stage === 'final' ? say(thanks) : ($('q-help').textContent = thanks); document.body.classList.add('paid'); stage === 'final' ? scrollTo(0, 0) : $('add').scrollIntoView({ block: 'center' });
       }
       else { $('more').hidden || ($('more-say').textContent = tr('That payment didn’t go through, so nothing was unlocked.')); }
     }

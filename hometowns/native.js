@@ -37,6 +37,6 @@ export const signIn = url => call('signIn', { url }).then(r => r.url);
 export const appleSignIn = nonce => call('appleSignIn', { nonce });
 
 // Packs of five more cities, each bought once and remembered by the store
-export const store = () => call('store');       // { packs, price }
+export const store = () => call('store');       // { packs, sums }: what 1, 2, 3… packs cost, written out
 export const buy = () => call('buy');           // { packs }; packs doesn't grow if they changed their mind
 export const restore = () => call('restore');

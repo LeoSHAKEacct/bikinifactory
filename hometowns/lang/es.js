@@ -57,11 +57,20 @@ Terms | Términos
 Privacy | Privacidad
 © 2026 SHAKEapp Inc. All rights reserved. Built by | © 2026 SHAKEapp Inc. Todos los derechos reservados. Creado por
 Language | Idioma
-Unlock your {0} cities | Desbloquea tus {0} ciudades
-The first {0} are free. | Las {0} primeras son gratis.
-You’ve unlocked {0}. | Ya desbloqueaste {0}.
-To make or share your video with all of them, pay \${0} once. No subscription. | Para crear o compartir el vídeo con todas, pagas {0} $ una sola vez. Sin suscripción.
-Unlock them for \${0} | Desbloquear por {0} $
+Get your video with all {0} cities | Tu vídeo con tus {0} ciudades
+Cities {0}–{1} | Ciudades {0}–{1}
+Free | Gratis
+Already yours | Ya son tuyas
+Total | Total
+Every 5 more cities cost {0}. You pay once, no subscription. | Cada 5 ciudades más cuestan {0}. Pagas una vez, sin suscripción.
+The rest of your story | El resto de tu historia
+{0} of your {1} cities are free. | {0} de tus {1} ciudades son gratis.
+You have {0} of your {1} cities. | Tienes {0} de tus {1} ciudades.
+Every 5 more cost {0}. | Cada 5 más cuestan {0}.
+Play again | Ver otra vez
+Get your video for {0} | Consigue tu vídeo por {0}
+Get your video | Consigue tu vídeo
+You’ll confirm {0} purchases, one for every 5 cities. | Confirmarás {0} compras, una por cada 5 ciudades.
 Thank you! You can now publish up to {0} cities. | ¡Gracias! Ahora puedes publicar hasta {0} ciudades.
 Sign in | Acceder
 Account | Cuenta
@@ -208,9 +217,6 @@ Scan to post it on {0} | Escanéalo para publicar en {0}
 Anyone with the code can watch it. | Quien tenga el código puede verlo.
 Use this computer | Usar este ordenador
 Back | Volver
-Each time you buy, you get 5 more. No subscription. | Con cada compra tienes 5 más. Sin suscripción.
-Get 5 more for {0} | Consigue 5 más por {0}
-Get 5 more cities | Consigue 5 ciudades más
 Restore purchases | Restaurar compras
 There was nothing to bring back. | No había nada que restaurar.
 None of your photos have a place saved in them. | Ninguna de tus fotos tiene un lugar guardado.
