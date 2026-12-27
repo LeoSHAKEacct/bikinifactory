@@ -13,7 +13,15 @@ env:
   ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
   ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
 jobs:
+  key: # needs no Mac, so it starts at once: the key works, and the app's id and record exist
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q 'pyjwt[crypto]' --break-system-packages && python3 store/appstore.py bundle > /dev/null && echo 'app id registered' && python3 store/appstore.py check
   apple:
+    needs: key
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
