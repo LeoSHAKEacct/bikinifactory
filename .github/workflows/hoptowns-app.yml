@@ -11,7 +11,7 @@ jobs:
   iphone:
     runs-on: macos-latest
     timeout-minutes: 30
-    concurrency: { group: 'hoptowns-iphone-${{ github.ref }}', cancel-in-progress: true }
+    concurrency: { group: 'hoptowns-iphone-${{ github.ref }}', cancel-in-progress: false } # free Macs are scarce: a test that has one may finish
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
