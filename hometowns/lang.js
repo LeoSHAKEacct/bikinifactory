@@ -157,6 +157,12 @@ Looking through your photos | A ver as tuas fotos | Mirando tus fotos
 Looking through your photos: {0} of {1} | A ver as tuas fotos: {0} de {1} | Mirando tus fotos: {0} de {1}
 There’s no place saved in what you picked. | Não há nenhum local guardado no que escolheste. | No hay ningún lugar guardado en lo que elegiste.
 Some phones take it out when you share photos with a website. On iPhone, tap Options while picking and turn Location on. On Android, pick them through the Files app. | Alguns telemóveis retiram-no quando partilhas fotos com um site. No iPhone, toca em Opções ao escolher e ativa a Localização. No Android, escolhe-as através da app Ficheiros. | Algunos móviles lo quitan al compartir fotos con una web. En iPhone, toca Opciones al elegir y activa Ubicación. En Android, elígelas desde la app Archivos.
+Pick them through the Files app, so the places stay in them. | Escolhe-as através da app Ficheiros, para os locais não se perderem. | Elígelas desde la app Archivos, para que no se pierdan los lugares.
+While picking, tap Options and turn Location on. | Ao escolher, toca em Opções e ativa a Localização. | Al elegir, toca Opciones y activa Ubicación.
+One of your cities got a photo. | Uma das tuas cidades recebeu uma foto. | Una de tus ciudades recibió una foto.
+{0} of your cities got a photo. | {0} das tuas cidades receberam uma foto. | {0} de tus ciudades recibieron una foto.
+No new cities in those photos. | Não há cidades novas nessas fotos. | No hay ciudades nuevas en esas fotos.
+{0} of {1} photos have no place or date saved in them. | {0} de {1} fotos não têm local ou data guardados. | {0} de {1} fotos no tienen lugar o fecha guardados.
 Those places are already in your story, or they looked like trips. | Esses lugares já estão na tua história, ou pareciam viagens. | Esos lugares ya están en tu historia, o parecían viajes.
 Reading your Timeline | A ler a tua Cronologia | Leyendo tu Cronología
 There are no places in that file. Pick the Timeline file exported from your phone. | Não há lugares nesse ficheiro. Escolhe o ficheiro da Cronologia exportado do telemóvel. | No hay lugares en ese archivo. Elige el archivo de Cronología exportado desde tu móvil.

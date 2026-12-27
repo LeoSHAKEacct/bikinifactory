@@ -235,3 +235,7 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
 .with-phone img{width:100px;height:auto;flex:none;margin:-34px -4px -14px 0}
 .fine{margin-top:10px;font-size:12px;line-height:1.5;color:var(--soft)}
 .fine p{margin:0}
+#account-open,#account-final{display:inline-block;max-width:min(9.5rem,27vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.help-me .tip{font-weight:600}
+[data-stage=edit] .help-me{margin:22px 0 20px}
+[data-stage=edit] .fill{margin:22px 0 20px}

@@ -1,4 +1,4 @@
-import { loadWorld, loadTowns, search, nearest, country } from './geo.js';
+import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
 import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
 import { LANGS, lang, setLang, tr, place, translatePage } from './lang.js';
 import * as account from './account.js';
@@ -280,7 +280,11 @@ function frame() {
   $('intro').hidden = !!n; $('named').hidden = !n;
   const next = visiting ? 'visit' : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
   document.body.dataset.stage = stage = next; $('finish').disabled = !n;
-  $('help-me').hidden = !$('fill').hidden; if (visiting || finished) $('fill').hidden = true;
+  if (visiting || finished) $('fill').hidden = true;
+  $('help-me').hidden = visiting || finished || !$('fill').hidden;
+  // With a list of cities, the photos button goes above it, not below the last one
+  if (next === 'edit' && $('help-me').parentElement === $('add')) $('cities').before($('help-me'), $('fill'));
+  if (next === 'landing' && $('help-me').parentElement !== $('add')) { $('add').append($('help-me')); $('add').after($('fill')); }
   // Any number of cities can be added and previewed; past the free ones, publishing them is what's paid for
   const over = !visiting && n > limit();
   $('add').hidden = visiting || n >= MAX_CITIES;
@@ -288,7 +292,7 @@ function frame() {
   $('more-title').textContent = tr('Unlock your {0} cities', n);
   $('more-why').textContent = tr(packs ? 'You’ve unlocked {0}.' : 'The first {0} are free.', limit()) + ' ' + tr('To make or share your video with all of them, pay ${0} once. No subscription.', needed());
   $('unlock').textContent = tr('Unlock them for ${0}', needed());
-  if (over) (stage === 'final' ? $('lock') : $('fill')).after($('more'));
+  if (over) (stage === 'final' ? $('lock') : $('add')).after($('more'));
   $('ask').textContent = n ? tr('Where did you move next?') : tr('Where does your story start?');
   $('visitor').hidden = !visiting;
   $('title-field').hidden = visiting;
@@ -560,7 +564,7 @@ $('fill-open').onclick = () => { $('fill').hidden = false; $('help-me').hidden =
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
-  if (found.length && !found.some(f => f.on)) found.forEach(f => { f.on = true; });
+  if (found.length && !found.some(f => f.on)) found.forEach(f => { f.on = !story.cities.some(c => c.name === f.name && c.cc === f.cc); });
   keepFound(); drawFound();
 }
 // Kept without the photo files, so the list survives a trip to the payment page
@@ -601,6 +605,23 @@ $('found-add').onclick = async () => {
   $('named').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
 };
 $('found-no').onclick = () => { found = []; keepFound(); drawFound(); fillSay(''); };
+// Android's photo picker removes the place from every photo. Without "images only" it offers the Files app too, which doesn't
+const android = /Android/i.test(navigator.userAgent), apple = /iPhone|iPad/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+if (android) for (const id of ['quick-photos', 'fill-photos']) $(id).removeAttribute('accept');
+function phoneTip() { $('quick-tip').hidden = !android && !apple; $('quick-tip').textContent = android ? tr('Pick them through the Files app, so the places stay in them.') : tr('While picking, tap Options and turn Location on.'); }
+phoneTip();
+const here = (c, lat, lon) => km(c, { lat, lon }) < 15;
+const during = (c, from, to) => !c.from || from <= (c.now || !c.to && c === story.cities.at(-1) ? Infinity : c.to || c.from) && to >= c.from;
+// Cities already in the story that have no picture get one from the photos taken there in those years
+async function picture(points) {
+  let n = 0;
+  for (const c of story.cities.filter(c => !c.blob)) {
+    const its = points.filter(p => { const y = new Date(p.t).getUTCFullYear(); return here(c, p.lat, p.lon) && during(c, y, y); }).sort((a, b) => a.t - b.t);
+    for (const { file } of its.slice(its.length >> 1).concat(its).slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); n++; break; } catch {} }
+  }
+  if (n) { changed(); renderList(); }
+  return n;
+}
 $('quick-photos').onchange = $('fill-photos').onchange = async e => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   if ($('fill').hidden) $('fill-open').onclick();
@@ -608,8 +629,10 @@ $('quick-photos').onchange = $('fill-photos').onchange = async e => {
   const { fromPhotos, suggest } = await import('./found.js');
   const points = await fromPhotos(files, (a, b) => fillSay(tr('Looking through your photos: {0} of {1}', a, b)));
   if (!points.length) return fillSay(tr('There’s no place saved in what you picked.') + ' ' + tr('Some phones take it out when you share photos with a website. On iPhone, tap Options while picking and turn Location on. On Android, pick them through the Files app.'));
-  fillSay(''); setFound(suggest(points));
-  if (!found.length) fillSay(tr('Those places are already in your story, or they looked like trips.'));
+  const n = await picture(points), lost = files.length - points.length;
+  setFound(suggest(points).filter(f => !story.cities.some(c => here(c, f.lat, f.lon) && during(c, f.from, f.to ?? f.from))));
+  fillSay([n === 1 ? tr('One of your cities got a photo.') : n ? tr('{0} of your cities got a photo.', n) : '',
+    !found.length ? tr('No new cities in those photos.') : '', lost ? tr('{0} of {1} photos have no place or date saved in them.', lost, files.length) : ''].filter(Boolean).join(' '));
 };
 $('fill-timeline').onchange = async e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
@@ -635,7 +658,7 @@ $('fill-here').onclick = () => {
 
 /* ---------- account: a saved copy of the story, and a short link to it ---------- */
 const SITE = location.hostname === 'localhost' ? location.origin : 'https://hoptowns.com';
-let syncing = false, again = false, syncTimer, welcome = false, choice = null;
+let syncing = false, again = false, syncTimer, welcome = false, picked = false, choice = null;
 const accountSay = t => { $('account-say').textContent = t; };
 // What counts as "the same map": everything but the region names
 const body = s => JSON.stringify([s.title, rows(s).map(c => c.slice(0, 7))]);
@@ -645,7 +668,10 @@ function remember(row, s) {
 }
 function drawAccount() {
   const u = account.user();
-  $('account-open').textContent = $('account-final').textContent = tr(u ? 'Account' : 'Sign in');
+  for (const b of [$('account-open'), $('account-final')]) {
+    b.textContent = u ? u.name.trim().split(/\s+/)[0] || tr('Account') : tr('Sign in');
+    if (u) b.setAttribute('aria-label', tr('Account') + ': ' + b.textContent); else b.removeAttribute('aria-label');
+  }
   $('account-open').hidden = $('account-final').hidden = !u && !account.ready;
   $('signed-out').hidden = !!u; $('signed-in').hidden = !u || !!choice; $('two').hidden = !choice;
   $('who').textContent = u ? tr('Signed in as {0}.', u.email) : '';
@@ -673,11 +699,11 @@ $('erase').onclick = async () => {
   try { await account.erase(); await account.signOut(); forgetAccount(tr('The saved copy is deleted and you’re signed out.')); }
   catch (e) { console.warn(e); accountSay(tr('That didn’t work. Try again in a minute.')); }
 };
-$('use-saved').onclick = async () => { const c = choice; choice = null; await take(c.row, c.theirs); settled(); };
-$('use-here').onclick = async () => { const c = choice; choice = null; saved = { user: account.user().id, body: body(c.theirs), slug: c.row.slug }; drawAccount(); await sync(); };
+$('use-saved').onclick = async () => { const c = choice; choice = null; picked = true; await take(c.row, c.theirs); settled(); };
+$('use-here').onclick = async () => { const c = choice; choice = null; picked = true; saved = { user: account.user().id, body: body(c.theirs), slug: c.row.slug }; drawAccount(); await sync(); };
 
 function syncSoon() { if (account.user() && !visiting) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); } }
-function settled() { drawAccount(); frame(); accountSay(tr('Your cities and notes are saved in your account.')); if (welcome) { welcome = false; openAccount(tr('Your cities and notes are saved in your account.')); } }
+function settled() { drawAccount(); frame(); accountSay(tr('Your cities and notes are saved in your account.')); welcome = false; if (picked) { picked = false; $('account').close(); } }
 // The account's copy replaces the one here; photos on this device stay with their cities
 async function take(row, theirs) {
   const old = story.cities.slice();
@@ -711,7 +737,7 @@ async function sync() {
       settled();
     }
   } catch (e) {
-    console.warn(e);
+    console.warn(e); picked = false;
     if (!account.user()) { forgetAccount(''); openAccount(tr('You were signed out. Sign in again to keep saving.')); }
     else { drawAccount(); accountSay(tr('Your map couldn’t be saved to your account just now. It’s still on this device, and we’ll try again when you change something.')); if (welcome) { welcome = false; openAccount($('account-say').textContent); } }
   } finally { syncing = false; if (again) syncSoon(); }
@@ -747,7 +773,7 @@ $('unshare').onclick = async () => {
 $('lang').append(...LANGS.map(([value, textContent]) => el('option', { value, textContent, lang: value })));
 $('lang').value = lang; $('lang-now').textContent = lang.toUpperCase(); translatePage(); drawAccount();
 $('lang').onchange = e => {
-  setLang(e.target.value); $('lang-now').textContent = lang.toUpperCase(); translatePage(); drawAccount(); dropVideo();
+  setLang(e.target.value); $('lang-now').textContent = lang.toUpperCase(); translatePage(); phoneTip(); drawAccount(); dropVideo();
   $('tap').setAttribute('aria-label', tr(playing ? 'Pause' : 'Play')); $('q-help').textContent = $('more-say').textContent = ''; fillSay('');
   renderList(); drawFound(); if (route) route.stop = null; rebuild(); frame();
 };
