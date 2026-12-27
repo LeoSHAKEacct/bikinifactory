@@ -46,9 +46,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix: { include: [{ api: 35, strip: 'yes' }, { api: 35, strip: 'no' }, { api: 34, strip: 'yes' }] }
-    name: android ${{ matrix.api }} strip ${{ matrix.strip }}
-    concurrency: { group: 'hoptowns-android-${{ matrix.api }}-${{ matrix.strip }}-${{ github.ref }}', cancel-in-progress: true }
+      matrix: { include: [{ api: 34, gpu: swiftshader_indirect }, { api: 35, gpu: lavapipe }, { api: 36, gpu: swiftshader_indirect }] } # Android 15's own simulator dies with swiftshader, whatever the app shows
+    name: android ${{ matrix.api }}
+    concurrency: { group: 'hoptowns-android-${{ matrix.api }}-${{ github.ref }}', cancel-in-progress: true }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,9 +56,6 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci && npm run web && cp ci/selftest.js www/ && echo '<script type="module" src="selftest.js"></script>' >> www/index.html && npx cap sync android
-      - name: Without the strip behind the clock (to find out what stops the emulator)
-        if: matrix.strip == 'no'
-        run: grep -q '^.app body::before' android/app/src/main/assets/public/style.css && sed -i '/^.app body::before/d' android/app/src/main/assets/public/style.css
       - name: Build
         run: |
           cd android && chmod +x gradlew
@@ -75,6 +72,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
           working-directory: hometowns/native
           script: bash ci/android.sh
       - name: Why the emulator stopped
@@ -85,4 +83,4 @@ jobs:
         run: bash ci/show.sh out
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'android-${{ matrix.api }}-${{ matrix.strip }}', path: "hometowns/native/out\nhometowns/native/build.txt\nhometowns/native/android/app/build/outputs/apk/debug/app-debug.apk", retention-days: 14 }
+        with: { name: 'android-${{ matrix.api }}', path: "hometowns/native/out\nhometowns/native/build.txt\nhometowns/native/android/app/build/outputs/apk/debug/app-debug.apk", retention-days: 14 }
