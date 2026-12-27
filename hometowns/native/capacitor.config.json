@@ -3,5 +3,6 @@
   "appName": "Hoptowns",
   "webDir": "www",
   "backgroundColor": "#eef3fb",
-  "ios": { "contentInset": "never" }
+  "ios": { "contentInset": "never" },
+  "plugins": { "SystemBars": { "style": "LIGHT" } }
 }
