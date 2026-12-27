@@ -343,14 +343,16 @@ function fitTitle() {
   const s = getComputedStyle(t); ruler.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
   t.style.setProperty('--fit', Math.max(.45, Math.min(1, (t.clientWidth - 4) / ruler.measureText((t.value || t.placeholder).toUpperCase()).width)).toFixed(3));
 }
-// and a city's name as big as its longest word allows, so no word is cut in two
-function fitNames() {
-  const names = [...document.querySelectorAll('.who b')].filter(b => b.clientWidth); if (!names.length) return;
-  names.forEach(b => b.style.removeProperty('--fit'));
-  const s = getComputedStyle(names[0]); ruler.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
-  const fits = names.map(b => (b.clientWidth - 2) / Math.max(...b.textContent.toUpperCase().split(/[\s-]+/).map(w => ruler.measureText(w).width)));
-  names.forEach((b, i) => { if (fits[i] < 1) b.style.setProperty('--fit', Math.max(.4, fits[i]).toFixed(3)); });
+// and other big words shrink until their longest one fits, so no word is cut in two
+function fitWords(list) {
+  const shown = [...list].filter(b => b.clientWidth); shown.forEach(b => b.style.removeProperty('--fit'));
+  const fits = shown.map(b => {
+    const s = getComputedStyle(b); ruler.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    return (b.clientWidth - parseFloat(s.paddingRight) - 2) / Math.max(...b.textContent.toUpperCase().split(/[\s-]+/).map(w => ruler.measureText(w).width));
+  });
+  shown.forEach((b, i) => { if (fits[i] < 1) b.style.setProperty('--fit', Math.max(.4, fits[i]).toFixed(3)); });
 }
+const fitNames = () => fitWords(document.querySelectorAll('.who b'));
 const fitAll = () => { fitTitle(); fitNames(); };
 addEventListener('resize', fitAll); document.fonts?.ready.then(fitAll);
 
@@ -660,7 +662,7 @@ function sending() {
     const draw = now => { film.draw(ctx, calm ? film.duration - .5 : (1.2 + (now - began) / 1000) % film.duration); if (!calm) sendingFrame = requestAnimationFrame(draw); };
     draw(began);
   }
-  $('sending').hidden = false;
+  $('sending').hidden = false; fitWords([$('sending-say')]);
 }
 function sent() { cancelAnimationFrame(sendingFrame); $('sending').hidden = true; }
 $('sending-close').onclick = sent;
