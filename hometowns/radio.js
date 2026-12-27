@@ -31,12 +31,18 @@ export async function addMusic(id, seconds, add) {
 export const SOUND = { codec: 'mp4a.40.2', numberOfChannels: 1, sampleRate: RATE, description: new Uint8Array([0x12, 0x08]) };
 
 /* ---------- listening ---------- */
+const LOUD = 1.4;
 let ctx = null, music, noise, playing = null, wanted = null;
 const buffers = new Map();
 function wake() {
+  // An iPhone mutes a website when its silent switch is on, unless the site says it's playing music, as a music app does
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    music = ctx.createGain(); noise = ctx.createGain(); music.gain.value = noise.gain.value = 0; music.connect(ctx.destination); noise.connect(ctx.destination);
+    music = ctx.createGain(); noise = ctx.createGain(); music.gain.value = noise.gain.value = 0; 
+    // Turned up for a phone's small speaker, with a limiter so the loud moments don't crackle
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12;
+    music.connect(lim).connect(ctx.destination); noise.connect(ctx.destination);
     const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0); let slow = 0;
     for (let i = 0; i < d.length; i++) { slow = slow * .97 + Math.random() * .03; d[i] = (Math.random() * 2 - 1) * (.35 + slow); }
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); s.buffer = b; s.loop = true; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = .5; s.connect(f).connect(noise); s.start();
@@ -63,18 +69,19 @@ export function quiet() { wanted = null; if (!ctx) return; to(music, 0, .03); to
 // Plays a station from `at` seconds into the video until it ends at `end`
 export async function play(id, at, end) {
   if (!ctx) return;
+  if (ctx.state !== 'running') ctx.resume().catch(() => {}); // a call or the share menu can stop the sound
   const mine = wanted = {};
   let b, loop; try { [b, loop] = await buffer(id); } catch (e) { return console.warn(e); }
   if (wanted !== mine) return;
   playing?.stop(); const s = playing = ctx.createBufferSource(), skip = FRAME / RATE, now = ctx.currentTime;
   s.buffer = b; s.loop = true; s.loopStart = skip; s.loopEnd = skip + loop; s.connect(music); s.start(now, skip + at % loop);
-  to(noise, 0); to(music, .8);
+  to(noise, 0); to(music, LOUD);
   if (end > at) music.gain.setTargetAtTime(0, now + Math.max(0, end - at - 1.6), .5);
 }
 // Between stations: how much of the nearest one gets through the static
 export function tune(mhz) {
   const s = STATIONS.reduce((a, b) => Math.abs(b[2] - mhz) < Math.abs(a[2] - mhz) ? b : a), near = Math.max(0, 1 - Math.abs(s[2] - mhz) / NEAR);
-  if (ctx) { to(noise, .1 * (1 - near * near), .02); to(music, .8 * near, .02); }
+  if (ctx) { to(noise, .1 * (1 - near * near), .02); to(music, LOUD * near, .02); }
   return near > 0 ? s : null;
 }
 export const hiss = () => { if (ctx) to(noise, .1, .02); };

@@ -634,11 +634,11 @@ function visit(name, url) {
   const tab = window.open(url, '_blank'); if (tab) tab.opener = null; else later(tr('Open {0}', name), () => visit(name, url));
 }
 // Phones hand the video itself to the app; computers can't, so it goes to the downloads and the network's upload page opens
-// Behind the phone's share menu (which the phone draws, and no website can style): the video playing, and where to press
+// Behind the phone's share menu (which the phone draws, and no website can style): the video playing, and its title
 let sendingFrame;
-function sending(name) {
+function sending() {
   const show = $('sending-show'); show.replaceChildren(); cancelAnimationFrame(sendingFrame);
-  $('sending-say').textContent = name ? tr('Pick {0} in the list.', name).replace(/\.$/, '') : kind === 'photos' ? tr('Your pictures') : tr('Your video is ready.').replace(/\.$/, '');
+  $('sending-say').textContent = story.title || tr('Everywhere I’ve lived');
   if (kind === 'photos') show.append(...[...$('strip').querySelectorAll('img')].slice(0, 3).reverse().map(i => el('img', { src: i.src, alt: '' })));
   else if (recap) {
     const cv = el('canvas', { width: 324, height: 576 }), ctx = cv.getContext('2d'), film = recap, began = performance.now(); show.append(cv); ctx.scale(cv.width / W, cv.height / H);
@@ -656,10 +656,10 @@ const named = list => {
 };
 async function sendFile([name, page, how]) {
   if (phoneShare()) {
-    if (name) { say(tr('Pick {0} in the list.', name)); navigator.clipboard?.writeText(caption()).catch(() => {}); }
+    say(''); if (name) navigator.clipboard?.writeText(caption()).catch(() => {});
     const all = files(), few = name === 'X' && all.length > 4;
-    if (few) say(tr('Pick {0} in the list.', name) + ' ' + tr('X takes 4 pictures, so it gets the first 4.'));
-    sending(name);
+    if (few) say(tr('X takes 4 pictures, so it gets the first 4.'));
+    sending();
     try { await navigator.share({ files: named(few ? all.slice(0, 4) : all) }); }
     catch (e) {
       if (e.name === 'NotAllowedError') { say(kind === 'photos' ? '' : tr('Your video is ready.')); later(name ? tr('Post on {0}', name) : $('save').textContent, () => sendFile([name, page, how])); }

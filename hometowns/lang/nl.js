@@ -49,7 +49,6 @@ Done. {0} photos came over. | Klaar. Overgezette foto’s: {0}.
 Nothing came over. Go back to the old page and press the button again. | Er is niets overgezet. Ga terug naar de oude pagina en druk nog eens op de knop.
 Share it on | Delen op
 Post on {0} | Op {0} plaatsen
-Pick {0} in the list. | Kies {0} in de lijst.
 Your video is ready. | Je video is klaar.
 Your cities, notes and photos stay on this device. Nothing is uploaded. | Je steden, notities en foto’s blijven op dit apparaat. Er wordt niets geüpload.
 Example photos from Wikimedia Commons: | Voorbeeldfoto’s van Wikimedia Commons:

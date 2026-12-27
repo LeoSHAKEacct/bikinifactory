@@ -49,7 +49,6 @@ Done. {0} photos came over. | C’est fait. Photos transférées : {0}.
 Nothing came over. Go back to the old page and press the button again. | Rien n’est arrivé. Retourne sur l’ancienne page et appuie de nouveau sur le bouton.
 Share it on | Partager sur
 Post on {0} | Publier sur {0}
-Pick {0} in the list. | Choisis {0} dans la liste.
 Your video is ready. | Ta vidéo est prête.
 Your cities, notes and photos stay on this device. Nothing is uploaded. | Tes villes, tes notes et tes photos restent sur cet appareil. Rien n’est envoyé.
 Example photos from Wikimedia Commons: | Photos d’exemple de Wikimedia Commons :

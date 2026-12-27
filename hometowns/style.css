@@ -248,7 +248,8 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .sending-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:0 0 0 4px var(--black)}
 .sending-show img:nth-last-child(2){transform:rotate(5deg) translate(9%,2%)}
 .sending-show img:nth-last-child(3){transform:rotate(10deg) translate(17%,5%)}
-.sending p{padding-right:30px;font:900 clamp(38px,11.4vw,64px)/.84 var(--sign);letter-spacing:-.015em;text-transform:uppercase;overflow-wrap:anywhere}
+.sending p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding-right:30px;font:900 clamp(38px,11.4vw,64px)/.84 var(--sign);letter-spacing:-.015em;text-transform:uppercase;overflow-wrap:anywhere}
+.sending-show:has(img)+p{font-size:clamp(23px,7.4vw,52px);line-height:.9}
 .sending-close{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border:0;background:none;font-size:24px;font-weight:700;cursor:pointer}
 .progress{align-items:center;flex-wrap:wrap}
 .progress p{flex-basis:100%;font-weight:650}
