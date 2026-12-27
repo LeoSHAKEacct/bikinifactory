@@ -3,7 +3,7 @@ Gebruiksvoorwaarden
 Laatst bijgewerkt op 27 december 2026
 Hoptowns is gemaakt door SHAKEapp Inc., een vennootschap uit Delaware in de Verenigde Staten (“wij”). Door Hoptowns te gebruiken ga je akkoord met deze voorwaarden. Ben je het er niet mee eens, gebruik het dan niet.
 Wat Hoptowns doet
-Jij voegt de steden toe waar je hebt gewoond, en Hoptowns maakt er een kaart en een video van. Je hebt geen account nodig. Je kunt inloggen met Google om je kaart op te slaan en een korte link te krijgen.
+Jij voegt de steden toe waar je hebt gewoond, en Hoptowns maakt er een kaart en een video van. Je hebt geen account nodig. Je kunt inloggen met Google om je kaart op te slaan en je video met een link te delen.
 Wie het mag gebruiken
 Je moet minstens 13 jaar zijn, of ouder als jouw land een hogere leeftijd vraagt om zelfstandig onlinediensten te gebruiken. Ben je jonger dan 18, vraag dan toestemming aan een ouder of voogd voordat je iets betaalt.
 Betalen voor meer steden
@@ -12,7 +12,7 @@ Pakketten worden bewaard in de browser waarmee je hebt betaald, en in je account
 Terugbetaling
 Werkte een pakket niet, schrijf dan binnen 30 dagen na betaling naar {M}. We lossen het op of geven je je geld terug. Een terugbetaald pakket werkt niet meer. Rechten op terugbetaling of herroeping die de wet in jouw land je geeft, blijven gewoon gelden.
 Jouw steden, foto’s en video’s
-Die blijven van jou. Wij maken er geen aanspraak op. Als je een korte link maakt, vraag je ons je kaart te tonen aan iedereen die hem opent. We kunnen een linknaam terugnemen die zich voordoet als iemand anders, de wet overtreedt of deze voorwaarden schendt. Voeg alleen foto’s en notities toe die je mag gebruiken, en denk aan de mensen die erop staan voordat je deelt. Voeg je muziek toe als je een video plaatst, dan moet je zelf het recht hebben om die te gebruiken.
+Die blijven van jou. Wij maken er geen aanspraak op. Als je je video met een link deelt, vraag je ons die te tonen, met foto’s, aan iedereen die de link opent. We kunnen een linknaam terugnemen die zich voordoet als iemand anders, de wet overtreedt of deze voorwaarden schendt. Voeg alleen foto’s en notities toe die je mag gebruiken, en denk aan de mensen die erop staan voordat je deelt. Voeg je muziek toe als je een video plaatst, dan moet je zelf het recht hebben om die te gebruiken.
 Wat niet mag
 Gebruik Hoptowns niet om de wet te overtreden, iemands woonadres of verblijfplaats zonder toestemming te delen, iemand lastig te vallen, of de dienst aan te vallen, te overbelasten of de limieten ervan te omzeilen.
 Wat van ons is
@@ -32,14 +32,14 @@ Privacy
 Laatst bijgewerkt op 27 december 2026
 Hoptowns is gemaakt door SHAKEapp Inc., een vennootschap uit Delaware in de Verenigde Staten (“wij”), die verantwoordelijk is voor de persoonsgegevens die hier worden beschreven. Kort gezegd: je verhaal blijft op je apparaat, tenzij je inlogt om het op te slaan. We verkopen geen gegevens en tonen geen advertenties.
 Wat op je apparaat blijft
-Je steden, jaren, notities, foto’s en video’s worden in je browser bewaard. Als je niet inlogt, ontvangen wij ze niet. Foto’s en video’s verlaten je apparaat nooit via Hoptowns, ingelogd of niet. Hetzelfde geldt voor “Vul het voor me in”: foto’s, tijdlijnbestanden van Google Maps en je huidige locatie worden op je apparaat gelezen, en alleen als je ervoor kiest ze te gebruiken.
+Je steden, jaren, notities, foto’s en video’s worden in je browser bewaard. Als je niet inlogt, ontvangen wij ze niet. Foto’s verlaten je apparaat via Hoptowns alleen als je je video met een link deelt, het videobestand nooit. Bij “Vul het voor me in” worden foto’s, tijdlijnbestanden van Google Maps en je huidige locatie op je apparaat gelezen, en alleen als je ervoor kiest ze te gebruiken.
 Wil je alles verwijderen, wis dan de gegevens van deze site in je browserinstellingen.
 Als je inlogt
 Inloggen met Google is niet verplicht. Google geeft ons je naam, e-mailadres, het adres van je profielfoto en je Google-account-ID. We bewaren die samen met je titel, steden, jaren en notities, je korte link als je er een maakt, en de referenties van de pakketten die je hebt betaald, zodat je je kaart op elk apparaat kunt openen. We kunnen je Google-wachtwoord niet zien. Je account wordt gedeeld met andere diensten van SHAKEapp Inc. die dezelfde login gebruiken, je kaart niet.
-Alleen jij kunt je opgeslagen kaart openen, tenzij je een korte link maakt. “Opgeslagen kopie verwijderen” in je account verwijdert de kaart en de link meteen. Wil je het account en alles erin verwijderen, schrijf dan naar {M}.
+Alleen jij kunt je opgeslagen kaart openen, tenzij je een korte link maakt. “Opgeslagen kopie verwijderen” in je account verwijdert de kaart, de link en de foto’s die ermee zijn gedeeld. Wil je het account en alles erin verwijderen, schrijf dan naar {M}.
 Als je deelt
-Als je een korte link maakt (hoptowns.com/jouw-naam), kan iedereen die hem heeft of de naam raadt je titel, steden, jaren en notities zien, ook latere wijzigingen, totdat je hem uitzet.
-Als je een link kopieert zonder in te loggen, staan de titel, steden, jaren en notities in de link zelf. Foto’s niet. Wij krijgen geen kopie, maar iedereen met de link kan het lezen, en een verstuurde link kunnen we niet uitzetten. Als je een video op Instagram, TikTok of in een andere app plaatst, gelden de privacyregels van die app.
+Als je een korte link maakt (hoptowns.com/jouw-naam), bewaren we verkleinde kopieën van de foto’s uit je video en een voorbeeldafbeelding. Iedereen die de link heeft of de naam raadt, kan je video zien, met titel, steden, jaren, notities en foto’s, ook latere wijzigingen, totdat je hem uitzet. Als je hem uitzet, worden die afbeeldingen verwijderd.
+Als je een video op Instagram, TikTok of in een andere app plaatst, gelden de privacyregels van die app.
 Wat we wel ontvangen
 <b>Betalingen.</b> Stripe verzamelt je kaartgegevens, e-mailadres en factuurgegevens om de betaling te verwerken. Wij zien nooit je volledige kaartnummer. In ons Stripe-account zien we de betaling, met je e-mailadres, het bedrag en de datum.
 <b>Bezoeken.</b> Onze hostingprovider, Vercel, verwerkt technische gegevens zoals je IP-adres, browsertype en de opgevraagde pagina’s, om de site te leveren en veilig te houden.

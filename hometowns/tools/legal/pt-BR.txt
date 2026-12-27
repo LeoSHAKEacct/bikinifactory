@@ -3,7 +3,7 @@ Termos de uso
 Última atualização: 27 de dezembro de 2026
 O Hoptowns é feito pela SHAKEapp Inc., uma empresa de Delaware, nos Estados Unidos (“nós”). Ao usar o Hoptowns, você aceita estes termos. Se não concorda, por favor não use.
 O que o Hoptowns faz
-Você adiciona as cidades onde morou e o Hoptowns cria um mapa e um vídeo com elas. Não precisa de conta. Você pode entrar com o Google para salvar seu mapa e ter um link curto.
+Você adiciona as cidades onde morou e o Hoptowns cria um mapa e um vídeo com elas. Não precisa de conta. Você pode entrar com o Google para salvar seu mapa e compartilhar seu vídeo com um link.
 Quem pode usar
 Você precisa ter pelo menos 13 anos, ou mais se o seu país exigir uma idade maior para usar serviços online por conta própria. Se tem menos de 18, fale com seus pais ou responsáveis antes de pagar qualquer coisa.
 Pagar por mais cidades
@@ -12,7 +12,7 @@ Os pacotes ficam salvos no navegador usado para pagar e na sua conta, se você t
 Reembolsos
 Se um pacote não funcionou, escreva para {M} em até 30 dias depois do pagamento e nós resolvemos ou devolvemos seu dinheiro. Um pacote reembolsado para de funcionar. Isso não tira nenhum direito de reembolso ou arrependimento que a lei do seu país dê a você.
 Suas cidades, fotos e vídeos
-Continuam sendo seus. Não reivindicamos nenhum direito sobre eles. Se você cria um link curto, está pedindo que mostremos seu mapa a quem abrir o link. Podemos retirar um nome de link que finja ser outra pessoa, viole a lei ou viole estes termos. Adicione só fotos e notas que você tem permissão para usar, e pense nas pessoas que aparecem nelas antes de compartilhar. Se adicionar música ao publicar um vídeo, você é responsável por ter o direito de usá-la.
+Continuam sendo seus. Não reivindicamos nenhum direito sobre eles. Se você compartilha seu vídeo com um link, está pedindo que o mostremos, com as fotos, a quem abrir o link. Podemos retirar um nome de link que finja ser outra pessoa, viole a lei ou viole estes termos. Adicione só fotos e notas que você tem permissão para usar, e pense nas pessoas que aparecem nelas antes de compartilhar. Se adicionar música ao publicar um vídeo, você é responsável por ter o direito de usá-la.
 O que não fazer
 Não use o Hoptowns para violar a lei, revelar a casa ou o paradeiro de alguém sem permissão, assediar alguém, nem para atacar, sobrecarregar ou burlar os limites do serviço.
 O que é nosso
@@ -32,14 +32,14 @@ Privacidade
 Última atualização: 27 de dezembro de 2026
 O Hoptowns é feito pela SHAKEapp Inc., uma empresa de Delaware, nos Estados Unidos (“nós”), responsável pelos dados pessoais descritos aqui. Em resumo: sua história fica no seu aparelho, a menos que você entre para salvá-la, e não vendemos dados nem mostramos anúncios.
 O que fica no seu aparelho
-Suas cidades, anos, notas, fotos e vídeos ficam salvos no seu navegador. Se você não entrar, não os recebemos. Fotos e vídeos nunca saem do seu aparelho pelo Hoptowns, com ou sem login. O mesmo vale para “Preencher para mim”: as fotos, os arquivos da Linha do tempo do Google Maps e sua localização atual são lidos no seu aparelho, e só se você escolher usá-los.
+Suas cidades, anos, notas, fotos e vídeos ficam salvos no seu navegador. Se você não entrar, não os recebemos. Pelo Hoptowns, as fotos só saem do seu aparelho se você compartilhar seu vídeo com um link, e o arquivo de vídeo nunca sai. Com “Preencher para mim”, as fotos, os arquivos da Linha do tempo do Google Maps e sua localização atual são lidos no seu aparelho, e só se você escolher usá-los.
 Para apagar tudo, limpe os dados deste site nas configurações do navegador.
 Se você entrar
 Entrar com o Google é opcional. O Google nos dá seu nome, e-mail, o endereço da sua foto de perfil e o ID da sua conta Google. Salvamos esses dados com seu título, cidades, anos e notas, seu link curto, se você criar um, e as referências dos pacotes que pagou, para você abrir seu mapa em qualquer aparelho. Não vemos sua senha do Google. Sua conta é compartilhada com outros serviços da SHAKEapp Inc. que usam o mesmo login, mas seu mapa não.
-Só você pode abrir seu mapa salvo, a menos que crie um link curto. “Apagar a cópia salva”, na sua conta, remove o mapa e o link na hora. Para apagar a conta e tudo o que há nela, escreva para {M}.
+Só você pode abrir seu mapa salvo, a menos que crie um link curto. “Apagar a cópia salva”, na sua conta, remove o mapa, o link e as fotos compartilhadas com ele. Para apagar a conta e tudo o que há nela, escreva para {M}.
 Quando você compartilha
-Se você criar um link curto (hoptowns.com/seu-nome), quem tiver o link ou adivinhar o nome pode ver seu título, cidades, anos e notas, inclusive mudanças futuras, até você desativá-lo.
-Se você copiar um link sem entrar, o título, as cidades, os anos e as notas ficam dentro do próprio link. As fotos não. Não recebemos uma cópia, mas quem tiver o link pode lê-lo, e não podemos desativar um link já enviado. Quando você publica um vídeo no Instagram, no TikTok ou em outro app, valem as regras de privacidade desse app.
+Se você criar um link curto (hoptowns.com/seu-nome), salvamos cópias reduzidas das fotos do seu vídeo e uma imagem de prévia. Quem tiver o link ou adivinhar o nome pode ver seu vídeo, com título, cidades, anos, notas e fotos, inclusive mudanças futuras, até você desativá-lo. Ao desativar, essas imagens são apagadas.
+Quando você publica um vídeo no Instagram, no TikTok ou em outro app, valem as regras de privacidade desse app.
 O que nós recebemos
 <b>Pagamentos.</b> A Stripe coleta os dados do cartão, o e-mail e os dados de cobrança para processar o pagamento. Nunca vemos o número completo do cartão. Na nossa conta da Stripe vemos o pagamento, com seu e-mail, o valor e a data.
 <b>Visitas.</b> Nossa empresa de hospedagem, a Vercel, trata dados técnicos como seu endereço IP, o tipo de navegador e as páginas pedidas, para exibir o site e mantê-lo seguro.

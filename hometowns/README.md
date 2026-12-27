@@ -16,7 +16,12 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
   project "Bikini" turns Google's token into a session. A new site address must be added to that client's redirect addresses, and the client ID
   must stay in Supabase's Google provider, after the first ID, which other apps use.
   Tables `hoptowns_stories` (one row per account, `slug` = public link) and `hoptowns_packs`; row-level security limits people to their own rows.
-  Photos are never uploaded.
+  Photos are uploaded only for a video shared by link.
+- Sharing: the video is made in the browser as soon as the final page opens. Phones hand the file to the chosen app; on computers Instagram and
+  TikTok get a download and their upload page, LinkedIn and X a post with the link. The link page plays the video from the story and smaller photos in
+  the public bucket `hoptowns` (`<user id>/p0..99.jpg`, `card.jpg`), listed in the story's `media` column; turning the link off deletes them.
+  Deleting a user in Supabase doesn't delete those files, so remove their folder too.
+- Link previews: `api/card.js`, for the bots named in `vercel.json`.
 - `/<slug>` is rewritten to the page in `vercel.json` and read through the `hoptowns_shared()` function. New page names must also be reserved in the
   `hoptowns_slug_ok` constraint.
 - Everyone can add up to 100 cities; making or sharing a video with more than 5 is what's paid, all missing packs in one payment (`metadata.packs`).

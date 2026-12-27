@@ -41,9 +41,6 @@ Position in video | Positie in de video
 Making your video | Je video wordt gemaakt
 Making your video: {0}% | Je video wordt gemaakt: {0}%
 Cancel | Annuleren
-Stopping | Stoppen
-Make the video | Video maken
-Share | Delen
 Save video | Video opslaan
 Hoptowns now lives at hoptowns.com. | Hoptowns staat nu op hoptowns.com.
 Take my map and photos there | Neem mijn kaart en foto’s mee
@@ -54,7 +51,6 @@ Share it on | Delen op
 Post on {0} | Op {0} plaatsen
 Pick {0} in the list. | Kies {0} in de lijst.
 Your video is ready. | Je video is klaar.
-Copy link | Link kopiëren
 Your cities, notes and photos stay on this device. Nothing is uploaded. | Je steden, notities en foto’s blijven op dit apparaat. Er wordt niets geüpload.
 Example photos from Wikimedia Commons: | Voorbeeldfoto’s van Wikimedia Commons:
 names and licences | namen en licenties
@@ -77,7 +73,7 @@ Sign in | Inloggen
 Account | Account
 Your account | Jouw account
 Close | Sluiten
-Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device. | Log in om je steden en notities in je account op te slaan, ze op elk apparaat te openen en een korte link te krijgen om te delen. Foto’s blijven op dit apparaat.
+Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device unless you share your video with a link. | Log in om je steden en notities in je account op te slaan, ze op elk apparaat te openen en een korte link te krijgen om te delen. Foto’s blijven op dit apparaat, tenzij je je video met een link deelt.
 Continue with Google | Doorgaan met Google
 By signing in you agree to the | Door in te loggen ga je akkoord met de
 Signed in as {0}. | Ingelogd als {0}.
@@ -96,15 +92,13 @@ You’re signed out. Your map is still on this device. | Je bent uitgelogd. Je k
 Delete the copy in your account and turn off your link? The map on this device stays. | De kopie in je account verwijderen en je link uitzetten? De kaart op dit apparaat blijft.
 The saved copy is deleted and you’re signed out. | De opgeslagen kopie is verwijderd en je bent uitgelogd.
 That didn’t work. Try again in a minute. | Dat is niet gelukt. Probeer het over een minuut opnieuw.
-Your cities and notes are saved in your account. Photos stay on this device. | Je steden en notities zijn opgeslagen in je account. Foto’s blijven op dit apparaat.
-Sign in to get a short link. | Log in voor een korte link.
+Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link. | Je steden en notities zijn opgeslagen in je account. Foto’s blijven op dit apparaat, tenzij je je video met een link deelt.
 Pick your link | Kies je link
 Get my link | Mijn link maken
 Turn off my link | Mijn link uitzetten
 Use 3 to 30 letters, numbers or hyphens. | Gebruik 3 tot 30 letters, cijfers of streepjes.
 That name is taken. Try another one. | Die naam is al bezet. Probeer een andere.
 Your link is ready: {0} | Je link is klaar: {0}
-Anyone with it can see your cities, years and notes, and the changes you make later. | Wie hem heeft, kan je steden, jaren en notities zien, ook als je later iets wijzigt.
 Copied: {0} | Gekopieerd: {0}
 Your link is off. | Je link staat uit.
 There’s no map at this link. Make your own here. | Er staat geen kaart op deze link. Maak hier je eigen kaart.
@@ -136,20 +130,13 @@ Map of {0} | Kaart van {0}
 All of it | Alles
 Start | Start
 Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there. | Je video is klaar, maar deze browser kan het formaat voor Instagram niet maken. Open Hoptowns in Chrome of Safari voor een video die daar werkt.
-Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there. | Tik op Delen en kies Instagram, TikTok, WhatsApp of een andere app. Daar kun je een nummer toevoegen.
-Your video is ready. Add a song when you post it. | Je video is klaar. Voeg een nummer toe als je hem plaatst.
 This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari. | Deze browser kan geen video’s maken. Open Hoptowns in een recente Chrome of Safari.
 The video stopped before it was finished. Close other tabs and try again. | De video stopte voordat hij klaar was. Sluit andere tabbladen en probeer het opnieuw.
 Sharing didn’t open. Save the video and post it from Instagram. | Delen ging niet open. Sla de video op en plaats hem via Instagram.
 press Create, then choose hoptowns.mp4 | druk op Maken en kies hoptowns.mp4
 choose hoptowns.mp4 | kies hoptowns.mp4
-add hoptowns.mp4 to the post | voeg hoptowns.mp4 toe aan het bericht
-open a chat and attach hoptowns.mp4 | open een chat en voeg hoptowns.mp4 toe
 Make yours: {0} | Maak die van jou: {0}
 The video is saved and a caption is copied. In {0}, {1}. | De video is opgeslagen en een bijschrift is gekopieerd. Op {0}: {1}.
-Link copied. Anyone with it can see your cities, years and notes. | Link gekopieerd. Wie hem heeft, kan je steden, jaren en notities zien.
-Photos aren’t included. | Foto’s zitten er niet bij.
-Copy this link to your story: | Kopieer deze link naar je verhaal:
 Opening the payment page | De betaalpagina wordt geopend
 The payment page didn’t open. You haven’t been charged. Try again in a minute. | De betaalpagina ging niet open. Er is niets afgeschreven. Probeer het over een minuut opnieuw.
 Payments aren’t open yet. Your story is saved, so you can add more cities later. | Betalen kan nog niet. Je verhaal is opgeslagen, dus je kunt later meer steden toevoegen.
@@ -200,4 +187,13 @@ First real winter | Mijn eerste echte winter
 The smallest kitchen of my life | De kleinste keuken van mijn leven
 Got lost every single day | Elke dag verdwaald
 Home, for now | Thuis, voor nu
+Share with a link | Delen met een link
+Open {0} | {0} openen
+Getting your link ready | Je link wordt klaargemaakt
+Sign in to share your video with a link. | Log in om je video met een link te delen.
+Change the name | Naam wijzigen
+Copy | Kopiëren
+Anyone with the link can see your video, photos and notes, and the changes you make later. | Wie de link heeft, kan je video, foto’s en notities zien, ook als je later iets wijzigt.
+Watch my video: {0} | Bekijk mijn video: {0}
+Your post is open in {0}, with the link to your video. | Je bericht staat open op {0}, met de link naar je video.
 `;

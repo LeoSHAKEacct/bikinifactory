@@ -1,5 +1,5 @@
 import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
-import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
+import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, shareCard, fontsReady } from './recap.js';
 import { LANGS, lang, short, loadLang, setLang, tr, place, translatePage } from './lang.js';
 import { MARKS } from './marks.js';
 import * as account from './account.js';
@@ -59,11 +59,6 @@ addEventListener('pagehide', () => saveTimer && flush());
 
 /* ---------- a story inside a link (no photos) ---------- */
 const rows = s => s.cities.map(c => [c.name, c.cc, c.lat, c.lon, c.from || 0, c.now ? -1 : c.to || 0, c.note || '', c.region || '']);
-const pack = s => {
-  const json = JSON.stringify([s.title, '', rows(s).map(c => c.slice(0, 7))]);
-  let bin = ''; new TextEncoder().encode(json).forEach(b => { bin += String.fromCharCode(b); });
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-};
 function unpack(code) {
   try {
     const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
@@ -82,12 +77,7 @@ function fromRows(title, list) {
 }
 
 /* ---------- photos ---------- */
-async function shrink(file) {
-  const img = await createImageBitmap(file), k = Math.min(1, 1100 / Math.min(img.width, img.height));
-  const c = el('canvas', { width: Math.round(img.width * k), height: Math.round(img.height * k) });
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); img.close();
-  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('photo')), 'image/jpeg', .86));
-}
+const shrink = file => squeeze(file, 1100, .86);
 async function hydrate(c) {
   if (!c.blob) return;
   try { c.photo = await createImageBitmap(c.blob); c.url = URL.createObjectURL(c.blob); } catch { delete c.blob; }
@@ -302,12 +292,13 @@ function frame() {
   $('shared-title').textContent = story.title || tr('Everywhere I’ve lived');
   $('example').hidden = !!n;
   $('demo-credit').hidden = stage !== 'landing';
-  $('where').textContent = tr(account.user() ? 'Your cities and notes are saved in your account. Photos stay on this device.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
-  $('unshare').hidden = !saved?.slug || stage !== 'final';
-  $('make').hidden = !n || visiting || busy || !!video || over;
-  $('link').hidden = !n || visiting || busy || over; $('nets').hidden = $('link').hidden;
+  $('where').textContent = tr(account.user() ? 'Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
+  $('go').hidden = $('nets').hidden = $('say').hidden = stage !== 'final' || over;
+  $('mine').hidden = !saved?.slug || stage !== 'final' || over;
+  if (saved?.slug) { $('mine-link').textContent = bare(shortLink()); $('mine-link').href = shortLink(); }
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
+  prepareSoon();
 }
 const current = () => story.cities.length ? story : { ...EXAMPLE, cities: EXAMPLE.cities.map(c => ({ ...c, note: tr(c.note) })) };
 
@@ -397,7 +388,7 @@ function tick(t) {
 }
 // Plays by itself on arrival and once the story is finished; there is no video while the form is being filled in
 function autoplay() {
-  if (stage && stage !== 'edit' && !held && !calm && !busy && !document.hidden) play();
+  if (stage && stage !== 'edit' && !held && !calm && !document.hidden) play();
 }
 function play() {
   if (!recap || playing) return;
@@ -419,79 +410,152 @@ function edit() { dropVideo(); finished = false; save(); renderList(); frame(); 
 $('back').onclick = edit;
 
 /* ---------- making and sharing the video ---------- */
-let busy = false, video = null, stop = null, target = null; // target: the network they picked before the video was made
-const phoneShare = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video] });
+// The video is made quietly as soon as this page opens, so that one press is enough to post it
+let video = null, making = null, stop = null, unfit = false, broken = false, inDownloads = false, waiting = null;
+const phoneShare = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video || new File(['x'], 'hoptowns.mp4', { type: 'video/mp4' })] });
 const say = t => { $('say').textContent = t; };
+const payable = () => story.cities.length > limit();
 function dropVideo() {
-  stop?.abort();
-  if (video) { URL.revokeObjectURL($('save').href); video = null; }
-  $('done').hidden = true; target = null; say('');
+  stop?.abort(); making = null; waiting = null; broken = inDownloads = false;
+  if (video) { URL.revokeObjectURL($('file').href); video = null; }
+  $('progress').hidden = $('post').hidden = true; say('');
 }
-$('make').onclick = async () => {
-  if (story.cities.length > limit()) return;
-  pause(); say(''); busy = true; stop = new AbortController(); const mine = stop;
-  $('make').hidden = $('link').hidden = $('nets').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = tr('Making your video');
-  let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
-  try {
-    const { makeVideo } = await import('./export.js');
-    const res = await makeVideo(recap, p => { $('meter').value = p; $('pct').textContent = tr('Making your video: {0}%', Math.round(p * 100)); }, mine.signal);
-    if (mine.signal.aborted) return;
-    video = res.file; $('save').href = URL.createObjectURL(video); $('done').hidden = false;
-    const canShare = phoneShare();
-    $('post').hidden = !target; if (target) $('post').textContent = tr('Post on {0}', target[0]);
-    $('share').hidden = !canShare || !!target; $('save').classList.toggle('quiet', canShare || !!target);
-    say(!res.instagramReady ? tr('Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.')
-      : target ? tr('Your video is ready.') : canShare ? tr('Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there.') : tr('Your video is ready. Add a song when you post it.'));
-    $(target ? 'post' : canShare ? 'share' : 'save').focus();
-  } catch (e) {
-    if (e.name !== 'AbortError') {
-      console.error(e);
-      say(e.message === 'unsupported' ? tr('This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari.') : tr('The video stopped before it was finished. Close other tabs and try again.'));
-    }
-  } finally { busy = false; lock?.release?.(); $('progress').hidden = true; frame(); autoplay(); }
-};
-$('cancel').onclick = () => { stop?.abort(); $('pct').textContent = tr('Stopping'); };
-$('share').onclick = async () => {
-  try { await navigator.share({ files: [video] }); }
-  catch (e) { if (e.name !== 'AbortError') say(tr('Sharing didn’t open. Save the video and post it from Instagram.')); }
-};
-// [name, page that opens, what to do there]
+function prepare() {
+  if (video) return Promise.resolve();
+  return making ||= (async () => {
+    stop = new AbortController(); const mine = stop;
+    try {
+      const { makeVideo } = await import('./export.js');
+      const res = await makeVideo(recap, p => { $('meter').value = p; $('pct').textContent = tr('Making your video: {0}%', Math.round(p * 100)); }, mine.signal);
+      if (mine.signal.aborted) throw new DOMException('Cancelled', 'AbortError');
+      video = res.file; unfit = !res.instagramReady; $('file').href = URL.createObjectURL(video);
+    } catch (e) { if (!mine.signal.aborted) { broken = true; making = null; } throw e; }
+  })();
+}
+function prepareSoon() {
+  if (stage === 'final' && !payable() && !video && !making && !broken && recap) prepare().catch(e => e.name !== 'AbortError' && console.warn(e));
+}
+// Runs `then` with the finished video: at once if it's ready, or after showing how far it is
+async function withVideo(then) {
+  $('post').hidden = true; say('');
+  if (!video) {
+    const mine = waiting = {}; let lock;
+    $('meter').value = 0; $('pct').textContent = tr('Making your video'); $('progress').hidden = false;
+    navigator.wakeLock?.request('screen').then(l => { lock = l; if (waiting !== mine) l.release(); }).catch(() => {});
+    try { await prepare(); }
+    catch (e) {
+      if (e.name !== 'AbortError') say(e.message === 'unsupported' ? tr('This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari.') : tr('The video stopped before it was finished. Close other tabs and try again.'));
+      return;
+    } finally { lock?.release(); if (waiting === mine) $('progress').hidden = true; }
+    if (waiting !== mine) return; // they pressed Cancel or something else
+    waiting = null;
+  }
+  return then();
+}
+$('cancel').onclick = () => { waiting = null; $('progress').hidden = true; };
+function download() { if (!inDownloads) $('file').click(); inDownloads = true; }
+const notForInstagram = () => tr('Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.');
+
+// [name, page that opens, what to do there]. LinkedIn and X take a finished post with a link; Instagram and TikTok only take the file
 const NETS = [
   ['Instagram', () => 'https://www.instagram.com/', 'press Create, then choose hoptowns.mp4'],
   ['TikTok', () => 'https://www.tiktok.com/upload', 'choose hoptowns.mp4'],
-  ['LinkedIn', () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(caption()), 'add hoptowns.mp4 to the post'],
-  ['X', () => 'https://x.com/intent/post?text=' + encodeURIComponent(caption()), 'add hoptowns.mp4 to the post'],
-  ['Facebook', () => 'https://www.facebook.com/reels/create', 'choose hoptowns.mp4'],
-  ['YouTube', () => 'https://www.youtube.com/upload', 'choose hoptowns.mp4'],
-  ['WhatsApp', () => 'https://web.whatsapp.com/', 'open a chat and attach hoptowns.mp4'],
+  ['LinkedIn', () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(caption())],
+  ['X', () => 'https://x.com/intent/tweet?text=' + encodeURIComponent(caption())],
 ];
-const caption = () => [story.title || tr('Everywhere I’ve lived'), tr('Make yours: {0}', location.origin)].join('\n');
-// No website can hand a video straight to one app: phones offer their share menu, computers get the file and the network's upload page
-async function post([name, page, how]) {
+const caption = () => [story.title || tr('Everywhere I’ve lived'), saved?.slug ? tr('Watch my video: {0}', shortLink()) : tr('Make yours: {0}', location.origin)].join('\n');
+// Browsers only open another page right after a press. If that moment has passed, one button is left to press
+function later(text, act) { $('post').hidden = false; $('post').textContent = text; $('post').onclick = () => { $('post').hidden = true; act(); }; $('post').focus(); }
+function visit(name, url) {
+  const tab = window.open(url, '_blank'); if (tab) tab.opener = null; else later(tr('Open {0}', name), () => visit(name, url));
+}
+// Phones hand the video itself to the app; computers can't, so it goes to the downloads and the network's upload page opens
+async function sendFile([name, page, how]) {
+  if (phoneShare()) {
+    if (name) { say(tr('Pick {0} in the list.', name)); navigator.clipboard?.writeText(caption()).catch(() => {}); }
+    try { await navigator.share({ files: [video] }); }
+    catch (e) {
+      if (e.name === 'NotAllowedError') { say(tr('Your video is ready.')); later(name ? tr('Post on {0}', name) : tr('Save video'), () => sendFile([name, page, how])); }
+      else if (e.name !== 'AbortError') { download(); say(tr('Sharing didn’t open. Save the video and post it from Instagram.')); }
+    }
+    return;
+  }
   navigator.clipboard?.writeText(caption()).catch(() => {});
-  if (phoneShare()) { say(tr('Pick {0} in the list.', name)); return $('share').onclick(); }
-  $('save').click(); window.open(page(), '_blank', 'noopener');
-  say(tr('The video is saved and a caption is copied. In {0}, {1}.', name, tr(how)));
+  download();
+  say(unfit ? notForInstagram() : tr('The video is saved and a caption is copied. In {0}, {1}.', name, tr(how)));
+  visit(name, page());
+}
+async function sendLink([name, page]) {
+  if (!account.user()) return openAccount(tr('Sign in to share your video with a link.'));
+  const done = () => { visit(name, page()); say(tr('Your post is open in {0}, with the link to your video.', name)); };
+  if (linkReady()) return done();
+  // The tab opens now, while the press still counts, and moves on when the link exists
+  const tab = window.open('', '_blank');
+  if (tab) { tab.document.title = 'Hoptowns'; tab.document.body.style.font = '600 20px system-ui'; tab.document.body.textContent = tr('Getting your link ready'); }
+  if (!await makeLink()) return tab?.close();
+  if (!tab || tab.closed) { say(''); return later(tr('Open {0}', name), done); }
+  tab.opener = null; tab.location.replace(page()); say(tr('Your post is open in {0}, with the link to your video.', name));
 }
 $('net-list').append(...NETS.map(net => {
-  const b = el('button', { className: 'mini', type: 'button', onclick: () => {
-    if (video) return post(net);
-    target = net; $('make').onclick(); // browsers only open other pages on a tap, so the finished video asks for one more
-  } });
+  const b = el('button', { className: 'btn quiet', type: 'button', onclick: () => net[2] || phoneShare() ? withVideo(() => sendFile(net)) : sendLink(net) });
   b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARKS[net[0]]}"/></svg>`; b.append(net[0]);
   return b;
 }));
-$('post').onclick = () => post(target);
-$('link').onclick = async () => {
-  if (account.user()) {
-    if (saved?.slug) return copyShort();
-    $('name-form').hidden = false; $('name').value ||= account.user().name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30);
-    return $('name').focus();
+$('save').onclick = () => withVideo(() => {
+  if (apple && phoneShare()) return sendFile([]); // on iPhone the share menu's Save Video puts it in Photos
+  inDownloads = false; download(); say(unfit ? notForInstagram() : tr('Your video is ready.'));
+});
+
+/* ---------- a link that plays the video: hoptowns.com/<name> ---------- */
+// The link holds the story, smaller copies of its photos and a preview picture; the page plays the same video from them
+const key = c => [c.name, c.cc, c.from || 0].join('|');
+const print = () => JSON.stringify([story.title, story.cities.map(c => [key(c), c.to, c.now, c.blob?.size || 0])]);
+const linkReady = () => !!saved?.slug && saved.print === print() && saved.body === body(story);
+const keepSaved = () => idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
+async function squeeze(blob, side, q) {
+  const img = await createImageBitmap(blob), k = Math.min(1, side / Math.min(img.width, img.height));
+  const c = el('canvas', { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); img.close();
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('photo')), 'image/jpeg', q));
+}
+async function publish(more = {}) {
+  const now = print(), before = saved.media?.photos || {}, photos = {}, todo = [];
+  for (const c of story.cities) { // photos added on another device stay; ones this device sent and no longer has go
+    const k = key(c); if (!c.blob && before[k] != null && !saved.sent?.includes(k)) photos[k] = before[k];
   }
-  const url = location.origin + '/#s=' + pack(story);
-  const more = (story.cities.some(c => c.blob) ? ' ' + tr('Photos aren’t included.') : '') + (account.ready ? ' ' + tr('Sign in to get a short link.') : '');
-  try { await navigator.clipboard.writeText(url); say(tr('Link copied. Anyone with it can see your cities, years and notes.') + more); }
-  catch { prompt(tr('Copy this link to your story:'), url); }
+  const free = Array.from({ length: 100 }, (_, i) => i).filter(i => !Object.values(photos).includes(i)), sent = [];
+  for (const c of story.cities) if (c.blob && photos[key(c)] == null) { const n = photos[key(c)] = free.shift(); sent.push(key(c)); todo.push([`p${n}.jpg`, () => squeeze(c.blob, 760, .82)]); }
+  todo.push(['card.jpg', async () => { const cv = el('canvas', { width: 1200, height: 630 }); shareCard(cv.getContext('2d'), story); return new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88)); }]);
+  await Promise.all(Array.from({ length: 4 }, async () => { for (let t; t = todo.shift();) await account.upload(t[0], await t[1]()); }));
+  const row = await account.update({ media: { v: Date.now(), photos }, ...more });
+  if (!row) throw new Error('no saved story');
+  Object.assign(saved, { slug: row.slug, media: row.media, print: now, sent }); keepSaved();
+  const gone = Object.values(before).filter(n => !Object.values(photos).includes(n)).map(n => `p${n}.jpg`);
+  if (gone.length) account.removePictures(gone).catch(e => console.warn(e));
+}
+let linking = false;
+// Makes or refreshes the link. True when it's ready
+async function makeLink() {
+  if (linking) return false;
+  linking = true; say(tr('Getting your link ready'));
+  try {
+    while (syncing) await new Promise(r => setTimeout(r, 100));
+    await sync(); if (choice || !account.user()) { say(''); return false; }
+    if (saved?.body !== body(story)) throw new Error('not saved');
+    const base = account.user().name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 20) || 'my';
+    for (let tries = 0; ; tries++) {
+      // A few random characters, because anyone who guesses the name can watch
+      const slug = saved.slug || `${base}-${[...crypto.getRandomValues(new Uint8Array(5))].map(b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('')}`;
+      try { await publish({ slug }); break; } catch (e) { if (saved.slug || tries > 2 || e.code !== '23505' && e.code !== '23514') throw e; }
+    }
+    say(''); return true;
+  } catch (e) { console.warn(e); say(tr('That didn’t work. Try again in a minute.')); return false; }
+  finally { linking = false; frame(); }
+}
+$('link').onclick = async () => {
+  if (!account.user()) return openAccount(tr('Sign in to share your video with a link.'));
+  if (!linkReady() && !await makeLink()) return;
+  copyShort();
 };
 
 /* ---------- five more cities for $1 ---------- */
@@ -678,7 +742,8 @@ const accountSay = t => { $('account-say').textContent = t; };
 // What counts as "the same map": everything but the region names
 const body = s => JSON.stringify([s.title, rows(s).map(c => c.slice(0, 7))]);
 function remember(row, s) {
-  saved = { user: account.user().id, body: body(s), slug: row.slug };
+  const same = saved?.user === account.user().id;
+  saved = { user: account.user().id, body: body(s), slug: row.slug, media: row.media, ...(same && { print: saved.print, sent: saved.sent }) };
   idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
 }
 function drawAccount() {
@@ -715,7 +780,7 @@ $('erase').onclick = async () => {
   catch (e) { console.warn(e); accountSay(tr('That didn’t work. Try again in a minute.')); }
 };
 $('use-saved').onclick = async () => { const c = choice; choice = null; picked = true; await take(c.row, c.theirs); settled(); };
-$('use-here').onclick = async () => { const c = choice; choice = null; picked = true; saved = { user: account.user().id, body: body(c.theirs), slug: c.row.slug }; drawAccount(); await sync(); };
+$('use-here').onclick = async () => { const c = choice; choice = null; picked = true; saved = { user: account.user().id, body: body(c.theirs), slug: c.row.slug, media: c.row.media }; drawAccount(); await sync(); };
 
 function syncSoon() { if (account.user() && !visiting) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); } }
 function settled() { drawAccount(); frame(); accountSay(tr('Your cities and notes are saved in your account.')); welcome = false; if (picked) { picked = false; $('account').close(); } }
@@ -733,7 +798,7 @@ async function take(row, theirs) {
 }
 async function sync() {
   if (!account.user() || visiting || choice) return;
-  if (syncing || busy) { again = true; if (busy) syncSoon(); return; }
+  if (syncing) { again = true; return; }
   syncing = true; again = false; clearTimeout(syncTimer);
   try {
     const row = await account.load(), known = saved?.user === account.user()?.id ? saved : null, here = body(story);
@@ -756,32 +821,38 @@ async function sync() {
     if (!account.user()) { forgetAccount(''); openAccount(tr('You were signed out. Sign in again to keep saving.')); }
     else { drawAccount(); accountSay(tr('Your map couldn’t be saved to your account just now. It’s still on this device, and we’ll try again when you change something.')); if (welcome) { welcome = false; openAccount($('account-say').textContent); } }
   } finally { syncing = false; if (again) syncSoon(); }
+  // A link that's on follows the changes, photos included, from the device that shared it
+  if (!linking && !again && !choice && saved?.slug && saved.print && saved.print !== print() && saved.body === body(story) && !payable()) {
+    linking = true; try { await publish(); } catch (e) { console.warn(e); } finally { linking = false; }
+  }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && open === null) sync(); });
 
 const shortLink = () => `${SITE}/${saved.slug}`, bare = u => u.replace(/^https?:\/\//, '');
 async function copyShort() {
-  try { await navigator.clipboard.writeText(shortLink()); say(tr('Copied: {0}', bare(shortLink())) + '. ' + tr('Anyone with it can see your cities, years and notes, and the changes you make later.')); }
-  catch { prompt(tr('Copy this link to your story:'), shortLink()); }
+  const who = tr('Anyone with the link can see your video, photos and notes, and the changes you make later.');
+  try { await navigator.clipboard.writeText(shortLink()); say(tr('Copied: {0}', bare(shortLink())) + '. ' + who); }
+  catch { say(tr('Your link is ready: {0}', bare(shortLink())) + '. ' + who); } // the press was too long ago; the Copy button is right there
 }
+$('copy').onclick = copyShort;
+$('rename').onclick = () => { $('name-form').hidden = !$('name-form').hidden; $('name').value = saved.slug; if (!$('name-form').hidden) $('name').select(); };
 $('name-form').onsubmit = async e => {
   e.preventDefault();
   const slug = $('name').value.trim().toLowerCase();
   if (!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(slug)) return say(tr('Use 3 to 30 letters, numbers or hyphens.'));
   say(tr('Saving'));
   try {
-    await sync(); if (choice) return say('');
     const row = await account.update({ slug });
     if (!row) throw new Error('no saved story');
-    saved.slug = row.slug; idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
-    $('name-form').hidden = true; frame();
-    say(tr('Your link is ready: {0}', bare(shortLink())) + '. ' + tr('Anyone with it can see your cities, years and notes, and the changes you make later.'));
-    $('link').focus(); navigator.clipboard.writeText(shortLink()).catch(() => {});
+    saved.slug = row.slug; keepSaved(); $('name-form').hidden = true; frame(); copyShort();
   } catch (err) { console.warn(err); say(tr(err.code === '23505' || err.code === '23514' ? 'That name is taken. Try another one.' : 'That didn’t work. Try again in a minute.')); }
 };
 $('unshare').onclick = async () => {
-  try { await account.update({ slug: null }); saved.slug = null; idb('readwrite', o => o.put(saved, 'saved')).catch(() => {}); frame(); say(tr('Your link is off.')); }
-  catch (e) { console.warn(e); say(tr('That didn’t work. Try again in a minute.')); }
+  try {
+    while (linking) await new Promise(r => setTimeout(r, 100));
+    await account.removePictures(); await account.update({ slug: null, media: null });
+    Object.assign(saved, { slug: null, media: null, print: null, sent: null }); keepSaved(); $('name-form').hidden = true; frame(); say(tr('Your link is off.'));
+  } catch (e) { console.warn(e); say(tr('That didn’t work. Try again in a minute.')); }
 };
 
 /* ---------- language ---------- */
@@ -808,12 +879,20 @@ addEventListener('hashchange', () => start());
 addEventListener('popstate', () => { if (finished && stage === 'final') edit(); });
 let resizing; addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { drawOverview(); paint(); }); });
 
+// The photos that came with a shared video; one that's missing or slow is left out
+async function pictures(s, { media, owner }) {
+  if (!media?.photos || !/^[0-9a-f-]{36}$/.test(owner)) return;
+  await Promise.all(s.cities.map(async c => {
+    const n = media.photos[key(c)]; if (!Number.isInteger(n)) return;
+    try { const r = await fetch(account.pictureUrl(owner, `p${n}.jpg`, media.v), { signal: AbortSignal.timeout(8000) }); if (r.ok) { c.blob = await r.blob(); await hydrate(c); } } catch {}
+  }));
+}
 async function start() {
   pause(); dropVideo(); open = null; at = 0;
   let shared = location.hash.startsWith('#s=') ? unpack(location.hash.slice(3)) : null, lost = '';
   const name = location.pathname.match(/^\/([a-z0-9-]{3,30})\/?$/i)?.[1];
   if (name && !shared) {
-    try { const s = await account.shared(name); shared = s?.cities.length ? fromRows(s.title, s.cities) : null; lost = shared ? '' : tr('There’s no map at this link. Make your own here.'); }
+    try { const s = await account.shared(name); shared = s?.cities.length ? fromRows(s.title, s.cities) : null; if (shared) await pictures(shared, s); lost = shared ? '' : tr('There’s no map at this link. Make your own here.'); }
     catch (e) { console.warn(e); lost = tr('This map couldn’t be loaded. Check your connection and reload the page.'); }
     if (lost.length && !shared) $('q-help').textContent = lost;
   }

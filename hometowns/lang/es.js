@@ -41,9 +41,6 @@ Position in video | Posición en el vídeo
 Making your video | Creando tu vídeo
 Making your video: {0}% | Creando tu vídeo: {0} %
 Cancel | Cancelar
-Stopping | Parando
-Make the video | Crear el vídeo
-Share | Compartir
 Save video | Guardar vídeo
 Hoptowns now lives at hoptowns.com. | Hoptowns ahora está en hoptowns.com.
 Take my map and photos there | Llevar mi mapa y mis fotos allí
@@ -54,7 +51,6 @@ Share it on | Compartir en
 Post on {0} | Publicar en {0}
 Pick {0} in the list. | Elige {0} en la lista.
 Your video is ready. | Tu vídeo está listo.
-Copy link | Copiar enlace
 Your cities, notes and photos stay on this device. Nothing is uploaded. | Tus ciudades, notas y fotos se quedan en este dispositivo. No se sube nada.
 Example photos from Wikimedia Commons: | Fotos de ejemplo de Wikimedia Commons:
 names and licences | nombres y licencias
@@ -77,7 +73,7 @@ Sign in | Acceder
 Account | Cuenta
 Your account | Tu cuenta
 Close | Cerrar
-Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device. | Inicia sesión para guardar tus ciudades y notas en tu cuenta, abrirlas en cualquier dispositivo y tener un enlace corto para compartir. Las fotos se quedan en este dispositivo.
+Sign in to save your cities and notes to your account, open them on any device and get a short link to share. Photos stay on this device unless you share your video with a link. | Inicia sesión para guardar tus ciudades y notas en tu cuenta, abrirlas en cualquier dispositivo y tener un enlace corto para compartir. Las fotos se quedan en este dispositivo, salvo que compartas tu vídeo con un enlace.
 Continue with Google | Continuar con Google
 By signing in you agree to the | Al iniciar sesión aceptas los
 Signed in as {0}. | Sesión iniciada como {0}.
@@ -96,15 +92,13 @@ You’re signed out. Your map is still on this device. | Has cerrado sesión. Tu
 Delete the copy in your account and turn off your link? The map on this device stays. | ¿Borrar la copia de tu cuenta y desactivar tu enlace? El mapa de este dispositivo se queda.
 The saved copy is deleted and you’re signed out. | La copia guardada se borró y has cerrado sesión.
 That didn’t work. Try again in a minute. | No funcionó. Inténtalo de nuevo en un minuto.
-Your cities and notes are saved in your account. Photos stay on this device. | Tus ciudades y notas se guardan en tu cuenta. Las fotos se quedan en este dispositivo.
-Sign in to get a short link. | Inicia sesión para tener un enlace corto.
+Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link. | Tus ciudades y notas se guardan en tu cuenta. Las fotos se quedan en este dispositivo, salvo que compartas tu vídeo con un enlace.
 Pick your link | Elige tu enlace
 Get my link | Crear mi enlace
 Turn off my link | Desactivar mi enlace
 Use 3 to 30 letters, numbers or hyphens. | Usa de 3 a 30 letras, números o guiones.
 That name is taken. Try another one. | Ese nombre ya está en uso. Prueba con otro.
 Your link is ready: {0} | Tu enlace está listo: {0}
-Anyone with it can see your cities, years and notes, and the changes you make later. | Quien lo tenga puede ver tus ciudades, años y notas, y los cambios que hagas después.
 Copied: {0} | Copiado: {0}
 Your link is off. | Tu enlace está desactivado.
 There’s no map at this link. Make your own here. | No hay ningún mapa en este enlace. Haz el tuyo aquí.
@@ -136,20 +130,13 @@ Map of {0} | Mapa de {0}
 All of it | Todo
 Start | Inicio
 Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there. | Tu vídeo está listo, pero este navegador no puede crear el formato que necesita Instagram. Abre Hoptowns en Chrome o Safari para conseguir uno que funcione.
-Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there. | Toca Compartir y elige Instagram, TikTok, WhatsApp u otra app. Allí puedes añadir una canción.
-Your video is ready. Add a song when you post it. | Tu vídeo está listo. Añade una canción al publicarlo.
 This browser can’t make videos. Open Hoptowns in an up-to-date Chrome or Safari. | Este navegador no puede crear vídeos. Abre Hoptowns en un Chrome o Safari actualizado.
 The video stopped before it was finished. Close other tabs and try again. | El vídeo se detuvo antes de terminar. Cierra otras pestañas e inténtalo de nuevo.
 Sharing didn’t open. Save the video and post it from Instagram. | No se abrió el menú de compartir. Guarda el vídeo y publícalo desde Instagram.
 press Create, then choose hoptowns.mp4 | pulsa Crear y elige hoptowns.mp4
 choose hoptowns.mp4 | elige hoptowns.mp4
-add hoptowns.mp4 to the post | añade hoptowns.mp4 a la publicación
-open a chat and attach hoptowns.mp4 | abre un chat y adjunta hoptowns.mp4
 Make yours: {0} | Haz el tuyo: {0}
 The video is saved and a caption is copied. In {0}, {1}. | El vídeo está guardado y el texto copiado. En {0}, {1}.
-Link copied. Anyone with it can see your cities, years and notes. | Enlace copiado. Quien lo tenga puede ver tus ciudades, años y notas.
-Photos aren’t included. | Las fotos no se incluyen.
-Copy this link to your story: | Copia este enlace a tu historia:
 Opening the payment page | Abriendo la página de pago
 The payment page didn’t open. You haven’t been charged. Try again in a minute. | La página de pago no se abrió. No se te ha cobrado nada. Inténtalo de nuevo en un minuto.
 Payments aren’t open yet. Your story is saved, so you can add more cities later. | Los pagos aún no están abiertos. Tu historia está guardada, puedes añadir más ciudades después.
@@ -200,4 +187,13 @@ First real winter | El primer invierno de verdad
 The smallest kitchen of my life | La cocina más pequeña de mi vida
 Got lost every single day | Me perdí todos los días
 Home, for now | Mi hogar, por ahora
+Share with a link | Compartir con un enlace
+Open {0} | Abrir {0}
+Getting your link ready | Preparando tu enlace
+Sign in to share your video with a link. | Inicia sesión para compartir tu vídeo con un enlace.
+Change the name | Cambiar el nombre
+Copy | Copiar
+Anyone with the link can see your video, photos and notes, and the changes you make later. | Quien tenga el enlace puede ver tu vídeo, tus fotos y tus notas, y los cambios que hagas después.
+Watch my video: {0} | Mira mi vídeo: {0}
+Your post is open in {0}, with the link to your video. | Tu publicación está abierta en {0}, con el enlace a tu vídeo.
 `;

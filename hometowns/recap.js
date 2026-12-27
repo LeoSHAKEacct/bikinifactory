@@ -295,4 +295,15 @@ export function build(story) {
   return { duration, draw, legs: scenes.map(s => [s.t0, s.t1, s.t2]), arrivals: scenes.map(s => s.t1), holdAt: i => scenes[i] ? Math.min(scenes[i].t2 - .05, scenes[i].t1 + 1.3) : 0, outAt };
 }
 
+// The picture networks show next to a shared link, 1200 × 630
+export function shareCard(ctx, story) {
+  const w = 1200, h = 630, th = THEME, pts = layout(story.cities), cam = fit(pts, w, h, { x: 110, y: 230, w: w - 220, h: h - 330 }, .12), s = w / cam.w;
+  const P = (x, y) => [w / 2 + (x - cam.x) * s, h / 2 + (y - cam.y) * s];
+  drawMap(ctx, cam, w, h, th.scenes[0], th, .7);
+  drawTrails(ctx, pts, P, th, 1);
+  drawPlaces(ctx, pts, P, th, .8, [16, 190, w - 16, h - 90]);
+  plate(ctx, { cx: w / 2, top: 34, text: story.title || tr('Everywhere I’ve lived'), size: 104, max: 960, lines: 1, bg: th.plate, fg: th.onPlate });
+  plate(ctx, { cx: w / 2, top: h - 78, text: 'hoptowns.com', size: 42, max: 500, lines: 1, bg: th.tag, fg: th.onTag, weight: 700 });
+}
+
 export const fontsReady = () => Promise.all([`800 100px ${SIGN}`, `600 40px ${SIGN}`, `650 40px ${TEXT}`].flatMap(f => [document.fonts.load(f), document.fonts.load(f, 'ął')]));

@@ -14,4 +14,4 @@ async function claim(token, ids) {
   const r = await fetch(PACKS + '?on_conflict=session_id', { method: 'POST', headers: { ...head(token), Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify(ids.map(session_id => ({ session_id }))) });
   if (!r.ok) throw new Error('claim ' + r.status);
 }
-module.exports = { bearer, packs, claim };
+module.exports = { API, KEY, bearer, packs, claim };

@@ -1,7 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/:name([A-Za-z0-9-]{3,30})", "destination": "/" }],
+  "rewrites": [
+    { "source": "/:name([A-Za-z0-9-]{3,30})", "has": [{ "type": "header", "key": "user-agent", "value": ".*(LinkedInBot|Twitterbot|facebookexternalhit|WhatsApp|Slackbot|TelegramBot|Discordbot|Pinterest|redditbot).*" }], "destination": "/api/card?name=:name" },
+    { "source": "/:name([A-Za-z0-9-]{3,30})", "destination": "/" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },

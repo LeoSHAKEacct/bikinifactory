@@ -19,13 +19,15 @@ export async function makeVideo(recap, onProgress, signal) {
     const quit = () => { if (signal.aborted) throw new DOMException('Cancelled', 'AbortError'); };
     const frames = Math.floor(recap.duration * FPS);
     let breath = performance.now();
+    // A message, not a timer: timers slow down to one a second in a tab that isn't in front
+    const { port1, port2 } = new MessageChannel(), pause = () => new Promise(r => { port1.onmessage = r; port2.postMessage(0); });
     for (let f = 0; f < frames; f++) {
       quit();
       recap.draw(ctx, f / FPS);
       await video.add(f / FPS, 1 / FPS);
-      if (performance.now() - breath > 60) { onProgress(f / frames); await new Promise(r => setTimeout(r)); breath = performance.now(); }
+      if (performance.now() - breath > 12) { onProgress(f / frames); await pause(); breath = performance.now(); }
     }
-    await output.finalize();
+    port1.close(); await output.finalize();
   } catch (e) { await output.cancel().catch(() => {}); throw e; }
   return { file: new File([output.target.buffer], 'hoptowns.mp4', { type: 'video/mp4' }), instagramReady: codec === 'avc' };
 }

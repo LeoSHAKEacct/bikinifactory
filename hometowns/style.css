@@ -156,9 +156,12 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 #ready{margin:4px 0 0;flex-basis:100%;outline:none}
 .back{border-color:#17348c}
 .nets{flex-basis:100%}
-.nets p{font-weight:650;margin:6px 0}
-#net-list{display:flex;flex-wrap:wrap;gap:8px}
-#net-list .mini{border-color:#17348c}
+.nets h3{font:650 17px/1.3 var(--text);margin:4px 0 10px}
+#net-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#net-list .btn{padding:8px 6px}
+#net-list svg{width:22px;height:22px;fill:currentColor;margin-right:10px;flex:none}
+.mine{flex-basis:100%;display:grid;gap:10px}
+.mine>a{color:inherit;justify-self:start;font-weight:700;font-size:18px;overflow-wrap:anywhere}
 
 .fill{margin-top:22px;background:#fff;color:#17348c;border-radius:14px;padding:18px 16px}
 .fill h2{margin:0 0 6px;font:800 34px/1 var(--sign);text-transform:uppercase}
@@ -177,8 +180,6 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .tools .mini:last-child:is(#found-no){margin-left:0}
 
 .go,.progress{flex-basis:100%;display:flex;gap:10px;margin-top:4px}
-.go{position:sticky;bottom:0;z-index:3;background:var(--sea);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
-.done{display:contents}
 .go{flex-wrap:wrap}
 .go .btn{flex:1 0 auto;padding:8px 12px}
 .progress{align-items:center;flex-wrap:wrap}
@@ -207,7 +208,7 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
   #player{margin-top:34px}
   .phone{width:min(100%,300px)}
   [data-stage=final] #player{margin-top:18px}
-  [data-stage=final] .phone{width:min(100% - 16px,calc((100dvh - 340px)*9/16))}
+  [data-stage=final] .phone{width:min(100% - 16px,max(150px,calc((100dvh - 460px)*9/16)))}
 }
 @media (min-width:900px){
   .page{padding-bottom:60px}
@@ -233,10 +234,9 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
 .with-phone img{width:100px;height:auto;flex:none;margin:-34px -4px -14px 0}
 .fine{margin-top:10px;font-size:12px;line-height:1.5;color:var(--soft)}
 .fine p{margin:0}
-#account-open,#account-final{display:inline-block;max-width:min(9.5rem,27vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#account-open,#account-final{display:inline-block;max-width:min(9.5rem,34vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .help-me .tip{font-weight:600}
 [data-stage=edit] .help-me{margin:22px 0 20px}
 [data-stage=edit] .fill{margin:22px 0 20px}
-#net-list .mini svg{width:18px;height:18px;fill:currentColor;margin-right:8px;flex:none}
 .moved:not([hidden]){position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:10px 16px;background:var(--ink);color:#fff}
 .moved p{margin:0;font-weight:600}
