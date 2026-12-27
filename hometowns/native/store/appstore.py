@@ -69,13 +69,13 @@ def version(a):
 
 NOTES = '''Hoptowns makes a short map video of the cities a person has lived in.
 
-How to try it: press "Add a city by hand", type a city and a year, add two or more, then press "Make my video". No account is needed for any of this.
+How to try it: a short film opens the app; press "Get started", then "Not now" to go on without an account. Press "Add a city myself", type a city and pick it, add two or more with the yellow + button, then open the Video tab. No account is needed for any of this.
 
 Photos: "Find my cities in my photos" reads, on the phone, where and when the photos were taken and whether there is a face in them, to suggest cities and a good photo for each. It does not recognise who anyone is, and stores nothing about faces. Nothing is uploaded by it. People can also refuse and add cities by hand.
 
-Purchases: the first 5 cities are free. Making a video with more than 5 shows a button to buy 5 more. pack01 to pack19 are the same thing bought again (each adds 5 cities, up to 100). "Restore purchases" is in the same box.
+Purchases: the first 5 cities are free. Making a video with more than 5 shows a button to buy 5 more. pack01 to pack19 are the same thing bought again (each adds 5 cities, up to 100). "Restore purchases" is there and in the You tab.
 
-Accounts are optional (Sign in with Apple or Google, to keep the map and share it with a link). In the account box, "Delete my account" deletes the Hoptowns account there and then: the map, the photos, the shared link and the pack references. No email or call is needed.'''
+Accounts are optional (Sign in with Apple or Google, to keep the map and share it with a link). In the You tab, "Delete my account" deletes the Hoptowns account there and then: the map, the photos, the shared link and the pack references. No email or call is needed.'''
 
 def page():
     a = app(); v, first = version(a); print('app and version found')

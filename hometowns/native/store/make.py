@@ -7,8 +7,8 @@ text='''Every city you’ve lived in, on one map.
 
 Add your cities and years, and Hoptowns turns them into a short video: your route drawn across the world, city by city, with your own photos. Then share it on Instagram, TikTok or anywhere you like.
 
-LET YOUR PHONE REMEMBER
-Can’t remember the years? Hoptowns can look at where and when your photos were taken and suggest the cities you lived in. It looks for places with photos over at least two months, so trips stay out. This happens on your phone.
+YOUR PHOTOS KNOW
+Can’t remember the years? Hoptowns can look at where and when your photos were taken and suggest the cities you lived in. It looks for places with photos over at least two months, so trips stay out. Then it picks the best photos with a face in them for each city, and you choose. This happens on your phone.
 
 VIDEO OR CAROUSEL
 Get a vertical video for Reels and Stories, or a set of pictures for a carousel post.
@@ -29,8 +29,8 @@ text='''Todas las ciudades en las que has vivido, en un solo mapa.
 
 Añade tus ciudades y años, y Hoptowns los convierte en un vídeo corto: tu ruta por el mundo, ciudad a ciudad, con tus propias fotos. Después compártelo en Instagram, TikTok o donde quieras.
 
-QUE SE ACUERDE TU MÓVIL
-¿No recuerdas los años? Hoptowns puede mirar dónde y cuándo se hicieron tus fotos y sugerirte las ciudades en las que viviste. Busca lugares con fotos durante al menos dos meses, así que los viajes quedan fuera. Todo ocurre en tu móvil.
+TUS FOTOS LO SABEN
+¿No recuerdas los años? Hoptowns puede mirar dónde y cuándo se hicieron tus fotos y sugerirte las ciudades en las que viviste. Busca lugares con fotos durante al menos dos meses, así que los viajes quedan fuera. Luego elige las mejores fotos con una cara en cada ciudad, y tú decides. Todo ocurre en tu móvil.
 
 VÍDEO O CARRUSEL
 Un vídeo vertical para Reels y Stories, o una serie de imágenes para una publicación en carrusel.
@@ -51,8 +51,8 @@ text='''Toutes les villes où tu as vécu, sur une seule carte.
 
 Ajoute tes villes et tes années, et Hoptowns en fait une courte vidéo : ton trajet à travers le monde, ville après ville, avec tes propres photos. Partage-la ensuite sur Instagram, TikTok ou ailleurs.
 
-LAISSE TON TÉLÉPHONE SE SOUVENIR
-Tu ne te rappelles plus les années ? Hoptowns peut regarder où et quand tes photos ont été prises et te proposer les villes où tu as vécu. L’app cherche les lieux avec des photos sur au moins deux mois, donc pas les voyages. Tout se passe sur ton téléphone.
+TES PHOTOS LE SAVENT
+Tu ne te rappelles plus les années ? Hoptowns peut regarder où et quand tes photos ont été prises et te proposer les villes où tu as vécu. L’app cherche les lieux avec des photos sur au moins deux mois, donc pas les voyages. Ensuite, elle choisit les meilleures photos avec un visage dans chaque ville, et tu décides. Tout se passe sur ton téléphone.
 
 VIDÉO OU CARROUSEL
 Une vidéo verticale pour les Reels et les Stories, ou une série d’images pour un carrousel.
@@ -73,8 +73,8 @@ text='''Jede Stadt, in der du gelebt hast, auf einer Karte.
 
 Trag deine Städte und Jahre ein, und Hoptowns macht daraus ein kurzes Video: deine Route um die Welt, Stadt für Stadt, mit deinen eigenen Fotos. Teile es dann auf Instagram, TikTok oder wo du willst.
 
-DEIN HANDY ERINNERT SICH
-Du weißt die Jahre nicht mehr? Hoptowns kann nachsehen, wo und wann deine Fotos entstanden sind, und dir Städte vorschlagen, in denen du gelebt hast. Gesucht wird nach Orten mit Fotos über mindestens zwei Monate, Reisen bleiben also draußen. Das passiert auf deinem Handy.
+DEINE FOTOS WISSEN ES
+Du weißt die Jahre nicht mehr? Hoptowns kann nachsehen, wo und wann deine Fotos entstanden sind, und dir Städte vorschlagen, in denen du gelebt hast. Gesucht wird nach Orten mit Fotos über mindestens zwei Monate, Reisen bleiben also draußen. Dann sucht die App für jede Stadt die besten Fotos mit einem Gesicht aus, und du entscheidest. Das passiert auf deinem Handy.
 
 VIDEO ODER KARUSSELL
 Ein Hochkantvideo für Reels und Storys oder eine Bilderreihe für einen Karussell-Beitrag.
@@ -95,8 +95,8 @@ text='''Tutte le città in cui hai vissuto, su un’unica mappa.
 
 Aggiungi le tue città e gli anni, e Hoptowns li trasforma in un breve video: il tuo percorso nel mondo, città dopo città, con le tue foto. Poi condividilo su Instagram, TikTok o dove vuoi.
 
-LASCIA RICORDARE AL TELEFONO
-Non ricordi gli anni? Hoptowns può guardare dove e quando sono state scattate le tue foto e suggerirti le città in cui hai vissuto. Cerca i luoghi con foto per almeno due mesi, quindi i viaggi restano fuori. Avviene sul tuo telefono.
+LE TUE FOTO LO SANNO
+Non ricordi gli anni? Hoptowns può guardare dove e quando sono state scattate le tue foto e suggerirti le città in cui hai vissuto. Cerca i luoghi con foto per almeno due mesi, quindi i viaggi restano fuori. Poi sceglie le foto migliori con un volto in ogni città, e decidi tu. Avviene sul tuo telefono.
 
 VIDEO O CAROSELLO
 Un video verticale per Reel e Storie, oppure una serie di immagini per un post a carosello.
@@ -117,8 +117,8 @@ text='''Elke stad waar je hebt gewoond, op één kaart.
 
 Voeg je steden en jaren toe en Hoptowns maakt er een korte video van: jouw route over de wereld, stad voor stad, met je eigen foto’s. Deel hem daarna op Instagram, TikTok of waar je maar wilt.
 
-LAAT JE TELEFOON HET ONTHOUDEN
-Weet je de jaren niet meer? Hoptowns kan kijken waar en wanneer je foto’s zijn gemaakt en de steden voorstellen waar je hebt gewoond. Er wordt gezocht naar plekken met foto’s over minstens twee maanden, dus reizen vallen af. Dat gebeurt op je telefoon.
+JE FOTO’S WETEN HET
+Weet je de jaren niet meer? Hoptowns kan kijken waar en wanneer je foto’s zijn gemaakt en de steden voorstellen waar je hebt gewoond. Er wordt gezocht naar plekken met foto’s over minstens twee maanden, dus reizen vallen af. Daarna kiest de app voor elke stad de beste foto’s met een gezicht erop, en jij beslist. Dat gebeurt op je telefoon.
 
 VIDEO OF CARROUSEL
 Een staande video voor Reels en Stories, of een reeks beelden voor een carrouselpost.
@@ -139,8 +139,8 @@ text='''Todas as cidades em que você morou, em um só mapa.
 
 Adicione suas cidades e anos, e o Hoptowns transforma tudo em um vídeo curto: sua rota pelo mundo, cidade por cidade, com as suas fotos. Depois compartilhe no Instagram, no TikTok ou onde quiser.
 
-DEIXE O CELULAR LEMBRAR
-Não lembra dos anos? O Hoptowns pode ver onde e quando suas fotos foram tiradas e sugerir as cidades em que você morou. Ele procura lugares com fotos por pelo menos dois meses, então viagens ficam de fora. Isso acontece no seu celular.
+SUAS FOTOS SABEM
+Não lembra dos anos? O Hoptowns pode ver onde e quando suas fotos foram tiradas e sugerir as cidades em que você morou. Ele procura lugares com fotos por pelo menos dois meses, então viagens ficam de fora. Depois escolhe as melhores fotos com um rosto em cada cidade, e você decide. Isso acontece no seu celular.
 
 VÍDEO OU CARROSSEL
 Um vídeo vertical para Reels e Stories, ou uma série de imagens para um post em carrossel.
@@ -161,8 +161,8 @@ text='''Todas as cidades onde já viveste, num só mapa.
 
 Junta as tuas cidades e anos, e o Hoptowns transforma tudo num vídeo curto: a tua rota pelo mundo, cidade a cidade, com as tuas fotos. Depois partilha-o no Instagram, no TikTok ou onde quiseres.
 
-DEIXA O TELEMÓVEL LEMBRAR-SE
-Não te lembras dos anos? O Hoptowns pode ver onde e quando as tuas fotos foram tiradas e sugerir as cidades onde viveste. Procura locais com fotos durante pelo menos dois meses, por isso as viagens ficam de fora. Isto acontece no teu telemóvel.
+AS TUAS FOTOS SABEM
+Não te lembras dos anos? O Hoptowns pode ver onde e quando as tuas fotos foram tiradas e sugerir as cidades onde viveste. Procura locais com fotos durante pelo menos dois meses, por isso as viagens ficam de fora. Depois escolhe as melhores fotos com um rosto em cada cidade, e tu decides. Isto acontece no teu telemóvel.
 
 VÍDEO OU CARROSSEL
 Um vídeo vertical para Reels e Stories, ou uma série de imagens para uma publicação em carrossel.

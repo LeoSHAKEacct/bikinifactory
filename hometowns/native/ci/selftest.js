@@ -9,7 +9,7 @@ addEventListener('error', e => say('ERROR', e.message)); addEventListener('unhan
     say('origin', location.origin, 'secure', isSecureContext, 'subtle', !!crypto.subtle, 'encoder', typeof VideoEncoder, navigator.userAgent);
     let looked = 0, seen = 0; const ask = Capacitor.nativePromise.bind(Capacitor);
     Capacitor.nativePromise = async (p, m, o) => { const r = await ask(p, m, o); if (m === 'faces') { looked += o.ids.length; seen += Object.keys(r.faces).length; say('face', JSON.stringify(Object.values(r.faces)[0] || null)); } return r; };
-    await until('the film', () => !$('hello').hidden); await shot('1-film'); await until('the sign-in screen', () => $('hello').dataset.step === 'in'); await shot('2-sign-in');
+    await until('the film', () => $('hello') && !$('hello').hidden); await shot('1-film'); await until('the sign-in screen', () => $('hello').dataset.step === 'in'); await shot('2-sign-in');
     $('hello-later').click(); await until('the app', () => $('hello').hidden && document.body.dataset.stage === 'landing'); await wait(1500); await shot('3-start');
     say('asking'); $('find').click(); await until('cities', () => document.querySelector('#found li'), 90);
     say('found', [...document.querySelectorAll('#found li')].map(l => l.innerText.replace(/\s+/g, ' ')).join(' / '));

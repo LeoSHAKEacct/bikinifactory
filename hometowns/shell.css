@@ -77,7 +77,7 @@ body:has(#q:focus) #tabs{visibility:hidden}
 .app #fill:has(#fill-ways[hidden]):has(#fill-found[hidden]) #fill-say{font:900 clamp(38px,11vw,54px)/.9 var(--sign);text-transform:uppercase;margin:12vh 0 26px}
 .app #fill #to-settings{width:100%}
 .app .found img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none}
-.app .found .who b{font-size:calc(clamp(30px,8.6vw,42px)*var(--fit,1))}
+.app .found .who b{font-size:calc(clamp(26px,7.6vw,38px)*var(--fit,1))}
 .app .found .yrs{font-size:25px;min-width:66px;padding-inline:9px}
 .app .found li:has(input:not(:checked)) :is(img,.who,.yrs){opacity:.4}
 .app #fill-found .tools{position:sticky;bottom:calc(-20px - var(--low));margin:0 -20px calc(-20px - var(--low));padding:12px 20px calc(16px + var(--low));background:var(--sea);display:grid}

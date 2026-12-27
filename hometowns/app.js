@@ -393,7 +393,7 @@ function paint() {
   if (!recap) return;
   const cv = $('screen'), w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1));
   if (!w) return;
-  if (cv.width !== w) { cv.width = w; cv.height = Math.round(w * H / W); }
+  if (cv.width !== w || cv.height !== Math.round(w * H / W)) { cv.width = w; cv.height = Math.round(w * H / W); }
   ctx2.setTransform(w / W, 0, 0, w / W, 0, 0);
   recap.draw(ctx2, at);
   moveRoute();
