@@ -1,6 +1,7 @@
 import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
 import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, fontsReady } from './recap.js';
 import { LANGS, lang, setLang, tr, place, translatePage } from './lang.js';
+import { MARKS } from './marks.js';
 import * as account from './account.js';
 
 const $ = id => document.getElementById(id);
@@ -303,7 +304,7 @@ function frame() {
   $('where').textContent = tr(account.user() ? 'Your cities and notes are saved in your account. Photos stay on this device.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
   $('unshare').hidden = !saved?.slug || stage !== 'final';
   $('make').hidden = !n || visiting || busy || !!video || over;
-  $('link').hidden = !n || visiting || busy || over;
+  $('link').hidden = !n || visiting || busy || over; $('nets').hidden = $('link').hidden;
   drawOverview();
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
 }
@@ -417,29 +418,30 @@ function edit() { dropVideo(); finished = false; save(); renderList(); frame(); 
 $('back').onclick = edit;
 
 /* ---------- making and sharing the video ---------- */
-let busy = false, video = null, stop = null;
+let busy = false, video = null, stop = null, target = null; // target: the network they picked before the video was made
+const phoneShare = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video] });
 const say = t => { $('say').textContent = t; };
 function dropVideo() {
   stop?.abort();
   if (video) { URL.revokeObjectURL($('save').href); video = null; }
-  $('done').hidden = true; say('');
+  $('done').hidden = true; target = null; say('');
 }
 $('make').onclick = async () => {
   if (story.cities.length > limit()) return;
   pause(); say(''); busy = true; stop = new AbortController(); const mine = stop;
-  $('make').hidden = $('link').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = tr('Making your video');
+  $('make').hidden = $('link').hidden = $('nets').hidden = true; $('progress').hidden = false; $('meter').value = 0; $('pct').textContent = tr('Making your video');
   let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
   try {
     const { makeVideo } = await import('./export.js');
     const res = await makeVideo(recap, p => { $('meter').value = p; $('pct').textContent = tr('Making your video: {0}%', Math.round(p * 100)); }, mine.signal);
     if (mine.signal.aborted) return;
     video = res.file; $('save').href = URL.createObjectURL(video); $('done').hidden = false;
-    // Phones hand the video straight to the apps; computers get each site's own upload page
-    const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [video] });
-    $('share').hidden = !canShare; $('nets').hidden = canShare; $('save').classList.toggle('quiet', canShare);
+    const canShare = phoneShare();
+    $('post').hidden = !target; if (target) $('post').textContent = tr('Post on {0}', target[0]);
+    $('share').hidden = !canShare || !!target; $('save').classList.toggle('quiet', canShare || !!target);
     say(!res.instagramReady ? tr('Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.')
-      : canShare ? tr('Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there.') : tr('Your video is ready. Add a song when you post it.'));
-    (canShare ? $('share') : $('save')).focus();
+      : target ? tr('Your video is ready.') : canShare ? tr('Tap Share and pick Instagram, TikTok, WhatsApp or any other app. You can add a song there.') : tr('Your video is ready. Add a song when you post it.'));
+    $(target ? 'post' : canShare ? 'share' : 'save').focus();
   } catch (e) {
     if (e.name !== 'AbortError') {
       console.error(e);
@@ -456,17 +458,29 @@ $('share').onclick = async () => {
 const NETS = [
   ['Instagram', () => 'https://www.instagram.com/', 'press Create, then choose hoptowns.mp4'],
   ['TikTok', () => 'https://www.tiktok.com/upload', 'choose hoptowns.mp4'],
-  ['YouTube', () => 'https://www.youtube.com/upload', 'choose hoptowns.mp4'],
-  ['Facebook', () => 'https://www.facebook.com/reels/create', 'choose hoptowns.mp4'],
+  ['LinkedIn', () => 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(caption()), 'add hoptowns.mp4 to the post'],
   ['X', () => 'https://x.com/intent/post?text=' + encodeURIComponent(caption()), 'add hoptowns.mp4 to the post'],
+  ['Facebook', () => 'https://www.facebook.com/reels/create', 'choose hoptowns.mp4'],
+  ['YouTube', () => 'https://www.youtube.com/upload', 'choose hoptowns.mp4'],
   ['WhatsApp', () => 'https://web.whatsapp.com/', 'open a chat and attach hoptowns.mp4'],
 ];
 const caption = () => [story.title || tr('Everywhere I’ve lived'), tr('Make yours: {0}', location.origin)].join('\n');
-$('net-list').append(...NETS.map(([name, page, how]) => el('button', { className: 'mini', type: 'button', textContent: name, onclick: () => {
+// No website can hand a video straight to one app: phones offer their share menu, computers get the file and the network's upload page
+async function post([name, page, how]) {
   navigator.clipboard?.writeText(caption()).catch(() => {});
+  if (phoneShare()) { say(tr('Pick {0} in the list.', name)); return $('share').onclick(); }
   $('save').click(); window.open(page(), '_blank', 'noopener');
   say(tr('The video is saved and a caption is copied. In {0}, {1}.', name, tr(how)));
-} })));
+}
+$('net-list').append(...NETS.map(net => {
+  const b = el('button', { className: 'mini', type: 'button', onclick: () => {
+    if (video) return post(net);
+    target = net; $('make').onclick(); // browsers only open other pages on a tap, so the finished video asks for one more
+  } });
+  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARKS[net[0]]}"/></svg>`; b.append(net[0]);
+  return b;
+}));
+$('post').onclick = () => post(target);
 $('link').onclick = async () => {
   if (account.user()) {
     if (saved?.slug) return copyShort();
@@ -824,5 +838,43 @@ await start();
 restoreFound();
 try { if (await account.finishSignIn()) welcome = true; }
 catch (e) { console.warn(e); drawAccount(); openAccount(tr('Signing in didn’t work. Try again.')); }
-drawAccount(); frame(); checkPacks(); sync();
+drawAccount(); frame(); checkPacks(); const synced = sync();
+
+/* ---------- moving from the old address: photos live in the browser per address, so one tab hands them to the other ---------- */
+const local = location.hostname === 'localhost', OLD = local ? 'http://localhost:8125' : 'https://hometowns.vercel.app', NEW = local ? 'http://localhost:8124' : SITE;
+if (location.origin === OLD && !visiting && story.cities.length) {
+  $('moved').hidden = false;
+  $('move').onclick = () => {
+    const tab = window.open(NEW + '/#move'); if (!tab) return location.assign(NEW);
+    const answer = async e => {
+      if (e.origin !== NEW || e.source !== tab || e.data !== 'hoptowns-ready') return;
+      removeEventListener('message', answer);
+      const photos = await Promise.all(story.cities.map(async c => c.blob ? { type: c.blob.type, data: await c.blob.arrayBuffer() } : null));
+      tab.postMessage({ hoptowns: 1, title: story.title, cities: rows(story), photos, finished }, NEW);
+    };
+    addEventListener('message', answer);
+  };
+}
+if (location.origin === NEW && location.hash === '#move') {
+  history.replaceState(null, '', location.pathname);
+  const tell = t => { $('moved').hidden = false; $('move').hidden = true; $('moved').firstElementChild.textContent = t; };
+  tell(tr('Bringing your map and photos over'));
+  await synced;
+  const none = setTimeout(() => tell(tr('Nothing came over. Go back to the old page and press the button again.')), 15000);
+  const receive = async e => {
+    if (e.origin !== OLD || e.source !== opener || e.data?.hoptowns !== 1 || !Array.isArray(e.data.cities) || !Array.isArray(e.data.photos)) return;
+    removeEventListener('message', receive); clearTimeout(none);
+    const { cities: list, photos } = e.data;
+    if (!story.cities.length) { story = { ...fromRows(e.data.title, list), finished: !!e.data.finished }; finished = story.finished; $('title').value = story.title; }
+    let n = 0; const want = c => list.findIndex((r, i) => photos[i] && r[0] === c.name && r[1] === c.cc && (r[4] || undefined) === c.from);
+    for (const c of story.cities) {
+      const i = c.blob ? -1 : want(c); if (i < 0) continue;
+      try { c.blob = await shrink(new Blob([photos[i].data], { type: photos[i].type })); await hydrate(c); if (c.blob) n++; } catch {}
+      photos[i] = null;
+    }
+    changed(); await flush(); renderList(); frame(); rebuild(); tell(tr('Done. {0} photos came over.', n));
+  };
+  addEventListener('message', receive);
+  opener?.postMessage('hoptowns-ready', OLD);
+}
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

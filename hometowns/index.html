@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="moved" id="moved" hidden><p>Hoptowns now lives at hoptowns.com.</p><button class="mini" id="move" type="button">Take my map and photos there</button></div>
 <div class="page">
   <main id="story">
     <header class="bar">
@@ -126,9 +127,9 @@
       <div class="go">
         <button class="btn" id="make" hidden>Make the video</button>
         <div class="done" id="done" hidden>
+          <button class="btn" id="post" hidden></button>
           <button class="btn" id="share">Share</button>
           <a class="btn quiet" id="save" download="hoptowns.mp4">Save video</a>
-          <div class="nets" id="nets"><p>Post it to</p><div id="net-list"></div></div>
         </div>
         <button class="btn quiet" id="link" hidden>Copy link</button>
       </div>
@@ -138,6 +139,7 @@
         <button class="mini solid">Get my link</button>
       </form>
       <p id="say" class="help" role="status"></p>
+      <div class="nets" id="nets" hidden><p>Share it on</p><div id="net-list"></div></div>
       <button class="mini" id="unshare" type="button" hidden>Turn off my link</button>
     </div>
   </aside>

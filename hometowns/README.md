@@ -21,3 +21,5 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
   `hoptowns_slug_ok` constraint.
 - Everyone can add up to 100 cities; making or sharing a video with more than 5 is what's paid, all missing packs in one payment (`metadata.packs`).
 - Page words in English, Portuguese and Spanish: `lang.js`.
+- Moving from hometowns.vercel.app: photos live in the browser per address, so a bar there opens hoptowns.com and hands the map over with
+  `postMessage` between the two tabs (end of `app.js`). Nothing passes through a server.

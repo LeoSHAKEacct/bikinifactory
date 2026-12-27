@@ -46,7 +46,15 @@ Stopping | A parar | Parando
 Make the video | Criar o vídeo | Crear el vídeo
 Share | Partilhar | Compartir
 Save video | Guardar vídeo | Guardar vídeo
-Post it to | Publicar em | Publicar en
+Hoptowns now lives at hoptowns.com. | O Hoptowns mudou-se para hoptowns.com. | Hoptowns ahora está en hoptowns.com.
+Take my map and photos there | Levar o meu mapa e as fotos para lá | Llevar mi mapa y mis fotos allí
+Bringing your map and photos over | A trazer o teu mapa e as fotos | Trayendo tu mapa y tus fotos
+Done. {0} photos came over. | Pronto. Vieram {0} fotos. | Listo. Han llegado {0} fotos.
+Nothing came over. Go back to the old page and press the button again. | Não veio nada. Volta à página antiga e carrega outra vez no botão. | No ha llegado nada. Vuelve a la página antigua y pulsa el botón otra vez.
+Share it on | Partilhar no | Compartir en
+Post on {0} | Publicar no {0} | Publicar en {0}
+Pick {0} in the list. | Escolhe {0} na lista. | Elige {0} en la lista.
+Your video is ready. | O teu vídeo está pronto. | Tu vídeo está listo.
 Copy link | Copiar link | Copiar enlace
 Your cities, notes and photos stay on this device. Nothing is uploaded. | As tuas cidades, notas e fotos ficam neste aparelho. Nada é enviado. | Tus ciudades, notas y fotos se quedan en este dispositivo. No se sube nada.
 Example photos from Wikimedia Commons: | Fotos de exemplo da Wikimedia Commons: | Fotos de ejemplo de Wikimedia Commons:
