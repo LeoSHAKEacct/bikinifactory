@@ -226,6 +226,7 @@ Anyone with the code can watch it. | Wie de code heeft, kan het bekijken.
 Use this computer | Deze computer gebruiken
 Back | Terug
 Better on the app | Beter in de app
+Report this | Dit melden
 Restore purchases | Aankopen herstellen
 There was nothing to bring back. | Er was niets om te herstellen.
 None of your photos have a place saved in them. | In geen van je foto’s is een plaats opgeslagen.

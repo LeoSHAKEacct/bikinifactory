@@ -327,7 +327,7 @@ function frame() {
 if (over) drawBill(n); $('restore').hidden = !phone.app;
   if (over) (stage === 'final' ? $('lock') : $('add')).after($('more'));
   $('ask').textContent = n ? tr('Where did you move next?') : tr('Where does your story start?');
-  $('visitor').hidden = !visiting;
+  $('visitor').hidden = !visiting; if (visiting) $('report').href = 'mailto:contact@shakeapp.today?subject=' + encodeURIComponent('Report: hoptowns.com' + location.pathname);
   $('title-field').hidden = visiting;
   $('shared-title').className = visiting ? 'sr shown' : 'sr';
   $('shared-title').textContent = story.title || tr('Everywhere I’ve lived');
