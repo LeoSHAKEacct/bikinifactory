@@ -19,12 +19,23 @@ async function sales() {
   return { cents: cents - back, back, count, people: people.size, more: true };
 }
 
+// Free codes: { device, codes: { make, note, uses } or { stop } or {} } answers with all of them
+async function codes(device, { make, note, uses, stop }) {
+  const r = await fetch(API + '/rest/v1/rpc/hoptowns_admin_codes', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ device, make: typeof make === 'string' ? make.slice(0, 40) : null, note: String(note || '').slice(0, 60), uses: Math.min(10000, Math.max(1, parseInt(uses, 10) || 1)), stop: typeof stop === 'string' ? stop.slice(0, 20) : null }) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.message || r.status);
+  return j;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   let body = req.body; if (typeof body === 'string') try { body = JSON.parse(body); } catch { body = null; }
   const text = v => typeof v === 'string' && v.length <= 100 ? v : null, code = text(body?.code), device = text(body?.device);
   if (!code && !device) return res.status(401).json({ error: 'code' });
+  if (body.codes && typeof body.codes === 'object') {
+    try { const j = await codes(device, body.codes); return res.status(j.error === 'code' ? 401 : j.error ? 400 : 200).json(j); }
+    catch (e) { console.error('admin', e.message); return res.status(502).json({ error: 'database' }); }
+  }
   let numbers;
   try {
     const r = await fetch(API + '/rest/v1/rpc/hoptowns_admin_numbers', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device }) });

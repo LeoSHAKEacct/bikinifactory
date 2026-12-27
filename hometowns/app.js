@@ -501,7 +501,7 @@ function play() {
   requestAnimationFrame(tick); soundtrack();
 }
 function pause() { playing = false; soundtrack(); document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', tr('Play')); }
-document.addEventListener('visibilitychange', () => document.hidden ? pause() : autoplay());
+document.addEventListener('visibilitychange', () => { if (document.hidden) return pause(); autoplay(); if (phone.app && account.user() && payable()) checkPacks(); }); // cities may have come from the website meanwhile
 $('tap').onclick = () => { held = playing; playing ? pause() : play(); };
 let scrubbing = false;
 $('scrub').onchange = () => { if (scrubbing && $('gate').hidden) play(); scrubbing = false; };
@@ -527,7 +527,7 @@ const payable = () => story.cities.length > limit();
 function dropVideo() {
   reel = null; dropPics(); $('handoff').hidden = true;
   stop?.abort(); making = null; waiting = null; broken = inDownloads = false;
-  if (video) { URL.revokeObjectURL($('file').href); video = null; }
+  if (video) { URL.revokeObjectURL($('file').href); $('file').removeAttribute('href'); video = null; }
   $('progress').hidden = $('post').hidden = true; say('');
 }
 function prepare() {
@@ -920,6 +920,28 @@ function confetti() {
   });
 }
 
+/* ---------- a free code from the owner: only on the website, and the app shows what the same account has ---------- */
+const GIFT = 'hoptowns-code', gift = { get: () => { try { return localStorage.getItem(GIFT); } catch { return null; } }, set: v => { try { v ? localStorage.setItem(GIFT, v) : localStorage.removeItem(GIFT); } catch {} } };
+if (!phone.app) {
+  const q = new URLSearchParams(location.search), c = q.get('code');
+  if (c && /^[\w -]{4,40}$/.test(c)) { gift.set(c); q.delete('code'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); }
+  $('have-code').hidden = false;
+  $('have-code').onclick = () => { $('have-code').hidden = true; $('code-form').hidden = false; $('code').focus(); };
+  $('code-form').onsubmit = e => { e.preventDefault(); const v = $('code').value.trim(); if (v) { gift.set(v); useGift(); } };
+}
+// Signing in leaves the page, so the code waits in this browser until the person is back
+async function useGift() {
+  const code = gift.get(); if (!code || phone.app) return;
+  if (!account.user()) return openAccount(tr('Your code gives you all your cities for free. Sign in to use it.'));
+  let r, j; try { r = await fetch('/api/code', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await account.token() }, body: JSON.stringify({ code }) }); j = await r.json(); } catch {}
+  const tell = t => { if ($('more').hidden) openAccount(t); else { $('more-say').textContent = t; $('more-say').scrollIntoView({ block: 'center' }); } };
+  if (!j || r.status >= 500) return tell(tr('That didn’t work. Try again in a minute.'));
+  gift.set(null);
+  if (!j.ok) return tell(tr({ used: 'This code has already been used.', locked: 'Too many wrong codes. Try again tomorrow.' }[j.error] || 'That code isn’t right. Check it and try again.'));
+  if ($('account').open) $('account').close();
+  await checkPacks(); confetti(); document.body.classList.add('paid');
+  openAccount(tr('It’s yours: up to {0} cities, free. In the app, sign in with this same account.', MAX_CITIES));
+}
 async function checkPacks() {
   const id = new URLSearchParams(location.search).get('paid');
   try { packs = Math.max(0, +await idb('readonly', s => s.get('packs')) || 0); } catch {}
@@ -1370,7 +1392,7 @@ await start();
 restoreFound(); hello?.then(autoplay);
 try { if (await account.finishSignIn()) welcome = true; }
 catch (e) { console.warn(e); drawAccount(); openAccount(tr('Signing in didn’t work. Try again.')); }
-await comeBack(); drawAccount(); frame(); checkPacks(); const synced = sync();
+await comeBack(); drawAccount(); frame(); checkPacks().then(useGift); const synced = sync();
 
 /* ---------- moving from the old address: photos live in the browser per address, so one tab hands them to the other ---------- */
 const local = location.hostname === 'localhost' && !phone.app, OLD = local ? 'http://localhost:8125' : 'https://hometowns.vercel.app', NEW = local ? 'http://localhost:8124' : SITE;

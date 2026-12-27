@@ -88,7 +88,7 @@ export async function erase() {
     if (!files.length) break;
     await call(PICS + bucket, { method: 'DELETE', body: { prefixes: files.map(f => `${user().id}/${f.name}`) }, token: await token() });
   }
-  for (const table of ['/rest/v1/hoptowns_packs', TABLE]) await call(`${table}?${mine()}`, { method: 'DELETE', token: await token() });
+  for (const table of ['/rest/v1/hoptowns_packs', '/rest/v1/hoptowns_free', TABLE]) await call(`${table}?${mine()}`, { method: 'DELETE', token: await token() });
 }
 // What anyone sees at hoptowns.com/<name>, or null
 export const shared = name => call('/rest/v1/rpc/hoptowns_shared', { method: 'POST', body: { name } });

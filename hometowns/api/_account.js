@@ -14,4 +14,10 @@ async function claim(token, ids) {
   const r = await fetch(PACKS + '?on_conflict=session_id', { method: 'POST', headers: { ...head(token), Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify(ids.map(session_id => ({ session_id }))) });
   if (!r.ok) throw new Error('claim ' + r.status);
 }
-module.exports = { API, KEY, bearer, packs, claim };
+// Someone who entered a free code from the owner has every city, without paying
+async function free(token) {
+  const r = await fetch(API + '/rest/v1/hoptowns_free?select=created_at&limit=1', { headers: head(token) });
+  if (!r.ok) throw new Error('free ' + r.status);
+  return (await r.json()).length > 0;
+}
+module.exports = { API, KEY, bearer, packs, claim, free };
