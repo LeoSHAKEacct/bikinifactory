@@ -8,6 +8,7 @@ Chi può usarlo
 Devi avere almeno 13 anni, o di più se il tuo paese richiede un’età superiore per usare da solo i servizi online. Se hai meno di 18 anni, chiedi a un genitore o tutore prima di pagare qualsiasi cosa.
 Pagare per altre città
 Puoi aggiungere fino a 100 città e vedere l’anteprima del video gratis. Creare o condividere un video con più di 5 città è a pagamento: ogni pacchetto aggiuntivo di 5 costa 1 US$. È un pagamento unico, non un abbonamento, e dove la legge lo richiede possono aggiungersi le tasse. Il pagamento è gestito da Stripe e l’addebito può comparire con il nome Whaat, uno dei nostri marchi.
+Nell’app per iPhone e Android il pagamento lo gestisce l’App Store o Google Play, al prezzo mostrato lì. I pacchetti acquistati lì appartengono al tuo account Apple o Google, e i rimborsi si chiedono ad Apple o a Google.
 I pacchetti sono salvati nel browser con cui hai pagato e nel tuo account, se hai effettuato l’accesso. Senza account, vanno persi se cancelli i dati del browser o cambi dispositivo. Conserva la ricevuta e scrivici: ti aiuteremo.
 Rimborsi
 Se un pacchetto non ha funzionato, scrivi a {M} entro 30 giorni dal pagamento: risolveremo il problema o ti restituiremo i soldi. Un pacchetto rimborsato smette di funzionare. Restano validi i diritti di rimborso o di recesso previsti dalla legge del tuo paese.
@@ -33,15 +34,18 @@ Ultimo aggiornamento: 27 dicembre 2026
 Hoptowns è realizzato da SHAKEapp Inc., una società del Delaware, negli Stati Uniti (“noi”), titolare del trattamento dei dati personali descritti qui. In breve: la tua storia resta sul tuo dispositivo, a meno che tu non acceda per salvarla, e non vendiamo dati né mostriamo pubblicità.
 Cosa resta sul tuo dispositivo
 Città, anni, note, foto e video sono salvati nel tuo browser. Se non accedi, non li riceviamo. Tramite Hoptowns, le foto lasciano il tuo dispositivo solo se accedi o condividi il video con un link, e il file del video mai. Con “Compila per me”, le foto, i file degli spostamenti di Google Maps e la tua posizione attuale vengono letti sul tuo dispositivo, e solo se scegli di usarli.
+Nell’app per iPhone e Android, «Lascia ricordare al telefono» chiede di vedere le tue foto. Legge sul tuo telefono dove e quando sono state scattate, e nulla di tutto questo ci viene inviato.
 Per eliminare tutto, cancella i dati di questo sito nelle impostazioni del browser.
 Se accedi
 L’accesso con Google è facoltativo. Google ci fornisce il tuo nome, l’indirizzo email, l’indirizzo dell’immagine del profilo e l’ID del tuo account Google. Li salviamo insieme a titolo, città, anni, note e foto, al link breve se ne crei uno e ai riferimenti dei pacchetti che hai pagato, così puoi aprire la mappa su qualsiasi dispositivo. Non vediamo la tua password di Google. Il tuo account è in comune con altri servizi di SHAKEapp Inc. che usano lo stesso accesso, la tua mappa no.
+Su un iPhone puoi accedere anche con Apple. Apple ci dà il tuo nome e la tua email, o un indirizzo privato se scegli di nascondere il tuo.
 Solo tu puoi aprire la mappa salvata, a meno che tu non crei un link breve. “Elimina la copia salvata”, nel tuo account, rimuove la mappa, le sue foto e il link con tutto ciò che condivide. Per eliminare l’account e tutto il suo contenuto, scrivi a {M}.
 Quando condividi
 Se crei un link breve (hoptowns.com/il-tuo-nome), salviamo copie ridotte delle foto del tuo video e un’immagine di anteprima. Chiunque abbia il link o ne indovini il nome può vedere il video, con titolo, città, anni, note e foto, comprese le modifiche successive, finché non lo disattivi. Disattivandolo, queste immagini vengono eliminate.
 Quando pubblichi un video su Instagram, TikTok o un’altra app, valgono le regole sulla privacy di quell’app.
 Cosa riceviamo
 <b>Pagamenti.</b> Stripe raccoglie i dati della carta, l’email e i dati di fatturazione per incassare il pagamento. Non vediamo mai il numero completo della carta. Nel nostro account Stripe vediamo il pagamento, con la tua email, l’importo e la data.
+Nell’app per iPhone e Android il pagamento lo gestisce Apple o Google. Non ci danno i dati della tua carta.
 <b>Visite.</b> Il nostro fornitore di hosting, Vercel, tratta dati tecnici come l’indirizzo IP, il tipo di browser e le pagine richieste, per far funzionare il sito e proteggerlo.
 <b>Messaggi.</b> Se ci scrivi, conserviamo il messaggio per poterti rispondere.
 Cookie

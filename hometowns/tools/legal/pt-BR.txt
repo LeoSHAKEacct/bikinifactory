@@ -8,6 +8,7 @@ Quem pode usar
 Você precisa ter pelo menos 13 anos, ou mais se o seu país exigir uma idade maior para usar serviços online por conta própria. Se tem menos de 18, fale com seus pais ou responsáveis antes de pagar qualquer coisa.
 Pagar por mais cidades
 Você pode adicionar até 100 cidades e ver a prévia do vídeo de graça. Criar ou compartilhar um vídeo com mais de 5 cidades é pago: cada pacote extra de 5 custa US$ 1. É um pagamento único, não uma assinatura, e pode haver impostos onde a lei exigir. A Stripe processa o pagamento, e a cobrança pode aparecer com o nome Whaat, uma das nossas marcas.
+No app para iPhone e Android, a App Store ou o Google Play recebe o pagamento, pelo preço mostrado lá. Os pacotes comprados lá pertencem à sua conta Apple ou Google, e os reembolsos deles são pedidos à Apple ou ao Google.
 Os pacotes ficam salvos no navegador usado para pagar e na sua conta, se você tiver entrado nela. Sem conta, eles se perdem se você limpar os dados do navegador ou trocar de aparelho. Guarde o recibo e escreva para nós, que a gente ajuda.
 Reembolsos
 Se um pacote não funcionou, escreva para {M} em até 30 dias depois do pagamento e nós resolvemos ou devolvemos seu dinheiro. Um pacote reembolsado para de funcionar. Isso não tira nenhum direito de reembolso ou arrependimento que a lei do seu país dê a você.
@@ -33,15 +34,18 @@ Privacidade
 O Hoptowns é feito pela SHAKEapp Inc., uma empresa de Delaware, nos Estados Unidos (“nós”), responsável pelos dados pessoais descritos aqui. Em resumo: sua história fica no seu aparelho, a menos que você entre para salvá-la, e não vendemos dados nem mostramos anúncios.
 O que fica no seu aparelho
 Suas cidades, anos, notas, fotos e vídeos ficam salvos no seu navegador. Se você não entrar, não os recebemos. Pelo Hoptowns, as fotos só saem do seu aparelho se você entrar ou compartilhar seu vídeo com um link, e o arquivo de vídeo nunca sai. Com “Preencher para mim”, as fotos, os arquivos da Linha do tempo do Google Maps e sua localização atual são lidos no seu aparelho, e só se você escolher usá-los.
+No app para iPhone e Android, “Deixar o celular lembrar” pede para ver suas fotos. Ele lê no seu celular onde e quando elas foram tiradas, e nada disso é enviado para nós.
 Para apagar tudo, limpe os dados deste site nas configurações do navegador.
 Se você entrar
 Entrar com o Google é opcional. O Google nos dá seu nome, e-mail, o endereço da sua foto de perfil e o ID da sua conta Google. Salvamos esses dados com seu título, cidades, anos, notas e fotos, seu link curto, se você criar um, e as referências dos pacotes que pagou, para você abrir seu mapa em qualquer aparelho. Não vemos sua senha do Google. Sua conta é compartilhada com outros serviços da SHAKEapp Inc. que usam o mesmo login, mas seu mapa não.
+No iPhone, você também pode entrar com a Apple. A Apple nos dá seu nome e seu e-mail, ou um endereço privado se você preferir ocultar o seu.
 Só você pode abrir seu mapa salvo, a menos que crie um link curto. “Apagar a cópia salva”, na sua conta, remove o mapa, as fotos dele e o link com tudo o que é compartilhado nele. Para apagar a conta e tudo o que há nela, escreva para {M}.
 Quando você compartilha
 Se você criar um link curto (hoptowns.com/seu-nome), salvamos cópias reduzidas das fotos do seu vídeo e uma imagem de prévia. Quem tiver o link ou adivinhar o nome pode ver seu vídeo, com título, cidades, anos, notas e fotos, inclusive mudanças futuras, até você desativá-lo. Ao desativar, essas imagens são apagadas.
 Quando você publica um vídeo no Instagram, no TikTok ou em outro app, valem as regras de privacidade desse app.
 O que nós recebemos
 <b>Pagamentos.</b> A Stripe coleta os dados do cartão, o e-mail e os dados de cobrança para processar o pagamento. Nunca vemos o número completo do cartão. Na nossa conta da Stripe vemos o pagamento, com seu e-mail, o valor e a data.
+No app para iPhone e Android, a Apple ou o Google recebe o pagamento. Eles não nos dão os dados do seu cartão.
 <b>Visitas.</b> Nossa empresa de hospedagem, a Vercel, trata dados técnicos como seu endereço IP, o tipo de navegador e as páginas pedidas, para exibir o site e mantê-lo seguro.
 <b>Mensagens.</b> Se você nos escrever, guardamos a mensagem para poder responder.
 Cookies

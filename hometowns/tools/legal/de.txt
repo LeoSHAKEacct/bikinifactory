@@ -8,6 +8,7 @@ Wer es nutzen darf
 Du musst mindestens 13 Jahre alt sein, oder älter, wenn dein Land für die selbstständige Nutzung von Onlinediensten ein höheres Alter verlangt. Wenn du unter 18 bist, frag deine Eltern oder Erziehungsberechtigten, bevor du etwas bezahlst.
 Bezahlen für mehr Städte
 Du kannst kostenlos bis zu 100 Städte hinzufügen und dir die Videovorschau ansehen. Ein Video mit mehr als 5 Städten zu erstellen oder zu teilen, kostet Geld: Jedes weitere Paket mit 5 Städten kostet 1 US-$. Das ist eine einmalige Zahlung, kein Abo, und wo das Gesetz es verlangt, können Steuern hinzukommen. Die Zahlung läuft über Stripe, und die Abbuchung kann unter dem Namen Whaat erscheinen, einer unserer Marken.
+In der iPhone- und Android-App nimmt der App Store oder Google Play die Zahlung entgegen, zum dort angezeigten Preis. Dort gekaufte Pakete gehören zu deinem Apple- oder Google-Konto, und Erstattungen dafür beantragst du bei Apple oder Google.
 Pakete werden in dem Browser gespeichert, mit dem du bezahlt hast, und in deinem Konto, wenn du angemeldet bist. Ohne Konto sind sie weg, wenn du die Browserdaten löschst oder das Gerät wechselst. Heb deinen Beleg auf und schreib uns, dann helfen wir dir.
 Erstattungen
 Wenn ein Paket nicht funktioniert hat, schreib innerhalb von 30 Tagen nach der Zahlung an {M}. Wir beheben das Problem oder geben dir dein Geld zurück. Ein erstattetes Paket funktioniert nicht mehr. Erstattungs- und Widerrufsrechte, die dir das Recht deines Landes gibt, bleiben davon unberührt.
@@ -33,15 +34,18 @@ Zuletzt aktualisiert am 27. Dezember 2026
 Hoptowns wird von SHAKEapp Inc. betrieben, einer Gesellschaft aus Delaware in den USA („wir“), die für die hier beschriebenen personenbezogenen Daten verantwortlich ist. Kurz gesagt: Deine Geschichte bleibt auf deinem Gerät, solange du dich nicht anmeldest, um sie zu speichern. Wir verkaufen keine Daten und zeigen keine Werbung.
 Was auf deinem Gerät bleibt
 Deine Städte, Jahre, Notizen, Fotos und Videos werden in deinem Browser gespeichert. Wenn du dich nicht anmeldest, erhalten wir sie nicht. Fotos verlassen dein Gerät über Hoptowns nur, wenn du dich anmeldest oder dein Video mit einem Link teilst, die Videodatei nie. Bei „Für mich ausfüllen“ werden Fotos, Zeitachsen-Dateien von Google Maps und dein aktueller Standort auf deinem Gerät gelesen, und nur, wenn du sie verwenden möchtest.
+In der iPhone- und Android-App fragt „Mein Handy erinnert sich“, ob sie deine Fotos sehen darf. Sie liest auf deinem Handy, wo und wann sie entstanden sind, und nichts davon wird an uns gesendet.
 Um alles zu löschen, lösche die Daten dieser Website in den Einstellungen deines Browsers.
 Wenn du dich anmeldest
 Die Anmeldung mit Google ist freiwillig. Google gibt uns deinen Namen, deine E-Mail-Adresse, die Adresse deines Profilbilds und deine Google-Konto-ID. Wir speichern sie zusammen mit deinem Titel, deinen Städten, Jahren, Notizen und Fotos, deinem kurzen Link, falls du einen erstellst, und den Referenzen der Pakete, die du bezahlt hast, damit du deine Karte auf jedem Gerät öffnen kannst. Dein Google-Passwort sehen wir nicht. Dein Konto gilt auch für andere Dienste von SHAKEapp Inc. mit derselben Anmeldung, deine Karte jedoch nicht.
+Auf einem iPhone kannst du dich auch mit Apple anmelden. Apple gibt uns deinen Namen und deine E-Mail-Adresse, oder eine private Adresse, wenn du deine verbergen möchtest.
 Nur du kannst deine gespeicherte Karte öffnen, es sei denn, du erstellst einen kurzen Link. „Gespeicherte Kopie löschen“ in deinem Konto entfernt die Karte, ihre Fotos und den Link mit allem, was darüber geteilt wird. Um das Konto und alles darin zu löschen, schreib an {M}.
 Wenn du teilst
 Wenn du einen kurzen Link erstellst (hoptowns.com/dein-name), speichern wir verkleinerte Kopien der Fotos aus deinem Video und ein Vorschaubild. Alle, die den Link haben oder den Namen erraten, können dein Video mit Titel, Städten, Jahren, Notizen und Fotos sehen, auch spätere Änderungen, bis du ihn abschaltest. Beim Abschalten werden diese Bilder gelöscht.
 Wenn du ein Video auf Instagram, TikTok oder in einer anderen App postest, gelten die Datenschutzregeln dieser App.
 Was wir erhalten
 <b>Zahlungen.</b> Stripe erhebt deine Kartendaten, E-Mail-Adresse und Rechnungsdaten, um die Zahlung abzuwickeln. Wir sehen nie deine vollständige Kartennummer. In unserem Stripe-Konto sehen wir die Zahlung mit deiner E-Mail-Adresse, dem Betrag und dem Datum.
+In der iPhone- und Android-App nimmt Apple oder Google die Zahlung entgegen. Deine Kartendaten geben sie uns nicht.
 <b>Besuche.</b> Unser Hosting-Anbieter Vercel verarbeitet technische Daten wie deine IP-Adresse, den Browsertyp und die aufgerufenen Seiten, um die Website auszuliefern und zu schützen.
 <b>Nachrichten.</b> Wenn du uns eine E-Mail schreibst, bewahren wir sie auf, um dir antworten zu können.
 Cookies
