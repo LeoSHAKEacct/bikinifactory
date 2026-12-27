@@ -36,10 +36,8 @@ def check():
     print('texts in', [l['language'] for l in api('GET', f'/edits/{e}/listings').get('listings', [])]); api('DELETE', f'/edits/{e}'); print('the key works and the app exists')
 
 def bundle():
-    # The signed app file, kept in the repository's storage (play/BUNDLE has its id and its SHA-256), to internal testing as a draft
-    sha, want = open(here + '/play/BUNDLE').read().split(); f = '/tmp/hoptowns.aab'
-    r = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/{sha}", headers={'Accept': 'application/vnd.github.raw', 'Authorization': 'Bearer ' + os.environ['GH_TOKEN']})
-    open(f, 'wb').write(urllib.request.urlopen(r, timeout=120).read())
+    # The signed app file (play/BUNDLE has its SHA-256), to internal testing as a draft
+    want = open(here + '/play/BUNDLE').read().strip(); f = here + '/play/hoptowns.aab'
     if hashlib.sha256(open(f, 'rb').read()).hexdigest() != want: raise SystemExit('the app file is not the one that was signed')
     e = api('POST', '/edits', {})['id']; there = [b['versionCode'] for b in api('GET', f'/edits/{e}/bundles').get('bundles', [])]
     v = api('POST', f'/edits/{e}/bundles?uploadType=media', file=f)['versionCode'] if 1 not in there else 1

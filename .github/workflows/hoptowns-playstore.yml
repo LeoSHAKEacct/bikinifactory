@@ -11,7 +11,7 @@ jobs:
   play:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: { PLAY_KEY: '${{ secrets.PLAY_KEY }}', GH_TOKEN: '${{ github.token }}' }
+    env: { PLAY_KEY: '${{ secrets.PLAY_KEY }}' }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q 'pyjwt[crypto]' --break-system-packages
