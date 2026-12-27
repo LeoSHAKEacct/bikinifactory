@@ -70,7 +70,7 @@ Photos: "Let my phone remember" reads only where and when the photos were taken,
 
 Purchases: the first 5 cities are free. Making a video with more than 5 shows a button to buy 5 more. pack01 to pack19 are the same thing bought again (each adds 5 cities, up to 100). "Restore purchases" is in the same box.
 
-Accounts are optional (Sign in with Apple or Google, to keep the map and share it with a link). In the account box, "Delete saved copy" removes everything Hoptowns has saved for the person: the map, the photos and the shared link.'''
+Accounts are optional (Sign in with Apple or Google, to keep the map and share it with a link). In the account box, "Delete my account" deletes the Hoptowns account there and then: the map, the photos, the shared link and the pack references. No email or call is needed.'''
 
 def page():
     a = app(); v, first = version(a); print('app and version found')
