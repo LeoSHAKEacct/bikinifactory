@@ -102,10 +102,14 @@ async function hydrate(c) {
 /* ---------- list ---------- */
 let ids = 0;
 const uid = c => c.id ||= ++ids;
+// Oldest first. A city without years stays where it is, and the others are put in order around it. True if anything moved
 function sortByYear() {
-  if (story.cities.every(c => c.from)) story.cities.sort((a, b) => a.from - b.from);
+  const old = story.cities, dated = old.filter(c => c.from).sort((a, b) => a.from - b.from);
+  const now = old.map(c => c.from ? dated.shift() : c), moved = now.some((c, i) => c !== old[i]);
+  if (moved) old.splice(0, old.length, ...now);
+  return moved;
 }
-const canSwap = (i, j) => { const a = story.cities[i], b = story.cities[j]; return !!a && !!b && !(story.cities.every(c => c.from) && a.from !== b.from); };
+const canSwap = (i, j) => { const a = story.cities[i], b = story.cities[j]; return !!a && !!b && !(a.from && b.from && a.from !== b.from); };
 
 let shownEdit = null;
 function renderList(focus) {
@@ -1303,7 +1307,7 @@ async function start() {
   else {
     story = { title: '', cities: [] };
     try { story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
-    finished = !!story.finished;
+    finished = !!story.finished; if (sortByYear()) save();
     await Promise.all(story.cities.map(hydrate));
   }
   $('title').value = story.title;
