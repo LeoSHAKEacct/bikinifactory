@@ -17,7 +17,7 @@ for _ in $(seq 1 ${LIMIT:-1400}); do
   # An emulator that is gone does not come back: stop here
   if [ "$1" = android ] && ! adb get-state >/dev/null 2>&1; then gone=$((${gone:-0} + 1)); [ $gone -ge 15 ] && { echo 'THE EMULATOR IS GONE'; break; }; else gone=0; fi
   # The iPhone may still ask about the photos: press "Allow Full Access"
-  [ "$1" = ios ] && [ "$seen" -ge 1 ] && ! grep -a -q 'HOPTEST found' "$log" && { asked=$((${asked:-0} + 1)); [ $((asked % 15)) = 12 ] && [ $asked -lt 80 ] && { echo 'pressing Allow'; idb ui tap 217 736 2>&1 | tail -2; }; }
+  [ "$1" = ios ] && grep -a -q 'HOPTEST asking' "$log" && ! grep -a -q 'HOPTEST found' "$log" && { asked=$((${asked:-0} + 1)); [ $((asked % 15)) = 12 ] && [ $asked -lt 80 ] && { echo 'pressing Allow'; idb ui tap 217 736 2>&1 | tail -2; }; }
   sleep 1
 done
 snap last

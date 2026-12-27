@@ -51,8 +51,6 @@ Share it on | Delen op
 Post on {0} | Op {0} plaatsen
 Your video is ready. | Je video is klaar.
 Your cities, notes and photos stay on this device. Nothing is uploaded. | Je steden, notities en foto’s blijven op dit apparaat. Er wordt niets geüpload.
-Example photos from Wikimedia Commons: | Voorbeeldfoto’s van Wikimedia Commons:
-names and licences | namen en licenties
 City data © | Stadsgegevens ©
 . Map from Natural Earth. | . Kaart van Natural Earth.
 Terms | Voorwaarden
@@ -227,4 +225,27 @@ There are no photos on this phone. | Er staan geen foto’s op deze telefoon.
 Let Hoptowns see your photos in your phone’s settings, then press the button again. | Geef Hoptowns toegang tot je foto’s in de instellingen van je telefoon en druk dan opnieuw op de knop.
 Saved to your photos. | Opgeslagen in je foto’s.
 Continue with Apple | Doorgaan met Apple
+Where have you lived? | Waar heb je gewoond?
+Find my cities in my photos | Vind steden in mijn foto’s
+Add a city myself | Zelf een stad toevoegen
+We only read where and when they were taken, and if there’s a face. It happens on this phone. | We lezen alleen waar en wanneer ze zijn gemaakt en of er een gezicht op staat. Dat gebeurt op deze telefoon.
+Add a city | Stad toevoegen
+Find more in my photos | Vind er meer in mijn foto’s
+Make mine | Maak de mijne
+Use my Google Maps Timeline | Mijn Google Maps-tijdlijn gebruiken
+Open settings | Instellingen openen
+Choosing your best photos | Je beste foto’s worden gekozen
+You | Jij
+Sign in, and your cities and photos are saved for you. | Log in, dan bewaren we je steden en foto’s.
+Help | Hulp
+Get started | Beginnen
+Keep your story | Bewaar je verhaal
+Not now | Niet nu
+Cities | Steden
+Your photos know where you’ve lived | Je foto’s weten waar je hebt gewoond
+We find your cities, and your best photo in each | We vinden je steden en je beste foto in elke stad
+You get a video to share | Je krijgt een video om te delen
+Your best photos there | Je beste foto’s daar
+Use this photo | Deze foto gebruiken
+The person in the example isn’t real. The photos were made with AI. | De persoon in het voorbeeld bestaat niet. De foto’s zijn met AI gemaakt.
 `;

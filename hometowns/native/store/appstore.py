@@ -71,7 +71,7 @@ NOTES = '''Hoptowns makes a short map video of the cities a person has lived in.
 
 How to try it: press "Add a city by hand", type a city and a year, add two or more, then press "Make my video". No account is needed for any of this.
 
-Photos: "Let my phone remember" reads only where and when the photos were taken, on the phone, to suggest cities. Nothing is uploaded by it. People can also refuse and add cities by hand.
+Photos: "Find my cities in my photos" reads, on the phone, where and when the photos were taken and whether there is a face in them, to suggest cities and a good photo for each. It does not recognise who anyone is, and stores nothing about faces. Nothing is uploaded by it. People can also refuse and add cities by hand.
 
 Purchases: the first 5 cities are free. Making a video with more than 5 shows a button to buy 5 more. pack01 to pack19 are the same thing bought again (each adds 5 cities, up to 100). "Restore purchases" is in the same box.
 

@@ -10,7 +10,8 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
   because no file changed. Deploy a commit that changes something in this folder.
 - Videos are silent on purpose: people add a song on Instagram or TikTok.
 - "Fill it in for me" (`found.js`) reads photo EXIF and Google Timeline exports in the browser; nothing is uploaded.
-- Example photos are in `demo/`, credited in `demo/credits.html`.
+- Example photos are in `demo/`: one invented person, made with AI.
+- `shell.js`, `shell.css`, `film.js` and `faces.js` are only used inside the phone app: opening film, sign-in, tabs, sheets, and picking photos with faces.
 - Prices and limits: `FREE` and `PACK` in `app.js`, `MAX_CITIES` in `recap.js`, the amount in `api/checkout.js`.
 - Accounts (`account.js`): "Continue with Google" uses Hoptowns' own Google client (Google Cloud project `hoptowns`), and Supabase Auth in the
   project "Bikini" turns Google's token into a session. A new site address must be added to that client's redirect addresses, and the client ID

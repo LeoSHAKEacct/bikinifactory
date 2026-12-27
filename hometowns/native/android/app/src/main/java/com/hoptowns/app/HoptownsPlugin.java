@@ -8,7 +8,9 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.ImageDecoder;
+import android.graphics.PointF;
 import android.graphics.BitmapFactory;
+import android.media.FaceDetector;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
@@ -16,6 +18,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.util.Size;
+import android.view.HapticFeedbackConstants;
 import android.webkit.MimeTypeMap;
 import androidx.activity.result.ActivityResult;
 import androidx.browser.customtabs.CustomTabsIntent;
@@ -74,7 +77,7 @@ public class HoptownsPlugin extends Plugin {
 
     private final ExecutorService work = Executors.newSingleThreadExecutor();
 
-    // ---------- photos. Only the place and date are read here; nothing leaves the phone ----------
+    // ---------- photos. Only the place, the date and whether there is a face are read here; nothing leaves the phone ----------
 
     private static final int STEP = 400;
     private static final long GAP = 2 * 60 * 60 * 1000; // one photo every two hours says enough about where someone was
@@ -132,6 +135,9 @@ public class HoptownsPlugin extends Plugin {
                     point.put(when);
                     point.put(place[0]);
                     point.put(place[1]);
+                    String lens = in.getAttribute(ExifInterface.TAG_LENS_MODEL);
+                    point.put(lens != null && lens.toLowerCase(Locale.ROOT).contains("front") ? 1 : 0);
+                    point.put(0);
                     points.put(point);
                 }
                 JSObject r = new JSObject();
@@ -185,25 +191,81 @@ public class HoptownsPlugin extends Plugin {
         }
     }
 
+    private Bitmap picture(long id, int max) throws Exception {
+        Uri u = uri(id);
+        if (Build.VERSION.SDK_INT >= 28) {
+            return ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContext().getContentResolver(), u), (d, info, s) -> {
+                Size size = info.getSize();
+                float k = Math.min(1f, (float) max / Math.max(size.getWidth(), size.getHeight()));
+                d.setTargetSize(Math.max(1, Math.round(size.getWidth() * k)), Math.max(1, Math.round(size.getHeight() * k)));
+                d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+            });
+        }
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inSampleSize = max < 1000 ? 4 : 2;
+        try (InputStream in = getContext().getContentResolver().openInputStream(u)) { return BitmapFactory.decodeStream(in, null, o); }
+    }
+
+    /** How good the faces in some photos are: id → [how many, height of the biggest (0 to 1), quality (0 to 1), its middle x, y].
+        It only finds that there is a face. It doesn't know whose, and keeps nothing */
+    @PluginMethod
+    public void faces(PluginCall call) {
+        work.execute(() -> {
+            JSObject found = new JSObject();
+            try {
+                for (Object id : call.getArray("ids").toList()) {
+                    try {
+                        Bitmap b = picture(Long.parseLong(String.valueOf(id)), 640);
+                        int w = b.getWidth() & ~1, h = b.getHeight(); // the finder wants an even width
+                        Bitmap plain = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
+                        new android.graphics.Canvas(plain).drawBitmap(b, 0, 0, null);
+                        FaceDetector.Face[] faces = new FaceDetector.Face[8];
+                        int n = new FaceDetector(w, h, faces.length).findFaces(plain, faces);
+                        FaceDetector.Face best = null;
+                        for (int i = 0; i < n; i++) if (best == null || faces[i].eyesDistance() > best.eyesDistance()) best = faces[i];
+                        if (best == null) continue;
+                        PointF eyes = new PointF();
+                        best.getMidPoint(eyes);
+                        float d = best.eyesDistance();
+                        JSArray face = new JSArray();
+                        face.put(n);
+                        face.put((double) (d * 2.4f / h));
+                        face.put((double) best.confidence());
+                        face.put((double) (eyes.x / w));
+                        face.put((double) ((eyes.y + d * 0.5f) / h));
+                        found.put(String.valueOf(id), face);
+                    } catch (Exception | OutOfMemoryError e) { /* a photo that can't be opened has no face */ }
+                }
+                JSObject r = new JSObject();
+                r.put("faces", found);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("faces", e);
+            }
+        });
+    }
+
+    // ---------- small things that make it feel like the phone ----------
+
+    @PluginMethod
+    public void touch(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            getBridge().getWebView().performHapticFeedback(Build.VERSION.SDK_INT >= 30 && "done".equals(call.getString("kind")) ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void settings(PluginCall call) {
+        getActivity().startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null)));
+        call.resolve();
+    }
+
     @PluginMethod
     public void photo(PluginCall call) {
         work.execute(() -> {
             try {
-                Uri u = uri(Long.parseLong(call.getString("id", "")));
-                int max = call.getInt("size", 1600);
-                Bitmap b;
-                if (Build.VERSION.SDK_INT >= 28) {
-                    b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContext().getContentResolver(), u), (d, info, s) -> {
-                        Size size = info.getSize();
-                        float k = Math.min(1f, (float) max / Math.max(size.getWidth(), size.getHeight()));
-                        d.setTargetSize(Math.max(1, Math.round(size.getWidth() * k)), Math.max(1, Math.round(size.getHeight() * k)));
-                        d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
-                    });
-                } else {
-                    BitmapFactory.Options o = new BitmapFactory.Options();
-                    o.inSampleSize = 2;
-                    try (InputStream in = getContext().getContentResolver().openInputStream(u)) { b = BitmapFactory.decodeStream(in, null, o); }
-                }
+                Bitmap b = picture(Long.parseLong(call.getString("id", "")), call.getInt("size", 1600));
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
                 b.compress(Bitmap.CompressFormat.JPEG, 90, out);
                 JSObject r = new JSObject();

@@ -8,49 +8,49 @@
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hoptowns reads where and when your photos were taken to suggest the cities you’ve lived in. This happens on your phone."
+      "value": "Hoptowns reads where and when your photos were taken, and looks for faces, to suggest the cities you’ve lived in and your best photos there. This happens on your phone."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hoptowns lee dónde y cuándo se hicieron tus fotos para sugerirte las ciudades en las que has vivido. Se hace en tu teléfono."
+      "value": "Hoptowns lee dónde y cuándo se hicieron tus fotos y busca caras para sugerirte las ciudades en las que has vivido y tus mejores fotos allí. Se hace en tu teléfono."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hoptowns lit où et quand tes photos ont été prises pour te proposer les villes où tu as vécu. Tout se passe sur ton téléphone."
+      "value": "Hoptowns lit où et quand tes photos ont été prises et y cherche des visages, pour te proposer les villes où tu as vécu et tes meilleures photos là-bas. Tout se passe sur ton téléphone."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hoptowns liest, wo und wann deine Fotos entstanden sind, und schlägt dir Städte vor, in denen du gelebt hast. Das passiert auf deinem Handy."
+      "value": "Hoptowns liest, wo und wann deine Fotos entstanden sind, und sucht nach Gesichtern, um dir Städte, in denen du gelebt hast, und deine besten Fotos dort vorzuschlagen. Das passiert auf deinem Handy."
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hoptowns legge dove e quando sono state scattate le tue foto per suggerirti le città in cui hai vissuto. Avviene sul tuo telefono."
+      "value": "Hoptowns legge dove e quando sono state scattate le tue foto e cerca volti, per suggerirti le città in cui hai vissuto e le tue foto migliori lì. Avviene sul tuo telefono."
      }
     },
     "nl": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hoptowns leest waar en wanneer je foto’s zijn gemaakt en stelt de steden voor waar je hebt gewoond. Dat gebeurt op je telefoon."
+      "value": "Hoptowns leest waar en wanneer je foto’s zijn gemaakt en zoekt naar gezichten, om de steden waar je hebt gewoond en je beste foto’s daar voor te stellen. Dat gebeurt op je telefoon."
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "O Hoptowns lê onde e quando suas fotos foram tiradas para sugerir as cidades em que você morou. Isso acontece no seu celular."
+      "value": "O Hoptowns lê onde e quando suas fotos foram tiradas e procura rostos, para sugerir as cidades em que você morou e suas melhores fotos lá. Isso acontece no seu celular."
      }
     },
     "pt-PT": {
      "stringUnit": {
       "state": "translated",
-      "value": "O Hoptowns lê onde e quando as tuas fotos foram tiradas para sugerir as cidades onde viveste. Isto acontece no teu telemóvel."
+      "value": "O Hoptowns lê onde e quando as tuas fotos foram tiradas e procura rostos, para sugerir as cidades onde viveste e as tuas melhores fotos lá. Isto acontece no teu telemóvel."
      }
     }
    }

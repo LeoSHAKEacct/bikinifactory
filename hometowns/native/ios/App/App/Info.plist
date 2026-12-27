@@ -25,7 +25,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Hoptowns reads where and when your photos were taken to suggest the cities you’ve lived in. This happens on your phone.</string>
+	<string>Hoptowns reads where and when your photos were taken, and looks for faces, to suggest the cities you’ve lived in and your best photos there. This happens on your phone.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Hoptowns saves the videos and pictures you make to your photos.</string>
 	<key>LSRequiresIPhoneOS</key>

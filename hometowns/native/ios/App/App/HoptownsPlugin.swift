@@ -3,6 +3,7 @@ import Capacitor
 import Photos
 import StoreKit
 import UIKit
+import Vision
 
 /// What the site inside the app can ask the iPhone for (the other end is hometowns/native.js)
 @objc(HoptownsPlugin)
@@ -10,7 +11,7 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
     ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
     let identifier = "HoptownsPlugin"
     let jsName = "Hoptowns"
-    let pluginMethods: [CAPPluginMethod] = ["photos", "photo", "clear", "write", "share", "save", "signIn", "appleSignIn", "store", "buy", "restore"]
+    let pluginMethods: [CAPPluginMethod] = ["photos", "faces", "photo", "touch", "settings", "clear", "write", "share", "save", "signIn", "appleSignIn", "store", "buy", "restore"]
         .map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
 
     private var web: ASWebAuthenticationSession?
@@ -22,9 +23,10 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
         updates = Task { for await result in StoreKit.Transaction.updates { if case .verified(let t) = result { await t.finish() } } }
     }
 
-    // MARK: photos. Only the place and date are read here; nothing leaves the phone
+    // MARK: photos. Only the place, the date and whether there is a face are read here; nothing leaves the phone
 
     private var all: PHFetchResult<PHAsset>?
+    private var selfies = Set<String>()
 
     @objc func photos(_ call: CAPPluginCall) {
         let from = call.getInt("from") ?? 0
@@ -34,6 +36,10 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
                 let options = PHFetchOptions()
                 options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
                 self.all = PHAsset.fetchAssets(with: .image, options: options)
+                self.selfies = []
+                if let album = PHAssetCollection.fetchAssetCollections(with: .smartAlbum, subtype: .smartAlbumSelfPortraits, options: nil).firstObject {
+                    PHAsset.fetchAssets(in: album, options: nil).enumerateObjects { a, _, _ in self.selfies.insert(a.localIdentifier) }
+                }
             }
             let list = self.all!, end = min(list.count, from + 4000)
             var points: [[Any]] = []
@@ -42,10 +48,78 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
                 guard let place = a.location?.coordinate, let date = a.creationDate, CLLocationCoordinate2DIsValid(place),
                       place.latitude != 0 || place.longitude != 0 else { continue }
                 let local = date.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: date))
-                points.append([a.localIdentifier, local * 1000, place.latitude, place.longitude])
+                points.append([a.localIdentifier, local * 1000, place.latitude, place.longitude, self.selfies.contains(a.localIdentifier) ? 1 : 0, a.isFavorite ? 1 : 0])
             }
             call.resolve(["points": points, "next": end < list.count ? end : 0, "total": list.count])
         }
+    }
+
+    /// How good the faces in some photos are: id → [how many, height of the biggest (0 to 1), quality (0 to 1), its middle x, y from the top].
+    /// It only finds that there is a face. It doesn't know whose, and keeps nothing
+    @objc func faces(_ call: CAPPluginCall) {
+        let ids = call.getArray("ids") as? [String] ?? []
+        DispatchQueue.global(qos: .userInitiated).async {
+            var list: [PHAsset] = []
+            PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil).enumerateObjects { a, _, _ in list.append(a) }
+            var found: [String: [Double]] = [:]
+            let lock = NSLock()
+            DispatchQueue.concurrentPerform(iterations: list.count) { i in
+                autoreleasepool {
+                    guard let image = Self.small(list[i]), let face = Self.face(image) else { return }
+                    lock.lock(); found[list[i].localIdentifier] = face; lock.unlock()
+                }
+            }
+            call.resolve(["faces": found])
+        }
+    }
+
+    /// A small copy that is on the phone already; nothing is fetched from iCloud for this
+    private static func small(_ asset: PHAsset) -> UIImage? {
+        let options = PHImageRequestOptions()
+        options.isSynchronous = true
+        options.resizeMode = .fast
+        for mode in [PHImageRequestOptionsDeliveryMode.fastFormat, .highQualityFormat] {
+            options.deliveryMode = mode
+            var got: UIImage?
+            PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 640, height: 640), contentMode: .aspectFit, options: options) { image, _ in got = image }
+            if let got, min(got.size.width, got.size.height) * got.scale >= 200 { return got }
+        }
+        return nil
+    }
+
+    private static func face(_ image: UIImage) -> [Double]? {
+        // Drawn again, so it is the right way up
+        let size = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale), format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let upright = image.imageOrientation == .up ? image : UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+        guard let cg = upright.cgImage else { return nil }
+        var boxes: [(CGRect, Double)] = []
+        #if !targetEnvironment(simulator)
+        let request = VNDetectFaceCaptureQualityRequest()
+        try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([request])
+        boxes = (request.results ?? []).map { ($0.boundingBox, Double($0.faceCaptureQuality ?? 0.4)) }
+        #else
+        // The simulator has no neural engine, so the older finder is used there
+        let w = CGFloat(cg.width), h = CGFloat(cg.height)
+        let finder = CIDetector(ofType: CIDetectorTypeFace, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
+        boxes = (finder?.features(in: CIImage(cgImage: cg)) ?? []).map { (CGRect(x: $0.bounds.minX / w, y: $0.bounds.minY / h, width: $0.bounds.width / w, height: $0.bounds.height / h), 0.5) }
+        #endif
+        guard let best = boxes.max(by: { $0.0.height < $1.0.height }) else { return nil }
+        return [Double(boxes.count), Double(best.0.height), best.1, Double(best.0.midX), Double(1 - best.0.midY)]
+    }
+
+    // MARK: small things that make it feel like the phone
+
+    @objc func touch(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if call.getString("kind") == "done" { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+            else { UISelectionFeedbackGenerator().selectionChanged() }
+            call.resolve()
+        }
+    }
+
+    @objc func settings(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) { _ in call.resolve() } }
     }
 
     @objc func photo(_ call: CAPPluginCall) {

@@ -51,8 +51,6 @@ Share it on | Partilhar no
 Post on {0} | Publicar no {0}
 Your video is ready. | O teu vídeo está pronto.
 Your cities, notes and photos stay on this device. Nothing is uploaded. | As tuas cidades, notas e fotos ficam neste aparelho. Nada é enviado.
-Example photos from Wikimedia Commons: | Fotos de exemplo da Wikimedia Commons:
-names and licences | nomes e licenças
 City data © | Dados das cidades ©
 . Map from Natural Earth. | . Mapa da Natural Earth.
 Terms | Termos
@@ -227,4 +225,27 @@ There are no photos on this phone. | Não há fotos neste telemóvel.
 Let Hoptowns see your photos in your phone’s settings, then press the button again. | Permite que o Hoptowns veja as tuas fotos nas definições do telemóvel e carrega outra vez no botão.
 Saved to your photos. | Guardado nas tuas fotos.
 Continue with Apple | Continuar com a Apple
+Where have you lived? | Onde já viveste?
+Find my cities in my photos | Encontrar cidades nas fotos
+Add a city myself | Adicionar eu uma cidade
+We only read where and when they were taken, and if there’s a face. It happens on this phone. | Só lemos onde e quando foram tiradas e se há um rosto. Tudo acontece neste telemóvel.
+Add a city | Adicionar uma cidade
+Find more in my photos | Encontrar mais nas minhas fotos
+Make mine | Fazer o meu
+Use my Google Maps Timeline | Usar a minha cronologia do Google Maps
+Open settings | Abrir definições
+Choosing your best photos | A escolher as tuas melhores fotos
+You | Tu
+Sign in, and your cities and photos are saved for you. | Inicia sessão e guardamos as tuas cidades e fotos.
+Help | Ajuda
+Get started | Começar
+Keep your story | Guarda a tua história
+Not now | Agora não
+Cities | Cidades
+Your photos know where you’ve lived | As tuas fotos sabem onde viveste
+We find your cities, and your best photo in each | Encontramos as tuas cidades e a tua melhor foto em cada uma
+You get a video to share | E ficas com um vídeo para partilhar
+Your best photos there | As tuas melhores fotos lá
+Use this photo | Usar esta foto
+The person in the example isn’t real. The photos were made with AI. | A pessoa do exemplo não é real. As fotos foram feitas com IA.
 `;

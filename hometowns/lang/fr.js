@@ -51,8 +51,6 @@ Share it on | Partager sur
 Post on {0} | Publier sur {0}
 Your video is ready. | Ta vidéo est prête.
 Your cities, notes and photos stay on this device. Nothing is uploaded. | Tes villes, tes notes et tes photos restent sur cet appareil. Rien n’est envoyé.
-Example photos from Wikimedia Commons: | Photos d’exemple de Wikimedia Commons :
-names and licences | noms et licences
 City data © | Données des villes ©
 . Map from Natural Earth. | . Carte de Natural Earth.
 Terms | Conditions
@@ -227,4 +225,27 @@ There are no photos on this phone. | Il n’y a pas de photos sur ce téléphone
 Let Hoptowns see your photos in your phone’s settings, then press the button again. | Autorise Hoptowns à voir tes photos dans les réglages du téléphone, puis appuie à nouveau sur le bouton.
 Saved to your photos. | Enregistré dans tes photos.
 Continue with Apple | Continuer avec Apple
+Where have you lived? | Où as-⁠tu vécu ?
+Find my cities in my photos | Trouver mes villes dans mes photos
+Add a city myself | Ajouter une ville moi-même
+We only read where and when they were taken, and if there’s a face. It happens on this phone. | Nous lisons seulement où et quand elles ont été prises, et s’il y a un visage. Tout se passe sur ce téléphone.
+Add a city | Ajouter une ville
+Find more in my photos | En trouver d’autres dans mes photos
+Make mine | Faire la mienne
+Use my Google Maps Timeline | Utiliser mes trajets Google Maps
+Open settings | Ouvrir les réglages
+Choosing your best photos | Choix de tes meilleures photos
+You | Toi
+Sign in, and your cities and photos are saved for you. | Connecte-toi, et tes villes et tes photos sont enregistrées.
+Help | Aide
+Get started | Commencer
+Keep your story | Garde ton histoire
+Not now | Pas maintenant
+Cities | Villes
+Your photos know where you’ve lived | Tes photos savent où tu as vécu
+We find your cities, and your best photo in each | On trouve tes villes et ta meilleure photo dans chacune
+You get a video to share | Et tu as une vidéo à partager
+Your best photos there | Tes meilleures photos là-bas
+Use this photo | Utiliser cette photo
+The person in the example isn’t real. The photos were made with AI. | La personne de l’exemple n’existe pas. Les photos ont été créées par IA.
 `;
