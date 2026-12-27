@@ -1,4 +1,5 @@
 import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
+import * as radio from './radio.js';
 import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, shareCard, slides, SLIDE_H, fontsReady } from './recap.js';
 import { LANGS, lang, short, loadLang, setLang, tr, place, translatePage } from './lang.js';
 import { MARKS } from './marks.js';
@@ -295,6 +296,7 @@ function frame() {
   $('example').hidden = !!n;
   $('demo-credit').hidden = stage !== 'landing';
   $('where').textContent = tr(account.user() ? 'Your cities and notes are saved in your account. Photos stay on this device unless you share your video with a link.' : 'Your cities, notes and photos stay on this device. Nothing is uploaded.');
+  $('where').hidden = visiting;
   $('go').hidden = $('nets').hidden = $('kind').hidden = $('say').hidden = stage !== 'final' || over;
   $('back').hidden = $('account-final').hidden = $('link').hidden = visiting;
   if ($('go').hidden) $('handoff').hidden = true;
@@ -387,7 +389,7 @@ function rebuild() {
 function tick(t) {
   if (!playing) return;
   at += Math.min(.25, (t - last) / 1000); last = t;
-  if (at >= recap.duration) at = 0;
+  if (at >= recap.duration) { at = 0; soundtrack(); }
   paint(); requestAnimationFrame(tick);
 }
 // Plays by itself on arrival and once the story is finished; there is no video while the form is being filled in
@@ -397,9 +399,9 @@ function autoplay() {
 function play() {
   if (!recap || playing) return;
   playing = true; last = performance.now(); document.body.classList.add('playing'); $('tap').setAttribute('aria-label', tr('Pause'));
-  requestAnimationFrame(tick);
+  requestAnimationFrame(tick); soundtrack();
 }
-function pause() { playing = false; document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', tr('Play')); }
+function pause() { playing = false; soundtrack(); document.body.classList.remove('playing'); $('tap').setAttribute('aria-label', tr('Play')); }
 document.addEventListener('visibilitychange', () => document.hidden ? pause() : autoplay());
 $('tap').onclick = () => { held = playing; playing ? pause() : play(); };
 let scrubbing = false;
@@ -415,12 +417,12 @@ $('back').onclick = edit;
 
 /* ---------- making and sharing the video ---------- */
 // The video is made quietly as soon as this page opens, so that one press is enough to post it
-let video = null, making = null, stop = null, unfit = false, broken = false, inDownloads = false, waiting = null;
+let video = null, reel = null, making = null, stop = null, unfit = false, broken = false, inDownloads = false, waiting = null;
 const phoneShare = () => matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: files() || [new File(['x'], 'hoptowns.mp4', { type: 'video/mp4' })] });
 const say = t => { $('say').textContent = t; };
 const payable = () => story.cities.length > limit();
 function dropVideo() {
-  dropPics(); $('handoff').hidden = true;
+  reel = null; dropPics(); $('handoff').hidden = true;
   stop?.abort(); making = null; waiting = null; broken = inDownloads = false;
   if (video) { URL.revokeObjectURL($('file').href); video = null; }
   $('progress').hidden = $('post').hidden = true; say('');
@@ -430,8 +432,11 @@ function prepare() {
   return making ||= (async () => {
     stop = new AbortController(); const mine = stop;
     try {
-      const { makeVideo } = await import('./export.js');
-      const res = await makeVideo(recap, p => { $('meter').value = p; $('pct').textContent = tr('Making your video: {0}%', Math.round(p * 100)); }, mine.signal);
+      const { film, wrapUp } = await import('./export.js');
+      const cut = reel || await film(recap, p => { $('meter').value = p; $('pct').textContent = tr('Making your video: {0}%', Math.round(p * 100)); }, mine.signal);
+      if (mine.signal.aborted) throw new DOMException('Cancelled', 'AbortError');
+      reel = cut;
+      let res, song; do { song = story.music; res = await wrapUp(cut, song); } while (song !== story.music && !mine.signal.aborted);
       if (mine.signal.aborted) throw new DOMException('Cancelled', 'AbortError');
       video = res.file; unfit = !res.instagramReady; $('file').href = URL.createObjectURL(video);
     } catch (e) { if (!mine.signal.aborted) { broken = true; making = null; } throw e; }
@@ -464,6 +469,54 @@ function download() {
   if (!inDownloads) $('file').click(); inDownloads = true;
 }
 
+/* ---------- the radio ---------- */
+const spot = mhz => (mhz - radio.LOW) / (radio.HIGH - radio.LOW);
+const tuned = () => radio.station(story.music);
+let mute = false, tuning = false;
+$('marks').setAttribute('d', Array.from({ length: 42 }, (_, i) => `M${i * 10} 0V${i % 4 === 1 ? 20 : i % 2 ? 13 : 8}`).join(''));
+$('mhz').append(...[88, 92, 96, 100, 104, 108].map(m => { const s = el('span', { textContent: m }); s.style.left = spot(m) * 100 + '%'; return s; }));
+function needle() { $('needle').style.left = spot(+$('dial').value) * 100 + '%'; }
+function drawRadio() {
+  const s = tuned();
+  $('radio').hidden = $('kind').hidden || kind !== 'video';
+  if (!tuning) {
+    if (s) $('dial').value = s[2];
+    $('station').textContent = s ? `${s[2].toFixed(1)} ${s[1]}` : tr('No music');
+    $('dial').setAttribute('aria-valuetext', $('station').textContent); needle();
+  }
+  $('radio').classList.toggle('on', !!s); $('radio-on').ariaPressed = !!s; $('radio-on').textContent = tr(s ? 'Turn it off' : 'Add music');
+  $('sound').hidden = !s || stage === 'edit' || kind !== 'video'; $('sound').textContent = tr(!mute && radio.audible() ? 'Sound off' : 'Sound on');
+}
+// The sound follows the preview: same place, same end
+function soundtrack() {
+  if (tuning) return;
+  if (playing && tuned() && !mute && kind === 'video') radio.play(story.music, at, recap.duration); else radio.quiet();
+}
+function tuneTo(id) {
+  tuning = false;
+  if (story.music !== id) {
+    if (id) story.music = id; else delete story.music;
+    if (!visiting) flush();
+    // Only the sound changes, so the pictures already made stay
+    if (video) { URL.revokeObjectURL($('file').href); $('file').removeAttribute('href'); video = making = null; inDownloads = false; $('post').hidden = $('handoff').hidden = true; say(''); }
+  }
+  if (id) { mute = false; radio.unlock(); if (!playing && !calm) { held = false; play(); } }
+  soundtrack(); drawRadio(); prepareSoon(); setTimeout(drawRadio, 300);
+}
+const seek = step => { const i = radio.STATIONS.findIndex(s => s[0] === story.music), n = radio.STATIONS.length; tuneTo(radio.STATIONS[i < 0 ? (step > 0 ? 0 : n - 1) : (i + step + n) % n][0]); };
+$('seek-on').onclick = () => seek(1); $('seek-back').onclick = () => seek(-1);
+$('radio-on').onclick = () => tuneTo(tuned() ? null : radio.STATIONS[0][0]);
+$('sound').onclick = () => { mute = !mute && radio.audible(); if (!mute) radio.unlock(); soundtrack(); setTimeout(drawRadio, 150); drawRadio(); };
+let heard = null;
+$('dial').oninput = () => {
+  if (!tuning) { tuning = true; heard = null; radio.unlock(); radio.quiet(); radio.hiss(); }
+  const mhz = +$('dial').value, s = radio.tune(mhz); needle();
+  $('station').textContent = `${mhz.toFixed(1)}${s ? ' ' + s[1] : ''}`;
+  if (s && heard !== s[0]) { heard = s[0]; radio.play(s[0], at).then(() => tuning && radio.tune(+$('dial').value)); }
+};
+$('dial').onchange = () => { const mhz = +$('dial').value; tuneTo(radio.STATIONS.reduce((a, b) => Math.abs(b[2] - mhz) < Math.abs(a[2] - mhz) ? b : a)[0]); };
+$('dial').onkeydown = e => { const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (step) { e.preventDefault(); seek(step); } };
+
 /* ---------- the same story as a carousel of pictures ---------- */
 let kind = 'video', pics = null, picUrls = [], drawingPics = null, picsDown = false;
 const files = () => kind === 'photos' ? pics : video && [video];
@@ -486,6 +539,7 @@ function makePics() {
   return run;
 }
 async function drawStrip() {
+  drawRadio();
   const on = kind === 'photos' && !$('kind').hidden, all = story.cities.length;
   $('strip').hidden = !on; $('strip-say').hidden = !on || all < PICS;
   $('as-video').ariaPressed = kind === 'video'; $('as-photos').ariaPressed = kind === 'photos';
@@ -495,7 +549,7 @@ async function drawStrip() {
   try { await makePics(); } catch (e) { return console.warn(e); }
   if (!$('strip').childElementCount) $('strip').append(...picUrls.map((src, i) => el('img', { src, alt: tr('Picture {0}', i + 1), width: 144, height: 180 })));
 }
-for (const [id, k] of [['as-video', 'video'], ['as-photos', 'photos']]) $(id).onclick = () => { if (kind === k) return; kind = k; waiting = null; $('progress').hidden = $('post').hidden = $('handoff').hidden = true; say(''); drawStrip(); prepareSoon(); };
+for (const [id, k] of [['as-video', 'video'], ['as-photos', 'photos']]) $(id).onclick = () => { if (kind === k) return; kind = k; waiting = null; $('progress').hidden = $('post').hidden = $('handoff').hidden = true; say(''); drawStrip(); soundtrack(); prepareSoon(); };
 
 /* ---------- from this computer to the phone, where the apps take the video itself ---------- */
 // Websites can't put a file into another website's post. A phone's share menu can, so the code opens this video there
@@ -518,10 +572,12 @@ async function drawCode(url) {
   const q = qrcode(0, 'M'); q.addData(url); q.make();
   $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
 }
-function press(net) {
+async function press(net) {
   if (phoneShare()) return withVideo(() => sendFile(net));
   if (net[3] && kind === 'video') return sendLink(net);
-  say(''); $('post').hidden = true; handoff(net); $('handoff-title').focus({ preventScroll: true }); $('handoff').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  say(''); $('post').hidden = true;
+  if (account.user() && saved?.slug && !linkReady() && !await makeLink()) return; // the link is there and only needs the latest changes
+  handoff(net); $('handoff-title').focus({ preventScroll: true }); $('handoff').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
 
 const notForInstagram = () => tr('Your video is ready, but this browser can’t make the format Instagram needs. Open Hoptowns in Chrome or Safari to get one that works there.');
@@ -583,7 +639,7 @@ $('save').onclick = () => withVideo(() => {
 /* ---------- a link that plays the video: hoptowns.com/<name> ---------- */
 // The link holds the story, smaller copies of its photos and a preview picture; the page plays the same video from them
 const key = c => [c.name, c.cc, c.from || 0].join('|');
-const print = () => JSON.stringify([story.title, story.cities.map(c => [key(c), c.to, c.now, c.blob?.size || 0])]);
+const print = () => JSON.stringify([story.title, story.cities.map(c => [key(c), c.to, c.now, c.blob?.size || 0]), ...(story.music ? [story.music] : [])]);
 const linkReady = () => visiting || !!saved?.slug && saved.print === print() && saved.body === body(story);
 const keepSaved = () => idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
 async function squeeze(blob, side, q) {
@@ -601,7 +657,7 @@ async function publish(more = {}) {
   for (const c of story.cities) if (c.blob && photos[key(c)] == null) { const n = photos[key(c)] = free.shift(); sent.push(key(c)); todo.push([`p${n}.jpg`, () => squeeze(c.blob, 1080, .8)]); }
   todo.push(['card.jpg', async () => { const cv = el('canvas', { width: 1200, height: 630 }); shareCard(cv.getContext('2d'), story); return new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88)); }]);
   await Promise.all(Array.from({ length: 4 }, async () => { for (let t; t = todo.shift();) await account.upload(t[0], await t[1]()); }));
-  const row = await account.update({ media: { v: Date.now(), photos }, ...more });
+  const row = await account.update({ media: { v: Date.now(), photos, ...(story.music && { music: story.music }) }, ...more });
   if (!row) throw new Error('no saved story');
   Object.assign(saved, { slug: row.slug, media: row.media, print: now, sent }); keepSaved();
   const gone = Object.values(before).filter(n => !Object.values(photos).includes(n)).map(n => `p${n}.jpg`);
@@ -867,7 +923,7 @@ async function take(row, theirs) {
     if (o?.region) c.region ||= o.region;
   }
   old.forEach(o => o.url && URL.revokeObjectURL(o.url));
-  forget(); open = null; story = { ...theirs, finished }; $('title').value = story.title;
+  forget(); open = null; story = { ...theirs, finished, music: radio.station(row.media?.music)?.[0] || story.music }; $('title').value = story.title;
   remember(row, story); dropVideo(); flush(); clearTimeout(syncTimer); renderList(); rebuild(); frame();
 }
 async function sync() {
@@ -966,7 +1022,7 @@ async function start() {
   let shared = location.hash.startsWith('#s=') ? unpack(location.hash.slice(3)) : null, lost = '';
   const name = location.pathname.match(/^\/([a-z0-9-]{3,30})\/?$/i)?.[1];
   if (name && !shared) {
-    try { const s = await account.shared(name); shared = s?.cities.length ? fromRows(s.title, s.cities) : null; if (shared) await pictures(shared, s); lost = shared ? '' : tr('There’s no map at this link. Make your own here.'); }
+    try { const s = await account.shared(name); shared = s?.cities.length ? fromRows(s.title, s.cities) : null; if (shared) { shared.music = radio.station(s.media?.music)?.[0]; await pictures(shared, s); } lost = shared ? '' : tr('There’s no map at this link. Make your own here.'); }
     catch (e) { console.warn(e); lost = tr('This map couldn’t be loaded. Check your connection and reload the page.'); }
     if (lost.length && !shared) $('q-help').textContent = lost;
   }

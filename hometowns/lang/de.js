@@ -214,4 +214,14 @@ press Create, then choose {0} | auf „Erstellen“ klicken und {0} auswählen
 choose {0} | {0} auswählen
 add {0} to the post | {0} zum Beitrag hinzufügen
 the hoptowns pictures | die hoptowns-Bilder
+Music | Musik
+Add music | Musik dazu
+Turn it off | Ausschalten
+No music | Keine Musik
+Previous station | Voriger Sender
+Next station | Nächster Sender
+Radio dial | Senderskala
+Sound on | Ton an
+Sound off | Ton aus
+Drag the dial to find a station. It’s our own music, free to use in your posts. | Zieh den Regler, um einen Sender zu finden. Die Musik ist von uns, du kannst sie in deinen Beiträgen frei nutzen.
 `;

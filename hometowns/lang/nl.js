@@ -214,4 +214,14 @@ press Create, then choose {0} | klik op Maken en kies {0}
 choose {0} | kies {0}
 add {0} to the post | voeg {0} toe aan het bericht
 the hoptowns pictures | de hoptowns-afbeeldingen
+Music | Muziek
+Add music | Muziek toevoegen
+Turn it off | Uitzetten
+No music | Geen muziek
+Previous station | Vorige zender
+Next station | Volgende zender
+Radio dial | Afstemschaal
+Sound on | Geluid aan
+Sound off | Geluid uit
+Drag the dial to find a station. It’s our own music, free to use in your posts. | Sleep de naald om een zender te vinden. De muziek is van ons en je mag die vrij gebruiken in je berichten.
 `;

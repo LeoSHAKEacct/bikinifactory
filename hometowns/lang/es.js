@@ -214,4 +214,14 @@ press Create, then choose {0} | pulsa Crear y elige {0}
 choose {0} | elige {0}
 add {0} to the post | añade {0} a la publicación
 the hoptowns pictures | las imágenes hoptowns
+Music | Música
+Add music | Añadir música
+Turn it off | Apagar
+No music | Sin música
+Previous station | Emisora anterior
+Next station | Emisora siguiente
+Radio dial | Dial de la radio
+Sound on | Activar sonido
+Sound off | Quitar sonido
+Drag the dial to find a station. It’s our own music, free to use in your posts. | Mueve el dial para encontrar una emisora. La música es nuestra y puedes usarla gratis en tus publicaciones.
 `;

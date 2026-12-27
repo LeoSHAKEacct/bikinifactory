@@ -22,6 +22,9 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
   link. The carousel (`slides` in `recap.js`) is the map plus one 1080 × 1350 picture per city. The link page plays the video from the story and smaller photos in
   the public bucket `hoptowns` (`<user id>/p0..99.jpg`, `card.jpg`), listed in the story's `media` column; turning the link off deletes them.
   Deleting a user in Supabase doesn't delete those files, so remove their folder too.
+- Music: `radio.js` plays and adds six stations of our own, composed by `tools/radio.py` (needs numpy and ffmpeg) into `radio/*.aac`. The AAC frames
+  go into the MP4 as they are, so no sound encoder is needed; `film` keeps the encoded pictures, and `wrapUp` adds the sound. A shared link keeps the
+  station in `media.music`. `vendor/mediabunny.js` 1.66.8 is bundled with esbuild from only the classes that `export.js` uses.
 - Link previews: `api/card.js`, for the bots named in `vercel.json`.
 - `/<slug>` is rewritten to the page in `vercel.json` and read through the `hoptowns_shared()` function. New page names must also be reserved in the
   `hoptowns_slug_ok` constraint.

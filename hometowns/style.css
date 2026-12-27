@@ -160,6 +160,22 @@ footer a,.help a,.doc a:not(.mark){color:inherit}
 .kind button{flex:1;min-height:44px;border:0;border-radius:8px;background:none;color:#17348c;font:650 17px/1 var(--text);cursor:pointer}
 .kind{flex-basis:100%;display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
 #kind [aria-pressed=true]{background:#17348c;color:#fff}
+.radio{flex-basis:100%;min-width:0;background:#17348c;color:#fff;border-radius:14px;padding:14px 16px}
+.radio .set{display:flex;align-items:center;gap:8px}
+.radio .mini{border-color:#fff3;padding:6px 12px;flex:none}
+.radio .set .mini:first-child,.radio #seek-on{font-size:24px;line-height:1;width:44px;padding:0 0 4px;justify-content:center}
+#station{flex:1;min-width:0;text-align:center;font:800 27px/1.05 var(--sign);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.tuner{position:relative;height:62px;margin:12px 8px 0}
+.tuner svg{position:absolute;inset:0 0 auto;width:100%;height:46px}
+#marks{stroke:#8fabe6;stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}
+.mhz span{position:absolute;top:24px;transform:translateX(-50%);font:650 15px/1 var(--text);color:#cfdcf7}
+#needle{position:absolute;top:-6px;width:4px;height:54px;margin-left:-2px;border-radius:2px;background:#cfdcf7;pointer-events:none}
+.radio.on #needle{background:#f5a51d}
+#dial{position:absolute;inset:-6px -8px;width:calc(100% + 16px);height:62px;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.tuner:has(:focus-visible){outline:3px solid #fff;outline-offset:4px;border-radius:6px}
+.radio .help{color:#cfdcf7;margin:0}
+@media (max-width:899px){#station{font-size:22px}.radio:not(.on) .tuner,.radio:not(.on) .help{display:none}}
+#sound{position:absolute;right:10px;top:10px;z-index:3;min-height:44px;background:#fff}
 .strip{flex-basis:100%;display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;min-height:186px;min-width:0;max-width:100%}
 .strip img{flex:none;border-radius:8px;height:180px;width:144px;background:#fff}
 .handoff{flex-basis:100%;display:flex;gap:16px;align-items:flex-start;background:#fff;color:#17348c;border-radius:14px;padding:16px}
@@ -219,7 +235,7 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
   #player{margin-top:34px}
   .phone{width:min(100%,300px)}
   [data-stage=final] #player{margin-top:18px}
-  [data-stage=final] .phone{width:min(100% - 16px,max(130px,calc((100dvh - 530px)*9/16)))}
+  [data-stage=final] .phone{width:min(100% - 16px,max(130px,calc((100dvh - 560px)*9/16)))}
 }
 @media (min-width:900px){
   .page{padding-bottom:60px}
