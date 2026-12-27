@@ -19,6 +19,6 @@ for _ in $(seq 1 ${LIMIT:-900}); do
   sleep 1
 done
 snap last
-grep -a 'HOPTEST\|FATAL\|rror' "$log" | cut -c1-400 | tee "$out/result.txt"
+grep -a 'HOPTEST\|FATAL\|rror\|warn\|video:' "$log" | cut -c1-400 | tee "$out/result.txt"
 grep -a -q HOPTEST "$log" || { echo "--- nothing from the test; the log starts"; head -40 "$log" | cut -c1-300; }
 grep -a -q 'HOPTEST DONE' "$log" && ! grep -a -q 'HOPTEST FAILED' "$log"
