@@ -39,7 +39,7 @@ Para apagar tudo, limpe os dados deste site nas configurações do navegador.
 Se você entrar
 Entrar com o Google é opcional. O Google nos dá seu nome, e-mail, o endereço da sua foto de perfil e o ID da sua conta Google. Salvamos esses dados com seu título, cidades, anos, notas e fotos, seu link curto, se você criar um, e as referências dos pacotes que pagou, para você abrir seu mapa em qualquer aparelho. Não vemos sua senha do Google. Sua conta é compartilhada com outros serviços da SHAKEapp Inc. que usam o mesmo login, mas seu mapa não.
 No iPhone, você também pode entrar com a Apple. A Apple nos dá seu nome e seu e-mail, ou um endereço privado se você preferir ocultar o seu.
-Só você pode abrir seu mapa salvo, a menos que crie um link curto. “Apagar a cópia salva”, na sua conta, remove o mapa, as fotos dele e o link com tudo o que é compartilhado nele. Para apagar a conta e tudo o que há nela, escreva para {M}.
+Só você pode abrir seu mapa salvo, a menos que crie um link curto. “Apagar minha conta” remove tudo o que o Hoptowns guarda sobre você: o mapa, as fotos dele, o link com tudo o que é compartilhado nele e as referências dos seus pacotes. Seu login (nome e e-mail) permanece, porque também serve para outros serviços da SHAKEapp Inc. Para apagar o login também, escreva para {M}.
 Quando você compartilha
 Se você criar um link curto (hoptowns.com/seu-nome), salvamos cópias reduzidas das fotos do seu vídeo e uma imagem de prévia. Quem tiver o link ou adivinhar o nome pode ver seu vídeo, com título, cidades, anos, notas e fotos, inclusive mudanças futuras, até você desativá-lo. Ao desativar, essas imagens são apagadas.
 Quando você publica um vídeo no Instagram, no TikTok ou em outro app, valem as regras de privacidade desse app.

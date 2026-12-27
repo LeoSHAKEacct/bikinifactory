@@ -73,7 +73,7 @@ Continue with Google | Continuer avec Google
 By signing in you agree to the | En te connectant, tu acceptes les
 Signed in as {0}. | Connecté en tant que {0}.
 Sign out | Se déconnecter
-Delete saved copy | Supprimer la copie enregistrée
+Delete my account | Supprimer mon compte
 You have two different maps. Which one do you want to keep? The other one will be replaced. | Tu as deux cartes différentes. Laquelle veux-tu garder ? L’autre sera remplacée.
 From my account ({0}) | Celle de mon compte ({0})
 From this device ({0}) | Celle de cet appareil ({0})
@@ -84,8 +84,8 @@ You were signed out. Sign in again to keep saving. | Tu as été déconnecté. R
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google ne permet pas de se connecter dans cette app. Ouvre d’abord hoptowns.com dans Safari ou Chrome.
 Signing in didn’t work. Try again. | La connexion n’a pas marché. Réessaie.
 You’re signed out. Sign in to get your map back. | Tu es déconnecté. Connecte-toi pour retrouver ta carte.
-Delete the copy in your account and turn off your link? The map on this device stays. | Supprimer la copie de ton compte et désactiver ton lien ? La carte sur cet appareil reste.
-The saved copy is deleted and you’re signed out. | La copie enregistrée est supprimée et tu es déconnecté.
+Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays. | Supprimer ton compte Hoptowns ? Ta carte enregistrée, tes photos et ton lien sont supprimés définitivement, et tu peux perdre les packs achetés sur hoptowns.com. La carte sur cet appareil reste.
+Your Hoptowns account is deleted. The map on this device stays. | Ton compte Hoptowns est supprimé. La carte sur cet appareil reste.
 That didn’t work. Try again in a minute. | Ça n’a pas marché. Réessaie dans une minute.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Tes villes, tes notes et tes photos sont enregistrées dans ton compte. Toi seul peux les voir, sauf si tu partages ta vidéo par un lien.
 Pick your link | Choisis ton lien

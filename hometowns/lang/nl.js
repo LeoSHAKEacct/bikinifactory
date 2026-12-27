@@ -73,7 +73,7 @@ Continue with Google | Doorgaan met Google
 By signing in you agree to the | Door in te loggen ga je akkoord met de
 Signed in as {0}. | Ingelogd als {0}.
 Sign out | Uitloggen
-Delete saved copy | Opgeslagen kopie verwijderen
+Delete my account | Mijn account verwijderen
 You have two different maps. Which one do you want to keep? The other one will be replaced. | Je hebt twee verschillende kaarten. Welke wil je houden? De andere wordt vervangen.
 From my account ({0}) | Van mijn account ({0})
 From this device ({0}) | Van dit apparaat ({0})
@@ -84,8 +84,8 @@ You were signed out. Sign in again to keep saving. | Je bent uitgelogd. Log opni
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google staat inloggen in deze app niet toe. Open hoptowns.com eerst in Safari of Chrome.
 Signing in didn’t work. Try again. | Inloggen is niet gelukt. Probeer het opnieuw.
 You’re signed out. Sign in to get your map back. | Je bent uitgelogd. Log in om je kaart terug te krijgen.
-Delete the copy in your account and turn off your link? The map on this device stays. | De kopie in je account verwijderen en je link uitzetten? De kaart op dit apparaat blijft.
-The saved copy is deleted and you’re signed out. | De opgeslagen kopie is verwijderd en je bent uitgelogd.
+Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays. | Je Hoptowns-account verwijderen? Je opgeslagen kaart, foto’s en link worden definitief verwijderd en je kunt pakketten kwijtraken die je op hoptowns.com hebt gekocht. De kaart op dit apparaat blijft.
+Your Hoptowns account is deleted. The map on this device stays. | Je Hoptowns-account is verwijderd. De kaart op dit apparaat blijft.
 That didn’t work. Try again in a minute. | Dat is niet gelukt. Probeer het over een minuut opnieuw.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Je steden, notities en foto’s zijn opgeslagen in je account. Alleen jij kunt ze zien, tenzij je je video met een link deelt.
 Pick your link | Kies je link

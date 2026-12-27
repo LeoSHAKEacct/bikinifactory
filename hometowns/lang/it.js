@@ -73,7 +73,7 @@ Continue with Google | Continua con Google
 By signing in you agree to the | Accedendo accetti i
 Signed in as {0}. | Accesso effettuato come {0}.
 Sign out | Esci
-Delete saved copy | Elimina la copia salvata
+Delete my account | Elimina il mio account
 You have two different maps. Which one do you want to keep? The other one will be replaced. | Hai due mappe diverse. Quale vuoi tenere? L’altra verrà sostituita.
 From my account ({0}) | Quella del mio account ({0})
 From this device ({0}) | Quella di questo dispositivo ({0})
@@ -84,8 +84,8 @@ You were signed out. Sign in again to keep saving. | La sessione è scaduta. Acc
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | Google non permette di accedere da questa app. Apri prima hoptowns.com in Safari o Chrome.
 Signing in didn’t work. Try again. | L’accesso non è riuscito. Riprova.
 You’re signed out. Sign in to get your map back. | Sei uscito. Accedi per ritrovare la tua mappa.
-Delete the copy in your account and turn off your link? The map on this device stays. | Eliminare la copia nel tuo account e disattivare il link? La mappa su questo dispositivo resta.
-The saved copy is deleted and you’re signed out. | La copia salvata è stata eliminata e hai effettuato l’uscita.
+Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays. | Eliminare il tuo account Hoptowns? La mappa salvata, le foto e il link vengono eliminati per sempre e potresti perdere i pacchetti acquistati su hoptowns.com. La mappa su questo dispositivo resta.
+Your Hoptowns account is deleted. The map on this device stays. | Il tuo account Hoptowns è stato eliminato. La mappa su questo dispositivo resta.
 That didn’t work. Try again in a minute. | Non ha funzionato. Riprova tra un minuto.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Le tue città, le note e le foto sono salvate nel tuo account. Solo tu puoi vederle, a meno che tu non condivida il video con un link.
 Pick your link | Scegli il tuo link

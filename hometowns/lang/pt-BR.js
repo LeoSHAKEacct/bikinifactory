@@ -73,7 +73,7 @@ Continue with Google | Continuar com o Google
 By signing in you agree to the | Ao entrar, você aceita os
 Signed in as {0}. | Você entrou como {0}.
 Sign out | Sair
-Delete saved copy | Apagar a cópia salva
+Delete my account | Apagar minha conta
 You have two different maps. Which one do you want to keep? The other one will be replaced. | Você tem dois mapas diferentes. Qual quer manter? O outro será substituído.
 From my account ({0}) | O da minha conta ({0})
 From this device ({0}) | O deste aparelho ({0})
@@ -84,8 +84,8 @@ You were signed out. Sign in again to keep saving. | Sua sessão terminou. Entre
 Google doesn’t allow signing in inside this app. Open hoptowns.com in Safari or Chrome first. | O Google não permite entrar dentro deste app. Abra hoptowns.com no Safari ou no Chrome primeiro.
 Signing in didn’t work. Try again. | Não foi possível entrar. Tente de novo.
 You’re signed out. Sign in to get your map back. | Você saiu da conta. Entre para ter seu mapa de volta.
-Delete the copy in your account and turn off your link? The map on this device stays. | Apagar a cópia da sua conta e desativar seu link? O mapa deste aparelho fica.
-The saved copy is deleted and you’re signed out. | A cópia salva foi apagada e você saiu da conta.
+Delete your Hoptowns account? Your saved map, photos and link are deleted for good, and you may lose packs bought on hoptowns.com. The map on this device stays. | Apagar sua conta do Hoptowns? Seu mapa salvo, suas fotos e seu link são apagados para sempre, e você pode perder os pacotes comprados em hoptowns.com. O mapa deste aparelho fica.
+Your Hoptowns account is deleted. The map on this device stays. | Sua conta do Hoptowns foi apagada. O mapa deste aparelho fica.
 That didn’t work. Try again in a minute. | Não deu certo. Tente de novo em um minuto.
 Your cities, notes and photos are saved in your account. Only you can see them, unless you share your video with a link. | Suas cidades, notas e fotos ficam salvas na sua conta. Só você pode vê-las, a menos que compartilhe seu vídeo com um link.
 Pick your link | Escolha seu link
