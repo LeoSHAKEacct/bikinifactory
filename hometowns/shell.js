@@ -105,7 +105,7 @@ const bye = () => { kept.set('hello', '1'); $('hello').classList.add('gone'); se
 $('hello-later').onclick = () => { phone.touch(); bye(); };
 // Resolves once they are in the app. `dressed` gives the example story with its photos
 export async function hello(dressed) {
-  if (account.user()) kept.set('hello', '1');
+  if (account.user() || /[#&](id_token|error)=/.test(location.hash)) kept.set('hello', '1'); // signed in, or just back from Google
   if (kept.get('hello')) return;
   const gone = new Promise(r => { leave = r; }), box = $('hello'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d', { alpha: false }), title = box.querySelector('h1'), bars = box.querySelectorAll('.bars b');
   let on = true, t = 0, last = 0, scene = -1;
@@ -116,12 +116,12 @@ export async function hello(dressed) {
   title.style.minHeight = Math.max(...WORDS.map(w => { title.textContent = tr(w); return title.offsetHeight; })) + 'px'; title.textContent = tr(WORDS[0]);
   try {
     const [{ make, SCENES, LONG }, story] = await Promise.all([import('./film.js'), dressed(), fontsReady()]), film = make(story);
-    const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); cv.width = r.width * k; cv.height = r.height * k; const u = cv.width / 1080;
+    const r = cv.getBoundingClientRect(), k = Math.min(phone.platform === 'ios' ? 2 : 1.5, devicePixelRatio || 1); cv.width = r.width * k; cv.height = r.height * k; const u = cv.width / 1080;
     // A tap on the right goes on, a tap on the left goes back, as in the stories people know
     cv.onclick = e => { const starts = SCENES.map((_, i) => SCENES.slice(0, i).reduce((a, b) => a + b, 0)), i = scene + (e.clientX > innerWidth / 3 ? 1 : -1); i >= SCENES.length ? signIn() : t = starts[Math.max(0, i)]; };
     const frame = now => {
       if (!on) return;
-      t += last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+      t += last ? Math.min(.3, (now - last) / 1000) : 0; last = now;
       if (t >= LONG) return signIn();
       let i = 0, before = 0; while (t >= before + SCENES[i]) before += SCENES[i++];
       if (i !== scene) { scene = i; title.textContent = tr(WORDS[i]); }

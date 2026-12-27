@@ -13,7 +13,8 @@ function tile(ctx, img, x, y, w, h, r, [zoom, dx, dy] = [1, .5, .5]) {
 }
 
 export function make(story) {
-  const cities = story.cities.filter(c => c.photo), recap = build({ ...story, cities }), pts = layout(cities), n = cities.length;
+  const small = p => { const c = Object.assign(document.createElement('canvas'), { width: 360, height: 360 }); c.getContext('2d').drawImage(p, 0, 0, 360, 360); return c; };
+  const cities = story.cities.filter(c => c.photo), little = cities.map(c => small(c.photo)), recap = build({ ...story, cities }), pts = layout(cities), n = cities.length;
   const COLS = 4, GAP = 8, SIZE = (W - GAP * (COLS - 1)) / COLS, ROWS = 11;
   // The roll: every photo is there a few times as a different picture (closer, or another corner), and once as itself: the one that gets chosen
   const roll = Array.from({ length: COLS * ROWS }, (_, i) => ({ i, pic: (i * 7 + 3) % n, cut: [1.25 + (i * 37 % 10) / 16, .25 + (i * 53 % 10) / 18, (i * 29 % 10) / 30] }));
@@ -21,6 +22,7 @@ export function make(story) {
   const cuts = [3, 6, 8].filter(i => i < n);
   const spot = (s, h, t) => { const col = s.i % COLS, row = Math.floor(s.i / COLS), up = ease(clamp(t / 2.1)) * ((ROWS * (SIZE + GAP)) - h - GAP); return [col * (SIZE + GAP), row * (SIZE + GAP) - up]; };
 
+  let world = null;
   function draw(ctx, h, t) {
     if (t < SCENES[0]) {
       ctx.fillStyle = BLACK; ctx.fillRect(0, 0, W, h);
@@ -28,7 +30,7 @@ export function make(story) {
       for (const s of roll) {
         const [x, y] = spot(s, h, t); if (y > h || y < -SIZE) continue;
         const mine = chosen.includes(s), k = chosen.indexOf(s), on = mine ? out((t - 2.1 - (k % 5) * .1) / .3) : 0;
-        ctx.globalAlpha = mine ? 1 : 1 - .78 * pick; tile(ctx, cities[s.pic].photo, x, y, SIZE, SIZE, 0, s.cut); ctx.globalAlpha = 1;
+        ctx.globalAlpha = mine ? 1 : 1 - .78 * pick; tile(ctx, little[s.pic], x, y, SIZE, SIZE, 0, s.cut); ctx.globalAlpha = 1;
         if (on > 0) { ctx.strokeStyle = SUN; ctx.lineWidth = 16 * on; ctx.strokeRect(x + 8, y + 8, SIZE - 16, SIZE - 16); }
       }
       return;
@@ -36,19 +38,24 @@ export function make(story) {
     t -= SCENES[0];
     if (t < SCENES[1]) {
       const wide = fit(pts, W, h, { x: 110, y: h * .2, w: W - 220, h: h * .6 }, .3), s = W / wide.w, P = (x, y) => [W / 2 + (x - wide.x) * s, h / 2 + (y - wide.y) * s];
-      drawMap(ctx, wide, W, h, THEME.scenes[1], THEME, .8);
+      // The map stands still here, so it's drawn once and then copied
+      const real = ctx.canvas.width; if (world?.h !== h || world.cv.width !== real) {
+        const cv = Object.assign(document.createElement('canvas'), { width: real, height: ctx.canvas.height }), c = cv.getContext('2d', { alpha: false }); c.scale(real / W, real / W);
+        drawMap(c, wide, W, h, THEME.scenes[1], THEME, .8); world = { h, cv, nests: settle(pts.map(p => P(p.x, p.y)), h) };
+      }
+      ctx.drawImage(world.cv, 0, 0, W, h);
       ctx.fillStyle = BLACK; ctx.globalAlpha = 1 - clamp(t / .5); ctx.fillRect(0, 0, W, h); ctx.globalAlpha = 1;
       const fly = k => ease(clamp((t - .1 - k * .13) / .9)), there = pts.filter((_, k) => fly(k) === 1).length;
       if (there > 1) drawTrails(ctx, pts.slice(0, there), P, THEME, 1.2);
       // They land close together in Europe, so each keeps a place of its own around the pin
       pts.forEach((p, k) => { if (fly(k) === 1) pin(ctx, ...P(p.x, p.y), 11, THEME); });
-      const nests = settle(pts.map(p => P(p.x, p.y)), h);
+      const { nests } = world;
       for (let k = n - 1; k >= 0; k--) {
         const f = fly(k), [x0, y0] = spot(chosen[k], h, SCENES[0]), [nx, ny] = nests[k], size = SIZE + (NEST - SIZE) * f, hop = Math.sin(f * Math.PI) * -160;
         const x = x0 + (nx - NEST / 2 - x0) * f, y = y0 + (ny - NEST / 2 - y0) * f + hop;
         if (f === 1) { ctx.strokeStyle = THEME.trail; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(...P(pts[k].x, pts[k].y)); ctx.lineTo(nx, ny); ctx.stroke(); }
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(x - 7, y - 7, size + 14, size + 14, 30 * f); ctx.fill();
-        tile(ctx, cities[k].photo, x, y, size, size, 24 * f);
+        tile(ctx, little[k], x, y, size, size, 24 * f);
       }
       return;
     }
