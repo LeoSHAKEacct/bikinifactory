@@ -168,8 +168,22 @@ def submit():
             make('reviewSubmissionItems', reviewSubmission=into, inAppPurchaseVersion=('inAppPurchaseVersions', w))
     change('reviewSubmissions', r, {'submitted': True}); print('SENT TO APPLE FOR REVIEW')
 
+def phone():
+    """Lets the owner of the Apple account install the newest app through TestFlight. Invites nobody else, prints no address."""
+    a = app(); g = [x for x in every(f'/v1/apps/{a}/betaGroups') if x['attributes']['isInternalGroup']]
+    g = g[0]['id'] if g else make('betaGroups', {'name': 'Us', 'isInternalGroup': True, 'hasAccessToAllBuilds': True}, app=('apps', a))['id']
+    owner = [u['attributes'] for u in every('/v1/users?limit=200') if 'ACCOUNT_HOLDER' in u['attributes']['roles']][0]
+    if not every(f'/v1/betaGroups/{g}/betaTesters'):
+        make('betaTesters', {'email': owner['username'], 'firstName': owner['firstName'], 'lastName': owner['lastName']}, betaGroups=[('betaGroups', g)])
+    print('the owner can test')
+    for _ in range(40):
+        b = api('GET', f'/v1/builds?filter[app]={a}&sort=-uploadedDate&limit=1&include=buildBetaDetail'); st = b['data'][0]['attributes']['processingState'] if b['data'] else 'none'
+        if st not in ('PROCESSING', 'none'): break
+        time.sleep(20)
+    print('newest build:', st, *[i['attributes'].get('internalBuildState') for i in b.get('included', [])])
+
 def check(): print('the key works;', 'the app exists' if app() else '')
 if __name__ == '__main__':
     gone = [k for k in ('ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_KEY') if not os.environ.get(k, '').strip()]
     if gone: raise SystemExit('Not saved on GitHub yet: ' + ', '.join(gone))
-    {'check': check, 'bundle': bundle, 'page': page, 'submit': submit, 'keyfile': lambda: open(sys.argv[2], 'w').write(pem())}[sys.argv[1]]()
+    {'check': check, 'bundle': bundle, 'page': page, 'submit': submit, 'phone': phone, 'keyfile': lambda: open(sys.argv[2], 'w').write(pem())}[sys.argv[1]]()

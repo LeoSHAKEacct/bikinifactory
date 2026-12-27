@@ -1,4 +1,5 @@
 # The App Store page and the review, without making the app again. Runs only when hometowns/native/store/STORE changes; its first word:
+#   phone   let the account's owner install it with TestFlight
 #   page   fill in the texts, pictures, prices and packs        submit   send the newest uploaded app to Apple's review
 # Needs the same three secrets as hoptowns-release.yml. The log is public.
 name: Hoptowns store
@@ -7,7 +8,6 @@ on:
     branches: ['claude/**']
     paths: ['hometowns/native/store/STORE']
 permissions: { contents: read }
-concurrency: { group: hoptowns-store, cancel-in-progress: false }
 defaults: { run: { working-directory: hometowns/native } }
 jobs:
   store:
@@ -18,5 +18,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q 'pyjwt[crypto]' --break-system-packages
       - run: |
-          step=$(head -1 store/STORE | awk '{print $1}'); case "$step" in page|submit) ;; *) echo "STORE must start with page or submit"; exit 1;; esac
+          step=$(head -1 store/STORE | awk '{print $1}'); case "$step" in page|phone|submit) ;; *) echo "STORE must start with page, phone or submit"; exit 1;; esac
           python3 -u store/appstore.py "$step"
