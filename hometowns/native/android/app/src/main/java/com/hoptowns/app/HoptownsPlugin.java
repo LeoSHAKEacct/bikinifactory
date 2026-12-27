@@ -52,6 +52,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -116,13 +118,18 @@ public class HoptownsPlugin extends Plugin {
                 JSArray points = new JSArray();
                 for (int i = from; i < end; i++) {
                     long[] p = all.get(i);
-                    if (p[1] - lastRead < GAP) continue;
-                    double[] place = place(p[0]);
-                    if (place == null) continue;
-                    lastRead = p[1];
+                    boolean dated = p[1] > 0;
+                    if (dated && p[1] - lastRead < GAP) continue;
+                    ExifInterface in = inside(p[0]);
+                    double[] place = in == null ? null : in.getLatLong();
+                    if (place == null || (place[0] == 0 && place[1] == 0)) continue;
+                    // The time on the clock where the photo was taken
+                    long when = dated ? p[1] + TimeZone.getDefault().getOffset(p[1]) : written(in);
+                    if (when <= 0) continue;
+                    if (dated) lastRead = p[1];
                     JSArray point = new JSArray();
                     point.put(String.valueOf(p[0]));
-                    point.put(p[1] + TimeZone.getDefault().getOffset(p[1]));
+                    point.put(when);
                     point.put(place[0]);
                     point.put(place[1]);
                     points.put(point);
@@ -141,11 +148,10 @@ public class HoptownsPlugin extends Plugin {
     private void list() {
         all = new ArrayList<>();
         lastRead = Long.MIN_VALUE / 2;
-        String[] columns = { MediaStore.Images.Media._ID, MediaStore.Images.Media.DATE_TAKEN, MediaStore.Images.Media.DATE_MODIFIED };
+        String[] columns = { MediaStore.Images.Media._ID, MediaStore.Images.Media.DATE_TAKEN };
         try (Cursor c = getContext().getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, columns, null, null, null)) {
             while (c != null && c.moveToNext()) {
-                long taken = c.getLong(1);
-                all.add(new long[] { c.getLong(0), taken > 0 ? taken : c.getLong(2) * 1000 });
+                all.add(new long[] { c.getLong(0), c.getLong(1) }); // 0 when Android doesn't know, as with photos copied from an older phone
             }
         }
         Collections.sort(all, (a, b) -> Long.compare(a[1], b[1]));
@@ -155,15 +161,27 @@ public class HoptownsPlugin extends Plugin {
         return ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id);
     }
 
-    private double[] place(long id) {
+    private ExifInterface inside(long id) {
         Uri u = uri(id);
         // Android takes the place out of photos unless an app asks for the original
         if (Build.VERSION.SDK_INT >= 29 && has(Manifest.permission.ACCESS_MEDIA_LOCATION)) u = MediaStore.setRequireOriginal(u);
         try (InputStream in = getContext().getContentResolver().openInputStream(u)) {
-            double[] at = in == null ? null : new ExifInterface(in).getLatLong();
-            return at == null || (at[0] == 0 && at[1] == 0) ? null : at;
+            return in == null ? null : new ExifInterface(in);
         } catch (Exception | OutOfMemoryError e) {
             return null; // a broken or moved photo
+        }
+    }
+
+    // The date the camera wrote into the photo, or 0
+    private static long written(ExifInterface in) {
+        String s = in.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL);
+        if (s == null) s = in.getAttribute(ExifInterface.TAG_DATETIME);
+        try {
+            SimpleDateFormat f = new SimpleDateFormat("yyyy:MM:dd HH:mm:ss", Locale.US);
+            f.setTimeZone(TimeZone.getTimeZone("UTC"));
+            return s == null ? 0 : f.parse(s).getTime();
+        } catch (Exception e) {
+            return 0;
         }
     }
 
