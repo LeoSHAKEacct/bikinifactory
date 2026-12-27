@@ -198,11 +198,6 @@ Save the pictures | Afbeeldingen opslaan
 The pictures are in your downloads. | De afbeeldingen staan in je downloads.
 A post takes {0} pictures, so {1} of your {2} cities are in it. Cities with a photo go first. | In een bericht passen {0} afbeeldingen, dus {1} van je {2} steden staan erin. Steden met een foto gaan voor.
 Post it on {0} from your phone | Plaats het op {0} met je telefoon
-Scan this with your phone’s camera. Then tap {0} there, and it goes straight into your post. | Scan dit met de camera van je telefoon. Tik daar op {0} en het komt meteen in je bericht.
-Sign in to send it to your phone. | Log in om het naar je telefoon te sturen.
-This makes your link. Anyone with it can see your video, photos and notes. | Hiermee maak je je link. Wie die heeft, kan je video, foto’s en notities zien.
-Show the code | Code tonen
-Use this computer instead | Liever deze computer gebruiken
 Code to scan with your phone | Code om met je telefoon te scannen
 X takes 4 pictures, so it gets the first 4. | X neemt 4 afbeeldingen, dus krijgt de eerste 4.
 It’s in your downloads and a caption is copied. In {0}, {1}. | Het staat in je downloads en er is een bijschrift gekopieerd. Op {0}: {1}.
@@ -220,4 +215,7 @@ Radio dial | Afstemschaal
 Sound on | Geluid aan
 Sound off | Geluid uit
 Drag the dial to find a station. It’s our own music, free to use in your posts. | Sleep de naald om een zender te vinden. De muziek is van ons en je mag die vrij gebruiken in je berichten.
+Scan to post it on {0} | Scan om op {0} te plaatsen
+Anyone with the code can watch it. | Wie de code heeft, kan het bekijken.
+Use this computer | Deze computer gebruiken
 `;

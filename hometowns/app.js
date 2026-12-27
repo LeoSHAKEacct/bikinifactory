@@ -554,18 +554,20 @@ for (const [id, k] of [['as-video', 'video'], ['as-photos', 'photos']]) $(id).on
 /* ---------- from this computer to the phone, where the apps take the video itself ---------- */
 // Websites can't put a file into another website's post. A phone's share menu can, so the code opens this video there
 function handoff(net) {
-  const [name, , , pictures] = net, on = linkReady(), first = !saved?.slug;
-  $('handoff').hidden = false; $('qr').hidden = !on; $('handoff-go').hidden = on;
-  $('handoff-title').textContent = tr('Post it on {0} from your phone', name);
-  $('handoff-why').textContent = on ? tr('Scan this with your phone’s camera. Then tap {0} there, and it goes straight into your post.', name)
-    : (account.user() ? '' : tr('Sign in to send it to your phone.') + ' ') + (first ? tr('This makes your link. Anyone with it can see your video, photos and notes.') : '');
-  $('handoff-go').onclick = async () => {
-    if (!account.user()) return openAccount(tr('Sign in to send it to your phone.'));
-    if (await makeLink()) handoff(net);
-  };
+  const [name, , , pictures] = net, on = linkReady();
+  $('handoff').hidden = false; $('qr').hidden = $('handoff-why').hidden = !on; $('handoff-go').hidden = on;
+  $('handoff-title').textContent = tr(on ? 'Scan to post it on {0}' : 'Post it on {0} from your phone', name);
+  $('handoff-go').onclick = () => { try { sessionStorage.setItem('then', JSON.stringify([name, kind])); } catch {} $('google').onclick(); };
   $('handoff-here').hidden = kind === 'video' && !!pictures;
   $('handoff-here').onclick = () => withVideo(() => sendFile(net));
   if (on) drawCode(`${shortLink()}?post=${name}${kind === 'photos' ? '&as=photos' : ''}&lang=${lang}`).catch(e => { console.warn(e); $('handoff').hidden = true; say(tr('That didn’t work. Try again in a minute.')); });
+}
+// Back from signing in for the code: show it, without another press
+function carryOn() {
+  let then; try { then = JSON.parse(sessionStorage.getItem('then')); sessionStorage.removeItem('then'); } catch {}
+  const net = then && NETS.find(n => n[0] === then[0]); if (!net || stage !== 'final' || payable()) return;
+  if (then[1] !== kind) $(then[1] === 'photos' ? 'as-photos' : 'as-video').click();
+  showCode(net);
 }
 async function drawCode(url) {
   const { default: qrcode } = await import('./vendor/qrcode.js');
@@ -575,8 +577,11 @@ async function drawCode(url) {
 async function press(net) {
   if (phoneShare()) return withVideo(() => sendFile(net));
   if (net[3] && kind === 'video') return sendLink(net);
+  showCode(net);
+}
+async function showCode(net) {
   say(''); $('post').hidden = true;
-  if (account.user() && saved?.slug && !linkReady() && !await makeLink()) return; // the link is there and only needs the latest changes
+  if (account.user() && !linkReady() && !await makeLink()) return;
   handoff(net); $('handoff-title').focus({ preventScroll: true }); $('handoff').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
 
@@ -912,7 +917,7 @@ $('use-saved').onclick = async () => { const c = choice; choice = null; picked =
 $('use-here').onclick = async () => { const c = choice; choice = null; picked = true; saved = { user: account.user().id, body: body(c.theirs), slug: c.row.slug, media: c.row.media }; drawAccount(); await sync(); };
 
 function syncSoon() { if (account.user() && !visiting) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); } }
-function settled() { drawAccount(); frame(); accountSay(tr('Your cities and notes are saved in your account.')); welcome = false; if (picked) { picked = false; $('account').close(); } }
+function settled() { drawAccount(); frame(); accountSay(tr('Your cities and notes are saved in your account.')); welcome = false; if (picked) { picked = false; $('account').close(); } carryOn(); }
 // The account's copy replaces the one here; photos on this device stay with their cities
 async function take(row, theirs) {
   const old = story.cities.slice();

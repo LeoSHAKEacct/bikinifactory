@@ -198,11 +198,6 @@ Save the pictures | Enregistrer les images
 The pictures are in your downloads. | Les images sont dans tes téléchargements.
 A post takes {0} pictures, so {1} of your {2} cities are in it. Cities with a photo go first. | Une publication accepte {0} images : elle contient {1} de tes {2} villes. Celles avec photo passent en premier.
 Post it on {0} from your phone | Publie sur {0} depuis ton téléphone
-Scan this with your phone’s camera. Then tap {0} there, and it goes straight into your post. | Scanne ce code avec l’appareil photo de ton téléphone. Touche ensuite {0} : tout arrive directement dans ta publication.
-Sign in to send it to your phone. | Connecte-toi pour l’envoyer sur ton téléphone.
-This makes your link. Anyone with it can see your video, photos and notes. | Cela crée ton lien. Toute personne qui l’a peut voir ta vidéo, tes photos et tes notes.
-Show the code | Afficher le code
-Use this computer instead | Utiliser cet ordinateur
 Code to scan with your phone | Code à scanner avec ton téléphone
 X takes 4 pictures, so it gets the first 4. | X accepte 4 images, il reçoit donc les 4 premières.
 It’s in your downloads and a caption is copied. In {0}, {1}. | C’est dans tes téléchargements et une légende est copiée. Sur {0}, {1}.
@@ -220,4 +215,7 @@ Radio dial | Bouton de la radio
 Sound on | Activer le son
 Sound off | Couper le son
 Drag the dial to find a station. It’s our own music, free to use in your posts. | Fais glisser l’aiguille pour trouver une station. La musique est à nous, tu peux l’utiliser librement dans tes publications.
+Scan to post it on {0} | Scanne pour publier sur {0}
+Anyone with the code can watch it. | Toute personne qui a le code peut la voir.
+Use this computer | Utiliser cet ordinateur
 `;
