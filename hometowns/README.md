@@ -35,3 +35,14 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
 - Terms and privacy: English in `terms.html` and `privacy.html`, translations in `tools/legal/`; `node tools/build-legal.mjs` writes `<language>/`.
 - Moving from hometowns.vercel.app: photos live in the browser per address, so a bar there opens hoptowns.com and hands the map over with
   `postMessage` between the two tabs (end of `app.js`). Nothing passes through a server.
+
+## The iPhone and Android apps (`native/`)
+
+- The same site packed with Capacitor, plus one plugin of our own (`HoptownsPlugin.swift` and `.java`; the page's side is `native.js`): photos' places and
+  dates, the share menu, saving a video, signing in through the phone's browser, Sign in with Apple, and store purchases. App id `com.hoptowns.app`.
+- `npm ci && npm run sync` in `native/` copies the site in and prepares both projects (needs Node 24). A change to the site reaches the apps only with a new version.
+- `.github/workflows/hoptowns-app.yml` builds both on every push to a `claude/` branch and presses through them on a simulated iPhone and Android phone
+  (`ci/selftest.js`, never part of a store build). Results and small pictures are in the job's log.
+- Purchases: 19 one-time products, each 5 more cities (`com.hoptowns.app.pack01`…`19` on iPhone, `pack01`…`19` on Android). Stripe is only for the website.
+- `store/make.py` writes the store texts to `listing.json`; the pictures are in `store/shots/` (their photos are from Unsplash).
+- `.github/workflows/hoptowns-release.yml` uploads to Apple, fills in the App Store page and sends it to review (`store/appstore.py`) when `store/RELEASE` changes.

@@ -2,7 +2,7 @@
   python3 appstore.py check|bundle|page|submit
 Needs ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY (the text of the .p8 file). The log is public: it prints no names, phone numbers or keys.
 Apple has no way to create the app itself or to answer the privacy questions from here; those two are done once on its website."""
-import base64, glob, hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, glob, hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 here = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(here + '/listing.json')); BUNDLE = L['bundle']; VERSION = os.environ.get('VERSION', '1.0')
 _t = [0, '']
 def token():
@@ -139,7 +139,13 @@ def contact(a, v):
     change('appStoreReviewDetails', d['id'], t) if d else make('appStoreReviewDetails', t, appStoreVersion=('appStoreVersions', v))
     print('notes for the reviewer;', 'contact person set' if all(who.get(k) for k in keys) else 'CONTACT PERSON MISSING: fill it in under App Review Information')
 
+def sign_in_ready():
+    """Apple turns an app down when its Sign in with Apple button doesn't work, so look at our own sign-in service first."""
+    s = open(here + '/../../account.js').read(); key = re.search(r'sb_publishable_[\w-]+|eyJ[\w.-]+', s)[0]; url = re.search(r'https://\w+\.supabase\.co', s)[0]
+    with urllib.request.urlopen(urllib.request.Request(url + '/auth/v1/settings', headers={'apikey': key}), timeout=30) as r: return json.load(r)['external']['apple']
+
 def submit():
+    if not sign_in_ready(): raise SystemExit('Not sent: Sign in with Apple is still off in Supabase (Authentication, Sign In / Providers, Apple, client ID ' + BUNDLE + ').')
     a = app(); v, first = version(a); b = None
     for _ in range(60):  # Apple takes some minutes to go through an uploaded build
         b = api('GET', f'/v1/builds?filter[app]={a}&filter[preReleaseVersion.version]={VERSION}&sort=-uploadedDate&limit=1')['data']
