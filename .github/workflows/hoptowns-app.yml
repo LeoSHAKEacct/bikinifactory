@@ -6,12 +6,12 @@ on:
     branches: ['claude/**']
     paths: ['hometowns/**', '.github/workflows/hoptowns-app.yml']
 permissions: { contents: read }
-concurrency: { group: 'hoptowns-app-${{ github.ref }}', cancel-in-progress: true }
 defaults: { run: { working-directory: hometowns/native } }
 jobs:
   iphone:
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    concurrency: { group: 'hoptowns-app-${{ github.job }}-${{ github.ref }}', cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,7 +41,8 @@ jobs:
         with: { name: iphone, path: "hometowns/native/out\nhometowns/native/build.txt", retention-days: 14 }
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    concurrency: { group: 'hoptowns-app-${{ github.job }}-${{ github.ref }}', cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
