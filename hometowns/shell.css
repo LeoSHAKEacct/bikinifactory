@@ -104,7 +104,8 @@ body:has(#q:focus) #tabs{visibility:hidden}
 #me-in{display:flex;align-items:center;gap:14px}
 #me-letter{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:900 38px/1 var(--sign);padding-top:4px}
 #me-in div{min-width:0}#me-in strong,#me-in span{display:block;overflow-wrap:anywhere}#me-in strong{font-size:21px}#me-in span{color:#4b4b52;font-size:15px}
-#me-out{display:grid;gap:12px}#me-out p{font-size:18px;margin-bottom:4px;text-wrap:balance}
+#me-out{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--sun);margin:calc(-14px - var(--top)) -20px 0;padding:calc(var(--top) + 34px) 20px 24px;border-radius:0 0 30px 30px;overflow:hidden}
+#me-out p{font-size:18px;margin-bottom:4px;text-wrap:balance}#me-out .fan{margin-bottom:14px}#me-out h1{font-size:clamp(42px,12.6vw,62px);margin:0}
 #me-sum{display:grid;grid-template-columns:repeat(2,auto) 1fr;gap:0 26px;margin-top:24px}
 #me-sum b{display:block;font:900 52px/.9 var(--sign)}#me-sum span{font-size:15px}
 #me .list{margin-top:26px;border-radius:20px;background:#fff;overflow:hidden}
