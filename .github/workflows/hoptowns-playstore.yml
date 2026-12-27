@@ -1,4 +1,4 @@
-# Fills in Google Play when hometowns/native/store/PLAYSTORE changes; its first word: check, page, packs or all.
+# Fills in Google Play when hometowns/native/store/PLAYSTORE changes; its first word: check, bundle, page, packs or all.
 # Needs the secret PLAY_KEY (a Google service account's JSON). It never sends the app to review or to the public. The log is public.
 name: Hoptowns on Google Play
 on:
@@ -11,10 +11,10 @@ jobs:
   play:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: { PLAY_KEY: '${{ secrets.PLAY_KEY }}' }
+    env: { PLAY_KEY: '${{ secrets.PLAY_KEY }}', GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q 'pyjwt[crypto]' --break-system-packages
       - run: |
-          step=$(head -1 PLAYSTORE | awk '{print $1}'); case "$step" in check|page|packs|all) ;; *) echo "PLAYSTORE must start with check, page, packs or all"; exit 1;; esac
+          step=$(head -1 PLAYSTORE | awk '{print $1}'); case "$step" in check|bundle|page|packs|all) ;; *) echo "PLAYSTORE must start with check, bundle, page, packs or all"; exit 1;; esac
           python3 -u playstore.py "$step"

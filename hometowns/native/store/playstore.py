@@ -1,5 +1,5 @@
-"""Fills in Hoptowns on Google Play: python3 playstore.py check|page|packs|all. Needs PLAY_KEY, the service account's JSON. The log is public, so nothing private is printed."""
-import json, os, sys, time, urllib.error, urllib.request
+"""Fills in Hoptowns on Google Play: python3 playstore.py check|bundle|page|packs|all. Needs PLAY_KEY, the service account's JSON. The log is public, so nothing private is printed."""
+import hashlib, json, os, sys, time, urllib.error, urllib.request
 import jwt
 from appstore import PACK
 here = os.path.dirname(os.path.abspath(__file__)); APP = 'com.hoptowns.app'; HOST = 'https://androidpublisher.googleapis.com'
@@ -19,7 +19,7 @@ def api(method, path, body=None, file=None, ok=()):
     url = f"{HOST}{'/upload' if file else ''}/androidpublisher/v3/applications/{APP}{path}"
     data = open(file, 'rb').read() if file else None if body is None else json.dumps(body).encode()
     for again in range(5):
-        r = urllib.request.Request(url, data if data is not None or method == 'GET' else b'', {'Authorization': 'Bearer ' + token(), 'Content-Type': 'image/png' if file else 'application/json'}, method=method)
+        r = urllib.request.Request(url, data if data is not None or method == 'GET' else b'', {'Authorization': 'Bearer ' + token(), 'Content-Type': ('image/png' if file.endswith('.png') else 'application/octet-stream') if file else 'application/json'}, method=method)
         try:
             t = urllib.request.urlopen(r, timeout=120).read(); return json.loads(t) if t else {}
         except urllib.error.HTTPError as e:
@@ -34,6 +34,17 @@ def check():
     for t in api('GET', f'/edits/{e}/tracks').get('tracks', []):
         for r in t.get('releases', []): print('track', t['track'], '| versions', r.get('versionCodes'), '|', r.get('status'))
     print('texts in', [l['language'] for l in api('GET', f'/edits/{e}/listings').get('listings', [])]); api('DELETE', f'/edits/{e}'); print('the key works and the app exists')
+
+def bundle():
+    # The signed app file, kept in the repository's storage (play/BUNDLE has its id and its SHA-256), to internal testing as a draft
+    sha, want = open(here + '/play/BUNDLE').read().split(); f = '/tmp/hoptowns.aab'
+    r = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/{sha}", headers={'Accept': 'application/vnd.github.raw', 'Authorization': 'Bearer ' + os.environ['GH_TOKEN']})
+    open(f, 'wb').write(urllib.request.urlopen(r, timeout=120).read())
+    if hashlib.sha256(open(f, 'rb').read()).hexdigest() != want: raise SystemExit('the app file is not the one that was signed')
+    e = api('POST', '/edits', {})['id']; there = [b['versionCode'] for b in api('GET', f'/edits/{e}/bundles').get('bundles', [])]
+    v = api('POST', f'/edits/{e}/bundles?uploadType=media', file=f)['versionCode'] if 1 not in there else 1
+    api('PUT', f'/edits/{e}/tracks/internal', {'track': 'internal', 'releases': [{'name': '1.0', 'versionCodes': [str(v)], 'status': 'draft'}]})
+    api('POST', f'/edits/{e}:commit'); print('APP FILE IN INTERNAL TESTING, as a draft: version', v)
 
 def page():
     e = api('POST', '/edits', {})['id']; texts = json.load(open(here + '/listing.json'))['locales']
@@ -65,4 +76,4 @@ def packs():
 
 if __name__ == '__main__':
     if not os.environ.get('PLAY_KEY', '').strip(): raise SystemExit('Not saved on GitHub yet: PLAY_KEY')
-    for f in {'check': [check], 'page': [page], 'packs': [packs], 'all': [check, page, packs]}[sys.argv[1]]: f()
+    for f in {'check': [check], 'bundle': [bundle], 'page': [page], 'packs': [packs], 'all': [check, bundle, page, packs]}[sys.argv[1]]: f()
