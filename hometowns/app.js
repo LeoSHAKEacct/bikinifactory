@@ -920,6 +920,17 @@ function confetti() {
   });
 }
 
+/* ---------- "Better on the app": a store's link shows once the app is in that store ---------- */
+if (!phone.app) {
+  const KEY = 'hoptowns-apps', links = { ios: '', android: '' };
+  const show = a => {
+    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; }
+    $('get').hidden = !links.ios && !links.android;
+  };
+  try { show(JSON.parse(localStorage.getItem(KEY))); } catch {}
+  fetch('/api/apps').then(r => r.ok ? r.json() : null).then(a => { if (a) { show(a); localStorage.setItem(KEY, JSON.stringify(links)); } }).catch(() => {});
+}
+
 /* ---------- a free code from the owner: only on the website, and the app shows what the same account has ---------- */
 const GIFT = 'hoptowns-code', gift = { get: () => { try { return localStorage.getItem(GIFT); } catch { return null; } }, set: v => { try { v ? localStorage.setItem(GIFT, v) : localStorage.removeItem(GIFT); } catch {} } };
 if (!phone.app) {

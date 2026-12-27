@@ -225,6 +225,7 @@ Scan to post it on {0} | Scanne pour publier sur {0}
 Anyone with the code can watch it. | Toute personne qui a le code peut la voir.
 Use this computer | Utiliser cet ordinateur
 Back | Retour
+Better on the app | Mieux dans l’app
 Restore purchases | Restaurer les achats
 There was nothing to bring back. | Il n’y avait rien à restaurer.
 None of your photos have a place saved in them. | Aucune de tes photos n’a de lieu enregistré.

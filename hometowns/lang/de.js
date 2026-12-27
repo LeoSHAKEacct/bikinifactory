@@ -225,6 +225,7 @@ Scan to post it on {0} | Scannen und auf {0} posten
 Anyone with the code can watch it. | Wer den Code hat, kann es ansehen.
 Use this computer | Diesen Computer nutzen
 Back | Zurück
+Better on the app | Besser in der App
 Restore purchases | Käufe wiederherstellen
 There was nothing to bring back. | Es gab nichts wiederherzustellen.
 None of your photos have a place saved in them. | In keinem deiner Fotos ist ein Ort gespeichert.
