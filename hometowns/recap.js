@@ -157,6 +157,20 @@ function noteBox(ctx, text, top, measure) {
   return h;
 }
 
+// Two photos: two polaroids side by side, leaning on each other. They stand on `foot`
+function polaroids(ctx, p, cx, foot, size = 1, a = 9) {
+  [[p.photo, -236, -.075, 10], [p.two.photo, 236, .06, -8]].forEach(([m, dx, tilt, dy], i) => {
+    const k = pop((a - .15 - i * .28) / .5); if (k <= 0) return;
+    const w = 476, h = 570, edge = 26, I = w - 2 * edge, f = I * (1 + .05 * clamp(a / 5)) / Math.min(m.width, m.height);
+    ctx.save(); ctx.translate(cx + dx * size, foot - (h / 2 + 14 + dy) * size); ctx.rotate(tilt * k); ctx.scale(k * size, k * size);
+    ctx.fillStyle = 'rgba(12,20,60,.2)'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2 + 12, w, h, 12); ctx.fill();
+    ctx.fillStyle = WHITE; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 12); ctx.fill();
+    ctx.beginPath(); ctx.rect(-I / 2, -h / 2 + edge, I, I); ctx.clip();
+    ctx.drawImage(m, -m.width * f / 2, -h / 2 + edge + I / 2 - m.height * f / 2, m.width * f, m.height * f);
+    ctx.restore();
+  });
+}
+
 // Pins with name plates, skipping a name rather than letting two collide
 export function drawPlaces(ctx, pts, P, th, u, bounds, reveal = () => 1, size = 46) {
   const seen = new Set(), taken = pts.map(p => { const [x, y] = P(p.x, p.y); return [x - 12 * u, y - 12 * u, x + 12 * u, y + 12 * u]; });
@@ -189,7 +203,7 @@ export function build(story) {
   const title = story.title || tr('Everywhere I’ve lived'), st = stats(pts);
   const INTRO = 2, OUTRO = 4.6;
   // Aim for a minute, so long lives move faster, but never too fast to read (100 cities is just under Instagram's 3)
-  let flyT = 1.6, holds = pts.map(p => 1.8 + (p.photo ? .7 : 0) + (p.note ? Math.min(1.8, .4 + p.note.length / 45) : 0));
+  let flyT = 1.6, holds = pts.map(p => 1.8 + (p.photo ? .7 : 0) + (p.two?.photo ? .6 : 0) + (p.note ? Math.min(1.8, .4 + p.note.length / 45) : 0));
   const total = holds.reduce((a, b) => a + b, 0) + n * flyT, room = Math.max(59 - INTRO - OUTRO, n * 1.7);
   if (total > room) { const k = room / total; flyT *= k; holds = holds.map(h => h * k); }
 
@@ -275,7 +289,8 @@ export function build(story) {
     const [px, py] = P(p.x, p.y);
     const pinY = py;
     ctx.save(); ctx.globalAlpha = alpha; ctx.translate(px - W / 2, 0);
-    if (p.photo) {
+    if (p.photo && p.two?.photo) polaroids(ctx, p, W / 2, pinY - 70, 1, a);
+    else if (p.photo) {
       const k = pop((a - .15) / .5), S = 600, y = pinY - 76 - S / 2;
       if (k > 0) {
         ctx.save(); ctx.translate(W / 2, y); ctx.rotate(-.025 * k); ctx.scale(k, k);
@@ -334,14 +349,15 @@ export function slides(story, max) {
     const yr = years(p), when = { cx: W / 2, text: yr, size: 92, max: 500, lines: 1, bg: th.tag, fg: th.onTag };
     const tall = plate(ctx, { ...name, measure: true }).h + (yr ? plate(ctx, { ...when, measure: true }).h - 16 : 0) + (p.note ? 26 + noteBox(ctx, p.note, 0, true) : 0);
     let y;
-    if (p.photo) {
+    if (p.photo && !p.two?.photo) {
       const m = p.photo, f = Math.max(W / m.width, h / m.height);
       ctx.drawImage(m, (W - m.width * f) / 2, (h - m.height * f) / 2, m.width * f, m.height * f);
       y = h - 64 - tall;
     } else {
-      const cam = { x: p.x, y: 0, w: .05 }, pinY = Math.min(520, h - 120 - tall); cam.y = p.y + (h / 2 - pinY) / W * cam.w;
+      const cam = { x: p.x, y: 0, w: .05 }, two = !!p.two?.photo, pinY = Math.min(two ? 740 : 520, h - 120 - tall); cam.y = p.y + (h / 2 - pinY) / W * cam.w;
       drawMap(ctx, cam, W, h, th.scenes[i % th.scenes.length], th);
       drawTrails(ctx, pts, at(cam), th, 1.4); pin(ctx, W / 2, pinY, 17, th);
+      if (two) polaroids(ctx, p, W / 2, pinY - 50, Math.min(1, (pinY - 90) / 610));
       y = pinY + 52;
     }
     y += plate(ctx, { ...name, top: y });

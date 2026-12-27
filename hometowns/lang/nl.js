@@ -238,7 +238,6 @@ Cities | Steden
 Your photos know where you’ve lived | Je foto’s weten waar je hebt gewoond
 We find your cities, and your best photo in each | We vinden je steden en je beste foto in elke stad
 You get a video to share | Je krijgt een video om te delen
-Your best photos there | Je beste foto’s daar
 Use this photo | Deze foto gebruiken
 The person in the example isn’t real. The photos were made with AI. | De persoon in het voorbeeld bestaat niet. De foto’s zijn met AI gemaakt.
 Copy link | Link kopiëren
@@ -250,4 +249,5 @@ Your link is ready. | Je link is klaar.
 Save | Opslaan
 See you soon | Tot snel
 Your cities are safe. Sign in to get them back. | Je steden zijn veilig. Log in om ze terug te krijgen.
+Your best photos there. Pick up to two. | Je beste foto’s daar. Kies er hooguit twee.
 `;

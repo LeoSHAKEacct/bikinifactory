@@ -16,8 +16,9 @@ export async function photos(tell) {
 }
 const fromText = async (data, type) => (await fetch(`data:${type};base64,${data}`)).blob();
 export const photo = async (id, size = 1600) => fromText((await call('photo', { id, size })).data, 'image/jpeg');
-// { id: [how many faces, height of the biggest, quality, its middle x, y] }, all from 0 to 1. Photos without a face are left out
-export const faces = async ids => (await call('faces', { ids })).faces;
+// { id: [how many faces, height of the biggest, quality, its middle x, y] }, all from 0 to 1. The sixth is 1 if the phone had a good copy to look at.
+// Photos without a face are left out; [0] means the copy was too small to tell. `sure` may fetch a better one from iCloud
+export const faces = async (ids, sure = false) => (await call('faces', { ids, sure })).faces;
 export const touch = kind => { call('touch', { kind }).catch(() => {}); }; // a tiny tap of the phone's motor
 export const settings = () => call('settings');
 

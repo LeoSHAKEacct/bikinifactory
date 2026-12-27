@@ -60,7 +60,7 @@ function save() {
 }
 function flush() {
   clearTimeout(saveTimer); saveTimer = null;
-  const data = { ...story, finished, cities: story.cities.map(({ photo, url, id, ...c }) => c) };
+  const data = { ...story, finished, cities: story.cities.map(({ photo, url, id, two, ...c }) => ({ ...c, ...(two?.blob && { two: { blob: two.blob, src: two.src } }) })) };
   syncSoon();
   return idb('readwrite', s => s.put(data, 'story')).catch(() => { $('q-help').textContent = tr('This browser isn’t saving your story, so keep the page open until you’ve made the video.'); });
 }
@@ -87,7 +87,14 @@ function fromRows(title, list) {
 
 /* ---------- photos ---------- */
 const shrink = async (file, spot) => squeeze(file.photo ? await phone.photo(file.photo) : file, 1100, .86, file.photo && cut ? (w, h) => cut(w, h, spot) : null);
+// A city can have two photos: its own, and one more in c.two. Both have blob, photo and url
+const pair = c => [c, c.two ||= {}];
+const drop = p => { if (p.url) URL.revokeObjectURL(p.url); delete p.url; delete p.blob; delete p.photo; delete p.src; };
+// Without a first photo, the second takes its place
+function closeUp(c) { const [a, b] = pair(c); if (!a.blob && b.blob) { Object.assign(a, { blob: b.blob, photo: b.photo, url: b.url, src: b.src }); c.two = {}; } }
+async function setPhoto(p, blob, src) { drop(p); p.blob = blob; p.src = src; await hydrate(p); }
 async function hydrate(c) {
+  if (c.two?.blob && !c.two.photo) await hydrate(c.two);
   if (!c.blob) return;
   try { c.photo = await createImageBitmap(c.blob); c.url = URL.createObjectURL(c.blob); } catch { delete c.blob; }
 }
@@ -157,7 +164,7 @@ let gone = null;
 function forget() {
   if (!gone) return;
   clearTimeout(gone.timer); gone.bar.remove();
-  if (gone.c.url) URL.revokeObjectURL(gone.c.url);
+  pair(gone.c).forEach(p => p.url && URL.revokeObjectURL(p.url));
   gone = null;
 }
 function remove(c) {
@@ -196,19 +203,24 @@ function editor(c, i) {
   const note = el('textarea', { value: c.note || '', maxLength: 90, rows: 2, placeholder: tr('First job, best friends, the flat above the bakery…') });
   note.oninput = () => { c.note = note.value.replace(/\s+/g, ' ').trim(); changed(c); };
 
-  const file = el('input', { type: 'file', accept: 'image/*' });
-  file.onchange = async () => {
-    if (!file.files[0]) return;
-    try {
-      const blob = await shrink(file.files[0]);
-      if (c.url) URL.revokeObjectURL(c.url);
-      c.blob = blob; await hydrate(c); read(); changed(c); renderList('row' + c.id);
-    } catch { err.textContent = tr('That photo couldn’t be opened. Try a JPG or PNG.'); err.hidden = false; }
+  // Two polaroids: tap one to change it, ✕ takes it away, + adds the second
+  const pic = el('div', { className: 'pic' }); let marks2 = () => {};
+  const drawPics = () => {
+    pic.replaceChildren(...pair(c).map((p, k) => {
+      if (k && !c.blob) return null;
+      const file = el('input', { type: 'file', accept: 'image/*' });
+      file.onchange = async () => {
+        if (!file.files[0]) return;
+        try { await setPhoto(p, await shrink(file.files[0])); read(); changed(c); drawPics(); }
+        catch { err.textContent = tr('That photo couldn’t be opened. Try a JPG or PNG.'); err.hidden = false; }
+      };
+      file.ariaLabel = tr(p.url ? 'Change photo' : 'Add a photo');
+      return el('div', { className: 'pola' + (p.url ? '' : ' none') },
+        el('label', {}, file, p.url ? el('img', { src: p.url, alt: tr('Your photo for {0}', place(c)) }) : el('b', { textContent: '+' }), el('span', { textContent: tr(p.url ? 'Change photo' : 'Add a photo') })),
+        p.url ? Object.assign(el('button', { type: 'button', textContent: '✕', onclick: () => { drop(p); closeUp(c); read(); changed(c); drawPics(); } }), { ariaLabel: tr('Remove photo') }) : null);
+    }).filter(Boolean)); marks2();
   };
-  const pic = el('div', { className: 'pic' },
-    c.url ? el('img', { src: c.url, alt: tr('Your photo for {0}', place(c)) }) : null,
-    el('label', {}, file, el('span', { className: 'mini', textContent: c.url ? tr('Change photo') : tr('Add a photo') })),
-    c.url ? el('button', { className: 'mini', type: 'button', textContent: tr('Remove photo'), onclick: () => { URL.revokeObjectURL(c.url); delete c.url; delete c.blob; delete c.photo; read(); changed(c); renderList('row' + c.id); } }) : null);
+  drawPics();
 
   const swap = j => { read(); [story.cities[i], story.cities[j]] = [story.cities[j], story.cities[i]]; changed(c); renderList('row' + c.id); };
   const mini = (t, fn, off) => el('button', { className: 'mini', type: 'button', textContent: t, onclick: fn, disabled: !!off });
@@ -231,9 +243,16 @@ function editor(c, i) {
   if (shell) {
     box.prepend(el('div', { className: 'grab' }, el('i'), Object.assign(el('button', { type: 'button', className: 'shut', textContent: '✕' }), { ariaLabel: tr('Close') })), el('h2', { className: 'edit-name', textContent: place(c) }));
     shell.sheet(box, () => done.click()); if (shownEdit !== c.id) { box.classList.add('in'); setTimeout(() => { box.scrollTop = 0; }); } shownEdit = c.id;
-    const picks = el('div', { className: 'picks', hidden: true }); pic.after(picks); offer(c, picks, async p => {
-      try { const blob = await shrink(p, p.spot); if (c.url) URL.revokeObjectURL(c.url); c.blob = blob; await hydrate(c); read(); changed(c); const img = pic.querySelector('img'); if (img) img.src = c.url; else renderList('row' + c.id); } catch (e) { console.warn(e); }
-    });
+    const picks = el('div', { className: 'picks', hidden: true }); pic.after(picks);
+    marks2 = () => picks.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', pair(c).some(p => p.src === b.dataset.id)));
+    // A tap puts it in, another tap takes it out. With two already in, it replaces the second
+    offer(c, picks, async p => {
+      try {
+        const its = pair(c), had = its.find(s => s.src === p.photo);
+        if (had) { drop(had); closeUp(c); } else await setPhoto(its.find(s => !s.blob) || its[1], await shrink(p, p.spot), p.photo);
+        read(); changed(c); drawPics();
+      } catch (e) { console.warn(e); }
+    }, marks2);
   }
   return box;
 }
@@ -737,7 +756,9 @@ $('save').onclick = () => withVideo(async () => {
 /* ---------- a link that plays the video: hoptowns.com/<name> ---------- */
 // The link holds the story, smaller copies of its photos and a preview picture; the page plays the same video from them
 const key = c => [c.name, c.cc, c.from || 0].join('|');
-const print = () => JSON.stringify([story.title, story.cities.map(c => [key(c), c.to, c.now, c.blob?.size || 0]), ...(story.music ? [story.music] : [])]);
+// Every photo with the name it is saved under; all the first ones before the second ones
+const slots = cities => [...cities.map(c => [c, key(c), c]), ...cities.map(c => [pair(c)[1], key(c) + '|2', c])];
+const print = () => JSON.stringify([story.title, story.cities.map(c => [key(c), c.to, c.now, c.blob?.size || 0, ...(c.two?.blob ? [c.two.blob.size] : [])]), ...(story.music ? [story.music] : [])]);
 const linkReady = () => visiting || !!saved?.slug && saved.print === print() && saved.body === body(story);
 const keepSaved = () => idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
 async function squeeze(blob, side, q, part) {
@@ -748,11 +769,12 @@ async function squeeze(blob, side, q, part) {
 }
 async function publish(more = {}) {
   const now = print(), before = saved.media?.photos || {}, photos = {}, todo = [];
-  for (const c of story.cities) { // photos added on another device stay; ones this device sent and no longer has go
-    const k = key(c); if (!c.blob && before[k] != null && !saved.sent?.includes(k)) photos[k] = before[k];
+  const each = slots(story.cities);
+  for (const [c, k] of each) { // photos added on another device stay; ones this device sent and no longer has go
+    if (!c.blob && before[k] != null && !saved.sent?.includes(k)) photos[k] = before[k];
   }
   const free = Array.from({ length: 100 }, (_, i) => i).filter(i => !Object.values(photos).includes(i)), sent = [];
-  for (const c of story.cities) if (c.blob && photos[key(c)] == null) { const n = photos[key(c)] = free.shift(); sent.push(key(c)); todo.push([`p${n}.jpg`, () => squeeze(c.blob, 1080, .8)]); }
+  for (const [c, k] of each) if (c.blob && photos[k] == null && free.length) { const n = photos[k] = free.shift(); sent.push(k); todo.push([`p${n}.jpg`, () => squeeze(c.blob, 1080, .8)]); }
   todo.push(['card.jpg', async () => { const cv = el('canvas', { width: 1200, height: 630 }); shareCard(cv.getContext('2d'), story); return new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88)); }]);
   await Promise.all(Array.from({ length: 4 }, async () => { for (let t; t = todo.shift();) await account.upload(t[0], await t[1]()); }));
   const row = await account.update({ media: { v: Date.now(), photos, ...(story.music && { music: story.music }) }, ...more });
@@ -921,7 +943,7 @@ $('found-add').onclick = async () => {
     if (camera) await dress(c, best);
     // one of the photos becomes the city's picture; some formats can't be opened, so try a few
     const mid = files ? files.slice(files.length >> 1).concat(files) : [];
-    if (!c.blob) for (const file of mid.slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); break; } catch {} }
+    if (!c.blob && !camera) for (const file of mid.slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); break; } catch {} }
     story.cities.push(c);
   }
   found = found.filter(f => f.on && !picked.includes(f)); keepFound();
@@ -942,7 +964,7 @@ const during = (c, from, to) => !c.from || from <= (c.now || !c.to && c === stor
 async function picture(points) {
   let n = 0;
   for (const c of story.cities.filter(c => !c.blob)) {
-    if (camera && await dress(c)) { n++; continue; }
+    if (camera) { if (await dress(c)) n++; continue; } // nobody in the photos: better none than a wall
     const its = points.filter(p => { const y = new Date(p.t).getUTCFullYear(); return here(c, p.lat, p.lon) && during(c, y, y); }).sort((a, b) => a.t - b.t);
     for (const { file } of its.slice(its.length >> 1).concat(its).slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); n++; break; } catch {} }
   }
@@ -965,8 +987,11 @@ let camera = null, cut = null, faces = null;
 const taken = c => camera.filter(p => { const y = new Date(p.t).getUTCFullYear(); return here(c, p.lat, p.lon) && during(c, y, y); });
 async function bestIn(c) { faces ||= await import('./faces.js'); cut = faces.square; return faces.best(taken(c)); }
 async function dress(c, list) {
-  for (const p of (list || await bestIn(c)).slice(0, 3)) { try { c.blob = await shrink(p, p.spot); await hydrate(c); if (c.blob) return true; } catch (e) { console.warn(e); } }
-  return false;
+  for (const p of (list || await bestIn(c)).slice(0, 5)) {
+    const to = pair(c).find(s => !s.blob); if (!to) break;
+    try { await setPhoto(to, await shrink(p, p.spot), p.photo); } catch (e) { console.warn(e); }
+  }
+  return !!c.blob;
 }
 let picking = null;
 async function chooseFaces() { // for the cities just found, one after the other
@@ -976,12 +1001,12 @@ async function chooseFaces() { // for the cities just found, one after the other
 }
 async function thumb(p) { return URL.createObjectURL(await squeeze(await phone.photo(p.photo, 420), 230, .8, (w, h) => cut(w, h, p.spot))); }
 // Under a city's picture: the other good ones taken there
-async function offer(c, box, take) {
+async function offer(c, box, take, ready) {
   try {
     if (!camera) { if (phone.platform !== 'ios' || localStorage.getItem('photos') !== '1') return; camera = (await phone.photos(() => {})).points; }
     const list = await bestIn(c); if (!list.length || !box.isConnected) return;
-    const row = el('div'); box.append(el('p', { textContent: tr('Your best photos there') }), row); box.hidden = false;
-    for (const p of list) { const src = await thumb(p).catch(() => null); if (!box.isConnected) return; if (src) row.append(Object.assign(el('button', { type: 'button', onclick: () => { phone.touch(); take(p); } }, el('img', { src, alt: '' })), { ariaLabel: tr('Use this photo') })); }
+    const row = el('div'); box.append(el('p', { textContent: tr('Your best photos there. Pick up to two.') }), row); box.hidden = false;
+    for (const p of list) { const src = await thumb(p).catch(() => null); if (!box.isConnected) return; if (src) row.append(Object.assign(el('button', { type: 'button', onclick: () => { phone.touch(); take(p); } }, el('img', { src, alt: '' })), { ariaLabel: tr('Use this photo') })); row.lastChild && (row.lastChild.dataset.id ||= p.photo); ready(); }
   } catch (e) { console.warn(e); }
 }
 // In the phone app one press is enough: it asks to see the photos, and finds the cities in all of them
@@ -1081,7 +1106,7 @@ $('sign-out').onclick = async () => {
   account.signOut(); forgetAccount(''); shell?.out(); // signed out here at once; telling the server can take its time
   if (!own) return;
   $('handoff').hidden = $('post').hidden = true; say(''); found = []; drawFound(); $('fill').hidden = true;
-  story.cities.forEach(c => c.url && URL.revokeObjectURL(c.url));
+  story.cities.forEach(c => pair(c).forEach(p => p.url && URL.revokeObjectURL(p.url)));
   await start(); drawRadio(); scrollTo(0, 0); $('q-help').textContent = tr('You’re signed out. Sign in to get your map back.');
 };
 async function comeBack() {
@@ -1114,10 +1139,10 @@ async function take(row, theirs) {
   const old = [...story.cities, ...(away?.story.cities || [])];
   for (const c of theirs.cities) {
     const i = old.findIndex(o => o.name === c.name && o.cc === c.cc && o.from === c.from), o = i < 0 ? null : old.splice(i, 1)[0];
-    if (o?.blob) { Object.assign(c, { blob: o.blob, photo: o.photo, url: o.url }); if (!o.photo) await hydrate(c); }
+    if (o?.blob) { Object.assign(c, { blob: o.blob, photo: o.photo, url: o.url, src: o.src, two: o.two }); if (!o.photo || o.two?.blob && !o.two.photo) await hydrate(c); }
     if (o?.region) c.region ||= o.region;
   }
-  old.forEach(o => o.url && URL.revokeObjectURL(o.url));
+  old.forEach(o => pair(o).forEach(drop));
   forget(); open = null; story = { ...theirs, finished, music: radio.station(row.media?.music)?.[0] || story.music }; $('title').value = story.title;
   remember(row, story); dropVideo(); flush(); clearTimeout(syncTimer); renderList(); rebuild(); frame();
 }
@@ -1135,22 +1160,21 @@ async function filePhotos() {
   const who = saved.user, mine = () => account.user()?.id === who && saved?.user === who && !visiting;
   try {
     const row = await account.load(); if (!row || !mine()) return;
-    const last = saved.pics || {}, there = row.pics || {}, next = {}, up = [], down = [], cities = story.cities.slice(); let changedHere = false;
-    for (const c of cities) {
-      const k = key(c), here = c.blob ? await mark(c.blob) : undefined;
+    const last = saved.pics || {}, there = row.pics || {}, next = {}, up = [], down = [], each = slots(story.cities); let changedHere = false;
+    for (const [c, k, city] of each) {
+      const here = c.blob ? await mark(c.blob) : undefined;
       if (here !== last[k]) { if (here) { next[k] = here; if (there[k] !== here) up.push([here, c.blob]); } } // changed on this device
       else if (there[k] !== here) { // changed on another one
-        if (there[k]) { next[k] = there[k]; down.push([c, k]); }
-        else { URL.revokeObjectURL(c.url); delete c.blob; delete c.photo; delete c.url; changedHere = true; }
+        if (there[k]) { next[k] = there[k]; down.push([c, k, city]); }
+        else { drop(c); changedHere = true; }
       } else if (here) next[k] = here;
     }
     await fourAtOnce(up, ([name, blob]) => account.keepPhoto(name, blob));
     const known = { ...next };
-    await fourAtOnce(down, async ([c, k]) => {
+    await fourAtOnce(down, async ([c, k, city]) => {
       try {
-        const blob = await account.getPhoto(there[k]), before = c.blob; if (!story.cities.includes(c) || (before ? await mark(before) : undefined) !== last[k]) return;
-        if (c.url) URL.revokeObjectURL(c.url);
-        c.blob = blob; await hydrate(c); changedHere = true;
+        const blob = await account.getPhoto(there[k]), before = c.blob; if (!story.cities.includes(city) || !pair(city).includes(c) || (before ? await mark(before) : undefined) !== last[k]) return;
+        await setPhoto(c, blob); changedHere = true;
       } catch (e) { console.warn(e); if (last[k]) known[k] = last[k]; else delete known[k]; } // tried again next time
     });
     const flat = o => JSON.stringify(Object.entries(o).sort());
@@ -1260,8 +1284,8 @@ let resizing; addEventListener('resize', () => { cancelAnimationFrame(resizing);
 // The photos that came with a shared video; one that's missing or slow is left out
 async function pictures(s, { media, owner }) {
   if (!media?.photos || !/^[0-9a-f-]{36}$/.test(owner)) return;
-  await Promise.all(s.cities.map(async c => {
-    const n = media.photos[key(c)]; if (!Number.isInteger(n)) return;
+  await Promise.all(slots(s.cities).map(async ([c, k]) => {
+    const n = media.photos[k]; if (!Number.isInteger(n)) return;
     try { const r = await fetch(account.pictureUrl(owner, `p${n}.jpg`, media.v), { signal: AbortSignal.timeout(8000) }); if (r.ok) { c.blob = await r.blob(); await hydrate(c); } } catch {}
   }));
 }
