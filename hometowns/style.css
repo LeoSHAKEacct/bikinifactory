@@ -96,13 +96,21 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--black);margin:0;f
 .mini:hover{border-color:#17348c}
 .mini:disabled{color:#8c9bc9;cursor:default;border-color:var(--line)}
 .mini.solid{background:var(--green);color:#fff;border-color:var(--green)}
-.pic{display:flex;align-items:center;gap:10px}
-.pic img{width:64px;height:64px;object-fit:cover;border-radius:14px}
+.pic{display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:16px;padding:4px 0}
+.pola{position:relative;background:#fff;border-radius:6px;padding:9px 9px 0;box-shadow:0 3px 14px rgba(12,20,60,.16);rotate:-2deg}
+.pola+.pola{rotate:2deg}
+.pola label{display:block;cursor:pointer;text-align:center}
+.pola img,.pola b{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.pola b{background:#eef2fb;font:400 52px/1 var(--text);color:#17348c}
+.pola label span{display:block;padding:9px 0 11px;margin:0;font-size:14px;font-weight:600;line-height:1.2}
+.pola button{position:absolute;top:-4px;right:-4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:14px;display:grid;place-items:center;cursor:pointer;z-index:1}
+.pola button::before{content:'';position:absolute;inset:8px;border-radius:50%;background:#0c0c0e;z-index:-1}
+.pola.none{background:none;box-shadow:inset 0 0 0 2px #b9c4e4}
 .edit .mini{border-radius:14px;color:var(--black);border-color:var(--black)}
 .edit .mini.solid{background:var(--black);color:#fff}
 .edit .mini:disabled{color:#77777d;border-color:#b9bcc6}
 .pic input{position:absolute;opacity:0;width:1px;height:1px}
-.pic input:focus-visible+span{outline:3px solid #17348c;outline-offset:3px}
+.pic input:focus-visible~span{outline:3px solid #17348c;outline-offset:3px}
 
 .add{margin-top:24px}
 .add>label,.add>h2{display:block;margin:0 0 14px;color:var(--black);font:900 clamp(56px,16.5vw,92px)/.8 var(--sign);letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}

@@ -233,6 +233,7 @@ public class HoptownsPlugin extends Plugin {
                         face.put((double) best.confidence());
                         face.put((double) (eyes.x / w));
                         face.put((double) ((eyes.y + d * 0.5f) / h));
+                        face.put(1);
                         found.put(String.valueOf(id), face);
                     } catch (Exception | OutOfMemoryError e) { /* a photo that can't be opened has no face */ }
                 }

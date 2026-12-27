@@ -238,7 +238,6 @@ Cities | Städte
 Your photos know where you’ve lived | Deine Fotos wissen, wo du gelebt hast
 We find your cities, and your best photo in each | Wir finden deine Städte und dein bestes Foto aus jeder
 You get a video to share | Du bekommst ein Video zum Teilen
-Your best photos there | Deine besten Fotos dort
 Use this photo | Dieses Foto verwenden
 The person in the example isn’t real. The photos were made with AI. | Die Person im Beispiel gibt es nicht. Die Fotos wurden mit KI erstellt.
 Copy link | Link kopieren
@@ -250,4 +249,5 @@ Your link is ready. | Dein Link ist fertig.
 Save | Speichern
 See you soon | Bis bald
 Your cities are safe. Sign in to get them back. | Deine Städte sind sicher. Melde dich an, um sie zurückzuholen.
+Your best photos there. Pick up to two. | Deine besten Fotos dort. Wähle bis zu zwei.
 `;

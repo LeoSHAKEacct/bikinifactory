@@ -57,7 +57,7 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
     /// How good the faces in some photos are: id → [how many, height of the biggest (0 to 1), quality (0 to 1), its middle x, y from the top].
     /// It only finds that there is a face. It doesn't know whose, and keeps nothing
     @objc func faces(_ call: CAPPluginCall) {
-        let ids = call.getArray("ids") as? [String] ?? []
+        let ids = call.getArray("ids") as? [String] ?? [], sure = call.getBool("sure") ?? false
         DispatchQueue.global(qos: .userInitiated).async {
             var list: [PHAsset] = []
             PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil).enumerateObjects { a, _, _ in list.append(a) }
@@ -65,7 +65,9 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
             let lock = NSLock()
             DispatchQueue.concurrentPerform(iterations: list.count) { i in
                 autoreleasepool {
-                    guard let image = Self.small(list[i]), let face = Self.face(image) else { return }
+                    let image = Self.small(list[i], sure), clear = image.map { min($0.size.width, $0.size.height) * $0.scale >= 300 } ?? false
+                    // No face on a tiny copy (the photo itself is in iCloud) may still be one: [0] says "not sure"
+                    guard let face = image.flatMap(Self.face).map({ $0 + [clear ? 1 : 0] }) ?? (clear || sure ? nil : [0]) else { return }
                     lock.lock(); found[list[i].localIdentifier] = face; lock.unlock()
                 }
             }
@@ -73,25 +75,31 @@ class HoptownsPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthenticationPresentati
         }
     }
 
-    /// A small copy that is on the phone already; nothing is fetched from iCloud for this
-    private static func small(_ asset: PHAsset) -> UIImage? {
+    /// A small copy: the best one on the phone, however tiny. With `sure` it may come from iCloud
+    private static func small(_ asset: PHAsset, _ sure: Bool) -> UIImage? {
         let options = PHImageRequestOptions()
         options.isSynchronous = true
         options.resizeMode = .fast
-        for mode in [PHImageRequestOptionsDeliveryMode.fastFormat, .highQualityFormat] {
+        options.isNetworkAccessAllowed = sure
+        var most: UIImage?
+        for mode in sure ? [PHImageRequestOptionsDeliveryMode.highQualityFormat, .fastFormat] : [.fastFormat, .highQualityFormat] {
             options.deliveryMode = mode
             var got: UIImage?
             PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 640, height: 640), contentMode: .aspectFit, options: options) { image, _ in got = image }
-            if let got, min(got.size.width, got.size.height) * got.scale >= 200 { return got }
+            if let got {
+                if min(got.size.width, got.size.height) * got.scale >= 300 { return got }
+                if most == nil || got.size.width * got.scale > most!.size.width * most!.scale { most = got }
+            }
         }
-        return nil
+        return most
     }
 
     private static func face(_ image: UIImage) -> [Double]? {
-        // Drawn again, so it is the right way up
-        let size = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale), format = UIGraphicsImageRendererFormat()
+        // Drawn again, so it is the right way up. Tiny copies are drawn bigger, which helps to find a face in them
+        let own = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale), grow = max(1, 480 / max(1, max(own.width, own.height)))
+        let size = CGSize(width: (own.width * grow).rounded(), height: (own.height * grow).rounded()), format = UIGraphicsImageRendererFormat()
         format.scale = 1
-        let upright = image.imageOrientation == .up ? image : UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+        let upright = image.imageOrientation == .up && grow == 1 ? image : UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
         guard let cg = upright.cgImage else { return nil }
         var boxes: [(CGRect, Double)] = []
         #if !targetEnvironment(simulator)
