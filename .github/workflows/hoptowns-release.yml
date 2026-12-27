@@ -1,0 +1,48 @@
+# Sends the iPhone app to Apple. Runs only when hometowns/native/store/RELEASE changes; its first word says how far to go:
+#   build   make the app and upload it        page   that, and fill in the App Store page        submit   that, and send it to review
+# Needs three repository secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY (the text of the .p8 file). The log is public.
+name: Hoptowns release
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['hometowns/native/store/RELEASE']
+permissions: { contents: read }
+concurrency: { group: hoptowns-release, cancel-in-progress: false }
+defaults: { run: { working-directory: hometowns/native } }
+env:
+  ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+  ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+jobs:
+  apple:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Check the key and the app record
+        env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
+        run: |
+          pip install -q 'pyjwt[crypto]'
+          echo "STEP=$(head -1 store/RELEASE | awk '{print $1}')" >> "$GITHUB_ENV"
+          python3 store/appstore.py check
+          echo "TEAM=$(python3 store/appstore.py bundle | tail -1)" >> "$GITHUB_ENV"
+      - run: npm ci && npm run web && npx cap sync ios
+      - name: Make the app and upload it
+        env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
+        run: |
+          set -o pipefail
+          key="$RUNNER_TEMP/key.p8"; (umask 077; printf '%s\n' "$ASC_KEY" > "$key"); trap 'rm -f "$key"' EXIT
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/app.xcarchive" DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${auth[@]}" archive | grep -E 'error|ARCHIVE'
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportOptionsPlist ios/export.plist -exportPath "$RUNNER_TEMP/out" "${auth[@]}" | grep -E 'error|EXPORT|Upload'
+      - name: Fill in the App Store page
+        if: env.STEP == 'page' || env.STEP == 'submit'
+        env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
+        run: python3 store/appstore.py page
+      - name: Send it to review
+        if: env.STEP == 'submit'
+        env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
+        run: python3 store/appstore.py submit
