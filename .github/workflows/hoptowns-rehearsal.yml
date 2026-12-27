@@ -1,0 +1,24 @@
+# Makes the App Store version of the iPhone app without signing or sending it, to see that it builds.
+name: Hoptowns rehearsal
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/hoptowns-rehearsal.yml']
+permissions: { contents: read }
+defaults: { run: { working-directory: hometowns/native } }
+jobs:
+  archive:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run web && npx cap sync ios
+      - run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/app.xcarchive" CODE_SIGNING_ALLOWED=NO archive 2>&1 | tee "$RUNNER_TEMP/log" | grep -E 'error|ARCHIVE' || { tail -40 "$RUNNER_TEMP/log"; exit 1; }
+          a=$(ls -d "$RUNNER_TEMP"/app.xcarchive/Products/Applications/*.app); plutil -p "$a/Info.plist" | grep -E 'CFBundle(Identifier|Short|Version|DisplayName|Icon)|Usage|Encryption|MinimumOS|DTSDK|Localizations'
+          ls "$a" "$a/public" | head -60; ls "$a"/PrivacyInfo.xcprivacy; test ! -e "$a/public/selftest.js" && test ! -e "$a/public/admin.html" && echo 'no test or admin files inside'
+          du -sh "$a"
