@@ -17,7 +17,7 @@ Die blijven van jou. Wij maken er geen aanspraak op. Als je je video met een lin
 Wat niet mag
 Gebruik Hoptowns niet om de wet te overtreden, iemands woonadres of verblijfplaats zonder toestemming te delen, iemand lastig te vallen, of de dienst aan te vallen, te overbelasten of de limieten ervan te omzeilen.
 Wat van ons is
-De naam, het ontwerp en de code van Hoptowns zijn van SHAKEapp Inc. of van wie ze aan ons in licentie geeft. Stadsgegevens, kaartgegevens en voorbeeldfoto’s zijn van hun eigen makers en worden gebruikt volgens hun licenties. Je mag de video’s die je maakt plaatsen en houden, ook voor je werk.
+De naam, het ontwerp en de code van Hoptowns zijn van SHAKEapp Inc. of van wie ze aan ons in licentie geeft. Stadsgegevens en kaartgegevens zijn van hun eigen makers en worden gebruikt volgens hun licenties. De voorbeeldfoto’s zijn met AI gemaakt. Je mag de video’s die je maakt plaatsen en houden, ook voor je werk.
 Geen loze beloften
 Hoptowns wordt geleverd zoals het is. Stadsnamen, grenzen, afstanden en voorgestelde plaatsen kunnen onjuist zijn, en de grenzen op de kaart zijn geen politiek standpunt. Je kaart kan verloren gaan als je je browsergegevens wist zonder ingelogd te zijn, dus sla de video’s op die je wilt bewaren. We kunnen de dienst wijzigen of stoppen.
 Onze aansprakelijkheid
@@ -34,7 +34,7 @@ Laatst bijgewerkt op 27 december 2026
 Hoptowns is gemaakt door SHAKEapp Inc., een vennootschap uit Delaware in de Verenigde Staten (“wij”), die verantwoordelijk is voor de persoonsgegevens die hier worden beschreven. Kort gezegd: je verhaal blijft op je apparaat, tenzij je inlogt om het op te slaan. We verkopen geen gegevens en tonen geen advertenties.
 Wat op je apparaat blijft
 Je steden, jaren, notities, foto’s en video’s worden in je browser bewaard. Als je niet inlogt, ontvangen wij ze niet. Foto’s verlaten je apparaat via Hoptowns alleen als je inlogt of je video met een link deelt, het videobestand nooit. Bij “Vul het voor me in” worden foto’s, tijdlijnbestanden van Google Maps en je huidige locatie op je apparaat gelezen, en alleen als je ervoor kiest ze te gebruiken.
-In de iPhone- en Android-app vraagt ‘Mijn telefoon weet het nog’ of de app je foto’s mag zien. Op je telefoon wordt gelezen waar en wanneer ze zijn gemaakt, en niets daarvan wordt naar ons gestuurd.
+In de iPhone- en Android-app vraagt ‘Vind steden in mijn foto’s’ of de app je foto’s mag zien. Op je telefoon wordt gelezen waar en wanneer ze zijn gemaakt en gezocht naar gezichten, om je beste foto’s in elke stad voor te stellen. De app weet niet van wie een gezicht is en bewaart er niets over, en niets daarvan wordt naar ons gestuurd.
 Wil je alles verwijderen, wis dan de gegevens van deze site in je browserinstellingen.
 Als je inlogt
 Inloggen met Google is niet verplicht. Google geeft ons je naam, e-mailadres, het adres van je profielfoto en je Google-account-ID. We bewaren die samen met je titel, steden, jaren, notities en foto’s, je korte link als je er een maakt, en de referenties van de pakketten die je hebt betaald, zodat je je kaart op elk apparaat kunt openen. We kunnen je Google-wachtwoord niet zien. Je account wordt gedeeld met andere diensten van SHAKEapp Inc. die dezelfde login gebruiken, je kaart niet.

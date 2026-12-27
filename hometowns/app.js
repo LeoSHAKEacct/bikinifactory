@@ -1,7 +1,7 @@
 import { loadWorld, loadTowns, search, nearest, country, km } from './geo.js';
 import * as radio from './radio.js';
 import * as phone from './native.js';
-import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, shareCard, slides, SLIDE_H, fontsReady } from './recap.js';
+import { W, H, MAX_CITIES, THEME, build, layout, fit, drawMap, drawTrails, drawPlaces, years, shareCard, slides, stats, SLIDE_H, fontsReady } from './recap.js';
 import { LANGS, lang, short, loadLang, setLang, tr, place, translatePage } from './lang.js';
 import { MARKS } from './marks.js';
 import * as account from './account.js';
@@ -9,6 +9,7 @@ import * as account from './account.js';
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 await loadLang();
+const shell = phone.app ? await import('./shell.js') : null; // the phone app's own screens
 const NOW = new Date().getFullYear();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 900px)');
@@ -85,7 +86,7 @@ function fromRows(title, list) {
 }
 
 /* ---------- photos ---------- */
-const shrink = async file => squeeze(file.photo ? await phone.photo(file.photo) : file, 1100, .86);
+const shrink = async (file, spot) => squeeze(file.photo ? await phone.photo(file.photo) : file, 1100, .86, file.photo && cut ? (w, h) => cut(w, h, spot) : null);
 async function hydrate(c) {
   if (!c.blob) return;
   try { c.photo = await createImageBitmap(c.blob); c.url = URL.createObjectURL(c.blob); } catch { delete c.blob; }
@@ -99,7 +100,9 @@ function sortByYear() {
 }
 const canSwap = (i, j) => { const a = story.cities[i], b = story.cities[j]; return !!a && !!b && !(story.cities.every(c => c.from) && a.from !== b.from); };
 
+let shownEdit = null;
 function renderList(focus) {
+  if (open === null) shownEdit = null;
   $('cities').replaceChildren(...story.cities.map((c, i) => {
     const li = el('li', { className: 'city' }), isOpen = open === uid(c);
     const label = years(c);
@@ -216,7 +219,7 @@ function editor(c, i) {
   });
   done.classList.add('solid');
   const several = story.cities.length > 1;
-  return el('div', { className: 'edit' },
+  const box = el('div', { className: 'edit' },
     el('div', { className: 'pair' }, el('label', {}, el('span', { textContent: tr('From') }), from), toBox, el('label', { className: 'check' }, now, el('span', { textContent: tr('I live here now') }))),
     err,
     el('label', {}, el('span', { textContent: tr('One line about living there') }), note),
@@ -225,6 +228,14 @@ function editor(c, i) {
       several ? mini(tr('Move up'), () => swap(i - 1), !canSwap(i, i - 1)) : null,
       several ? mini(tr('Move down'), () => swap(i + 1), !canSwap(i, i + 1)) : null,
       mini(tr('Delete'), () => remove(c))));
+  if (shell) {
+    box.prepend(el('div', { className: 'grab' }, el('i'), Object.assign(el('button', { type: 'button', className: 'shut', textContent: '✕' }), { ariaLabel: tr('Close') })), el('h2', { className: 'edit-name', textContent: place(c) }));
+    shell.sheet(box, () => done.click()); if (shownEdit !== c.id) { box.classList.add('in'); setTimeout(() => { box.scrollTop = 0; }); } shownEdit = c.id;
+    const picks = el('div', { className: 'picks', hidden: true }); pic.after(picks); offer(c, picks, async p => {
+      try { const blob = await shrink(p, p.spot); if (c.url) URL.revokeObjectURL(c.url); c.blob = blob; await hydrate(c); read(); changed(c); const img = pic.querySelector('img'); if (img) img.src = c.url; else renderList('row' + c.id); } catch (e) { console.warn(e); }
+    });
+  }
+  return box;
 }
 
 let changeTimer;
@@ -270,7 +281,7 @@ function choose(h) {
   if (last?.now) { last.now = false; }
   if (last?.to) c.from = last.to;
   story.cities.push(c); open = uid(c);
-  $('q').value = ''; hits = []; active = -1; noMatch = ''; drawHits();
+  $('q').value = ''; hits = []; active = -1; noMatch = ''; drawHits(); shell?.shutAdd();
   if (!found.length) $('fill').hidden = true;
   changed(c); renderList((c.from ? 'to' : 'from') + c.id); frame();
 }
@@ -312,6 +323,7 @@ function frame() {
   if (moved) { if (stage === 'edit') pause(); else { at = 0; held = false; autoplay(); } }
   prepareSoon(); drawStrip(); look();
   fitTitle();
+  if (shell) { const s = n && stats(story.cities); shell.show(stage, s && [[s.cities, tr(s.cities === 1 ? 'city' : 'cities')], [s.countries, tr(s.countries === 1 ? 'country' : 'countries')], [s.km.toLocaleString(lang), tr('km moved')]]); if (shell.at() === 'cities') pause(); }
 }
 /* ---------- the lens: on the phone's video page, what's in the middle is big and the rest eases down ---------- */
 const narrow = matchMedia('(max-width:899px)'), pieces = [document.querySelector('.phone'), ...document.querySelectorAll('.deck > :not(.tools, #ready, #lock)')];
@@ -381,7 +393,7 @@ function paint() {
   if (!recap) return;
   const cv = $('screen'), w = Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1));
   if (!w) return;
-  if (cv.width !== w) { cv.width = w; cv.height = Math.round(w * H / W); }
+  if (cv.width !== w || cv.height !== Math.round(w * H / W)) { cv.width = w; cv.height = Math.round(w * H / W); }
   ctx2.setTransform(w / W, 0, 0, w / W, 0, 0);
   recap.draw(ctx2, at);
   moveRoute();
@@ -444,6 +456,7 @@ function tick(t) {
 }
 // Plays by itself on arrival and once the story is finished; there is no video while the form is being filled in
 function autoplay() {
+  if (shell && (shell.at() !== 'video' || !$('hello').hidden)) return;
   if (stage && stage !== 'edit' && !held && !calm && !document.hidden) play();
 }
 function play() {
@@ -464,6 +477,10 @@ $('finish').onclick = () => {
 };
 function edit() { dropVideo(); finished = false; save(); renderList(); frame(); scrollTo(0, 0); }
 $('back').onclick = edit;
+shell?.connect({
+  open(tab) { if (tab === 'cities' && stage === 'final') edit(); else if (tab === 'video' && story.cities.length && stage !== 'final') $('finish').click(); else if (tab === 'video') { held = false; dressDemo().then(autoplay); } else pause(); drawOverview(); paint(); fitAll(); look(); },
+  settled: () => frame(), restore: () => shop(phone.restore),
+});
 
 /* ---------- making and sharing the video ---------- */
 // The video is made quietly as soon as this page opens, so that one press is enough to post it
@@ -723,10 +740,10 @@ const key = c => [c.name, c.cc, c.from || 0].join('|');
 const print = () => JSON.stringify([story.title, story.cities.map(c => [key(c), c.to, c.now, c.blob?.size || 0]), ...(story.music ? [story.music] : [])]);
 const linkReady = () => visiting || !!saved?.slug && saved.print === print() && saved.body === body(story);
 const keepSaved = () => idb('readwrite', o => o.put(saved, 'saved')).catch(() => {});
-async function squeeze(blob, side, q) {
-  const img = await createImageBitmap(blob), k = Math.min(1, side / Math.min(img.width, img.height));
-  const c = el('canvas', { width: Math.round(img.width * k), height: Math.round(img.height * k) });
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); img.close();
+async function squeeze(blob, side, q, part) {
+  const img = await createImageBitmap(blob), [x, y, own] = part ? part(img.width, img.height) : [], w = own || img.width, h = own || img.height, k = Math.min(1, side / Math.min(w, h));
+  const c = el('canvas', { width: Math.round(w * k), height: Math.round(h * k) });
+  c.getContext('2d').drawImage(img, x || 0, y || 0, w, h, 0, 0, c.width, c.height); img.close();
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('photo')), 'image/jpeg', q));
 }
 async function publish(more = {}) {
@@ -791,6 +808,7 @@ async function shop(what) {
     else if (what === phone.restore) $('more-say').textContent = tr('There was nothing to bring back.');
   } catch (e) { console.warn(e); $('more-say').textContent = tr('That didn’t work. Try again in a minute.'); }
   $('unlock').disabled = $('restore').disabled = false;
+  shell?.say(bought > had ? tr('Thank you! You can now publish up to {0} cities.', limit()) : $('more-say').textContent);
 }
 $('restore').onclick = () => shop(phone.restore);
 
@@ -866,7 +884,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (phone.app && !found.length) return lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
@@ -874,16 +892,17 @@ function setFound(list) {
   keepFound(); drawFound();
 }
 // Kept without the photo files, so the list survives a trip to the payment page
-const keepFound = () => idb('readwrite', s => s.put(found.map(({ files, ...f }) => f), 'found')).catch(() => {});
+const keepFound = () => idb('readwrite', s => s.put(found.map(({ files, best, thumb, ...f }) => f), 'found')).catch(() => {});
 async function restoreFound() {
   if (visiting) return;
   try { found = await idb('readonly', s => s.get('found')) || []; } catch {}
-  if (found.length && stage === 'edit') { $('fill').hidden = false; drawFound(); frame(); }
+  if (found.length && stage === 'edit' && !shell) { $('fill').hidden = false; drawFound(); frame(); }
 }
 function drawFound() {
   $('fill-ways').hidden = !!found.length; $('fill-found').hidden = !found.length;
   $('found').replaceChildren(...found.map(f => el('li', {}, el('label', {},
-    el('input', { type: 'checkbox', checked: f.on, onchange: e => { f.on = e.target.checked; keepFound(); foundButton(); } }),
+    el('input', { type: 'checkbox', checked: f.on, onchange: e => { f.on = e.target.checked; keepFound(); foundButton(); shell && phone.touch(); } }),
+    f.thumb ? el('img', { src: f.thumb, alt: '' }) : null,
     el('span', { className: 'who' }, el('b', { textContent: place(f) }), el('small', { textContent: country(f.cc) })),
     el('span', { className: 'yrs', textContent: years(f) })))));
   foundButton(); fitNames();
@@ -897,18 +916,19 @@ $('found-add').onclick = async () => {
   if (!picked.length) return;
   $('found-add').disabled = true; fillSay(tr('Adding your cities'));
   if (picked.some(f => f.now)) story.cities.forEach(c => { if (c.now) c.now = false; });
-  for (const { files, on, sure, ...f } of picked) {
+  for (const { files, on, sure, best, thumb, ...f } of picked) {
     const c = { ...f }; uid(c);
+    if (camera) await dress(c, best);
     // one of the photos becomes the city's picture; some formats can't be opened, so try a few
     const mid = files ? files.slice(files.length >> 1).concat(files) : [];
-    for (const file of mid.slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); break; } catch {} }
+    if (!c.blob) for (const file of mid.slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); break; } catch {} }
     story.cities.push(c);
   }
   found = found.filter(f => f.on && !picked.includes(f)); keepFound();
   sortByYear(); open = null; fillSay('');
   if (!found.length) $('fill').hidden = true;
   drawFound(); changed(); renderList(); frame(); foundButton();
-  $('named').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  if (shell) { phone.touch('done'); scrollTo(0, 0); } else $('named').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
 };
 $('found-no').onclick = () => { found = []; keepFound(); drawFound(); fillSay(''); };
 // Android's photo picker removes the place from every photo. Without "images only" it offers the Files app too, which doesn't
@@ -922,6 +942,7 @@ const during = (c, from, to) => !c.from || from <= (c.now || !c.to && c === stor
 async function picture(points) {
   let n = 0;
   for (const c of story.cities.filter(c => !c.blob)) {
+    if (camera && await dress(c)) { n++; continue; }
     const its = points.filter(p => { const y = new Date(p.t).getUTCFullYear(); return here(c, p.lat, p.lon) && during(c, y, y); }).sort((a, b) => a.t - b.t);
     for (const { file } of its.slice(its.length >> 1).concat(its).slice(0, 3)) { try { c.blob = await shrink(file); await hydrate(c); n++; break; } catch {} }
   }
@@ -939,6 +960,30 @@ $('fill-photos').onchange = async e => {
   fillSay([n === 1 ? tr('One of your cities got a photo.') : n ? tr('{0} of your cities got a photo.', n) : '',
     !found.length ? tr('No new cities in those photos.') : '', lost ? tr('{0} of {1} photos have no place or date saved in them.', lost, files.length) : ''].filter(Boolean).join(' '));
 };
+// The phone app knows every photo, so it can pick the best ones with a face, and offer others
+let camera = null, cut = null, faces = null;
+const taken = c => camera.filter(p => { const y = new Date(p.t).getUTCFullYear(); return here(c, p.lat, p.lon) && during(c, y, y); });
+async function bestIn(c) { faces ||= await import('./faces.js'); cut = faces.square; return faces.best(taken(c)); }
+async function dress(c, list) {
+  for (const p of (list || await bestIn(c)).slice(0, 3)) { try { c.blob = await shrink(p, p.spot); await hydrate(c); if (c.blob) return true; } catch (e) { console.warn(e); } }
+  return false;
+}
+let picking = null;
+async function chooseFaces() { // for the cities just found, one after the other
+  drawFound(); if (!camera || picking) return; picking = found; shell.choosing(true);
+  try { for (const f of found.slice()) if (!f.best && found.includes(f)) { f.best = await bestIn(f); if (f.best[0]) f.thumb = await thumb(f.best[0]); drawFound(); } }
+  catch (e) { console.warn(e); } finally { picking = null; shell.choosing(false); }
+}
+async function thumb(p) { return URL.createObjectURL(await squeeze(await phone.photo(p.photo, 420), 230, .8, (w, h) => cut(w, h, p.spot))); }
+// Under a city's picture: the other good ones taken there
+async function offer(c, box, take) {
+  try {
+    if (!camera) { if (phone.platform !== 'ios' || localStorage.getItem('photos') !== '1') return; camera = (await phone.photos(() => {})).points; }
+    const list = await bestIn(c); if (!list.length || !box.isConnected) return;
+    const row = el('div'); box.append(el('p', { textContent: tr('Your best photos there') }), row); box.hidden = false;
+    for (const p of list) { const src = await thumb(p).catch(() => null); if (!box.isConnected) return; if (src) row.append(Object.assign(el('button', { type: 'button', onclick: () => { phone.touch(); take(p); } }, el('img', { src, alt: '' })), { ariaLabel: tr('Use this photo') })); }
+  } catch (e) { console.warn(e); }
+}
 // In the phone app one press is enough: it asks to see the photos, and finds the cities in all of them
 let scanning = false;
 async function lookThrough() {
@@ -946,12 +991,14 @@ async function lookThrough() {
   try {
     const { suggest } = await import('./found.js');
     const { points, total } = await phone.photos((a, b) => fillSay(tr('Looking through your photos: {0} of {1}', a.toLocaleString(lang), b.toLocaleString(lang))));
+    camera = points; try { localStorage.setItem('photos', '1'); } catch {}
     if (!points.length) { drawFound(); return fillSay(tr(total ? 'None of your photos have a place saved in them.' : 'There are no photos on this phone.')); }
     const n = await picture(points);
     setFound(suggest(points).filter(f => !story.cities.some(c => here(c, f.lat, f.lon) && during(c, f.from, f.to ?? f.from))));
     fillSay([n === 1 ? tr('One of your cities got a photo.') : n ? tr('{0} of your cities got a photo.', n) : '', !found.length ? tr('No new cities in those photos.') : ''].filter(Boolean).join(' '));
+    if (!found.length) $('fill-ways').hidden = true; else chooseFaces();
   } catch (e) {
-    console.warn(e); drawFound();
+    console.warn(e); drawFound(); if (/denied/.test(e.message)) shell.denied();
     fillSay(/denied/.test(e.message) ? tr('Let Hoptowns see your photos in your phone’s settings, then press the button again.') : tr('That didn’t work. Try again in a minute.'));
   } finally { scanning = false; }
 }
@@ -980,7 +1027,7 @@ $('fill-here').onclick = () => {
 /* ---------- account: a saved copy of the story, and a short link to it ---------- */
 const SITE = location.hostname === 'localhost' && !phone.app ? location.origin : 'https://hoptowns.com';
 let syncing = false, again = false, syncTimer, welcome = false, picked = false, choice = null;
-const accountSay = t => { $('account-say').textContent = t; };
+const accountSay = t => { $('account-say').textContent = t; shell?.say(t); };
 // What counts as "the same map": everything but the region names
 const body = s => JSON.stringify([s.title, rows(s).map(c => c.slice(0, 7))]);
 function remember(row, s) {
@@ -1247,8 +1294,9 @@ try {
   await Promise.all([loadWorld(), fontsReady()]);
   ready = true;
 } catch (e) { console.error(e); $('q-help').textContent = tr('The map didn’t load. Check your connection and reload the page.'); }
+const hello = shell?.hello(async () => { await dressDemo(); return current(); });
 await start();
-restoreFound();
+restoreFound(); hello?.then(autoplay);
 try { if (await account.finishSignIn()) welcome = true; }
 catch (e) { console.warn(e); drawAccount(); openAccount(tr('Signing in didn’t work. Try again.')); }
 await comeBack(); drawAccount(); frame(); checkPacks(); const synced = sync();

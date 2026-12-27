@@ -92,7 +92,7 @@ function trail(ctx, P, a, b, upto, th, width, alpha = 1) {
   ctx.strokeStyle = th.trail; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = alpha;
   ctx.stroke(); ctx.globalAlpha = 1;
 }
-function pin(ctx, x, y, r, th) {
+export function pin(ctx, x, y, r, th) {
   ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = th.tag; ctx.fill();
   ctx.lineWidth = r * .55; ctx.strokeStyle = th.trail; ctx.stroke();
 }

@@ -4,18 +4,22 @@ const cap = window.Capacitor;
 export const app = !!cap?.isNativePlatform?.(), platform = app ? cap.getPlatform() : 'web';
 const call = (method, options = {}) => cap.nativePromise('Hoptowns', method, options);
 
-// Every photo that has a place and a date, read on the phone in steps: { t, end, lat, lon, file }. Throws 'denied' if the person said no
+// Every photo that has a place and a date, read on the phone in steps: { t, end, lat, lon, file, selfie, liked }. Throws 'denied' if the person said no
 export async function photos(tell) {
   const points = []; let next = 0, total = 0;
   do {
     const r = await call('photos', { from: next }); total = r.total; next = r.next;
-    for (const [id, t, lat, lon] of r.points) points.push({ t, end: t, lat, lon, file: { photo: id } });
+    for (const [id, t, lat, lon, selfie, liked] of r.points) points.push({ t, end: t, lat, lon, file: { photo: id }, selfie: !!selfie, liked: !!liked });
     if (next) tell(Math.min(next, total), total);
   } while (next);
   return { points: points.sort((a, b) => a.t - b.t), total };
 }
 const fromText = async (data, type) => (await fetch(`data:${type};base64,${data}`)).blob();
-export const photo = async id => fromText((await call('photo', { id, size: 1600 })).data, 'image/jpeg');
+export const photo = async (id, size = 1600) => fromText((await call('photo', { id, size })).data, 'image/jpeg');
+// { id: [how many faces, height of the biggest, quality, its middle x, y] }, all from 0 to 1. Photos without a face are left out
+export const faces = async ids => (await call('faces', { ids })).faces;
+export const touch = kind => { call('touch', { kind }).catch(() => {}); }; // a tiny tap of the phone's motor
+export const settings = () => call('settings');
 
 const text = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
 // Hands the files over in pieces, because a video is too big for one message

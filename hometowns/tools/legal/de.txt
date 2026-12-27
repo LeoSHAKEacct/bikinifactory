@@ -17,7 +17,7 @@ Sie gehören weiterhin dir. Wir beanspruchen keine Rechte daran. Wenn du dein Vi
 Bitte nicht
 Nutze Hoptowns nicht, um gegen Gesetze zu verstoßen, den Wohnort oder Aufenthaltsort anderer ohne deren Erlaubnis zu teilen, jemanden zu belästigen oder den Dienst anzugreifen, zu überlasten oder seine Grenzen zu umgehen.
 Was uns gehört
-Name, Gestaltung und Code von Hoptowns gehören SHAKEapp Inc. oder denen, die sie uns lizenzieren. Städtedaten, Kartendaten und Beispielfotos gehören ihren jeweiligen Urhebern und werden nach deren Lizenzen verwendet. Du darfst die Videos, die du erstellst, posten und behalten, auch beruflich.
+Name, Gestaltung und Code von Hoptowns gehören SHAKEapp Inc. oder denen, die sie uns lizenzieren. Städtedaten und Kartendaten gehören ihren jeweiligen Urhebern und werden nach deren Lizenzen verwendet. Die Beispielfotos wurden mit KI erstellt. Du darfst die Videos, die du erstellst, posten und behalten, auch beruflich.
 Keine leeren Versprechen
 Hoptowns wird so bereitgestellt, wie es ist. Städtenamen, Grenzen, Entfernungen und vorgeschlagene Orte können falsch sein, und die Grenzen auf der Karte sind keine politische Stellungnahme. Deine Karte kann verloren gehen, wenn du deine Browserdaten löschst, ohne angemeldet zu sein. Speichere also die Videos, die dir wichtig sind. Wir können den Dienst ändern oder einstellen.
 Unsere Haftung
@@ -34,7 +34,7 @@ Zuletzt aktualisiert am 27. Dezember 2026
 Hoptowns wird von SHAKEapp Inc. betrieben, einer Gesellschaft aus Delaware in den USA („wir“), die für die hier beschriebenen personenbezogenen Daten verantwortlich ist. Kurz gesagt: Deine Geschichte bleibt auf deinem Gerät, solange du dich nicht anmeldest, um sie zu speichern. Wir verkaufen keine Daten und zeigen keine Werbung.
 Was auf deinem Gerät bleibt
 Deine Städte, Jahre, Notizen, Fotos und Videos werden in deinem Browser gespeichert. Wenn du dich nicht anmeldest, erhalten wir sie nicht. Fotos verlassen dein Gerät über Hoptowns nur, wenn du dich anmeldest oder dein Video mit einem Link teilst, die Videodatei nie. Bei „Für mich ausfüllen“ werden Fotos, Zeitachsen-Dateien von Google Maps und dein aktueller Standort auf deinem Gerät gelesen, und nur, wenn du sie verwenden möchtest.
-In der iPhone- und Android-App fragt „Mein Handy erinnert sich“, ob sie deine Fotos sehen darf. Sie liest auf deinem Handy, wo und wann sie entstanden sind, und nichts davon wird an uns gesendet.
+In der iPhone- und Android-App fragt „Städte in meinen Fotos finden“, ob sie deine Fotos sehen darf. Sie liest auf deinem Handy, wo und wann sie entstanden sind, und sucht nach Gesichtern, um dir deine besten Fotos aus jeder Stadt vorzuschlagen. Sie weiß nicht, wem ein Gesicht gehört, speichert nichts darüber, und nichts davon wird an uns gesendet.
 Um alles zu löschen, lösche die Daten dieser Website in den Einstellungen deines Browsers.
 Wenn du dich anmeldest
 Die Anmeldung mit Google ist freiwillig. Google gibt uns deinen Namen, deine E-Mail-Adresse, die Adresse deines Profilbilds und deine Google-Konto-ID. Wir speichern sie zusammen mit deinem Titel, deinen Städten, Jahren, Notizen und Fotos, deinem kurzen Link, falls du einen erstellst, und den Referenzen der Pakete, die du bezahlt hast, damit du deine Karte auf jedem Gerät öffnen kannst. Dein Google-Passwort sehen wir nicht. Dein Konto gilt auch für andere Dienste von SHAKEapp Inc. mit derselben Anmeldung, deine Karte jedoch nicht.
