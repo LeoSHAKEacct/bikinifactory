@@ -35,3 +35,7 @@ Live at https://hoptowns.com and https://hometowns.vercel.app (Vercel project `h
 - Terms and privacy: English in `terms.html` and `privacy.html`, translations in `tools/legal/`; `node tools/build-legal.mjs` writes `<language>/`.
 - Moving from hometowns.vercel.app: photos live in the browser per address, so a bar there opens hoptowns.com and hands the map over with
   `postMessage` between the two tabs (end of `app.js`). Nothing passes through a server.
+
+## Admin
+
+`/admin` (`admin.html`, `api/admin.js`) shows how many people have an account and how much was paid through Stripe, totals only. The code that opens it is stored hashed in the database (table `hoptowns_admin`, function `hoptowns_admin_numbers`), which allows 20 wrong tries a day in all. A device that got in stays in for 90 days. Sales inside the phone apps are not included.
