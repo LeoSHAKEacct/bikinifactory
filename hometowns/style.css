@@ -372,4 +372,6 @@ body:has(#fill-found:not([hidden])) .dock{position:static}
 [data-stage=edit] .fill{margin:22px 0 20px}
 .moved:not([hidden]){position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:10px 16px;background:var(--ink);color:#fff}
 .moved p{margin:0;font-weight:600}
+@media (max-width:768px){.bar{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 0 0}.bar .mark{order:1;flex:0 0 auto}.bar .tabs{order:2;flex:0 1 100%;justify-content:center;flex-wrap:wrap}}
+@media (max-width:600px){.bar{gap:8px;padding:10px 0 0}.tabs{width:100%}.lang{flex:1;min-width:0;max-width:150px}.lang select{font-size:14px}#account-open{max-width:min(8rem,45%)}}
 @media (max-width:360px){.who b{font-size:35px}.way b{font-size:33px}.way{padding-right:38%}.tabs{gap:5px}.bar .mark{font-size:22px;padding-inline:12px}}
