@@ -298,18 +298,6 @@ $('q').onkeydown = e => {
   else if (e.key === 'Escape') { hits = []; active = -1; noMatch = ''; drawHits(); }
 };
 function choose(h) {
-  // Show download modal instead of editing
-  if (!phone.app && !$('get').hidden) {
-    const ios = $('get-ios').href;
-    const android = $('get-android').href;
-    if (ios || android) {
-      $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
-      $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-      $('app-modal').showModal ? showModal() : null;
-    }
-    return;
-  }
-
   if (story.cities.length >= MAX_CITIES) return;
   const last = story.cities.at(-1);
   const c = { name: h.name, cc: h.cc, region: h.region, lat: h.lat, lon: h.lon };
@@ -999,15 +987,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-$('fill-open').onclick = () => {
-  if (!phone.app && !$('get').hidden) {
-    const ios = $('get-ios').href; const android = $('get-android').href;
-    $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
-    $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-    if ($('app-modal').showModal) $('app-modal').showModal(); return;
-  }
-  $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-};
+$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
@@ -1073,12 +1053,6 @@ async function picture(points) {
   return n;
 }
 $('fill-photos').onchange = async e => {
-  if (!phone.app && !$('get').hidden) {
-    const ios = $('get-ios').href; const android = $('get-android').href;
-    $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
-    $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-    $('app-modal').showModal ? showModal() : null; e.target.value = ''; return;
-  }
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   $('fill').hidden = false; frame(); fillSay(tr('Looking through your photos'));
   const { fromPhotos, suggest } = await import('./found.js');
@@ -1135,12 +1109,6 @@ async function lookThrough() {
   } finally { scanning = false; }
 }
 $('fill-timeline').onchange = async e => {
-  if (!phone.app && !$('get').hidden) {
-    const ios = $('get-ios').href; const android = $('get-android').href;
-    $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
-    $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-    $('app-modal').showModal ? showModal() : null; e.target.value = ''; return;
-  }
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   fillSay(tr('Reading your Timeline'));
   try {
@@ -1151,15 +1119,9 @@ $('fill-timeline').onchange = async e => {
     if (!found.length) fillSay(tr('Those places are already in your story, or they looked like trips.'));
   } catch (err) { console.warn(err); fillSay(tr('That file couldn’t be read. Pick the Timeline file exported from your phone.')); }
 };
-$(‘fill-here’).onclick = () => {
-  if (!phone.app && !$(‘get’).hidden) {
-    const ios = $(‘get-ios’).href; const android = $(‘get-android’).href;
-    $(‘modal-ios’).href = ios; $(‘modal-ios’).style.display = ios ? ‘block’ : ‘none’;
-    $(‘modal-android’).href = android; $(‘modal-android’).style.display = android ? ‘block’ : ‘none’;
-    $(‘app-modal’).showModal ? showModal() : null; return;
-  }
-  if (!navigator.geolocation) return fillSay(tr(‘This browser can’t share where you are. Search for your city instead.’));
-  fillSay(tr(‘Finding your city’));
+$('fill-here').onclick = () => {
+  if (!navigator.geolocation) return fillSay(tr('This browser can’t share where you are. Search for your city instead.'));
+  fillSay(tr('Finding your city'));
   navigator.geolocation.getCurrentPosition(p => {
     const c = nearest(p.coords.latitude, p.coords.longitude);
     if (!c) return fillSay(tr('No city was found near you. Search for the nearest one instead.'));
