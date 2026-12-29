@@ -1408,8 +1408,8 @@ async function start() {
   visiting = !!shared;
   if (shared) story = shared;
   else {
-    story = { title: '', cities: [] };
-    try { story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
+    if (!story.cities.length) story = { title: '', cities: [] };
+    try { if (!story.cities.length) story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
     finished = !!story.finished; if (sortByYear()) save();
     await Promise.all(story.cities.map(hydrate));
   }
