@@ -33,6 +33,13 @@ localStorage.removeItem('hoptowns-packs');
 indexedDB.deleteDatabase('hometowns');
 
 let story = { ...EXAMPLE };
+
+// Force show demo on load
+addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    if (story.cities.length) frame();
+  }, 100);
+});
 const FREE = 5, PACK = 5;
 let packs = 0, bought = 0, sums = []; // bought: in the phone app, from its app store
 const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
