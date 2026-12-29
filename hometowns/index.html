@@ -2,129 +2,249 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// Back from Google for the phone app, which opened this page to sign in: hand the answer to it
+if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacitor) {
+  const to = 'hoptowns://signin' + location.hash; history.replaceState(null, '', '/');
+  addEventListener('DOMContentLoaded', () => {
+    const a = document.createElement('a'); a.id = 'to-app'; a.href = to; a.textContent = 'Hoptowns \u203a';
+    a.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#f6c23f;color:#0b0b0c;font:800 44px system-ui;text-decoration:none'; document.body.append(a);
+  });
+  location.href = to;
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hoptowns: a map and video of every city you've lived in</title>
-<meta name="description" content="Every city you've lived in, on one map. Get a video to share on Instagram. The first 5 cities are free.">
+<title>Hoptowns: a map and video of every city you’ve lived in</title>
+<meta name="description" content="Add the cities you’ve lived in, see your life on a map, and save it as a video for Instagram. No account, and the first 5 cities are free.">
 <meta name="theme-color" content="#eef3fb">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hoptowns">
+<meta property="og:title" content="Hoptowns: every city you’ve lived in, on one map">
+<meta property="og:description" content="Add your cities and get a video to share. The first 5 are free.">
+<meta property="og:url" content="https://hoptowns.com/">
+<meta property="og:image" content="https://hoptowns.com/icons/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Hoptowns street sign on a map of the world">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/192.png">
 <link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-title" content="Hoptowns">
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<style>
-  body { background: #eef3fb; }
-  .landing { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-  .header .mark { font-size: 24px; font-weight: 800; }
-  .buttons a { display: inline-block; margin-left: 12px; }
-  .buttons button { padding: 10px 16px; cursor: pointer; border: none; border-radius: 8px; }
-  .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin: 60px 0; }
-  .demo-text h1 { font-size: 48px; font-weight: 800; line-height: 1.2; color: #0b0b0c; margin-bottom: 20px; }
-  .demo-text p { font-size: 16px; color: #666; line-height: 1.6; margin-bottom: 20px; }
-  .demo-preview { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); text-align: center; }
-  .demo-preview img { width: 100%; border-radius: 12px; }
-  .features { background: white; border-radius: 20px; padding: 40px; margin: 60px 0; }
-  .features h2 { font-size: 32px; font-weight: 800; margin-bottom: 30px; }
-  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  .feature-item { padding: 20px; }
-  .feature-item b { font-size: 18px; display: block; margin-bottom: 10px; }
-  .feature-item p { font-size: 14px; color: #666; line-height: 1.6; }
-  .footer { background: #0b0b0c; color: white; padding: 40px 20px; text-align: center; margin-top: 60px; }
-  .footer a { color: #0b88ff; text-decoration: none; }
-  .app-banner { background: #000; color: white; padding: 16px; border-radius: 12px; display: inline-flex; gap: 12px; align-items: center; margin: 30px 0; }
-  .app-banner a { background: #f6c23f; color: #000; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 800; }
-  @media (max-width: 768px) {
-    .demo { grid-template-columns: 1fr; }
-    .demo-text h1 { font-size: 32px; }
-    .features-grid { grid-template-columns: 1fr; }
-    .header { flex-direction: column; gap: 20px; }
-  }
-</style>
 </head>
 <body>
-<div class="landing">
-  <div class="header">
-    <a class="mark" href="./" style="text-decoration: none; color: #0b0b0c;">HOPTOWNS</a>
-    <div class="buttons">
-      <select style="padding: 8px;">
-        <option>EN</option>
-      </select>
-    </div>
-  </div>
+<div class="moved" id="moved" hidden><p>Hoptowns now lives at hoptowns.com.</p><button class="mini" id="move" type="button">Take my map and photos there</button></div>
+<div class="page">
+  <main id="story">
+    <header class="bar">
+      <a class="mark" href="./" aria-label="Hoptowns, home">Hoptowns</a>
+      <div class="tabs">
+        <button class="mini" id="account-open" type="button">Sign in</button>
+        <label class="lang"><span id="lang-now" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label>
+      </div>
+    </header>
+    <p class="get" id="get" hidden><span>Better on the app</span><a id="get-ios" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>iPhone</a><a id="get-android" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>Android</a></p>
+    <div class="map"><canvas id="map" role="img" aria-label="World map"></canvas></div>
 
-  <div style="text-align: center;">
-    <div class="app-banner">
-      <span>BETTER ON THE APP</span>
-      <a id="get-ios" target="_blank" rel="noopener" href="" style="display: none;">📱 iPhone</a>
-      <a id="get-android" target="_blank" rel="noopener" href="" style="display: none;">🤖 Android</a>
-    </div>
-  </div>
-
-  <div class="demo">
-    <div class="demo-text">
-      <h1>Every city you've lived in, on one map</h1>
+    <section class="intro" id="intro">
+      <h1>Every city you’ve lived in, on one map</h1>
       <p>Add them in order and get a video to share on Instagram. Your first 5 cities are free.</p>
-      <div style="margin-top: 30px;">
-        <button id="start-btn" style="padding: 14px 32px; background: #0b0b0c; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 800; cursor: pointer;">Where does your story start?</button>
+    </section>
+
+    <section class="named" id="named" hidden>
+      <h1 class="sr" id="shared-title"></h1>
+      <label id="title-field"><span>Title</span>
+        <input id="title" maxlength="60" placeholder="Everywhere I’ve lived" autocomplete="off" enterkeyhint="done"></label>
+    </section>
+
+    <ol id="cities" class="cities"></ol>
+    <p class="swipe-tip">Swipe a city left to delete it.</p>
+
+    <section class="add" id="add">
+      <label for="q" id="ask">Where does your story start?</label>
+      <div class="combo">
+        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Search for a city or town" enterkeyhint="search">
+        <ul id="hits" role="listbox" aria-label="Matching places" hidden></ul>
       </div>
-    </div>
-    <div class="demo-preview">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600'%3E%3Crect fill='%23fff' width='300' height='600'/%3E%3Crect fill='%231a472a' width='300' height='400'/%3E%3Ctext x='150' y='50' font-size='20' font-weight='bold' text-anchor='middle' fill='%23fff'%3EBerlin%3C/text%3E%3Ctext x='150' y='100' font-size='16' text-anchor='middle' fill='%23ffc920'%3E2015 - 2017%3C/text%3E%3Ctext x='150' y='140' font-size='12' text-anchor='middle' fill='%23fff'%3EFirst real job, last techno phase%3C/text%3E%3Ccircle cx='150' cy='250' r='40' fill='%23ffc920'/%3E%3C/svg%3E" alt="Berlin example" style="width: 100%; border-radius: 12px;">
-      <p style="margin-top: 10px; font-size: 12px; color: #666;">Example</p>
-    </div>
+      <p id="q-help" class="help" role="status"></p>
+      <div class="help-me" id="help-me">
+        <button class="btn" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Let my phone remember</button><img src="/icons/phone.png" width="100" height="160" alt="">
+        <div class="download-prompt" style="margin-top: 20px; text-align: center; display: none;" id="download-prompt">
+          <p style="font-size: 14px; margin: 10px 0;">These features work best in the app</p>
+          <div style="display: flex; gap: 12px; justify-content: center;">
+            <a id="download-ios-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #000; color: #fff;">Get iPhone App</button></a>
+            <a id="download-android-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #3ddc84; color: #000;">Get Android App</button></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fill" id="fill" aria-label="Fill it in for me" hidden>
+      <div id="fill-ways">
+        <p>We’ll suggest cities and years, and you pick the right ones. Everything is read on this device.</p>
+        <ul class="ways">
+          <li><label class="way"><input type="file" id="fill-photos" accept="image/*" multiple><span><b>Old photos</b>Pick lots at once, even all of them. <span id="photo-tip"></span></span></label></li>
+          <li><label class="way"><input type="file" id="fill-timeline" accept=".json,application/json"><span><b>Google Maps Timeline</b>Pick the Timeline file you exported from your phone.</span></label>
+            <details><summary>How to get that file</summary>
+              <p><b>Android:</b> Settings, Location, Location services, Timeline, Export Timeline data.</p>
+              <p><b>iPhone:</b> Google Maps, your picture, Your Timeline, the ••• menu, Location and privacy settings, Export Timeline data.</p>
+            </details></li>
+          <li><button type="button" class="way" id="fill-here"><span><b>Where I am now</b>Add the city you’re in today.</span></button></li>
+        </ul>
+      </div>
+      <div id="fill-found" hidden>
+        <h2>Did you live here?</h2>
+        <p>Untick the trips. You can fix the years afterwards.</p>
+        <ul id="found" class="found"></ul>
+        <div class="tools"><button class="mini solid" id="found-add" type="button"></button><button class="mini" id="found-no" type="button">Start over</button></div>
+      </div>
+      <p id="fill-say" class="help" role="status"></p>
+    </section>
+
+    <section class="add" id="more" hidden>
+      <h2 id="more-title"></h2>
+      <dl id="bill"></dl>
+      <p id="more-why"></p>
+      <div class="tools"><button class="btn" id="unlock" type="button"></button><button class="mini" id="restore" type="button" hidden>Restore purchases</button></div>
+      <p class="help">By paying you agree to the <a href="/terms" data-doc="terms" target="_blank">terms</a>.</p>
+      <button class="as-link" id="have-code" type="button" hidden>I have a free code</button>
+      <form id="code-form" class="code-form" hidden><input id="code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Your code" placeholder="Your code"><button class="btn" type="submit">Use it</button></form>
+      <p id="more-say" class="help" role="status"></p>
+    </section>
+
+    <section class="visitor" id="visitor" hidden>
+      <p>Someone shared their story with you. Where have you lived?</p>
+      <button class="btn" id="own">Make my own map</button>
+      <a class="report" id="report" href="mailto:contact@shakeapp.today">Report this</a>
+    </section>
+
+    <div class="dock" id="dock"><button class="btn" id="finish">See my video</button></div>
+  </main>
+
+  <div class="sending" id="sending" hidden>
+    <button type="button" class="sending-close" id="sending-close" aria-label="Close">✕</button>
+    <div class="sending-show" id="sending-show" aria-hidden="true"></div>
+    <p id="sending-say"></p>
   </div>
 
-  <div class="features">
-    <h2>How it works</h2>
-    <div class="features-grid">
-      <div class="feature-item">
-        <b>📸 Old photos</b>
-        <p>Pick lots at once, even all of them. We'll suggest the cities and years from your photos.</p>
-      </div>
-      <div class="feature-item">
-        <b>🗺️ Google Maps Timeline</b>
-        <p>Pick the Timeline file you exported from your phone. We'll find all the places you've lived.</p>
-      </div>
-      <div class="feature-item">
-        <b>📍 Where I am now</b>
-        <p>Add the city you're in today to complete your story on the map.</p>
-      </div>
-      <div class="feature-item">
-        <b>🎬 Get your video</b>
-        <p>See all your cities on a map, then get a video you can share on Instagram, TikTok, or anywhere.</p>
+  <aside id="player" aria-label="Recap video">
+    <div class="phone">
+      <canvas id="screen" role="img" aria-label="Recap preview"></canvas>
+      <p id="example" class="example">Example</p>
+      <button id="tap" class="tap" aria-label="Play"></button>
+      <button id="sound" class="mini" type="button" hidden></button>
+      <div id="gate" class="gate" hidden>
+        <h3>The rest of your story</h3><p id="gate-why"></p>
+        <button class="btn" id="gate-buy" type="button"></button>
+        <button class="again" id="gate-again" type="button">Play again</button>
       </div>
     </div>
+    <div class="deck">
+      <div class="tools"><button class="mini back" id="back" type="button">Edit my cities</button><button class="mini" id="account-final" type="button">Sign in</button></div>
+      <h2 id="ready" tabindex="-1">Your video</h2>
+      <div class="route" id="route">
+        <svg id="route-line" aria-hidden="true"></svg>
+        <b class="here" id="here" aria-hidden="true"><span id="here-name"></span><small id="here-years"></small></b>
+        <input id="scrub" type="range" min="0" max="1000" step="any" value="0" aria-label="Position in video">
+      </div>
+      <div class="progress" id="progress" hidden>
+        <p id="pct">Making your video</p><progress id="meter" max="1" value="0"></progress>
+        <button class="btn quiet" id="cancel">Cancel</button>
+      </div>
+      <div id="lock"></div>
+      <div class="kind" id="kind" role="group" aria-label="What to share" hidden>
+        <button type="button" id="as-video" aria-pressed="true">Video</button><button type="button" id="as-photos" aria-pressed="false">Carousel</button>
+      </div>
+      <section class="radio" id="radio" aria-label="Music" hidden>
+        <svg class="torch" viewBox="0 0 460 262" aria-hidden="true">
+          <defs>
+            <linearGradient id="t-red" x2="0" y2="1"><stop stop-color="#f4473c"/><stop offset=".16" stop-color="#e02620"/><stop offset=".8" stop-color="#cb1a18"/><stop offset="1" stop-color="#8f0f12"/></linearGradient>
+            <linearGradient id="t-arc" x2="0" y2="1"><stop stop-color="#ff6a5c"/><stop offset=".3" stop-color="#df2620"/><stop offset="1" stop-color="#b81617"/></linearGradient>
+            <linearGradient id="t-rod" x2="0" y2="1"><stop stop-color="#8b9099"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#6d727c"/></linearGradient>
+            <linearGradient id="t-lens"><stop stop-color="#f3f6f8"/><stop offset=".55" stop-color="#c3ccd3"/><stop offset="1" stop-color="#8f9aa4"/></linearGradient>
+            <linearGradient id="t-lit"><stop stop-color="#fffdf0"/><stop offset=".6" stop-color="#ffe98a"/><stop offset="1" stop-color="#f3b92e"/></linearGradient>
+            <linearGradient id="t-beam" x1="1" x2="0"><stop stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></linearGradient>
+            <pattern id="t-ribs" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 .5h13M.5 0v13" stroke="#5e6a75" stroke-opacity=".5" fill="none"/></pattern>
+          </defs>
+          <path class="beam" d="M6 74-78 20v252L6 254Z" fill="url(#t-beam)"/>
+          <path d="M392 78c-2-40 14-60 36-52 24 9 32 36 26 62l-8 14Z" fill="#b01416"/><path d="M400 70c0-28 10-40 24-36 15 5 22 24 19 44Z" fill="#e23a31"/>
+          <path fill="url(#t-arc)" fill-rule="evenodd" d="M88 88 117 34C126 14 138 6 158 6h196c22 0 34 10 41 30l17 52ZM150 78h186V54c0-10-5-15-15-15H183c-10 0-15 4-19 12Z"/>
+          <path d="M122 38c8-16 18-24 38-24h190" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 76h380q14 0 13 14l-10 150q-1 16-17 16H60Z" fill="url(#t-red)"/>
+          <path d="M74 84h362" stroke="#ff8a7c" stroke-width="3" stroke-linecap="round"/><path d="M70 246h362" stroke="#6d0a0d" stroke-opacity=".5" stroke-width="3"/>
+          <g class="rod"><rect x="86" y="86" width="258" height="6" rx="3" fill="url(#t-rod)"/><rect x="82" y="82" width="26" height="13" rx="3" fill="url(#t-rod)"/><circle cx="346" cy="89" r="6" fill="url(#t-rod)"/></g>
+          <path d="M14 70q-9 0-9 11v165q0 11 9 11h38l22-14V84L52 70Z" fill="#a81316"/>
+          <path class="glass" d="M14 66q-10 0-10 12v170q0 12 10 12h34l18-15V81L48 66Z" fill="url(#t-lens)"/>
+          <path class="glass lit" d="M14 66q-10 0-10 12v170q0 12 10 12h34l18-15V81L48 66Z" fill="url(#t-lit)"/>
+          <path d="M14 66q-10 0-10 12v170q0 12 10 12h34l18-15V81L48 66Z" fill="url(#t-ribs)" stroke="#fff" stroke-width="2.5"/>
+          <ellipse cx="29" cy="163" rx="15" ry="66" fill="#fff" fill-opacity=".38" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+        </svg>
+        <div class="tuner"><b id="station" aria-live="polite"></b><svg viewBox="0 0 410 22" preserveAspectRatio="none" aria-hidden="true"><path id="marks"/></svg><div class="mhz" id="mhz" aria-hidden="true"></div><i id="needle" aria-hidden="true"></i><input type="range" id="dial" min="87.5" max="108" step="0.1" value="98" aria-label="Radio dial"></div>
+        <div class="set"><button type="button" class="knob" id="seek-back" aria-label="Previous station">‹</button><button type="button" id="radio-on" aria-pressed="false">Add music</button><button type="button" class="knob" id="seek-on" aria-label="Next station">›</button></div>
+      </section>
+      <div class="strip" id="strip" tabindex="0" role="group" aria-label="Your pictures" hidden></div>
+      <p class="help" id="strip-say" hidden></p>
+      <div class="nets" id="nets" hidden><h3>Share it on</h3><div id="net-list"></div></div>
+      <section class="handoff" id="handoff" aria-labelledby="handoff-title" hidden>
+        <div id="qr" role="img" aria-label="Code to scan with your phone"></div>
+        <div><h3 id="handoff-title" tabindex="-1"></h3><p id="handoff-why">Anyone with the code can watch it.</p>
+          <button class="btn" id="handoff-go" type="button">Sign in</button>
+          <button class="mini" id="handoff-here" type="button">Use this computer</button></div>
+      </section>
+      <div class="go" id="go" hidden>
+        <button class="btn" id="post" type="button" hidden></button>
+        <button class="btn" id="link" type="button">Share with a link</button>
+        <button class="btn quiet" id="save" type="button">Save video</button>
+        <a id="file" download="hoptowns.mp4" hidden></a>
+      </div>
+      <p id="say" class="help" role="status"></p>
+      <div class="mine" id="mine" hidden>
+        <a id="mine-link" target="_blank"></a>
+        <button class="btn" id="copy" type="button">Copy link</button>
+        <p>Anyone with the link can see your video, photos and notes.</p>
+        <div class="two"><button id="rename" type="button">Change name</button><button id="unshare" type="button">Turn off</button></div>
+        <form class="name-link" id="name-form" hidden>
+          <label for="name">Pick your link</label>
+          <div class="addr"><span>hoptowns.com/</span><input id="name" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"></div>
+          <button class="btn">Save</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <footer>
+      <p class="legal"><a href="/terms" data-doc="terms">Terms</a> <a href="/privacy" data-doc="privacy">Privacy</a> <a href="mailto:contact@shakeapp.today">contact@shakeapp.today</a></p>
+      <p>© 2026 SHAKEapp Inc. All rights reserved. Built by <a href="https://www.shakeapp.today/">SHAKEapp Inc.</a></p>
+      <div class="fine">
+        <p id="where">Your cities, notes and photos stay on this device. Nothing is uploaded.</p>
+        <p id="demo-credit" hidden>The person in the example isn’t real. The photos were made with AI.</p>
+        <p>City data © <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Map from Natural Earth.</p>
+      </div>
+  </footer>
+
+</div>
+<dialog id="account" class="account" aria-labelledby="account-title">
+  <button class="mini close" id="account-close" type="button" aria-label="Close">✕</button>
+  <h2 id="account-title">Your account</h2>
+  <div id="signed-out">
+    <button class="btn apple" id="apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-.9-2.500-3.900zM14.100 5.900c.6-.8 1.100-1.800 1-2.900-.9 0-2.100.6-2.700 1.400-.6.7-1.100 1.800-1 2.800 1 .1 2.100-.5 2.700-1.300z"/></svg><span>Continue with Apple</span></button>
+    <button class="btn google" id="google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+    <p class="help">By signing in you agree to the <a href="/terms" data-doc="terms" target="_blank">terms</a>.</p>
   </div>
-</div>
-
-<div class="footer">
-  <p>© 2026 SHAKEapp Inc. All rights reserved.</p>
-  <p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="mailto:contact@shakeapp.today">contact@shakeapp.today</a></p>
-</div>
-
-<script>
-let appLinks = { ios: '', android: '' };
-
-// Set download links
-fetch('/api/apps').then(r => r.json()).then(a => {
-  appLinks = a;
-  if (a.ios) document.getElementById('get-ios').href = a.ios;
-  if (a.android) document.getElementById('get-android').href = a.android;
-  if (a.ios) document.getElementById('get-ios').style.display = 'inline-block';
-  if (a.android) document.getElementById('get-android').style.display = 'inline-block';
-});
-
-// When user clicks "Where does your story start?" button
-document.getElementById('start-btn').onclick = () => {
-  if (appLinks.ios || appLinks.android) {
-    if (appLinks.ios && appLinks.android) {
-      alert('Get Hoptowns:\n\n📱 iPhone: ' + appLinks.ios + '\n\n🤖 Android: ' + appLinks.android);
-    } else if (appLinks.ios) {
-      window.open(appLinks.ios, '_blank');
-    } else {
-      window.open(appLinks.android, '_blank');
-    }
-  }
-};
-</script>
+  <div id="signed-in" hidden>
+    <p id="who"></p>
+    <div class="tools"><button class="mini" id="sign-out" type="button">Sign out</button><button class="mini" id="erase" type="button">Delete my account</button></div>
+  </div>
+  <div id="two" hidden>
+    <p>You have two different maps. Which one do you want to keep? The other one will be replaced.</p>
+    <div class="tools"><button class="mini solid" id="use-saved" type="button"></button><button class="mini solid" id="use-here" type="button"></button></div>
+  </div>
+  <p id="account-say" class="help" role="status"></p>
+</dialog>
+<noscript>Hoptowns needs JavaScript to draw your map.</noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>
