@@ -924,7 +924,15 @@ function confetti() {
 if (!phone.app) {
   const KEY = 'hoptowns-apps', links = { ios: '', android: '' };
   const show = a => {
-    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; }
+    for (const k in links) {
+      if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k];
+      $('get-' + k).hidden = !links[k];
+      if (links[k]) $('get-' + k).href = links[k];
+      for (let i = 1; i <= 4; i++) {
+        const featureBtn = $('feature-' + k + '-' + i);
+        if (featureBtn) { featureBtn.hidden = !links[k]; if (links[k]) featureBtn.href = links[k]; }
+      }
+    }
     $('get').hidden = !links.ios && !links.android;
   };
   try { show(JSON.parse(localStorage.getItem(KEY))); } catch {}
@@ -987,10 +995,7 @@ async function checkPacks() {
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
 const showDownloadPrompt = () => {
-  const ios = $('get-ios').href || 'App coming soon';
-  const android = $('get-android').href || 'App coming soon';
   if (!phone.app && !$('get').hidden) {
-    alert(`Get Hoptowns app:\n\n📱 iPhone App\n${ios}\n\n🤖 Android App\n${android}`);
     return true;
   }
   return false;
