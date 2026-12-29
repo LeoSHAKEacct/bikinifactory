@@ -988,7 +988,7 @@ async function checkPacks() {
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
 $('fill-open').onclick = () => {
-  if (!phone.app && !$('get').hidden) { $('app-modal').showModal(); return; }
+  if (!phone.app) { $('app-modal').showModal(); return; }
   $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
