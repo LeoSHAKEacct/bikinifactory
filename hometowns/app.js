@@ -305,7 +305,7 @@ function choose(h) {
     if (ios || android) {
       $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
       $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-      $('app-modal').showModal?.();
+      $('app-modal').showModal ? showModal() : null;
     }
     return;
   }
@@ -1077,7 +1077,7 @@ $('fill-photos').onchange = async e => {
     const ios = $('get-ios').href; const android = $('get-android').href;
     $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
     $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-    $('app-modal').showModal?.(); e.target.value = ''; return;
+    $('app-modal').showModal ? showModal() : null; e.target.value = ''; return;
   }
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   $('fill').hidden = false; frame(); fillSay(tr('Looking through your photos'));
@@ -1139,7 +1139,7 @@ $('fill-timeline').onchange = async e => {
     const ios = $('get-ios').href; const android = $('get-android').href;
     $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
     $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-    $('app-modal').showModal?.(); e.target.value = ''; return;
+    $('app-modal').showModal ? showModal() : null; e.target.value = ''; return;
   }
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   fillSay(tr('Reading your Timeline'));
@@ -1156,7 +1156,7 @@ $(‘fill-here’).onclick = () => {
     const ios = $(‘get-ios’).href; const android = $(‘get-android’).href;
     $(‘modal-ios’).href = ios; $(‘modal-ios’).style.display = ios ? ‘block’ : ‘none’;
     $(‘modal-android’).href = android; $(‘modal-android’).style.display = android ? ‘block’ : ‘none’;
-    $(‘app-modal’).showModal?.(); return;
+    $(‘app-modal’).showModal ? showModal() : null; return;
   }
   if (!navigator.geolocation) return fillSay(tr(‘This browser can’t share where you are. Search for your city instead.’));
   fillSay(tr(‘Finding your city’));
