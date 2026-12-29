@@ -1056,7 +1056,7 @@ async function picture(points) {
   return n;
 }
 $('fill-photos').onchange = async e => {
-  if (!phone.app && !$('get').hidden) { $('app-modal').showModal(); e.target.value = ''; return; }
+  if (!phone.app) { $('app-modal').showModal(); e.target.value = ''; return; }
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   $('fill').hidden = false; frame(); fillSay(tr('Looking through your photos'));
   const { fromPhotos, suggest } = await import('./found.js');
@@ -1113,7 +1113,7 @@ async function lookThrough() {
   } finally { scanning = false; }
 }
 $('fill-timeline').onchange = async e => {
-  if (!phone.app && !$('get').hidden) { $('app-modal').showModal(); e.target.value = ''; return; }
+  if (!phone.app) { $('app-modal').showModal(); e.target.value = ''; return; }
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   fillSay(tr('Reading your Timeline'));
   try {
