@@ -27,7 +27,7 @@ const EXAMPLE = { title: '', cities: [
   { name: 'Seoul', cc: 'KR', lat: 37.566, lon: 126.978, from: 2024, now: true, note: 'Home, for now', pic: 'seoul' },
 ] };
 
-let story = { title: '', cities: [] };
+let story = { ...EXAMPLE };
 const FREE = 5, PACK = 5;
 let packs = 0, bought = 0, sums = []; // bought: in the phone app, from its app store
 const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
