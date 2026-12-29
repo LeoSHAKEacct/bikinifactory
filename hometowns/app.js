@@ -298,6 +298,7 @@ $('q').onkeydown = e => {
   else if (e.key === 'Escape') { hits = []; active = -1; noMatch = ''; drawHits(); }
 };
 function choose(h) {
+  if (!phone.app) { $('app-modal').showModal(); return; }
   if (story.cities.length >= MAX_CITIES) return;
   const last = story.cities.at(-1);
   const c = { name: h.name, cc: h.cc, region: h.region, lat: h.lat, lon: h.lon };
