@@ -42,7 +42,6 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
     <header class="bar">
       <a class="mark" href="./" aria-label="Hoptowns, home">Hoptowns</a>
       <div class="tabs">
-        <button class="mini" id="new-map" type="button" hidden>New map</button>
         <button class="mini" id="account-open" type="button">Sign in</button>
         <label class="lang"><span id="lang-now" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label>
       </div>
@@ -73,13 +72,6 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
       <p id="q-help" class="help" role="status"></p>
       <div class="help-me" id="help-me">
         <button class="btn" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Let my phone remember</button><img src="/icons/phone.png" width="100" height="160" alt="">
-        <div class="download-prompt" style="margin-top: 20px; text-align: center; display: none;" id="download-prompt">
-          <p style="font-size: 14px; margin: 10px 0;">These features work best in the app</p>
-          <div style="display: flex; gap: 12px; justify-content: center;">
-            <a id="download-ios-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #000; color: #fff;">Get iPhone App</button></a>
-            <a id="download-android-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #3ddc84; color: #000;">Get Android App</button></a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -123,17 +115,6 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
     </section>
 
     <div class="dock" id="dock"><button class="btn" id="finish">See my video</button></div>
-
-    <!-- Download app modal -->
-    <dialog id="download-modal" style="border: none; border-radius: 16px; padding: 32px; max-width: 320px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
-      <h2 style="margin: 0 0 16px; font-size: 20px; text-align: center;">Download Hoptowns</h2>
-      <p style="margin: 0 0 24px; text-align: center; color: #666; font-size: 14px;">Get the app to use this feature</p>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
-        <a id="modal-ios-link" target="_blank" rel="noopener" style="text-decoration: none;"><button class="btn" type="button" style="width: 100%; background: #000; color: #fff; border: none; cursor: pointer;">📱 iPhone App</button></a>
-        <a id="modal-android-link" target="_blank" rel="noopener" style="text-decoration: none;"><button class="btn" type="button" style="width: 100%; background: #3ddc84; color: #000; border: none; cursor: pointer;">🤖 Android App</button></a>
-      </div>
-      <button type="button" onclick="document.getElementById('download-modal').close();" style="width: 100%; margin-top: 16px; padding: 12px; border: 1px solid #ddd; background: #fff; border-radius: 8px; cursor: pointer;">Maybe later</button>
-    </dialog>
   </main>
 
   <div class="sending" id="sending" hidden>

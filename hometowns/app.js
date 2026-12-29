@@ -312,7 +312,7 @@ function choose(h) {
 /* ---------- page state ---------- */
 function frame() {
   const n = story.cities.length;
-  $('intro').hidden = !!n; $('named').hidden = !n; $('new-map').hidden = !n;
+  $('intro').hidden = !!n; $('named').hidden = !n;
   const next = visiting ? (posting != null ? 'final' : 'visit') : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
   document.body.dataset.stage = stage = next; $('finish').disabled = !n;
   if (visiting || finished) $('fill').hidden = true;
@@ -924,7 +924,7 @@ function confetti() {
 if (!phone.app) {
   const KEY = 'hoptowns-apps', links = { ios: '', android: '' };
   const show = a => {
-    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; $('modal-' + k + '-link').href = links[k]; }
+    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; }
     $('get').hidden = !links.ios && !links.android;
   };
   try { show(JSON.parse(localStorage.getItem(KEY))); } catch {}
@@ -986,7 +986,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-$('fill-open').onclick = () => { if (!phone.app && !$('get').hidden) { $('download-modal').showModal(); return; } $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
@@ -1119,7 +1119,6 @@ $('fill-timeline').onchange = async e => {
   } catch (err) { console.warn(err); fillSay(tr('That file couldn’t be read. Pick the Timeline file exported from your phone.')); }
 };
 $(‘fill-here’).onclick = () => {
-  if (!phone.app && !$(‘get’).hidden) $(‘download-modal’).showModal();
   if (!navigator.geolocation) return fillSay(tr(‘This browser can’t share where you are. Search for your city instead.’));
   fillSay(tr(‘Finding your city’));
   navigator.geolocation.getCurrentPosition(p => {
@@ -1356,7 +1355,6 @@ async function dressDemo() {
 }
 $('title').oninput = e => { story.title = e.target.value.trim(); fitTitle(); changed(); };
 $('own').onclick = () => { history.replaceState(null, '', '/'); start().then(sync); scrollTo(0, 0); };
-$('new-map').onclick = () => { history.replaceState(null, '', '/'); start().then(sync); scrollTo(0, 0); };
 addEventListener('hashchange', () => start());
 // The phone's own Back button goes from the video to the form
 addEventListener('popstate', () => { if (finished && stage === 'final') edit(); });
