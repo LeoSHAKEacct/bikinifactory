@@ -312,9 +312,6 @@ function choose(h) {
 
 /* ---------- page state ---------- */
 function frame() {
-  // FORCE demo - if story is empty, use EXAMPLE
-  if (!story.cities.length) story = { ...EXAMPLE };
-
   const n = story.cities.length;
   $('intro').hidden = !!n; $('named').hidden = !n;
   const next = visiting ? (posting != null ? 'final' : 'visit') : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
@@ -1462,7 +1459,4 @@ if (location.origin === NEW && location.hash === '#move') {
   addEventListener('message', receive);
   opener?.postMessage('hoptowns-ready', OLD);
 }
-// Show demo immediately on page load
-addEventListener('DOMContentLoaded', () => { frame(); rebuild(); });
-
 if (!phone.app && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
