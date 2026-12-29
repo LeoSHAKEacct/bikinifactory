@@ -312,7 +312,7 @@ function choose(h) {
 /* ---------- page state ---------- */
 function frame() {
   const n = story.cities.length;
-  $('intro').hidden = !!n; $('named').hidden = !n;
+  $('intro').hidden = !!n; $('named').hidden = !n; $('new-map').hidden = !n;
   const next = visiting ? (posting != null ? 'final' : 'visit') : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
   document.body.dataset.stage = stage = next; $('finish').disabled = !n;
   if (visiting || finished) $('fill').hidden = true;
@@ -1356,6 +1356,7 @@ async function dressDemo() {
 }
 $('title').oninput = e => { story.title = e.target.value.trim(); fitTitle(); changed(); };
 $('own').onclick = () => { history.replaceState(null, '', '/'); start().then(sync); scrollTo(0, 0); };
+$('new-map').onclick = () => { history.replaceState(null, '', '/'); start().then(sync); scrollTo(0, 0); };
 addEventListener('hashchange', () => start());
 // The phone's own Back button goes from the video to the form
 addEventListener('popstate', () => { if (finished && stage === 'final') edit(); });
