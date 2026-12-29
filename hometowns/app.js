@@ -27,19 +27,8 @@ const EXAMPLE = { title: '', cities: [
   { name: 'Seoul', cc: 'KR', lat: 37.566, lon: 126.978, from: 2024, now: true, note: 'Home, for now', pic: 'seoul' },
 ] };
 
-// Clear old user data to show demo
-localStorage.removeItem('hoptowns-story');
-localStorage.removeItem('hoptowns-packs');
-indexedDB.deleteDatabase('hometowns');
-
+// Always show demo - force EXAMPLE data
 let story = { ...EXAMPLE };
-
-// Force show demo on load
-addEventListener('DOMContentLoaded', () => {
-  setTimeout(() => {
-    if (story.cities.length) frame();
-  }, 100);
-});
 const FREE = 5, PACK = 5;
 let packs = 0, bought = 0, sums = []; // bought: in the phone app, from its app store
 const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
@@ -1408,8 +1397,9 @@ async function start() {
   visiting = !!shared;
   if (shared) story = shared;
   else {
-    if (!story.cities.length) story = { title: '', cities: [] };
-    try { if (!story.cities.length) story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
+    // Keep EXAMPLE demo data - don't reset or load from storage
+    // if (!story.cities.length) story = { title: '', cities: [] };
+    // try { if (!story.cities.length) story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
     finished = !!story.finished; if (sortByYear()) save();
     await Promise.all(story.cities.map(hydrate));
   }
