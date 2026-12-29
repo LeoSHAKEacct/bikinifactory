@@ -122,6 +122,17 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
     </section>
 
     <div class="dock" id="dock"><button class="btn" id="finish">See my video</button></div>
+
+    <!-- Download app modal -->
+    <dialog id="download-modal" style="border: none; border-radius: 16px; padding: 32px; max-width: 320px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+      <h2 style="margin: 0 0 16px; font-size: 20px; text-align: center;">Download Hoptowns</h2>
+      <p style="margin: 0 0 24px; text-align: center; color: #666; font-size: 14px;">Get the app to use this feature</p>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <a id="modal-ios-link" target="_blank" rel="noopener" style="text-decoration: none;"><button class="btn" type="button" style="width: 100%; background: #000; color: #fff; border: none; cursor: pointer;">📱 iPhone App</button></a>
+        <a id="modal-android-link" target="_blank" rel="noopener" style="text-decoration: none;"><button class="btn" type="button" style="width: 100%; background: #3ddc84; color: #000; border: none; cursor: pointer;">🤖 Android App</button></a>
+      </div>
+      <button type="button" onclick="document.getElementById('download-modal').close();" style="width: 100%; margin-top: 16px; padding: 12px; border: 1px solid #ddd; background: #fff; border-radius: 8px; cursor: pointer;">Maybe later</button>
+    </dialog>
   </main>
 
   <div class="sending" id="sending" hidden>

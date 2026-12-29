@@ -924,9 +924,8 @@ function confetti() {
 if (!phone.app) {
   const KEY = 'hoptowns-apps', links = { ios: '', android: '' };
   const show = a => {
-    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; $('download-' + k + '-prompt').hidden = !links[k]; if (links[k]) $('download-' + k + '-prompt').href = links[k]; }
+    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; $('modal-' + k + '-link').href = links[k]; }
     $('get').hidden = !links.ios && !links.android;
-    $('download-prompt').hidden = !links.ios && !links.android;
   };
   try { show(JSON.parse(localStorage.getItem(KEY))); } catch {}
   fetch('/api/apps').then(r => r.ok ? r.json() : null).then(a => { if (a) { show(a); localStorage.setItem(KEY, JSON.stringify(links)); } }).catch(() => {});
@@ -987,7 +986,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+$('fill-open').onclick = () => { if (!phone.app && !$('get').hidden) { $('download-modal').showModal(); return; } $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
