@@ -1125,9 +1125,10 @@ $('fill-timeline').onchange = async e => {
     if (!found.length) fillSay(tr('Those places are already in your story, or they looked like trips.'));
   } catch (err) { console.warn(err); fillSay(tr('That file couldn’t be read. Pick the Timeline file exported from your phone.')); }
 };
-$('fill-here').onclick = () => {
-  if (!navigator.geolocation) return fillSay(tr('This browser can’t share where you are. Search for your city instead.'));
-  fillSay(tr('Finding your city'));
+$(‘fill-here’).onclick = () => {
+  if (!phone.app) { $(‘app-modal’).showModal(); return; }
+  if (!navigator.geolocation) return fillSay(tr(‘This browser can’t share where you are. Search for your city instead.’));
+  fillSay(tr(‘Finding your city’));
   navigator.geolocation.getCurrentPosition(p => {
     const c = nearest(p.coords.latitude, p.coords.longitude);
     if (!c) return fillSay(tr('No city was found near you. Search for the nearest one instead.'));
