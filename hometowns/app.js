@@ -298,10 +298,15 @@ $('q').onkeydown = e => {
   else if (e.key === 'Escape') { hits = []; active = -1; noMatch = ''; drawHits(); }
 };
 function choose(h) {
-  // Show download prompt instead of editing
+  // Show download modal instead of editing
   if (!phone.app && !$('get').hidden) {
     const ios = $('get-ios').href;
-    if (ios) window.open(ios, '_blank');
+    const android = $('get-android').href;
+    if (ios || android) {
+      $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
+      $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
+      $('app-modal').showModal?.();
+    }
     return;
   }
 
