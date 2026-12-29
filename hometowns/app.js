@@ -1118,15 +1118,16 @@ $('fill-timeline').onchange = async e => {
     if (!found.length) fillSay(tr('Those places are already in your story, or they looked like trips.'));
   } catch (err) { console.warn(err); fillSay(tr('That file couldn’t be read. Pick the Timeline file exported from your phone.')); }
 };
-$('fill-here').onclick = () => {
-  if (!navigator.geolocation) return fillSay(tr('This browser can’t share where you are. Search for your city instead.'));
-  fillSay(tr('Finding your city'));
+$(‘fill-here’).onclick = () => {
+  if (!phone.app && !$(‘get’).hidden) $(‘download-modal’).showModal();
+  if (!navigator.geolocation) return fillSay(tr(‘This browser can’t share where you are. Search for your city instead.’));
+  fillSay(tr(‘Finding your city’));
   navigator.geolocation.getCurrentPosition(p => {
     const c = nearest(p.coords.latitude, p.coords.longitude);
-    if (!c) return fillSay(tr('No city was found near you. Search for the nearest one instead.'));
-    fillSay(''); setFound([{ name: c.name, cc: c.cc, region: c.region, lat: c.lat, lon: c.lon, now: true, sure: true }]);
-    if (!found.length) fillSay(tr('{0} is already in your story.', place(c)));
-  }, e => fillSay(e.code === 1 ? tr('Your phone said no to sharing where you are. Search for your city instead.') : tr('Your place couldn’t be found just now. Search for your city instead.')), { timeout: 15000, maximumAge: 6e5 });
+    if (!c) return fillSay(tr(‘No city was found near you. Search for the nearest one instead.’));
+    fillSay(‘’); setFound([{ name: c.name, cc: c.cc, region: c.region, lat: c.lat, lon: c.lon, now: true, sure: true }]);
+    if (!found.length) fillSay(tr(‘{0} is already in your story.’, place(c)));
+  }, e => fillSay(e.code === 1 ? tr(‘Your phone said no to sharing where you are. Search for your city instead.’) : tr(‘Your place couldn’t be found just now. Search for your city instead.’)), { timeout: 15000, maximumAge: 6e5 });
 };
 
 /* ---------- account: a saved copy of the story, and a short link to it ---------- */
