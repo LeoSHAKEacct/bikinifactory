@@ -29,10 +29,6 @@ const EXAMPLE = { title: '', cities: [
 
 // Always show demo - force EXAMPLE data
 let story = { ...EXAMPLE };
-
-// Call frame() immediately to show demo UI
-setTimeout(() => { if (typeof frame === 'function') frame(); }, 50);
-
 const FREE = 5, PACK = 5;
 let packs = 0, bought = 0, sums = []; // bought: in the phone app, from its app store
 const needed = () => Math.ceil((Math.min(MAX_CITIES, story.cities.length) - limit()) / PACK); // packs still to buy
@@ -1463,4 +1459,7 @@ if (location.origin === NEW && location.hash === '#move') {
   addEventListener('message', receive);
   opener?.postMessage('hoptowns-ready', OLD);
 }
+// Show demo immediately on page load
+addEventListener('DOMContentLoaded', () => { frame(); rebuild(); });
+
 if (!phone.app && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
