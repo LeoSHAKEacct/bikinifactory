@@ -1004,7 +1004,7 @@ $('fill-open').onclick = () => {
     const ios = $('get-ios').href; const android = $('get-android').href;
     $('modal-ios').href = ios; $('modal-ios').style.display = ios ? 'block' : 'none';
     $('modal-android').href = android; $('modal-android').style.display = android ? 'block' : 'none';
-    $('app-modal').showModal?.(); return;
+    if ($('app-modal').showModal) $('app-modal').showModal(); return;
   }
   $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 };
