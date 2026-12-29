@@ -30,6 +30,7 @@ const EXAMPLE = { title: '', cities: [
 // Clear old user data to show demo
 localStorage.removeItem('hoptowns-story');
 localStorage.removeItem('hoptowns-packs');
+indexedDB.deleteDatabase('hometowns');
 
 let story = { ...EXAMPLE };
 const FREE = 5, PACK = 5;
