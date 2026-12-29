@@ -1388,7 +1388,8 @@ async function start() {
   if (shared) story = shared;
   else {
     story = { title: '', cities: [] };
-    try { story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
+    // Always show landing page - don't load saved user data
+    // try { story = await idb('readonly', s => s.get('story')) || story; saved = await idb('readonly', s => s.get('saved')) || null; } catch {}
     finished = !!story.finished; if (sortByYear()) save();
     await Promise.all(story.cities.map(hydrate));
   }
