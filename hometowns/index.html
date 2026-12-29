@@ -63,6 +63,9 @@
     <div class="demo-text">
       <h1>Every city you've lived in, on one map</h1>
       <p>Add them in order and get a video to share on Instagram. Your first 5 cities are free.</p>
+      <div style="margin-top: 30px;">
+        <button id="start-btn" style="padding: 14px 32px; background: #0b0b0c; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 800; cursor: pointer;">Where does your story start?</button>
+      </div>
     </div>
     <div class="demo-preview">
       <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600'%3E%3Crect fill='%23fff' width='300' height='600'/%3E%3Crect fill='%231a472a' width='300' height='400'/%3E%3Ctext x='150' y='50' font-size='20' font-weight='bold' text-anchor='middle' fill='%23fff'%3EBerlin%3C/text%3E%3Ctext x='150' y='100' font-size='16' text-anchor='middle' fill='%23ffc920'%3E2015 - 2017%3C/text%3E%3Ctext x='150' y='140' font-size='12' text-anchor='middle' fill='%23fff'%3EFirst real job, last techno phase%3C/text%3E%3Ccircle cx='150' cy='250' r='40' fill='%23ffc920'/%3E%3C/svg%3E" alt="Berlin example" style="width: 100%; border-radius: 12px;">
@@ -99,13 +102,29 @@
 </div>
 
 <script>
+let appLinks = { ios: '', android: '' };
+
 // Set download links
 fetch('/api/apps').then(r => r.json()).then(a => {
+  appLinks = a;
   if (a.ios) document.getElementById('get-ios').href = a.ios;
   if (a.android) document.getElementById('get-android').href = a.android;
   if (a.ios) document.getElementById('get-ios').style.display = 'inline-block';
   if (a.android) document.getElementById('get-android').style.display = 'inline-block';
 });
+
+// When user clicks "Where does your story start?" button
+document.getElementById('start-btn').onclick = () => {
+  if (appLinks.ios || appLinks.android) {
+    if (appLinks.ios && appLinks.android) {
+      alert('Get Hoptowns:\n\n📱 iPhone: ' + appLinks.ios + '\n\n🤖 Android: ' + appLinks.android);
+    } else if (appLinks.ios) {
+      window.open(appLinks.ios, '_blank');
+    } else {
+      window.open(appLinks.android, '_blank');
+    }
+  }
+};
 </script>
 </body>
 </html>
