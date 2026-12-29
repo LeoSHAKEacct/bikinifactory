@@ -312,6 +312,9 @@ function choose(h) {
 
 /* ---------- page state ---------- */
 function frame() {
+  // FORCE demo - if story is empty, use EXAMPLE
+  if (!story.cities.length) story = { ...EXAMPLE };
+
   const n = story.cities.length;
   $('intro').hidden = !!n; $('named').hidden = !n;
   const next = visiting ? (posting != null ? 'final' : 'visit') : !n ? 'landing' : finished ? 'final' : 'edit', moved = next !== stage;
