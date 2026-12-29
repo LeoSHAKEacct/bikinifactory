@@ -924,8 +924,9 @@ function confetti() {
 if (!phone.app) {
   const KEY = 'hoptowns-apps', links = { ios: '', android: '' };
   const show = a => {
-    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; }
+    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; $('download-' + k + '-prompt').hidden = !links[k]; if (links[k]) $('download-' + k + '-prompt').href = links[k]; }
     $('get').hidden = !links.ios && !links.android;
+    $('download-prompt').hidden = !links.ios && !links.android;
   };
   try { show(JSON.parse(localStorage.getItem(KEY))); } catch {}
   fetch('/api/apps').then(r => r.ok ? r.json() : null).then(a => { if (a) { show(a); localStorage.setItem(KEY, JSON.stringify(links)); } }).catch(() => {});

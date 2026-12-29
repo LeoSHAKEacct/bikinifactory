@@ -72,6 +72,13 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
       <p id="q-help" class="help" role="status"></p>
       <div class="help-me" id="help-me">
         <button class="btn" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Let my phone remember</button><img src="/icons/phone.png" width="100" height="160" alt="">
+        <div class="download-prompt" style="margin-top: 20px; text-align: center; display: none;" id="download-prompt">
+          <p style="font-size: 14px; margin: 10px 0;">These features work best in the app</p>
+          <div style="display: flex; gap: 12px; justify-content: center;">
+            <a id="download-ios-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #000; color: #fff;">Get iPhone App</button></a>
+            <a id="download-android-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #3ddc84; color: #000;">Get Android App</button></a>
+          </div>
+        </div>
       </div>
     </section>
 
