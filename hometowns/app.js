@@ -924,16 +924,9 @@ function confetti() {
 if (!phone.app) {
   const KEY = 'hoptowns-apps', links = { ios: '', android: '' };
   const show = a => {
-    for (const k in links) {
-      if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k];
-      $('get-' + k).hidden = !links[k];
-      if (links[k]) $('get-' + k).href = links[k];
-      for (let i = 1; i <= 4; i++) {
-        const featureBtn = $('feature-' + k + '-' + i);
-        if (featureBtn) { featureBtn.hidden = !links[k]; if (links[k]) featureBtn.href = links[k]; }
-      }
-    }
+    for (const k in links) { if (typeof a?.[k] === 'string' && /^(https:\/\/(apps\.apple|play\.google)\.com\/|$)/.test(a[k])) links[k] = a[k]; $('get-' + k).hidden = !links[k]; if (links[k]) $('get-' + k).href = links[k]; $('download-' + k + '-prompt').hidden = !links[k]; if (links[k]) $('download-' + k + '-prompt').href = links[k]; }
     $('get').hidden = !links.ios && !links.android;
+    $('download-prompt').hidden = !links.ios && !links.android;
   };
   try { show(JSON.parse(localStorage.getItem(KEY))); } catch {}
   fetch('/api/apps').then(r => r.ok ? r.json() : null).then(a => { if (a) { show(a); localStorage.setItem(KEY, JSON.stringify(links)); } }).catch(() => {});
@@ -994,13 +987,7 @@ async function checkPacks() {
 /* ---------- fill it in for me ---------- */
 let found = [];
 const fillSay = t => { $('fill-say').textContent = t; };
-const showDownloadPrompt = () => {
-  if (!phone.app && !$('get').hidden) {
-    return true;
-  }
-  return false;
-};
-$('fill-open').onclick = () => { if (showDownloadPrompt()) return; $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+$('fill-open').onclick = () => { $('fill').hidden = !$('fill').hidden; frame(); if ($('fill').hidden) return; fillSay(''); drawFound(); if (shell) return found.length ? chooseFaces() : lookThrough(); $('fill').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
 const isAdded = f => story.cities.some(c => c.name === f.name && c.cc === f.cc && (!c.from || !f.from || c.from === f.from));
 function setFound(list) {
   found = list.filter(f => !isAdded(f)).map(f => ({ ...f, on: f.sure }));
@@ -1065,7 +1052,6 @@ async function picture(points) {
   if (n) { changed(); renderList(); }
   return n;
 }
-$('fill-photos').onclick = (e) => { if (showDownloadPrompt()) { e.preventDefault(); } };
 $('fill-photos').onchange = async e => {
   const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
   $('fill').hidden = false; frame(); fillSay(tr('Looking through your photos'));
@@ -1122,7 +1108,6 @@ async function lookThrough() {
     fillSay(/denied/.test(e.message) ? tr('Let Hoptowns see your photos in your phone’s settings, then press the button again.') : tr('That didn’t work. Try again in a minute.'));
   } finally { scanning = false; }
 }
-$('fill-timeline').onclick = (e) => { if (showDownloadPrompt()) { e.preventDefault(); } };
 $('fill-timeline').onchange = async e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   fillSay(tr('Reading your Timeline'));
@@ -1134,7 +1119,16 @@ $('fill-timeline').onchange = async e => {
     if (!found.length) fillSay(tr('Those places are already in your story, or they looked like trips.'));
   } catch (err) { console.warn(err); fillSay(tr('That file couldn’t be read. Pick the Timeline file exported from your phone.')); }
 };
-$(‘fill-here’).onclick = () => { if (showDownloadPrompt()) return; if (!navigator.geolocation) return fillSay(tr(‘This browser can’t share where you are. Search for your city instead.’)); fillSay(tr(‘Finding your city’)); navigator.geolocation.getCurrentPosition(p => { const c = nearest(p.coords.latitude, p.coords.longitude); if (!c) return fillSay(tr(‘No city was found near you. Search for the nearest one instead.’)); fillSay(‘’); setFound([{ name: c.name, cc: c.cc, region: c.region, lat: c.lat, lon: c.lon, now: true, sure: true }]); if (!found.length) fillSay(tr(‘{0} is already in your story.’, place(c))); }, e => fillSay(e.code === 1 ? tr(‘Your phone said no to sharing where you are. Search for your city instead.’) : tr(‘Your place couldn’t be found just now. Search for your city instead.’)), { timeout: 15000, maximumAge: 6e5 }); };
+$('fill-here').onclick = () => {
+  if (!navigator.geolocation) return fillSay(tr('This browser can’t share where you are. Search for your city instead.'));
+  fillSay(tr('Finding your city'));
+  navigator.geolocation.getCurrentPosition(p => {
+    const c = nearest(p.coords.latitude, p.coords.longitude);
+    if (!c) return fillSay(tr('No city was found near you. Search for the nearest one instead.'));
+    fillSay(''); setFound([{ name: c.name, cc: c.cc, region: c.region, lat: c.lat, lon: c.lon, now: true, sure: true }]);
+    if (!found.length) fillSay(tr('{0} is already in your story.', place(c)));
+  }, e => fillSay(e.code === 1 ? tr('Your phone said no to sharing where you are. Search for your city instead.') : tr('Your place couldn’t be found just now. Search for your city instead.')), { timeout: 15000, maximumAge: 6e5 });
+};
 
 /* ---------- account: a saved copy of the story, and a short link to it ---------- */
 const SITE = location.hostname === 'localhost' && !phone.app ? location.origin : 'https://hoptowns.com';

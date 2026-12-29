@@ -72,9 +72,12 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
       <p id="q-help" class="help" role="status"></p>
       <div class="help-me" id="help-me">
         <button class="btn" id="fill-open" type="button" aria-expanded="false" aria-controls="fill">Let my phone remember</button><img src="/icons/phone.png" width="100" height="160" alt="">
-        <div style="display: flex; gap: 12px; margin-top: 16px; justify-content: center;">
-          <a id="feature-ios-1" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #000; color: #fff; cursor: pointer;">📱 iPhone</button></a>
-          <a id="feature-android-1" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #3ddc84; color: #000; cursor: pointer;">🤖 Android</button></a>
+        <div class="download-prompt" style="margin-top: 20px; text-align: center; display: none;" id="download-prompt">
+          <p style="font-size: 14px; margin: 10px 0;">These features work best in the app</p>
+          <div style="display: flex; gap: 12px; justify-content: center;">
+            <a id="download-ios-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #000; color: #fff;">Get iPhone App</button></a>
+            <a id="download-android-prompt" target="_blank" rel="noopener" style="display: none;"><button class="mini" type="button" style="background: #3ddc84; color: #000;">Get Android App</button></a>
+          </div>
         </div>
       </div>
     </section>
@@ -83,28 +86,13 @@ if (/[#&]state=app\./.test(decodeURIComponent(location.hash)) && !window.Capacit
       <div id="fill-ways">
         <p>We’ll suggest cities and years, and you pick the right ones. Everything is read on this device.</p>
         <ul class="ways">
-          <li><label class="way"><input type="file" id="fill-photos" accept="image/*" multiple><span><b>Old photos</b>Pick lots at once, even all of them. <span id="photo-tip"></span></span></label>
-            <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: center;">
-              <a id="feature-ios-2" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #000; color: #fff; cursor: pointer; font-size: 12px;">📱 iPhone</button></a>
-              <a id="feature-android-2" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #3ddc84; color: #000; cursor: pointer; font-size: 12px;">🤖 Android</button></a>
-            </div>
-          </li>
+          <li><label class="way"><input type="file" id="fill-photos" accept="image/*" multiple><span><b>Old photos</b>Pick lots at once, even all of them. <span id="photo-tip"></span></span></label></li>
           <li><label class="way"><input type="file" id="fill-timeline" accept=".json,application/json"><span><b>Google Maps Timeline</b>Pick the Timeline file you exported from your phone.</span></label>
             <details><summary>How to get that file</summary>
               <p><b>Android:</b> Settings, Location, Location services, Timeline, Export Timeline data.</p>
               <p><b>iPhone:</b> Google Maps, your picture, Your Timeline, the ••• menu, Location and privacy settings, Export Timeline data.</p>
-            </details>
-            <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: center;">
-              <a id="feature-ios-3" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #000; color: #fff; cursor: pointer; font-size: 12px;">📱 iPhone</button></a>
-              <a id="feature-android-3" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #3ddc84; color: #000; cursor: pointer; font-size: 12px;">🤖 Android</button></a>
-            </div>
-          </li>
-          <li><button type="button" class="way" id="fill-here"><span><b>Where I am now</b>Add the city you’re in today.</span></button>
-            <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: center;">
-              <a id="feature-ios-4" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #000; color: #fff; cursor: pointer; font-size: 12px;">📱 iPhone</button></a>
-              <a id="feature-android-4" target="_blank" rel="noopener" hidden><button class="mini" type="button" style="background: #3ddc84; color: #000; cursor: pointer; font-size: 12px;">🤖 Android</button></a>
-            </div>
-          </li>
+            </details></li>
+          <li><button type="button" class="way" id="fill-here"><span><b>Where I am now</b>Add the city you’re in today.</span></button></li>
         </ul>
       </div>
       <div id="fill-found" hidden>
