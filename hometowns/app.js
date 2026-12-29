@@ -27,6 +27,11 @@ const EXAMPLE = { title: '', cities: [
   { name: 'Seoul', cc: 'KR', lat: 37.566, lon: 126.978, from: 2024, now: true, note: 'Home, for now', pic: 'seoul' },
 ] };
 
+// Start fresh - clear old data
+localStorage.removeItem('hoptowns-story');
+localStorage.removeItem('hoptowns-packs');
+localStorage.removeItem('hoptowns-bought');
+
 let story = { title: '', cities: [] };
 const FREE = 5, PACK = 5;
 let packs = 0, bought = 0, sums = []; // bought: in the phone app, from its app store
