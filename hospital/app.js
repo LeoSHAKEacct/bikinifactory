@@ -65,7 +65,8 @@
       </div>
       <h2>Especialidades</h2>
       <div class="chips">${H.specialties.map(s => `<a class="chip" style="text-decoration:none" href="#/book?spec=${s.id}">${s.icon} ${esc(s.name)}</a>`).join('')}</div>
-      ${disclaimer()}`;
+      ${disclaimer()}
+      <p class="small" style="text-align:center"><a href="#/medico">🩺 ¿Eres médico? Abre la consola de consulta</a></p>`;
   }
 
   function disclaimer() {
@@ -535,13 +536,16 @@
     };
   }
 
-  const ROUTES = { '': home, triage, book, appointments, intake, assistant, emergency, checkin };
+  const ROUTES = { '': home, triage, book, appointments, intake, assistant, emergency, checkin, ...(window.EXTRA_ROUTES || {}) };
   function route() {
     const [path, qs] = location.hash.replace(/^#\/?/, '').split('?');
     const fn = ROUTES[path] || home;
     if (fn !== triage) tri = null;
     if (fn !== book) bk = null;
     if (fn !== assistant) { try { rec && rec.abort(); speechSynthesis.cancel(); } catch {} rec = null; }
+    if (path !== 'medico' && path !== 'consulta' && window.DoctorCleanup) window.DoctorCleanup();
+    document.body.classList.toggle('wide', path === 'medico');
+    document.body.classList.toggle('patient-mic', path === 'consulta');
     fn(new URLSearchParams(qs || ''));
     if (owlPending) { owl('celebrate', owlPending); owlPending = null; }
     document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === (path || 'home') || ((path === 'intake' || path === 'checkin') && a.dataset.tab === 'appointments')));
